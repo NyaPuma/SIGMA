@@ -17,7 +17,7 @@ Department. Three roles: Operator (standard user), Technician, Administrator
 | Auth | Laravel Sanctum + session, RBAC via UserProfile |
 | Frontend | Blade + Tailwind CSS + Alpine.js + Vite |
 | Queue | sync (dev), database/redis (prod) |
-| Testing | PHPUnit 12, 8 suites (~1774 tests in 255 test files) |
+| Testing | PHPUnit 13, 8 suites (CI enforces at least 80% line coverage) |
 | Static | PHPStan level max (Larastan), Laravel Pint |
 | AI | OpenAI PHP (ticket categorization/recommendations) |
 | Exports | maatwebsite/excel, barryvdh/laravel-dompdf |
@@ -51,7 +51,7 @@ app/
 routes/
 ├── web.php           # Web routes
 ├── api.php           # API routes
-resources/views/       # Blade templates (124)
+resources/views/       # Blade templates
 tests/                # PHPUnit suites
 docs/                 # Documentation
 ```
@@ -63,44 +63,53 @@ composer install
 cp .env.example .env
 php artisan key:generate
 php artisan migrate --force
-npm install && npm run build
+npm ci && npm run build
 
 # Dev
-composer dev   # serves + queue + pail + vite
+composer dev   # serves + queue + pail + vite + scheduler
 
 # Tests
-php artisan test            # or vendor/bin/phpunit
-php artisan test --filter=X
+php artisan test
+php artisan test --filter=TestName
+vendor/bin/phpunit tests/Unit
 
-# Static analysis
-vendor/bin/phpstan analyse   # level max, defined in phpstan.neon
+# Static analysis and formatting
+vendor/bin/phpstan analyse --memory-limit=1G
 vendor/bin/pint
 vendor/bin/pint --test
 ```
 
 ## Environment
 
-- `DB_CONNECTION=sqlite`, `DB_DATABASE=database/database.sqlite` (dev)
-- `APP_KEY` required (AES-256-CBC)
-- `APP_ENV=testing` in phpunit.xml
+- `DB_CONNECTION=sqlite`, `DB_DATABASE=database/database.sqlite` (local development default).
+- `APP_KEY` is required.
+- `APP_ENV=testing`, SQLite in-memory, and `pt-PT` locale are configured in `phpunit.xml`.
 
 ## Conventions
 
 - PHP 8.5+ strict types, readonly actions, constructor promotion.
-- Named exports not applicable (PHP). Classes for controllers/services.
-- Zod not used (PHP); Form Requests + DTOs for validation.
-- Eloquent models with `$fillable`, `$casts()`, scopes.
-- Policies for authorization; `role:admin` middleware for admin routes.
-- Responses: JSON for API, Blade views for web.
-- i18n: `__('messages....')`, `__('common....')` (pt-PT).
-- Tests: PHPUnit 12, 8 suites, SQLite in-memory.
+- Keep controllers thin; use Form Requests for HTTP validation and DTOs where the existing workflow uses them.
+- Use Actions/Domain Actions for single-purpose operations and Services for orchestration.
+- Eloquent models use explicit `$fillable`, `$casts()`, relationships, and scopes.
+- Enforce authorization in Policies and route middleware; never rely on hidden UI controls.
+- Responses: JSON/API Resources for API routes, Blade views for web routes.
+- i18n: use existing translation keys and helpers (including `__('messages....')` and `__('common....')`); the default locale is `pt-PT`.
+- Tests use PHPUnit 13 and SQLite in-memory. CI currently runs eight suites.
 
 ## Testing
 
-- Framework: PHPUnit 12
-- Location: `tests/{Unit,Feature,Performance,Security,Integration,Authentication,Authorization,Database}`
-- Run: `php artisan test` or `vendor/bin/phpunit`
-- Coverage: not enforced globally.
+- Framework: PHPUnit 13 (`phpunit/phpunit` ^13.4.7).
+- Suites: `tests/{Unit,Feature,Performance,Security,Integration,Authentication,Authorization,Database}`.
+- Run focused tests first, then the affected suite; run `php artisan test` before broad changes when practical.
+- CI gates include Pint, Larastan/PHPStan at max level, Composer/npm audits, scheduler and queue checks, Vite build, migration/cache checks, OpenAPI generation, and all eight suites.
+- CI enforces at least 80% line coverage with PCOV. Do not weaken assertions, skip tests, or lower the threshold to make a change pass.
+- SQLite does not reproduce every MySQL/PostgreSQL behaviour. Review driver-specific SQL, quoting, constraints, and migrations rather than treating a passing SQLite test as proof of production compatibility.
+
+## AI Tooling
+
+- This file is the always-on project guidance. Task-specific skills are in `.agents/skills/` and should be loaded only when relevant.
+- See `docs/ai-tooling.md` before changing MCP registrations or project skills.
+- The Laravel Boost MCP entry is intentionally disabled until the optional development dependency is installed. Do not assume its tools are available while disabled.
 
 ## Notes
 
