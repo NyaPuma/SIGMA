@@ -27,12 +27,12 @@ Homestead.yaml
 Thumbs.db
 storage/phpstan/
 
+# Local SQLite database snapshots must not be committed.
+/database.sqlite
+
 # Created when a command passes an unexpanded %SystemDrive% as a path,
 # duplicating the Windows icon caches inside the repository.
 /%SystemDrive%/
 
 /graphify-out
 /.opencode
-
-# Local SQLite database snapshots must not be committed.
-/database.sqlite

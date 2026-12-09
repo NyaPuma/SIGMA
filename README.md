@@ -37,10 +37,10 @@ New to programming? See [NON_TECHNICAL_PROJECT_GUIDE.md](NON_TECHNICAL_PROJECT_G
 |---|---|
 | Runtime | PHP 8.5+ |
 | Framework | Laravel 13 |
-| Database | MySQL (production), SQLite (development) |
-| Cache/Queue | Redis |
+| Database | MySQL 8.4 (Docker), SQLite (local development) |
+| Cache/Queue | Redis 7 (Docker), database (local development) |
 | App server | Octane (FrankenPHP) |
-| AI | OpenAI API |
+| AI | OpenAI API (optional configuration) |
 | Frontend | Blade, Tailwind CSS, Alpine.js, Vite |
 | Testing | PHPUnit (8 suites) |
 | Quality | PHPStan (level max), Laravel Pint |
@@ -119,35 +119,33 @@ The installer never runs `migrate:fresh` and never removes Docker volumes.
 
 ## Testing
 
-```bash
+~~~bash
 php artisan test                    # full suite
 php artisan test --filter=Security  # one suite
 php artisan test --coverage
-```
+~~~
 
 ## Quality checks
 
-```bash
+~~~bash
 vendor/bin/phpstan analyse
 vendor/bin/pint
 vendor/bin/pint --test
-```
+composer audit --locked
+npm audit --audit-level=high
+~~~
 
 ## Production deployment
 
-Build and run the Docker image:
-
-```bash
-docker build -t sgm:latest .
-docker run -d --name sgm -p 8000:80 \
-  -e APP_ENV=production -e APP_DEBUG=false \
-  -e DB_HOST=postgres.internal -e REDIS_HOST=redis.internal \
-  sgm:latest
-```
+The setup scripts create a **development environment**, not a production deployment.
+For production, configure dedicated secrets, a managed or secured MySQL/Redis service,
+HTTPS, backups, restricted network access, and an appropriate APP_ENV=production
+configuration. Build and run the Docker image using your deployment platform, not the
+local development .env.docker files.
 
 Before deploying:
 
-```bash
+~~~bash
 php artisan migrate --force
 php artisan config:cache
 php artisan route:cache
@@ -172,13 +170,11 @@ CACHE_STORE=redis
 QUEUE_CONNECTION=redis
 SESSION_DRIVER=redis
 
-OCTANE_SERVER=frankenphp
-OCTANE_WORKERS=8
-```
+Health check: GET /up.
 
 ## Architecture
 
-```
+~~~
 app/
 ├── Actions/       # Single-purpose command handlers
 ├── Http/          # Controllers, middleware, requests, resources
@@ -192,7 +188,7 @@ app/
 ├── Observers/     # Model lifecycle hooks
 ├── Policies/      # Authorization policies
 └── Console/       # Artisan commands
-```
+~~~
 
 The application follows a layered design: HTTP, service, action/domain,
 repository, model, and database. Main patterns are repositories, action
@@ -200,7 +196,7 @@ classes, DTOs, value objects, model observers, and policy-based authorization.
 
 ## Documentation
 
-More documentation is in [`/docs`](docs):
+More documentation is in /docs:
 
 - [Project Plan](docs/plano-projeto.md)
 - [Product Backlog](docs/product-backlog.md)
@@ -217,10 +213,10 @@ More documentation is in [`/docs`](docs):
 1. Fork the repository and create a feature branch.
 2. Follow the code standards below.
 3. Add tests for new features.
-4. Run `php artisan test` and `vendor/bin/pint`.
+4. Run php artisan test and vendor/bin/pint.
 5. Open a pull request.
 
-Code standards: declare `strict_types=1`, add type hints to all parameters and
+Code standards: declare strict_types=1, add type hints to all parameters and
 returns, follow PSR-12 (enforced by Pint), and keep test coverage up.
 
 ## Security
@@ -235,7 +231,7 @@ returns, follow PSR-12 (enforced by Pint), and keep test coverage up.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See LICENSE.
 
 ## Team
 
