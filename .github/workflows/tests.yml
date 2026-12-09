@@ -180,4 +180,6 @@ jobs:
           php artisan key:generate
 
       - name: Generate and enforce PHPUnit coverage
-        run: php artisan test --coverage --min=80
+        # Performance tests assert peak memory; PCOV instrumentation adds a few
+        # MB and pushes them over their limits. They run in their own suite job.
+        run: php artisan test --coverage --min=80 --exclude-testsuite=Performance
