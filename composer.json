@@ -32,6 +32,9 @@
         "phpstan/phpstan": "^2.2",
         "phpunit/phpunit": "^13.4.7"
     },
+    "suggest": {
+        "laravel/boost": "Optional dev-only Laravel MCP server, framework documentation search, and AI coding guidelines/skills. Install with composer require laravel/boost --dev."
+    },
     "autoload": {
         "psr-4": {
             "App\\": "app/",
