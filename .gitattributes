@@ -13,3 +13,6 @@
 /.github export-ignore
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore
+
+# Windows command scripts require CRLF line endings.
+*.bat text eol=crlf

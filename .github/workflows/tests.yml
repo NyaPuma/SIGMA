@@ -12,6 +12,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  setup-script-smoke:
+    name: Setup script smoke test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Validate Windows batch entry point
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: setup.bat --help
+
+      - name: Validate Linux/macOS shell entry point
+        if: runner.os != 'Windows'
+        run: |
+          bash -n setup.sh
+          bash setup.sh --help
+
   quality:
     name: Static Analysis, Security, and Tests
     runs-on: ubuntu-latest

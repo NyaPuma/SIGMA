@@ -1,24 +1,18 @@
 services:
-
   app:
-
     build: .
-
     image: projeto-final-cesae:latest
-
     container_name: projeto-final-cesae
-
     restart: unless-stopped
-
     ports:
-      - "8000:80"
-
+      - "127.0.0.1:8000:80"
     env_file:
-      - .env.production
-
+      - .env.docker
     depends_on:
-      - redis
-
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     healthcheck:
       test: ["CMD", "wget", "--spider", "http://127.0.0.1/"]
       interval: 30s
@@ -27,56 +21,64 @@ services:
       retries: 3
 
   queue:
-
     build: .
-
     image: projeto-final-cesae:latest
-
     container_name: projeto-final-cesae-queue
-
     restart: unless-stopped
-
     command: php artisan queue:work --sleep=3 --tries=3 --timeout=300 --max-time=3600
-
     env_file:
-      - .env.production
-
+      - .env.docker
     depends_on:
-      - redis
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
 
   schedule:
-
     build: .
-
     image: projeto-final-cesae:latest
-
     container_name: projeto-final-cesae-schedule
-
     restart: unless-stopped
-
     command: php artisan schedule:work
-
     env_file:
-      - .env.production
-
+      - .env.docker
     depends_on:
-      - redis
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.4
+    container_name: projeto-final-cesae-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: {DB_DATABASE:?DB_DATABASE must be set in .env.docker}
+      MYSQL_USER: {DB_USERNAME:?DB_USERNAME must be set in .env.docker}
+      MYSQL_PASSWORD: {DB_PASSWORD:?DB_PASSWORD must be set in .env.docker}
+      MYSQL_ROOT_PASSWORD: {DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD must be set in .env.docker.db}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping --host=127.0.0.1 --user=root --password=$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 12
 
   redis:
-
     image: redis:7-alpine
-
     container_name: projeto-final-cesae-redis
-
     restart: unless-stopped
-
     command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
-
-    ports:
-      - "6379:6379"
-
     volumes:
       - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
 
 volumes:
+  mysql-data:
   redis-data:
