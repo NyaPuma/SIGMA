@@ -45,48 +45,77 @@ New to programming? See [NON_TECHNICAL_PROJECT_GUIDE.md](NON_TECHNICAL_PROJECT_G
 | Testing | PHPUnit (8 suites) |
 | Quality | PHPStan (level max), Laravel Pint |
 
-## Installation
+## Quick setup
 
-Prerequisites: PHP 8.5+, Composer 2, Node.js 22, and MySQL 8 or SQLite.
+The repository includes one installer for Windows and one POSIX shell installer for Linux and macOS. **Docker is the recommended option** because the application runtime, MySQL and Redis run in containers.
 
-```bash
-git clone https://github.com/NyaPuma/Projeto-Final-Cesae.git
-cd Projeto-Final-Cesae
-composer install
-npm install
-cp .env.example .env
-php artisan key:generate
+### Windows
+
+Double-click `setup.bat` and choose Docker, or run:
+
+```bat
+setup.bat --docker
 ```
 
-Set the database and queue in `.env`:
+To use PHP, Composer and Node.js installed on Windows instead:
 
-```env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=sgm
-DB_USERNAME=root
-DB_PASSWORD=
-
-QUEUE_CONNECTION=database
-CACHE_STORE=database
+```bat
+setup.bat --native
 ```
 
-Then set up the database and start the app:
+### Linux and macOS
 
-```bash
-php artisan migrate --seed
-php artisan storage:link
-php artisan serve   # http://localhost:8000
-npm run dev         # Vite dev server
+```sh
+chmod +x setup.sh
+./setup.sh
 ```
 
-In separate terminals, run the queue worker and scheduler:
+Choose Docker in the menu (default), or select native mode explicitly:
 
-```bash
-php artisan queue:work
-php artisan schedule:work
+```sh
+./setup.sh --native
 ```
+
+### What the installer does
+
+- Checks the required runtimes and tools before changing the environment.
+- Installs PHP dependencies from `composer.lock` and JavaScript dependencies from `package-lock.json` in native mode, then builds the Vite assets.
+- Creates a local environment file when one does not exist and preserves existing settings and application keys.
+- Generates a Laravel `APP_KEY` and random MySQL application/root passwords for Docker.
+- Creates the database, runs pending migrations, and checks the local application health endpoint.
+- Starts the Laravel application, queue worker and scheduler.
+
+The Docker setup stores credentials in ignored files named `.env.docker` and `.env.docker.runtime`. Do not commit or share them. The root MySQL password is kept out of the application/worker environment file.
+
+The installer does **not** install Docker or system-wide PHP/Node runtimes. Install Docker Desktop/Engine with Compose v2 for Docker mode, or PHP 8.5+, Composer 2 and Node.js 22+ for native mode. Native mode uses a local SQLite database. It refuses to migrate a non-SQLite database.
+
+### Demo data and accounts
+
+On a genuinely fresh local database, the installer asks whether to add synthetic demo data. Use `--seed-demo` to request it explicitly or `--no-seed` to skip it. The seeders create these local development accounts:
+
+| Role | Email | Initial password |
+|---|---|---|
+| Administrator | `admin@example.com` | `Password123!` |
+| Technician | `tech@example.com` | `Password123!` |
+| Operator | `user@example.com` | `Password123!` |
+
+These are public, predictable development credentials. Change their passwords immediately and never expose a seeded instance to the public internet. The installer does not seed an existing database automatically.
+
+### Useful commands
+
+```sh
+# Prepare dependencies/database without starting app services
+./setup.sh --docker --no-start
+
+# Start/stop Docker services (stopping does not delete database volumes)
+docker compose --env-file .env.docker up -d app queue schedule
+docker compose --env-file .env.docker down
+
+# View application logs
+docker compose --env-file .env.docker logs -f app
+```
+
+The installer never runs `migrate:fresh` and never removes Docker volumes.
 
 ## Testing
 
