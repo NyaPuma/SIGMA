@@ -31,3 +31,6 @@ storage/phpstan/
 
 /graphify-out
 /.opencode
+
+# Local SQLite database snapshots must not be committed.
+/database.sqlite
