@@ -28,8 +28,8 @@ RUN install-php-extensions \
         mbstring \
         opcache \
         pdo_mysql \
-        pdo_sqlite \\
-        redis \\
+        pdo_sqlite \
+        redis \
         zip
 
 COPY --from=composer:2.8 /usr/bin/composer /usr/bin/composer
@@ -67,8 +67,8 @@ RUN install-php-extensions \
         mbstring \
         opcache \
         pdo_mysql \
-        pdo_sqlite \\
-        redis \\
+        pdo_sqlite \
+        redis \
         zip
 
 LABEL org.opencontainers.image.title="Sistema Integrado de Gestão de Manutenção"
