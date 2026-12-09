@@ -707,5 +707,5 @@ return [
     'Histórico completo' => 'Tam tarixçə',
     'Equipamentos:' => 'Avadanlıqlar:',
     'Página' => 'Səhifə',
-    'Sem equipamento' => 'Avadanlıqsız'
+    'Sem equipamento' => 'Avadanlıqsız',
 ];
