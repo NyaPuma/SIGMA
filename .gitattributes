@@ -13,3 +13,6 @@
 /.github export-ignore
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore
+
+# Keep Windows batch scripts usable after checkout on Windows.
+*.bat text eol=crlf

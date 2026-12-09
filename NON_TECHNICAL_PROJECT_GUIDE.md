@@ -135,14 +135,37 @@ php artisan test
 ```
 This runs all ~1774 tests to verify everything works correctly.
 
-### Quick Start with Docker
+### Quick Start with the installer
 
-If you have Docker installed, you can skip most of the above:
-```bash
-docker compose up -d
-docker compose exec app php artisan migrate --seed
+Use the one-command installer instead of starting containers and running migrations
+manually.
+
+**Windows:**
+
+```bat
+setup.bat --docker
 ```
-This builds and starts everything automatically.
+
+**Linux and macOS:**
+
+```sh
+chmod +x setup.sh
+./setup.sh --docker
+```
+
+The installer checks Docker and Compose, builds the application image, creates
+local application/database secrets, starts MySQL and Redis, applies migrations,
+and starts the application, queue worker and scheduler. It asks whether to add
+synthetic demo data on a fresh database. Demo accounts use the public development
+password `Password123!`; change it immediately and never expose these accounts
+to the public internet.
+
+To use locally installed PHP/Composer/Node instead, run `setup.bat --native`
+on Windows or `./setup.sh --native` on Linux/macOS. Native mode requires
+PHP 8.5+, Composer 2 and Node.js 22+.
+
+The installer does not install Docker or system-wide runtimes, does not reset
+databases, and does not delete Docker volumes.
 
 ---
 

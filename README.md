@@ -128,7 +128,7 @@ php artisan test
 composer audit --locked
 ```
 
-Health check: `curl http://127.0.0.1:8000/health`
+Health check: `curl http://127.0.0.1:8000/up`
 
 Key production settings:
 

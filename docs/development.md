@@ -2,31 +2,56 @@
 
 ## Local setup
 
-Use the existing Composer setup command for a clean local environment:
+Use the repository installer for a new local development environment:
 
-```bash
-composer setup
-```
+- Windows: `setup.bat` (or `setup.bat --docker` / `setup.bat --native`).
+- Linux/macOS: `./setup.sh` (or `./setup.sh --docker` / `./setup.sh --native`).
 
-The Docker Compose stack is `compose.yaml` (`app`, `queue`, `schedule`, `redis`) and reads its configuration from the git-ignored `.env.production` file each service declares in `env_file`. Create it from `.env.example` before `docker compose up`, and never commit those credentials. The app listens on port 80 inside the image (Laravel Octane with FrankenPHP), which is published as `8000:80`.
+Docker is recommended. The installer checks Docker Engine/Desktop and Compose v2,
+creates ignored local credential files, generates the Laravel application key and
+MySQL passwords, starts MySQL and Redis, applies migrations, optionally seeds demo
+data, and starts the web, queue and scheduler containers.
+
+The Compose stack contains `app`, `queue`, `schedule`, `db` (MySQL 8.4) and
+`redis`. It reads Compose interpolation values from the ignored `.env.docker` file.
+The application containers receive `.env.docker.runtime`, which deliberately omits
+the MySQL root password. The app is bound to the local machine at
+`http://127.0.0.1:8000` by default; change `APP_PORT` in `.env.docker` to use
+another local port.
+
+For native development, the installer checks PHP 8.5+, Composer 2, Node.js 22+ and
+the required PHP extensions. It configures local SQLite, installs dependencies with
+the committed lockfiles, builds Vite assets, runs pending migrations, and starts
+`composer dev` unless `--no-start` is used.
+
+The demo seeders create synthetic records and predictable development accounts.
+Seeding is prompted only for a fresh database; use `--seed-demo` to request it
+explicitly. Do not seed production data or expose the demo credentials publicly.
+The installer never runs `migrate:fresh` and never deletes Docker volumes.
 
 ## Operational checks
 
 ```bash
 composer docs:generate
 php artisan backup:run --help
-  CACHE_STORE=array php artisan schedule:list
+CACHE_STORE=array php artisan schedule:list
 vendor/bin/pint --test
 vendor/bin/phpstan analyse
 php artisan test
 ```
 
-Configure `SENTRY_LARAVEL_DSN` to enable error tracking. Configure `BACKUP_OFFSITE_ENABLED=true`, `BACKUP_OFFSITE_DISK`, `BACKUP_OFFSITE_PATH`, and the provider credentials to enable private off-site backups. Keep `SENTRY_SEND_DEFAULT_PII=false` unless a documented privacy review approves a change.
+Configure `SENTRY_LARAVEL_DSN` to enable error tracking. Configure
+`BACKUP_OFFSITE_ENABLED=true`, `BACKUP_OFFSITE_DISK`, `BACKUP_OFFSITE_PATH`,
+and the provider credentials to enable private off-site backups. Keep
+`SENTRY_SEND_DEFAULT_PII=false` unless a documented privacy review approves a change.
 
 ## Indentation
 
-YAML indentation differs per file and the root `.editorconfig` describes it: `compose.yaml` uses 4 spaces for its service entries while the rest of the YAML uses 2.
+YAML indentation follows the root `.editorconfig`.
 
 ## Locale
 
-`SetLocaleMiddleware` checks the request session first, then the authenticated user's `users.locale` column, then the cookie, then `Accept-Language`. `LocaleController::switch()` writes the session value, the user column and the cookie, so a browser session keeps the selected locale across logins and devices.
+`SetLocaleMiddleware` checks the request session first, then the authenticated
+user's `users.locale` column, then the cookie, then `Accept-Language`.
+`LocaleController::switch()` writes the session value, the user column and the
+cookie, so a browser session keeps the selected locale across logins and devices.

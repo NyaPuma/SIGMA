@@ -28,7 +28,8 @@ RUN install-php-extensions \
         mbstring \
         opcache \
         pdo_mysql \
-        pdo_sqlite \
+        pdo_sqlite \\
+        redis \\
         zip
 
 COPY --from=composer:2.8 /usr/bin/composer /usr/bin/composer
@@ -66,11 +67,12 @@ RUN install-php-extensions \
         mbstring \
         opcache \
         pdo_mysql \
-        pdo_sqlite \
+        pdo_sqlite \\
+        redis \\
         zip
 
 LABEL org.opencontainers.image.title="Sistema Integrado de Gestão de Manutenção"
-LABEL org.opencontainers.image.description="Projeto Final CESAE desenvolvido em Laravel 11"
+LABEL org.opencontainers.image.description="Laravel 13 maintenance management platform"
 LABEL org.opencontainers.image.authors="André Moreira"
 LABEL org.opencontainers.image.vendor="CESAE Digital"
 LABEL org.opencontainers.image.licenses="MIT"
@@ -83,7 +85,7 @@ ENV LOG_CHANNEL=stderr
 ENV LOG_LEVEL=warning
 ENV PHP_OPCACHE_ENABLE=1
 # Session, cache and queue move to Redis in production for maximum throughput.
-# Set the connection details via environment (compose/`.env.production`).
+# Set the connection details via the local Docker environment file (`.env.docker.runtime`).
 ENV SESSION_DRIVER=redis
 ENV CACHE_STORE=redis
 ENV QUEUE_CONNECTION=redis
