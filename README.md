@@ -211,6 +211,4 @@ MIT. See [LICENSE](LICENSE).
 ## Team
 
 Project Lead: André Moreira
-Organization: CESAE Digital
-Program: Final Project (Integrated Systems and Database Administration)
 Year: 2026
