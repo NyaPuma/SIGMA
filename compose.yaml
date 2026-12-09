@@ -53,10 +53,10 @@ services:
     container_name: projeto-final-cesae-db
     restart: unless-stopped
     environment:
-      MYSQL_DATABASE: {DB_DATABASE:?DB_DATABASE must be set in .env.docker}
-      MYSQL_USER: {DB_USERNAME:?DB_USERNAME must be set in .env.docker}
-      MYSQL_PASSWORD: {DB_PASSWORD:?DB_PASSWORD must be set in .env.docker}
-      MYSQL_ROOT_PASSWORD: {DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD must be set in .env.docker.db}
+      MYSQL_DATABASE: ${DB_DATABASE:?DB_DATABASE must be set in .env.docker}
+      MYSQL_USER: ${DB_USERNAME:?DB_USERNAME must be set in .env.docker}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set in .env.docker}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD must be set in .env.docker.db}
     volumes:
       - mysql-data:/var/lib/mysql
     healthcheck:
