@@ -38,46 +38,46 @@ This project is committed to providing a welcoming and inspiring community. We r
 ### Development Environment
 
 1. **Clone the repository**
-   ```bash
-   git clone https://github.com/NyaPuma/Projeto-Final-Cesae.git
-   cd Projeto-Final-Cesae
-   ```
+  ```bash
+  git clone https://github.com/NyaPuma/Projeto-Final-Cesae.git
+  cd Projeto-Final-Cesae
+  ```
 
 2. **Install dependencies**
-   ```bash
-   composer install
-   npm install
-   ```
+  ```bash
+  composer install
+  npm install
+  ```
 
 3. **Configure environment**
-   ```bash
-   cp .env.example .env
-   php artisan key:generate
-   ```
+  ```bash
+  cp .env.example .env
+  php artisan key:generate
+  ```
 
 4. **Setup database**
-   ```bash
-   php artisan migrate --seed
-   php artisan storage:link
-   ```
+  ```bash
+  php artisan migrate --seed
+  php artisan storage:link
+  ```
 
 5. **Start development servers**
-   ```bash
-   # Terminal 1: Queue worker
-   php artisan queue:work
+  ```bash
+  # Terminal 1: Queue worker
+  php artisan queue:work
 
-   # Terminal 2: Scheduler
-   php artisan schedule:work
+  # Terminal 2: Scheduler
+  php artisan schedule:work
 
-   # Terminal 3: PHP and assets
-   php artisan serve
-   npm run dev
-   ```
+  # Terminal 3: PHP and assets
+  php artisan serve
+  npm run dev
+  ```
 
 6. **Run tests to verify setup**
-   ```bash
-   php artisan test
-   ```
+  ```bash
+  php artisan test
+  ```
 
 ---
 
@@ -95,14 +95,14 @@ This project is committed to providing a welcoming and inspiring community. We r
 **Settings** (`.vscode/settings.json`):
 ```json
 {
-    "php.validate.executablePath": "/usr/bin/php",
-    "editor.formatOnSave": true,
-    "[php]": {
-        "editor.defaultFormatter": "open-vscode.php-pack",
-        "editor.codeActionsOnSave": {
-            "source.fixAll.eslint": true
-        }
-    }
+   "php.validate.executablePath": "/usr/bin/php",
+   "editor.formatOnSave": true,
+   "[php]": {
+       "editor.defaultFormatter": "open-vscode.php-pack",
+       "editor.codeActionsOnSave": {
+           "source.fixAll.eslint": true
+       }
+   }
 }
 ```
 
@@ -165,15 +165,15 @@ All methods must have parameter and return type hints:
 ```php
 public function getUserEmail(User $user): string
 {
-    return $user->email;
+   return $user->email;
 }
 
 public function createUser(string $name, string $email): User
 {
-    return User::create([
-        'name' => $name,
-        'email' => $email,
-    ]);
+   return User::create([
+       'name' => $name,
+       'email' => $email,
+   ]);
 }
 ```
 
@@ -186,9 +186,7 @@ public function createUser(string $name, string $email): User
 | **Variables** | camelCase | `$userId`, `$isActive` |
 | **Constants** | UPPER_SNAKE_CASE | `MAX_RETRIES`, `DEFAULT_TIMEOUT` |
 | **Routes** | snake_case with dots | `tickets.show`, `api.users.store` |
-| **Database** | snake_case | `user_id`, `created_at` |
-
-#### 4. Code Style
+| **Database** | snake_case | `user_id`, `created_at` | #### 4. Code Style
 The project uses **Laravel Pint** for code formatting. Run before committing:
 
 ```bash
@@ -209,15 +207,15 @@ vendor/bin/phpstan analyse app/
 
 ```php
 /**
- * Creates a new user and generates authentication token.
- *
- * @param CreateUserData $data User creation data
- * @throws DuplicateUserException If email already exists
- * @return User The created user
- */
+* Creates a new user and generates authentication token.
+*
+* @param CreateUserData $data User creation data
+* @throws DuplicateUserException If email already exists
+* @return User The created user
+*/
 public function createUser(CreateUserData $data): User
 {
-    // ...
+   // ...
 }
 ```
 
@@ -229,11 +227,11 @@ Use strict checking in TypeScript:
 ```typescript
 // tsconfig.json
 {
-    "compilerOptions": {
-        "strict": true,
-        "noImplicitAny": true,
-        "strictNullChecks": true
-    }
+   "compilerOptions": {
+       "strict": true,
+       "noImplicitAny": true,
+       "strictNullChecks": true
+   }
 }
 ```
 
@@ -243,12 +241,12 @@ Always provide types:
 ```typescript
 // Good
 function formatAmount(amount: number): string {
-    return `$${(amount / 100).toFixed(2)}`;
+   return `$${(amount / 100).toFixed(2)}`;
 }
 
 // Bad
 function formatAmount(amount) {
-    return `$${(amount / 100).toFixed(2)}`;
+   return `$${(amount / 100).toFixed(2)}`;
 }
 ```
 
@@ -277,13 +275,13 @@ vendor/bin/phpstan analyse # static analysis, level max (phpstan.neon)
 
 ```php
 Schema::create('tickets', function (Blueprint $table) {
-    $table->id();
-    $table->string('title');
-    $table->foreignId('user_id')->constrained()->onDelete('cascade');
-    $table->foreignId('equipment_id')->constrained();
-    $table->enum('status', ['open', 'closed'])->default('open');
-    $table->index('status');  // Column used in WHERE
-    $table->timestamps();
+   $table->id();
+   $table->string('title');
+   $table->foreignId('user_id')->constrained()->onDelete('cascade');
+   $table->foreignId('equipment_id')->constrained();
+   $table->enum('status', ['open', 'closed'])->default('open');
+   $table->index('status');  // Column used in WHERE
+   $table->timestamps();
 });
 ```
 
@@ -295,20 +293,20 @@ Schema::create('tickets', function (Blueprint $table) {
 ```php
 class Ticket extends Model
 {
-    protected $fillable = ['title', 'description', 'status'];
+   protected $fillable = ['title', 'description', 'status'];
 
-    protected function casts(): array
-    {
-        return [
-            'created_at' => 'datetime',
-            'status' => TicketStatusEnum::class,
-        ];
-    }
+   protected function casts(): array
+   {
+       return [
+           'created_at' => 'datetime',
+           'status' => TicketStatusEnum::class,
+       ];
+   }
 
-    public function user(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
-    }
+   public function user(): BelongsTo
+   {
+       return $this->belongsTo(User::class);
+   }
 }
 ```
 
@@ -326,35 +324,35 @@ class Ticket extends Model
 ### Feature Branch Workflow
 
 1. **Create feature branch from `develop`**
-   ```bash
-   git checkout develop
-   git pull origin develop
-   git checkout -b feature/amazing-feature
-   ```
+  ```bash
+  git checkout develop
+  git pull origin develop
+  git checkout -b feature/amazing-feature
+  ```
 
 2. **Make atomic commits with clear messages**
-   ```bash
-   git commit -m "Add user authentication endpoint"
-   git commit -m "Add unit tests for auth service"
-   git commit -m "Update API documentation"
-   ```
+  ```bash
+  git commit -m "Add user authentication endpoint"
+  git commit -m "Add unit tests for auth service"
+  git commit -m "Update API documentation"
+  ```
 
 3. **Keep branch up-to-date**
-   ```bash
-   git fetch origin
-   git rebase origin/develop
-   ```
+  ```bash
+  git fetch origin
+  git rebase origin/develop
+  ```
 
 4. **Push to your fork**
-   ```bash
-   git push origin feature/amazing-feature
-   ```
+  ```bash
+  git push origin feature/amazing-feature
+  ```
 
 5. **Open a Pull Request** with:
-   - Clear title describing the change
-   - Description of what and why
-   - Reference to related issues (#123)
-   - Screenshots if UI changes
+  - Clear title describing the change
+  - Description of what and why
+  - Reference to related issues (#123)
+  - Screenshots if UI changes
 
 ### Commit Message Format
 
@@ -412,11 +410,11 @@ Before submitting a PR:
 
 1. **Automated checks** run first (linting, testing)
 2. **Maintainers review** for:
-   - Functionality and correctness
-   - Code quality and style adherence
-   - Test coverage (>80%)
-   - Security implications
-   - Performance impact
+  - Functionality and correctness
+  - Code quality and style adherence
+  - Test coverage (>80%)
+  - Security implications
+  - Performance impact
 3. **Address feedback** by pushing additional commits
 4. **Merge** once approved (squash if requested)
 
@@ -446,20 +444,20 @@ tests/
 ```php
 class UserServiceTest extends TestCase
 {
-    #[Test]
-    public function it_creates_user_with_hashed_password(): void
-    {
-        $data = new CreateUserData(
-            name: 'John Doe',
-            email: 'john@example.com',
-            password: 'secret123',
-        );
+   #[Test]
+   public function it_creates_user_with_hashed_password(): void
+   {
+       $data = new CreateUserData(
+           name: 'John Doe',
+           email: 'john@example.com',
+           password: 'secret123',
+       );
 
-        $user = (new CreateUserAction())($data);
+       $user = (new CreateUserAction())($data);
 
-        expect($user->email)->toBe('john@example.com');
-        expect(Hash::check('secret123', $user->password))->toBeTrue();
-    }
+       expect($user->email)->toBe('john@example.com');
+       expect(Hash::check('secret123', $user->password))->toBeTrue();
+   }
 }
 ```
 
@@ -467,23 +465,23 @@ class UserServiceTest extends TestCase
 ```php
 class CreateTicketTest extends TestCase
 {
-    #[Test]
-    public function admin_can_create_ticket(): void
-    {
-        $admin = User::factory()->admin()->create();
+   #[Test]
+   public function admin_can_create_ticket(): void
+   {
+       $admin = User::factory()->admin()->create();
 
-        $response = $this->actingAs($admin)
-            ->post('/api/tickets', [
-                'title' => 'Equipment broken',
-                'description' => 'Cannot start',
-                'equipment_id' => 1,
-            ]);
+       $response = $this->actingAs($admin)
+           ->post('/api/tickets', [
+               'title' => 'Equipment broken',
+               'description' => 'Cannot start',
+               'equipment_id' => 1,
+           ]);
 
-        $response->assertStatus(201);
-        $this->assertDatabaseHas('tickets', [
-            'title' => 'Equipment broken',
-        ]);
-    }
+       $response->assertStatus(201);
+       $this->assertDatabaseHas('tickets', [
+           'title' => 'Equipment broken',
+       ]);
+   }
 }
 ```
 
@@ -579,11 +577,11 @@ Examples, mockups, references, etc.
 
 ### Good Feature Requests Include
 
-- ✅ Clear use case and motivation
-- ✅ How it fits with existing features
-- ✅ Rough implementation idea
-- ✅ Examples or mockups
-- ✅ Acceptance criteria
+- Clear use case and motivation
+- How it fits with existing features
+- Rough implementation idea
+- Examples or mockups
+- Acceptance criteria
 
 ### Feature Evaluation
 
@@ -675,5 +673,5 @@ Contributors who submit accepted PRs will be:
 
 ---
 
-**Last Updated**: September 1, 2026  
+**Last Updated**: September 1, 2026
 **Status**: Production-Ready

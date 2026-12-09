@@ -21,20 +21,18 @@ All role checks rely on the `User` model methods (defined in `app/Models/User.ph
 
 | File | Governed model | Abilities | Registered in AppServiceProvider |
 |---|---|---|---|
-| `AuditPolicy.php` | `App\Models\Audit` | viewAny | ✔ |
-| `EquipmentPolicy.php` | `App\Models\Equipment` | viewAny, view, create, update, delete, manage, manageAny | ✔ |
-| `MaintenancePlanPolicy.php` | `App\Models\MaintenancePlan` | viewAny, view, create, update, delete | ✔ |
-| `PartCategoryPolicy.php` | `App\Models\PartCategory` | viewAny, view, create, update, delete | ✔ |
-| `PartPolicy.php` | `App\Models\Part` | viewAny, view, create, update, delete | ✔ |
-| `RoomPolicy.php` | `App\Models\Room` | viewAny, view, create, update, delete, manage, manageAny | ✔ |
-| `StockMovementPolicy.php` | `App\Models\StockMovement` | viewAny, view, create, delete | ✔ |
-| `SupplierPolicy.php` | `App\Models\Supplier` | viewAny, view, create, update, delete | ✔ |
-| `TaxRatePolicy.php` | `App\Models\TaxRate` | viewAny, view, create, update, delete | ✔ |
-| `TicketPolicy.php` | `App\Models\Ticket` | 20 abilities (see below) | ✔ |
-| `UserPolicy.php` | `App\Models\User` | viewAny, view, create, update, delete, updateProfile, inactivate, manage, manageAny | ✔ |
-| `UserProfilePolicy.php` | `App\Models\UserProfile` | viewAny | ✔ |
-
-> **Note on model parameters:** Policy methods that receive a model instance (e.g. `view(User $user, Room $room)`) are bound to that model; Laravel passes the route-model-bound instance automatically. Methods receiving no model (e.g. `create(User $user)`) only govern whether the class-wide action is allowed. The model instance body is **not** used by most policies here (authorization is purely role-based), except in `TicketPolicy` (ownership via `user_id`) and `UserPolicy`/`UserProfilePolicy` (self vs. target checks).
+| `AuditPolicy.php` | `App\Models\Audit` | viewAny | |
+| `EquipmentPolicy.php` | `App\Models\Equipment` | viewAny, view, create, update, delete, manage, manageAny | |
+| `MaintenancePlanPolicy.php` | `App\Models\MaintenancePlan` | viewAny, view, create, update, delete | |
+| `PartCategoryPolicy.php` | `App\Models\PartCategory` | viewAny, view, create, update, delete | |
+| `PartPolicy.php` | `App\Models\Part` | viewAny, view, create, update, delete | |
+| `RoomPolicy.php` | `App\Models\Room` | viewAny, view, create, update, delete, manage, manageAny | |
+| `StockMovementPolicy.php` | `App\Models\StockMovement` | viewAny, view, create, delete | |
+| `SupplierPolicy.php` | `App\Models\Supplier` | viewAny, view, create, update, delete | |
+| `TaxRatePolicy.php` | `App\Models\TaxRate` | viewAny, view, create, update, delete | |
+| `TicketPolicy.php` | `App\Models\Ticket` | 20 abilities (see below) | |
+| `UserPolicy.php` | `App\Models\User` | viewAny, view, create, update, delete, updateProfile, inactivate, manage, manageAny | |
+| `UserProfilePolicy.php` | `App\Models\UserProfile` | viewAny | | > **Note on model parameters:** Policy methods that receive a model instance (e.g. `view(User $user, Room $room)`) are bound to that model; Laravel passes the route-model-bound instance automatically. Methods receiving no model (e.g. `create(User $user)`) only govern whether the class-wide action is allowed. The model instance body is **not** used by most policies here (authorization is purely role-based), except in `TicketPolicy` (ownership via `user_id`) and `UserPolicy`/`UserProfilePolicy` (self vs. target checks).
 
 ---
 
@@ -45,9 +43,7 @@ All role checks rely on the `User` model methods (defined in `app/Models/User.ph
 
 | Ability | Signature | Authorization logic | Called from |
 |---|---|---|---|
-| `viewAny` | `viewAny(User $user): bool` | `$user->isAdmin()` — **admin only** | `app/Http/Controllers/AuditController.php:32` (`$this->authorize('viewAny', Audit::class)`) |
-
-**Note:** This policy is **not** bound via `Gate::policy()` in `AppServiceProvider` (it is not in the list). Laravel's convention-based discovery still resolves it because the policy class name `App\Policies\AuditPolicy` matches the model `App\Models\Audit`. The `AuditController::index()` flash/list endpoint both route through this ability.
+| `viewAny` | `viewAny(User $user): bool` | `$user->isAdmin()` — **admin only** | `app/Http/Controllers/AuditController.php:32` (`$this->authorize('viewAny', Audit::class)`) | **Note:** This policy is **not** bound via `Gate::policy()` in `AppServiceProvider` (it is not in the list). Laravel's convention-based discovery still resolves it because the policy class name `App\Policies\AuditPolicy` matches the model `App\Models\Audit`. The `AuditController::index()` flash/list endpoint both route through this ability.
 
 ---
 
@@ -65,9 +61,7 @@ All role checks rely on the `User` model methods (defined in `app/Models/User.ph
 | `update` | `update(User $user, Equipment $equipment): bool` | `$user->isAdmin()` | `AdminEquipmentController.php:72` |
 | `delete` | `delete(User $user, Equipment $equipment): bool` | `$user->isAdmin()` | `AdminEquipmentController.php:92` |
 | `manage` | `manage(User $user, ?Equipment $equipment = null): bool` | `$user->isAdmin()` — the `? Equipment` param is nullable; **compatibility passthrough** | not invoked via `authorize`/`Gate` anywhere in this codebase |
-| `manageAny` | `manageAny(User $user): bool` | `$user->isAdmin()` — **compatibility passthrough** | not invoked anywhere in this codebase |
-
-**Note:** `manage()`/`manageAny()` are kept strictly for backward compatibility and are currently **unused** by any controller or gate call — they are pure `isAdmin()` passthroughs.
+| `manageAny` | `manageAny(User $user): bool` | `$user->isAdmin()` — **compatibility passthrough** | not invoked anywhere in this codebase | **Note:** `manage()`/`manageAny()` are kept strictly for backward compatibility and are currently **unused** by any controller or gate call — they are pure `isAdmin()` passthroughs.
 
 ---
 
@@ -83,9 +77,7 @@ All role checks rely on the `User` model methods (defined in `app/Models/User.ph
 | `view` | `view(User $user, MaintenancePlan $plan): bool` | `$user->isAdmin() \|\| $user->isTechnician()` | `MaintenancePlanController.php:79` |
 | `create` | `create(User $user): bool` | `$user->isAdmin()` — **admin only** | `MaintenancePlanController.php:127` |
 | `update` | `update(User $user, MaintenancePlan $plan): bool` | `$user->isAdmin()` | `MaintenancePlanController.php:195` |
-| `delete` | `delete(User $user, MaintenancePlan $plan): bool` | `$user->isAdmin()` | `MaintenancePlanController.php:236` |
-
----
+| `delete` | `delete(User $user, MaintenancePlan $plan): bool` | `$user->isAdmin()` | `MaintenancePlanController.php:236` | ---
 
 ## `PartCategoryPolicy.php`
 
@@ -99,9 +91,7 @@ All role checks rely on the `User` model methods (defined in `app/Models/User.ph
 | `view` | `view(User $user, PartCategory $category): bool` | `$user->isAdmin() \|\| $user->isTechnician()` | same as viewAny path |
 | `create` | `create(User $user): bool` | `$user->isAdmin()` — **admin only** | `PartCategoryController.php:69` |
 | `update` | `update(User $user, PartCategory $category): bool` | `$user->isAdmin()` | `PartCategoryController.php:110` |
-| `delete` | `delete(User $user, PartCategory $category): bool` | `$user->isAdmin()` | `PartCategoryController.php:142` |
-
----
+| `delete` | `delete(User $user, PartCategory $category): bool` | `$user->isAdmin()` | `PartCategoryController.php:142` | ---
 
 ## `PartPolicy.php`
 
@@ -115,9 +105,7 @@ All role checks rely on the `User` model methods (defined in `app/Models/User.ph
 | `view` | `view(User $user, Part $part): bool` | `$user->isAdmin() \|\| $user->isTechnician()` | `PartController.php:89` |
 | `create` | `create(User $user): bool` | `$user->isAdmin()` — **admin only** | `PartController.php:136` |
 | `update` | `update(User $user, Part $part): bool` | `$user->isAdmin()` | `PartController.php:189` |
-| `delete` | `delete(User $user, Part $part): bool` | `$user->isAdmin()` | `PartController.php:219` |
-
-**Note:** `viewAny` on `Part` is the most widely shared ability — the stock dashboard, stock reports, and the parts CRUD all gate themselves on it, meaning technicians may read all stock views but only admins may write.
+| `delete` | `delete(User $user, Part $part): bool` | `$user->isAdmin()` | `PartController.php:219` | **Note:** `viewAny` on `Part` is the most widely shared ability — the stock dashboard, stock reports, and the parts CRUD all gate themselves on it, meaning technicians may read all stock views but only admins may write.
 
 ---
 
@@ -135,9 +123,7 @@ All role checks rely on the `User` model methods (defined in `app/Models/User.ph
 | `update` | `update(User $user, Room $room): bool` | `$user->isAdmin()` | `RoomController.php:71` (updateRoom) and `RoomController.php:89` (inactivateRoom) |
 | `delete` | `delete(User $user, Room $room): bool` | `$user->isAdmin()` | — |
 | `manage` | `manage(User $user, ?Room $room = null): bool` | `$user->isAdmin()` — nullable param, **compatibility passthrough** | not invoked anywhere |
-| `manageAny` | `manageAny(User $user): bool` | `$user->isAdmin()` — **compatibility passthrough** | not invoked anywhere |
-
-**Note:** `RoomController::inactivateRoom()` reuses the `update` ability to authorize toggling a room's active state. `manage()`/`manageAny()` are unused compatibility passthroughs.
+| `manageAny` | `manageAny(User $user): bool` | `$user->isAdmin()` — **compatibility passthrough** | not invoked anywhere | **Note:** `RoomController::inactivateRoom()` reuses the `update` ability to authorize toggling a room's active state. `manage()`/`manageAny()` are unused compatibility passthroughs.
 
 ---
 
@@ -152,9 +138,7 @@ All role checks rely on the `User` model methods (defined in `app/Models/User.ph
 | `viewAny` | `viewAny(User $user): bool` | `$user->isAdmin() \|\| $user->isTechnician()` | `StockMovementController.php:47` |
 | `view` | `view(User $user, StockMovement $movement): bool` | `$user->isAdmin() \|\| $user->isTechnician()` | same as viewAny path |
 | `create` | `create(User $user): bool` | `$user->isAdmin() \|\| $user->isTechnician()` — **both roles may record movements** | `StockMovementController.php:107` |
-| `delete` | `delete(User $user, StockMovement $movement): bool` | `$user->isAdmin()` — **admin only** | — |
-
-**Note:** This is the only policy (besides some `TicketPolicy` abilities) where technicians get write (`create`) access — technicians can register stock movements but cannot delete them.
+| `delete` | `delete(User $user, StockMovement $movement): bool` | `$user->isAdmin()` — **admin only** | — | **Note:** This is the only policy (besides some `TicketPolicy` abilities) where technicians get write (`create`) access — technicians can register stock movements but cannot delete them.
 
 ---
 
@@ -170,9 +154,7 @@ All role checks rely on the `User` model methods (defined in `app/Models/User.ph
 | `view` | `view(User $user, Supplier $supplier): bool` | `$user->isAdmin() \|\| $user->isTechnician()` | `SupplierController.php:88` |
 | `create` | `create(User $user): bool` | `$user->isAdmin()` — **admin only** | `SupplierController.php:124` |
 | `update` | `update(User $user, Supplier $supplier): bool` | `$user->isAdmin()` | `SupplierController.php:167` |
-| `delete` | `delete(User $user, Supplier $supplier): bool` | `$user->isAdmin()` | `SupplierController.php:196` |
-
----
+| `delete` | `delete(User $user, Supplier $supplier): bool` | `$user->isAdmin()` | `SupplierController.php:196` | ---
 
 ## `TaxRatePolicy.php`
 
@@ -186,9 +168,7 @@ All role checks rely on the `User` model methods (defined in `app/Models/User.ph
 | `view` | `view(User $user, TaxRate $taxRate): bool` | `$user->isAdmin() \|\| $user->isTechnician()` | same as viewAny path |
 | `create` | `create(User $user): bool` | `$user->isAdmin()` — **admin only** | `TaxRateController.php:71` |
 | `update` | `update(User $user, TaxRate $taxRate): bool` | `$user->isAdmin()` | `TaxRateController.php:116` |
-| `delete` | `delete(User $user, TaxRate $taxRate): bool` | `$user->isAdmin()` | `TaxRateController.php:150` |
-
----
+| `delete` | `delete(User $user, TaxRate $taxRate): bool` | `$user->isAdmin()` | `TaxRateController.php:150` | ---
 
 ## `TicketPolicy.php` (the most complex — full ticket lifecycle)
 
@@ -219,9 +199,7 @@ All role checks rely on the `User` model methods (defined in `app/Models/User.ph
 | `assign` | `assign(User $user, Ticket $ticket): bool` | `$user->isAdmin()` — **admin only** (admin assigns technicians) | `TicketAssignmentController.php:30` |
 | `viewAnalytics` | `viewAnalytics(User $user): bool` | `$user->isAdmin()` — **admin only** | `AnalyticsController.php:36` |
 | `exportAnalytics` | `exportAnalytics(User $user): bool` | `$user->isAdmin()` — **admin only** | `AnalyticsController.php:58,85,112` |
-| `createPreventive` | `createPreventive(User $user): bool` | `$user->isAdmin()` — **admin only** | `AdminController.php:59` |
-
-**Lifecycle summary:**
+| `createPreventive` | `createPreventive(User $user): bool` | `$user->isAdmin()` — **admin only** | `AdminController.php:59` | **Lifecycle summary:**
 - **Create / list / view / comment / attach photos / schedule:** open to the ticket creator plus admins & technicians (`viewAny` is open to everyone).
 - **Close / start / startRepair:** technician-only operational steps.
 - **Reopen / submitBudget / update:** technician or admin.
@@ -246,9 +224,7 @@ All role checks rely on the `User` model methods (defined in `app/Models/User.ph
 | `updateProfile` | `updateProfile(User $user, ?User $target = null): bool` | if `$target` is `null` → `true` (self-profile update); otherwise `$user->isAdmin() \|\| $user->id === $target->id` | — (the controller `ProfileController.php:37` handles profile updates directly; this ability is available but not wired via `authorize`) |
 | `inactivate` | `inactivate(User $admin, User $target): bool` | `$admin->isAdmin() && $admin->id !== $target->id && ! $target->isAdmin()` — admin may not inactivate themselves **nor another admin** | `AdminUserController.php:94` |
 | `manage` | `manage(User $admin, ?User $target = null): bool` | if `$target` is `null` → `$admin->isAdmin()`; otherwise `$admin->isAdmin() && $admin->id !== $target->id` — **compatibility helper** | not invoked anywhere |
-| `manageAny` | `manageAny(User $user): bool` | `$user->isAdmin()` — **compatibility helper** | not invoked anywhere |
-
----
+| `manageAny` | `manageAny(User $user): bool` | `$user->isAdmin()` — **compatibility helper** | not invoked anywhere | ---
 
 ## `UserProfilePolicy.php`
 
@@ -258,9 +234,7 @@ All role checks rely on the `User` model methods (defined in `app/Models/User.ph
 
 | Ability | Signature | Authorization logic | Called from |
 |---|---|---|---|
-| `viewAny` | `viewAny(User $user): bool` | `$user->isAdmin()` — **admin only** | `AdminUserController.php:143` (`$this->authorize('viewAny', UserProfile::class)` — the profiles list endpoint) |
-
----
+| `viewAny` | `viewAny(User $user): bool` | `$user->isAdmin()` — **admin only** | `AdminUserController.php:143` (`$this->authorize('viewAny', UserProfile::class)` — the profiles list endpoint) | ---
 
 ## Notes for developers / AI
 

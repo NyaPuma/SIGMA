@@ -9,7 +9,7 @@ por **Docker Compose** (`compose.yaml`).
 
 ---
 
-## 1. Runtime de Aplicação Persistente — Laravel Octane ✅ aplicado
+## 1. Runtime de Aplicação Persistente — Laravel Octane  aplicado
 
 O PHP tradicional arranca a aplicação de raiz em **cada pedido HTTP** e encerra no fim.
 O **Laravel Octane** mantém a aplicação carregada em memória, transformando tempos de
@@ -23,15 +23,13 @@ de configurar no ecossistema Laravel (também funciona com Swoole/RoadRunner).
 | `Dockerfile` | `ENTRYPOINT` octane-entrypoint + `CMD octane:frankenphp` |
 | `infra/entrypoint.sh` | gera caches (`optimize`) antes de arrancar |
 | `config/octane.php` | servidor `frankenphp` (via `OCTANE_SERVER`) |
-| `compose.yaml` | serviço `app` executa o Octane |
-
-> 🚨 **Octane exige atenção a estado por request.** Singleton no container que guarde
+| `compose.yaml` | serviço `app` executa o Octane | >  **Octane exige atenção a estado por request.** Singleton no container que guarde
 > estado entre pedidos deve ser marcado para `flush` em `config/octane.php` ou usar
 > bindings próprios do Octane. Ver a secção de listeners em `config/octane.php`.
 
 ---
 
-## 2. Caching em Memória — Redis + phpredis ✅ configurado
+## 2. Caching em Memória — Redis + phpredis  configurado
 
 O **Redis** substitui o driver `file`/`database` para sessões e cache, mantendo tudo em
 RAM. Para máxima performance instala-se o módulo compilado **phpredis** (extensão em C)
@@ -44,9 +42,7 @@ No projeto:
 | `SESSION_DRIVER` | `redis` |
 | `CACHE_STORE` | `redis` |
 | `QUEUE_CONNECTION` | `redis` |
-| `REDIS_CLIENT` | `phpredis` |
-
-> ⚠️ **Pré-requisito:** a extensão `phpredis` tem de estar instalada no PHP do servidor
+| `REDIS_CLIENT` | `phpredis` | >  **Pré-requisito:** a extensão `phpredis` tem de estar instalada no PHP do servidor
 > (`install-php-extensions pdo_mysql` afeta apenas DB; verificar `php -m` → `redis`).
 > O FrankenPHP já inclui `redis` no `dunglas/frankenphp`? Confirmar, senão
 > `RUN install-php-extensions redis`.
@@ -56,7 +52,7 @@ de evição `allkeys-lru` a 256 MB).
 
 ---
 
-## 3. Motores de Pesquisa Externa — Meilisearch / Typesense 📄 documentado (não instalado)
+## 3. Motores de Pesquisa Externa — Meilisearch / Typesense  documentado (não instalado)
 
 Se as buscas usam `LIKE '%termo%'` / `whereHas()` em tabelas com **milhares de registos**,
 a base de dados SQL fica bloqueada. **Meilisearch** (Rust) e **Typesense** (C++) entregam
@@ -91,7 +87,7 @@ Depois: `php artisan scout:import "App\Models\Part"` e substituir queries `LIKE`
 
 ---
 
-## 4. CDN / Edge — Cloudflare 📄 documentado (requer domínio)
+## 4. CDN / Edge — Cloudflare  documentado (requer domínio)
 
 O **Cloudflare** pode servir ficheiros estáticos (JS/CSS/imagens) e **guardar em cache
 páginas HTML completas** nos nós de rede mais próximos do utilizador — o pedido nem chega
@@ -108,13 +104,13 @@ Ordem de implementação:
 - HTML/API → `no-store` (para não servir sessões/estado de utilizador em cache).
 - Headers de segurança (`X-Content-Type-Options`, `X-Frame-Options`, etc.).
 
-> ⚠️ **Cuidado:** páginas autenticadas não devem ser cacheadas no Edge (risco de vazar
+>  **Cuidado:** páginas autenticadas não devem ser cacheadas no Edge (risco de vazar
 > dados de utilizador). Usar Cloudflare apenas para **assets** e páginas públicas/guest
 > (ex.: landing, login).
 
 ---
 
-## 5. Profiling / Diagnóstico — Laravel Pulse ✅ aplicado + APM externo 📄
+## 5. Profiling / Diagnóstico — Laravel Pulse  aplicado + APM externo
 
 **Laravel Pulse** (nativo, gratuito) monitoriza em tempo real:
 - endpoints **lentos** (`SlowRequests`)
@@ -137,7 +133,7 @@ Ordem de implementação:
 
 ---
 
-## 6. Filas Assíncronas — Laravel Horizon 📄 recomendado
+## 6. Filas Assíncronas — Laravel Horizon  recomendado
 
 **Laravel Horizon** é o painel e gestor de processos para **Redis Queues**. Permite mover
 para segundo plano: envio de e-mails, geração de PDFs, processamento de imagens e chamadas
@@ -170,14 +166,12 @@ e proteger a rota `/horizon` à semelhança do Pulse (`Gate::define('viewHorizon
 
 | Técnica | Estado | Impacto |
 |---------|--------|---------|
-| 1. Octane/FrankenPHP | ✅ aplicado | 5x–10x latency |
-| 2. Redis + phpredis | ✅ configurado (falta ext no servidor) | cache/sessão/fila em RAM |
-| 3. Meilisearch/Typesense | 📄 documentado (não instalado) | só com volume grande |
-| 4. Cloudflare CDN | 📄 documentado (requer domínio) | redução de carga/edge |
-| 5. Pulse / APM | ✅ Pulse aplicado | observabilidade |
-| 6. Horizon | 📄 recomendado | gestão de filas |
-
-**Checklist de deploy final:**
+| 1. Octane/FrankenPHP | aplicado | 5x–10x latency |
+| 2. Redis + phpredis | configurado (falta ext no servidor) | cache/sessão/fila em RAM |
+| 3. Meilisearch/Typesense | documentado (não instalado) | só com volume grande |
+| 4. Cloudflare CDN | documentado (requer domínio) | redução de carga/edge |
+| 5. Pulse / APM | Pulse aplicado | observabilidade |
+| 6. Horizon | recomendado | gestão de filas | **Checklist de deploy final:**
 1. `php artisan optimize` (via entrypoint) — caches config/route/view/event.
 2. `php artisan migrate --force` + `php artisan pulse:check` para validar Pulse.
 3. Confirmar extensão `phpredis` no servidor (`php -m | grep redis`).

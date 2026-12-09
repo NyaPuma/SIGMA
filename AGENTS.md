@@ -109,7 +109,7 @@ vendor/bin/pint --test
 
 - This file is the always-on project guidance. Task-specific skills are in `.agents/skills/` and should be loaded only when relevant.
 - See `docs/ai-tooling.md` before changing MCP registrations or project skills.
-- The Laravel Boost MCP entry is intentionally disabled until the optional development dependency is installed. Do not assume its tools are available while disabled.
+- Laravel Boost is installed in this workspace (`composer require laravel/boost --dev`) and the project `opencode.jsonc` enables the MCP. Do not point Boost/database MCPs at production credentials or production data.
 
 ## Notes
 
