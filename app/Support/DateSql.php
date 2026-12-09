@@ -36,7 +36,9 @@ final class DateSql
     public static function minutesBetween(string $from, string $to): string
     {
         return match (DB::connection()->getDriverName()) {
-            'sqlite' => "(julianday({$to}) - julianday({$from})) * 1440",
+            // julianday() is a float, so an exact 480-minute gap can come back as
+            // 479.9999 and fail a "<= target" SLA comparison; round to whole minutes.
+            'sqlite' => "ROUND((julianday({$to}) - julianday({$from})) * 1440)",
             'pgsql' => "EXTRACT(EPOCH FROM ({$to} - {$from})) / 60",
             default => "TIMESTAMPDIFF(MINUTE, {$from}, {$to})",
         };
