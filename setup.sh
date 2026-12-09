@@ -79,6 +79,7 @@ set_env() {
 
 seed_demo_if_requested() {
     environment=$1
+    mode=$2
 
     [ "$environment" != "production" ] || {
         warn "Demo seeding is disabled for APP_ENV=production."
@@ -106,12 +107,24 @@ seed_demo_if_requested() {
     printf '  tech@example.com   / Password123!\n'
     printf '  user@example.com   / Password123!\n'
     printf 'These credentials are public and must only be used locally.\n'
-    printf 'Add demo data now? [Y/n] '
-    IFS= read -r answer || answer=""
-    case "$answer" in
-        ""|y|Y|yes|YES|Yes) return 0 ;;
-        *) return 1 ;;
-    esac
+    if [ "$mode" = "docker" ]; then
+        printf 'A new .env.docker does not prove that an older Docker volume is empty.\n'
+        printf 'Only continue after checking that the database volume is disposable.\n'
+        printf 'Add demo data now? [y/N] '
+        IFS= read -r answer || answer=""
+        case "$answer" in
+            y|Y|yes|YES|Yes) return 0 ;;
+            *) return 1 ;;
+        esac
+    else
+        printf 'Only continue if this is a new or disposable local database.\n'
+        printf 'Add demo data now? [Y/n] '
+        IFS= read -r answer || answer=""
+        case "$answer" in
+            ""|y|Y|yes|YES|Yes) return 0 ;;
+            *) return 1 ;;
+        esac
+    fi
 }
 
 check_native_requirements() {
@@ -153,7 +166,6 @@ setup_native() {
 
     if [ ! -f .env ]; then
         cp .env.example .env
-        FRESH_SETUP=1
         set_env .env APP_NAME "SGM"
         set_env .env APP_ENV "local"
         set_env .env APP_DEBUG "true"
@@ -212,7 +224,7 @@ setup_native() {
     info "Applying pending database migrations (no database reset)."
     php artisan migrate --force
 
-    if seed_demo_if_requested "$app_env"; then
+    if seed_demo_if_requested "$app_env" "native"; then
         php artisan db:seed --force
         printf '\nDemo accounts: admin@example.com, tech@example.com, user@example.com\n'
         printf 'Initial password: Password123! — change it before exposing this app to a network.\n'
@@ -325,7 +337,7 @@ setup_docker() {
     info "Applying database migrations."
     docker compose --env-file .env.docker run --rm app php artisan migrate --force
 
-    if seed_demo_if_requested "local"; then
+    if seed_demo_if_requested "local" "docker"; then
         docker compose --env-file .env.docker run --rm app php artisan db:seed --force
         printf '\nDemo accounts: admin@example.com, tech@example.com, user@example.com\n'
         printf 'Initial password: Password123! — change it before exposing this app to a network.\n'

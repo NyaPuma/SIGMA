@@ -114,7 +114,6 @@ echo [ OK ] PHP, Composer, Node.js and required PHP extensions detected.
 
 if exist ".env" goto nativeEnvReady
 copy ".env.example" ".env" >nul || exit /b 1
-set "FRESH_SETUP=1"
 call :setEnv ".env" "APP_NAME" "SGM"
 call :setEnv ".env" "APP_ENV" "local"
 call :setEnv ".env" "APP_DEBUG" "true"
@@ -185,7 +184,7 @@ echo [INFO] Applying pending migrations (no database reset).
 php artisan migrate --force
 if errorlevel 1 exit /b 1
 
-call :shouldSeed "%APP_ENV_VALUE%"
+call :shouldSeed "%APP_ENV_VALUE%" "native"
 if "%DO_SEED%"=="1" (
     php artisan db:seed --force
     if errorlevel 1 exit /b 1
@@ -275,7 +274,7 @@ echo [INFO] Applying database migrations.
 docker compose --env-file .env.docker run --rm app php artisan migrate --force
 if errorlevel 1 exit /b 1
 
-call :shouldSeed "local"
+call :shouldSeed "local" "docker"
 if "%DO_SEED%"=="1" (
     docker compose --env-file .env.docker run --rm app php artisan db:seed --force
     if errorlevel 1 exit /b 1
@@ -339,11 +338,28 @@ echo   admin@example.com  / Password123!
 echo   tech@example.com   / Password123!
 echo   user@example.com   / Password123!
 echo These public credentials must only be used locally.
+if /I "%~2"=="docker" (
+    call :seedDockerPrompt
+) else (
+    call :seedNativePrompt
+)
+if /I "%SEED_ANSWER%"=="y" set "DO_SEED=1"
+if /I "%SEED_ANSWER%"=="yes" set "DO_SEED=1"
+exit /b 0
+
+:seedDockerPrompt
+echo A new .env.docker does not prove that an older Docker volume is empty.
+echo Only continue after checking that the database volume is disposable.
+set "SEED_ANSWER="
+set /p "SEED_ANSWER=Add demo data now? [y/N]: "
+if not defined SEED_ANSWER set "SEED_ANSWER=n"
+exit /b 0
+
+:seedNativePrompt
+echo Only continue if this is a new or disposable local database.
 set "SEED_ANSWER="
 set /p "SEED_ANSWER=Add demo data now? [Y/n]: "
 if not defined SEED_ANSWER set "SEED_ANSWER=y"
-if /I "%SEED_ANSWER%"=="y" set "DO_SEED=1"
-if /I "%SEED_ANSWER%"=="yes" set "DO_SEED=1"
 exit /b 0
 
 :readEnv

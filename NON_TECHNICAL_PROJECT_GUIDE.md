@@ -156,9 +156,11 @@ chmod +x setup.sh
 The installer checks Docker and Compose, builds the application image, creates
 local application/database secrets, starts MySQL and Redis, applies migrations,
 and starts the application, queue worker and scheduler. It asks whether to add
-synthetic demo data on a fresh database. Demo accounts use the public development
-password `Password123!`; change it immediately and never expose these accounts
-to the public internet.
+synthetic demo data for a new native SQLite file. In Docker mode the prompt defaults
+to no because an existing MySQL volume can remain after `.env.docker` is deleted.
+Check that the volume is disposable before agreeing to seed. Demo accounts use the
+public development password `Password123!`; change it immediately and never expose
+these accounts to the public internet.
 
 To use locally installed PHP/Composer/Node instead, run `setup.bat --native`
 on Windows or `./setup.sh --native` on Linux/macOS. Native mode requires

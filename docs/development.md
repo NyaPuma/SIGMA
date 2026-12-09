@@ -25,8 +25,11 @@ the committed lockfiles, builds Vite assets, runs pending migrations, and starts
 `composer dev` unless `--no-start` is used.
 
 The demo seeders create synthetic records and predictable development accounts.
-Seeding is prompted only for a fresh database; use `--seed-demo` to request it
-explicitly. Do not seed production data or expose the demo credentials publicly.
+Native mode prompts when it creates a new SQLite file. Docker mode prompts when
+`.env.docker` is first created and defaults to no because an older MySQL volume may
+still exist. Check that the volume is disposable before answering yes. Use
+`--seed-demo` to request seeding explicitly. Do not seed production data or expose
+the demo credentials publicly.
 The installer never runs `migrate:fresh` and never deletes Docker volumes.
 
 ## Operational checks

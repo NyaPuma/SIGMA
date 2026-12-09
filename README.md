@@ -91,7 +91,7 @@ The installer does **not** install Docker or system-wide PHP/Node runtimes. Inst
 
 ### Demo data and accounts
 
-On a genuinely fresh local database, the installer asks whether to add synthetic demo data. Use `--seed-demo` to request it explicitly or `--no-seed` to skip it. The seeders create these local development accounts:
+For a new native SQLite database, the installer asks whether to add synthetic demo data (the default answer is yes). In Docker mode, the prompt appears when `.env.docker` is first created and defaults to no: deleting that file does not delete an existing MySQL volume, so check that the database volume is disposable before answering yes. Use `--seed-demo` to request seeding explicitly or `--no-seed` to skip it. The seeders create these local development accounts:
 
 | Role | Email | Initial password |
 |---|---|---|
