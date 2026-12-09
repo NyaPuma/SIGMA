@@ -34,3 +34,7 @@ phpunit.result.cache
 compose.yaml
 
 README.md
+
+# Host setup scripts are not required inside the production image.
+setup.bat
+setup.sh
