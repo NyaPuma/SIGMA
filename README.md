@@ -45,85 +45,77 @@ New to programming? See [NON_TECHNICAL_PROJECT_GUIDE.md](NON_TECHNICAL_PROJECT_G
 | Testing | PHPUnit (8 suites) |
 | Quality | PHPStan (level max), Laravel Pint |
 
-## Installation and setup
+## Quick setup
 
-The repository includes one-command setup scripts for Windows, Linux, and macOS.
-Run the script from the repository root.
+The repository includes one installer for Windows and one POSIX shell installer for Linux and macOS. **Docker is the recommended option** because the application runtime, MySQL and Redis run in containers.
 
 ### Windows
 
-~~~bat
-setup.bat
-~~~
+Double-click `setup.bat` and choose Docker, or run:
+
+```bat
+setup.bat --docker
+```
+
+To use PHP, Composer and Node.js installed on Windows instead:
+
+```bat
+setup.bat --native
+```
 
 ### Linux and macOS
 
-~~~bash
+```sh
 chmod +x setup.sh
 ./setup.sh
-~~~
+```
 
-The scripts ask which setup mode to use. You can also choose a mode directly:
+Choose Docker in the menu (default), or select native mode explicitly:
 
-| Command | Result |
-|---|---|
-| **setup.bat --docker** / **./setup.sh --docker** | Build and start the complete Docker development stack: FrankenPHP/PHP 8.5, MySQL 8.4, Redis 7, queue worker, scheduler, and compiled frontend assets. |
-| **setup.bat --local** / **./setup.sh --local** | Verify local PHP 8.5+, Composer 2, Node.js 22+, npm, and required PHP extensions; install locked dependencies; configure SQLite on a first run; generate the Laravel key; migrate, seed a new database, and build frontend assets. |
-| Add **--no-seed** | Skip demo data on a new database. |
-| Add **--help** | Show available options. |
+```sh
+./setup.sh --native
+```
 
-**Docker mode** only requires Docker Desktop (Windows/macOS) or Docker Engine with
-Docker Compose v2 (Linux). It builds the application image and supplies MySQL and
-Redis services. The web port is bound to 127.0.0.1:8000 and is not exposed to the
-local network by default. Generated secrets are stored in the ignored files
-.env.docker and .env.docker.db; keep both files safe and do not commit them.
-The MySQL root password is kept separately from the Laravel application environment.
-Do not delete these files while the Docker database volume is in use: the stored
-passwords must continue to match that volume.
+### What the installer does
 
-**Local mode** requires PHP 8.5+, Composer 2, Node.js 22+, npm, and the PHP extensions
-used by the project. The script creates .env with a persistent SQLite database only
-when .env does not already exist. Existing local environment settings are preserved.
-For safety, local mode refuses remote database URLs/hosts, production environments,
-and SQLite :memory: databases.
+- Checks the required runtimes and tools before changing the environment.
+- Installs PHP dependencies from `composer.lock` and JavaScript dependencies from `package-lock.json` in native mode, then builds the Vite assets.
+- Creates a local environment file when one does not exist and preserves existing settings and application keys.
+- Generates a Laravel `APP_KEY` and random MySQL application/root passwords for Docker.
+- Creates the database, runs pending migrations, and checks the local application health endpoint.
+- Starts the Laravel application, queue worker and scheduler.
 
-Both modes are safe to rerun: pending migrations are applied, but demo seeders run
-only when the database has no tables and no Laravel migrations table. Existing or
-untracked databases are not seeded; databases with tables but no migration history
-are left untouched for manual inspection. The scripts never run migrate:fresh,
-remove database files, or delete Docker volumes.
+The Docker setup stores credentials in ignored files named `.env.docker` and `.env.docker.runtime`. Do not commit or share them. The root MySQL password is kept out of the application/worker environment file.
 
-After local setup, start the application, queue worker, scheduler, and Vite with:
+The installer does **not** install Docker or system-wide PHP/Node runtimes. Install Docker Desktop/Engine with Compose v2 for Docker mode, or PHP 8.5+, Composer 2 and Node.js 22+ for native mode. Native mode uses a local SQLite database. It refuses to migrate a non-SQLite database.
 
-~~~bash
-composer run dev
-~~~
+### Demo data and accounts
 
-Open http://localhost:8000.
+For a new native SQLite database, the installer asks whether to add synthetic demo data (the default answer is yes). In Docker mode, the prompt appears when `.env.docker` is first created and defaults to no: deleting that file does not delete an existing MySQL volume, so check that the database volume is disposable before answering yes. Use `--seed-demo` to request seeding explicitly or `--no-seed` to skip it. The seeders create these local development accounts:
 
-After Docker setup, open http://localhost:8000. Useful commands:
-
-~~~bash
-# View application and worker logs
-docker compose --env-file .env.docker --env-file .env.docker.db logs -f
-
-# Stop containers while preserving database and Redis volumes
-docker compose --env-file .env.docker --env-file .env.docker.db down
-~~~
-
-### Demo accounts
-
-A fresh database is populated with development data by default. The following
-seeded accounts are intended only for local development:
-
-| Role | Email | Password |
+| Role | Email | Initial password |
 |---|---|---|
-| Administrator | admin@example.com | Password123! |
-| Technician | tech@example.com | Password123! |
-| Operator | user@example.com | Password123! |
+| Administrator | `admin@example.com` | `Password123!` |
+| Technician | `tech@example.com` | `Password123!` |
+| Operator | `user@example.com` | `Password123!` |
 
-Synthetic demo accounts use password. Change all demo passwords before exposing
-a development instance to another network. Do not use seeded credentials in production.
+These are public, predictable development credentials. Change their passwords immediately and never expose a seeded instance to the public internet. The installer does not seed an existing database automatically.
+
+### Useful commands
+
+```sh
+# Prepare dependencies/database without starting app services
+./setup.sh --docker --no-start
+
+# Start/stop Docker services (stopping does not delete database volumes)
+docker compose --env-file .env.docker up -d app queue schedule
+docker compose --env-file .env.docker down
+
+# View application logs
+docker compose --env-file .env.docker logs -f app
+```
+
+The installer never runs `migrate:fresh` and never removes Docker volumes.
 
 ## Testing
 
@@ -161,7 +153,22 @@ php artisan view:cache
 composer install --no-dev --optimize-autoloader
 php artisan test
 composer audit --locked
-~~~
+```
+
+Health check: `curl http://127.0.0.1:8000/up`
+
+Key production settings:
+
+```env
+APP_ENV=production
+APP_DEBUG=false
+LOG_CHANNEL=stderr
+LOG_LEVEL=error
+
+DB_CONNECTION=mysql
+CACHE_STORE=redis
+QUEUE_CONNECTION=redis
+SESSION_DRIVER=redis
 
 Health check: GET /up.
 

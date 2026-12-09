@@ -14,5 +14,5 @@
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore
 
-# Windows command scripts require CRLF line endings.
+# Keep Windows batch scripts usable after checkout on Windows.
 *.bat text eol=crlf

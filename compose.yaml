@@ -5,19 +5,21 @@ services:
     container_name: projeto-final-cesae
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8000:80"
+      - "127.0.0.1:${APP_PORT:-8000}:80"
     env_file:
-      - .env.docker
+      - .env.docker.runtime
+    volumes:
+      - app-storage:/app/storage
     depends_on:
       db:
         condition: service_healthy
       redis:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "--spider", "http://127.0.0.1/"]
+      test: ["CMD", "wget", "--spider", "--quiet", "http://127.0.0.1/up"]
       interval: 30s
       timeout: 5s
-      start_period: 20s
+      start_period: 30s
       retries: 3
 
   queue:
@@ -27,7 +29,9 @@ services:
     restart: unless-stopped
     command: php artisan queue:work --sleep=3 --tries=3 --timeout=300 --max-time=3600
     env_file:
-      - .env.docker
+      - .env.docker.runtime
+    volumes:
+      - app-storage:/app/storage
     depends_on:
       db:
         condition: service_healthy
@@ -41,7 +45,9 @@ services:
     restart: unless-stopped
     command: php artisan schedule:work
     env_file:
-      - .env.docker
+      - .env.docker.runtime
+    volumes:
+      - app-storage:/app/storage
     depends_on:
       db:
         condition: service_healthy
@@ -53,18 +59,18 @@ services:
     container_name: projeto-final-cesae-db
     restart: unless-stopped
     environment:
-      MYSQL_DATABASE: ${DB_DATABASE:?DB_DATABASE must be set in .env.docker}
-      MYSQL_USER: ${DB_USERNAME:?DB_USERNAME must be set in .env.docker}
-      MYSQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set in .env.docker}
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD must be set in .env.docker.db}
+      MYSQL_DATABASE: ${DB_DATABASE:-sgm}
+      MYSQL_USER: ${DB_USERNAME:-sgm}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.docker}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env.docker}
     volumes:
       - mysql-data:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping --host=127.0.0.1 --user=root --password=$$MYSQL_ROOT_PASSWORD --silent"]
-      interval: 10s
+      test: ["CMD-SHELL", "mysqladmin ping --host=127.0.0.1 --user=root --password=\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 5s
       timeout: 5s
+      retries: 20
       start_period: 30s
-      retries: 12
 
   redis:
     image: redis:7-alpine
@@ -75,10 +81,12 @@ services:
       - redis-data:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
+      interval: 5s
       timeout: 3s
-      retries: 12
+      retries: 20
+      start_period: 10s
 
 volumes:
   mysql-data:
   redis-data:
+  app-storage:

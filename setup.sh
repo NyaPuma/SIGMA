@@ -1,315 +1,424 @@
-#!/usr/bin/env bash
-set -Eeuo pipefail
+#!/bin/sh
+# SIGMA local setup for Linux and macOS (POSIX sh).
 
-ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-cd "$ROOT_DIR"
+set -eu
+
+SCRIPT_DIR=$(CDPATH= cd "$(dirname "$0")" && pwd)
+cd "$SCRIPT_DIR"
 
 MODE=""
-NO_SEED=0
+SEED_MODE="ask"
+NO_START=0
+FRESH_SETUP=0
 
-log() { printf '\n[SGM] %s\n' "$*"; }
-fail() { printf '\n[SGM] ERROR: %s\n' "$*" >&2; exit 1; }
+info() { printf '\n[INFO] %s\n' "$*"; }
+ok() { printf '[ OK ] %s\n' "$*"; }
+warn() { printf '[WARN] %s\n' "$*" >&2; }
+fail() { printf '\n[ERROR] %s\n' "$*" >&2; exit 1; }
+
 usage() {
-  cat <<'USAGE'
-SGM setup
+    cat <<'EOF'
+SIGMA setup
 
-Usage: ./setup.sh [--docker | --local] [--no-seed] [--help]
+Usage: ./setup.sh [--docker | --native] [options]
 
-  --docker   Build and start the complete Docker stack (MySQL, Redis, app, queue, scheduler).
-  --local    Install Composer/npm dependencies and configure a local SQLite development setup.
-  --no-seed  Do not load demo data into a new database.
-  --help     Show this help.
+Modes:
+  --docker       Build and start the local Docker Compose stack (recommended).
+  --native       Use host PHP/Composer/Node and a local SQLite database.
 
-Without --docker or --local, the script asks which setup mode to use.
-USAGE
+Options:
+  --seed-demo    Add synthetic demo data and development accounts.
+  --no-seed      Skip demo data.
+  --no-start     Prepare dependencies/database without starting app services.
+  -h, --help     Show this help.
+
+Requirements:
+  Docker mode: Docker Engine/Desktop with the Docker Compose v2 plugin.
+  Native mode: PHP 8.5+, Composer 2, Node.js 22+ and required PHP extensions.
+
+This installer checks runtimes; it does not install Docker or system-wide runtimes.
+It never runs migrate:fresh and never deletes Docker volumes.
+Demo seeding creates accounts with known development passwords. Never use them
+on an internet-facing deployment.
+EOF
 }
 
-while (($#)); do
-  case "$1" in
-    --docker) MODE="docker" ;;
-    --local) MODE="local" ;;
-    --no-seed) NO_SEED=1 ;;
-    --help|-h) usage; exit 0 ;;
-    *) fail "Unknown option: $1 (use --help)." ;;
-  esac
-  shift
-done
-
-if [[ -z "$MODE" ]]; then
-  printf 'Choose setup mode:\n  1) Docker (recommended; installs PHP/Node dependencies inside the image)\n  2) Local (requires PHP 8.5+, Composer 2, Node.js 22+)\n'
-  read -r -p 'Selection [1/2]: ' selection
-  case "$selection" in
-    1) MODE="docker" ;;
-    2) MODE="local" ;;
-    *) fail "Invalid selection." ;;
-  esac
-fi
-
-read_env() {
-  local key="$1" file="$2"
-  [[ -f "$file" ]] || return 0
-  awk -v key="$key" 'index($0, key "=") == 1 { print substr($0, length(key) + 2); exit }' "$file"
+env_value() {
+    file=$1
+    key=$2
+    awk -v key="$key" '
+        index($0, key "=") == 1 {
+            value = substr($0, length(key) + 2)
+            gsub(/\r/, "", value)
+            if (length(value) >= 2 && substr(value, 1, 1) == "\"" && substr(value, length(value), 1) == "\"") {
+                value = substr(value, 2, length(value) - 2)
+            }
+            print value
+            exit
+        }
+    ' "$file"
 }
 
 set_env() {
-  local key="$1" value="$2" file="$3" temporary
-  temporary="$(mktemp "${file}.tmp.XXXXXX")"
-  ENV_KEY="$key" ENV_VALUE="$value" awk '
-    BEGIN { key = ENVIRON["ENV_KEY"]; value = ENVIRON["ENV_VALUE"]; found = 0 }
-    index($0, key "=") == 1 { print key "=" value; found = 1; next }
-    { print }
-    END { if (!found) print key "=" value }
-  ' "$file" > "$temporary"
-  mv "$temporary" "$file"
+    file=$1
+    key=$2
+    value=$3
+    tmp="$file.tmp.$$"
+    awk -v key="$key" -v value="$value" '
+        BEGIN { prefix = key "="; found = 0 }
+        index($0, prefix) == 1 {
+            if (!found) print prefix value
+            found = 1
+            next
+        }
+        { print }
+        END { if (!found) print prefix value }
+    ' "$file" > "$tmp"
+    mv "$tmp" "$file"
 }
 
-new_hex_secret() {
-  command -v openssl >/dev/null 2>&1 || fail "OpenSSL is required to generate local secrets. Install OpenSSL and rerun."
-  openssl rand -hex 32
+seed_demo_if_requested() {
+    environment=$1
+    mode=$2
+
+    [ "$environment" != "production" ] || {
+        warn "Demo seeding is disabled for APP_ENV=production."
+        return 1
+    }
+
+    case "$SEED_MODE" in
+        yes) return 0 ;;
+        no) return 1 ;;
+    esac
+
+    if [ "$FRESH_SETUP" -ne 1 ]; then
+        info "Existing database/configuration found; demo data was not added."
+        info "Use --seed-demo to request it explicitly. Some seeders are not fully idempotent."
+        return 1
+    fi
+
+    if [ ! -t 0 ]; then
+        info "Non-interactive setup: demo seeding skipped. Pass --seed-demo to include it."
+        return 1
+    fi
+
+    printf '\nDemo seeders create synthetic data and these local accounts:\n'
+    printf '  admin@example.com  / Password123!\n'
+    printf '  tech@example.com   / Password123!\n'
+    printf '  user@example.com   / Password123!\n'
+    printf 'These credentials are public and must only be used locally.\n'
+    if [ "$mode" = "docker" ]; then
+        printf 'A new .env.docker does not prove that an older Docker volume is empty.\n'
+        printf 'Only continue after checking that the database volume is disposable.\n'
+        printf 'Add demo data now? [y/N] '
+        IFS= read -r answer || answer=""
+        case "$answer" in
+            y|Y|yes|YES|Yes) return 0 ;;
+            *) return 1 ;;
+        esac
+    else
+        printf 'Only continue if this is a new or disposable local database.\n'
+        printf 'Add demo data now? [Y/n] '
+        IFS= read -r answer || answer=""
+        case "$answer" in
+            ""|y|Y|yes|YES|Yes) return 0 ;;
+            *) return 1 ;;
+        esac
+    fi
 }
 
-new_laravel_key() {
-  command -v openssl >/dev/null 2>&1 || fail "OpenSSL is required to generate APP_KEY. Install OpenSSL and rerun."
-  printf 'base64:%s' "$(openssl rand -base64 32 | tr -d '\r\n')"
+check_native_requirements() {
+    missing=""
+    for tool in php composer node npm; do
+        if ! command -v "$tool" >/dev/null 2>&1; then
+            missing="$missing $tool"
+        fi
+    done
+    [ -z "$missing" ] || fail "Missing commands:$missing. Install PHP 8.5+, Composer 2 and Node.js 22+ first."
+
+    php -r 'exit(PHP_VERSION_ID >= 80500 ? 0 : 1);' ||
+        fail "PHP 8.5+ is required; found $(php -r 'echo PHP_VERSION;')."
+    node -e 'process.exit(Number(process.versions.node.split(".")[0]) >= 22 ? 0 : 1)' ||
+        fail "Node.js 22+ is required; found $(node --version)."
+
+    composer_version=$(composer --version --no-ansi 2>&1) ||
+        fail "Composer could not be executed."
+    case "$composer_version" in
+        *"Composer version 2."*) ;;
+        *) fail "Composer 2 is required; found: $composer_version" ;;
+    esac
+
+    php -r '
+        $required = ["bcmath", "ctype", "curl", "dom", "fileinfo", "filter", "hash", "intl", "mbstring", "openssl", "pcre", "PDO", "pdo_sqlite", "session", "tokenizer", "xml", "gd", "zip"];
+        $loaded = array_map("strtolower", get_loaded_extensions());
+        $missing = array_values(array_filter($required, static fn ($extension) => ! in_array(strtolower($extension), $loaded, true)));
+        if ($missing !== []) {
+            fwrite(STDERR, "Missing PHP extensions: ".implode(", ", $missing).PHP_EOL);
+            exit(1);
+        }
+    ' || fail "Install the missing PHP extensions listed above and rerun setup."
+
+    ok "PHP $(php -r 'echo PHP_VERSION;'), Composer 2 and Node.js $(node --version) detected."
 }
 
-php_db_state() {
-  php -r '$app = require "bootstrap/app.php"; $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); $schema = Illuminate\Support\Facades\Schema::getFacadeRoot(); if ($schema->hasTable("migrations")) { echo "migrated"; } else { echo count($schema->getTables()) === 0 ? "fresh" : "untracked"; }'
+setup_native() {
+    info "Preparing native development environment."
+
+    if [ ! -f .env ]; then
+        cp .env.example .env
+        set_env .env APP_NAME "SGM"
+        set_env .env APP_ENV "local"
+        set_env .env APP_DEBUG "true"
+        set_env .env APP_URL "http://127.0.0.1:8000"
+        set_env .env DB_CONNECTION "sqlite"
+        set_env .env DB_DATABASE "database/database.sqlite"
+        set_env .env SESSION_SECURE_COOKIE "false"
+        set_env .env QUEUE_CONNECTION "database"
+        set_env .env CACHE_STORE "database"
+        ok "Created .env with a local SQLite configuration."
+    else
+        info "Existing .env found; preserving its settings."
+    fi
+
+    app_env=$(env_value .env APP_ENV)
+    [ -n "$app_env" ] || app_env="local"
+    [ "$app_env" != "production" ] || fail "Refusing to run local setup with APP_ENV=production."
+
+    db_connection=$(env_value .env DB_CONNECTION)
+    if [ -z "$db_connection" ]; then
+        db_connection="sqlite"
+        set_env .env DB_CONNECTION "$db_connection"
+    fi
+    [ "$db_connection" = "sqlite" ] ||
+        fail "Native setup only migrates local SQLite. DB_CONNECTION is '$db_connection'; no external database has been touched. Use Docker mode or configure a separate local SQLite .env."
+
+    db_path=$(env_value .env DB_DATABASE)
+    [ -n "$db_path" ] || db_path="database/database.sqlite"
+    [ "$db_path" != ":memory:" ] || fail "A persistent SQLite file is required; set DB_DATABASE=database/database.sqlite."
+    set_env .env DB_DATABASE "$db_path"
+
+    db_dir=$(dirname "$db_path")
+    mkdir -p "$db_dir"
+    if [ ! -f "$db_path" ]; then
+        : > "$db_path"
+        FRESH_SETUP=1
+    fi
+    ok "SQLite database ready at $db_path."
+
+    check_native_requirements
+
+    info "Installing locked PHP dependencies."
+    composer install --no-interaction --prefer-dist --no-progress
+
+    info "Installing locked JavaScript dependencies and building Vite assets."
+    npm ci --no-audit --no-fund
+    npm run build
+
+    app_key=$(env_value .env APP_KEY)
+    if [ -z "$app_key" ]; then
+        php artisan key:generate --force
+    else
+        ok "Existing APP_KEY preserved."
+    fi
+
+    info "Applying pending database migrations (no database reset)."
+    php artisan migrate --force
+
+    if seed_demo_if_requested "$app_env" "native"; then
+        php artisan db:seed --force
+        printf '\nDemo accounts: admin@example.com, tech@example.com, user@example.com\n'
+        printf 'Initial password: Password123! — change it before exposing this app to a network.\n'
+    else
+        info "Demo data skipped."
+    fi
+
+    if [ ! -e public/storage ]; then
+        php artisan storage:link || warn "Could not create public/storage symlink; check filesystem permissions."
+    fi
+
+    php artisan optimize:clear
+    php artisan about --only=environment
+
+    ok "Native setup completed."
+    printf '\nApplication URL: http://127.0.0.1:8000\n'
+    if [ "$NO_START" -eq 1 ]; then
+        printf 'Start later with: composer dev\n'
+    else
+        info "Starting Laravel, queue, scheduler and Vite via composer dev."
+        composer dev
+    fi
+}
+
+prepare_docker_env() {
+    command -v openssl >/dev/null 2>&1 || fail "OpenSSL is required to generate local Docker secrets."
+
+    if [ ! -f .env.docker ]; then
+        cp .env.example .env.docker
+        FRESH_SETUP=1
+        ok "Created .env.docker from .env.example."
+    else
+        info "Existing .env.docker found; preserving its secrets."
+    fi
+
+    current_env=$(env_value .env.docker APP_ENV)
+    [ "$current_env" != "production" ] ||
+        fail "Refusing to repurpose an existing APP_ENV=production Docker configuration."
+
+    app_key=$(env_value .env.docker APP_KEY)
+    [ -n "$app_key" ] || app_key="base64:$(openssl rand -base64 32 | tr -d '\r\n')"
+
+    db_password=$(env_value .env.docker DB_PASSWORD)
+    [ -n "$db_password" ] || db_password=$(openssl rand -hex 32)
+
+    root_password=$(env_value .env.docker MYSQL_ROOT_PASSWORD)
+    [ -n "$root_password" ] || root_password=$(openssl rand -hex 32)
+
+    app_port=$(env_value .env.docker APP_PORT)
+    [ -n "$app_port" ] || app_port="8000"
+    case "$app_port" in
+        *[!0-9]*|"") fail "APP_PORT in .env.docker must be a numeric TCP port." ;;
+    esac
+    [ "$app_port" -ge 1 ] && [ "$app_port" -le 65535 ] ||
+        fail "APP_PORT must be between 1 and 65535."
+
+    db_name=$(env_value .env.docker DB_DATABASE)
+    [ -n "$db_name" ] || db_name="sgm"
+    [ "$db_name" != "laravel" ] || db_name="sgm"
+
+    db_user=$(env_value .env.docker DB_USERNAME)
+    [ -n "$db_user" ] && [ "$db_user" != "root" ] || db_user="sgm"
+
+    set_env .env.docker APP_NAME "SGM"
+    set_env .env.docker APP_ENV "local"
+    set_env .env.docker APP_DEBUG "true"
+    set_env .env.docker APP_URL "http://127.0.0.1:$app_port"
+    set_env .env.docker APP_KEY "$app_key"
+    set_env .env.docker APP_PORT "$app_port"
+    set_env .env.docker DB_CONNECTION "mysql"
+    set_env .env.docker DB_HOST "db"
+    set_env .env.docker DB_PORT "3306"
+    set_env .env.docker DB_DATABASE "$db_name"
+    set_env .env.docker DB_USERNAME "$db_user"
+    set_env .env.docker DB_PASSWORD "$db_password"
+    set_env .env.docker MYSQL_ROOT_PASSWORD "$root_password"
+    set_env .env.docker SESSION_DRIVER "redis"
+    set_env .env.docker SESSION_SECURE_COOKIE "false"
+    set_env .env.docker CACHE_STORE "redis"
+    set_env .env.docker QUEUE_CONNECTION "redis"
+    set_env .env.docker REDIS_CLIENT "phpredis"
+    set_env .env.docker REDIS_HOST "redis"
+    set_env .env.docker REDIS_PORT "6379"
+    set_env .env.docker MAIL_MAILER "log"
+    set_env .env.docker LOG_CHANNEL "stderr"
+    set_env .env.docker LOG_LEVEL "debug"
+
+    # Compose needs the root password for MySQL initialisation, but PHP services do not.
+    awk '!/^MYSQL_ROOT_PASSWORD=/' .env.docker > .env.docker.runtime
+    chmod 600 .env.docker .env.docker.runtime
+    ok "Generated/preserved APP_KEY and MySQL credentials; root password is excluded from app containers."
 }
 
 setup_docker() {
-  log "Checking Docker and Docker Compose"
-  command -v docker >/dev/null 2>&1 || fail "Docker was not found. Install Docker Desktop (Windows/macOS) or Docker Engine + Compose plugin (Linux), then rerun ./setup.sh --docker."
-  docker info >/dev/null 2>&1 || fail "Docker is installed but its daemon is not running. Start Docker and rerun the setup."
-  docker compose version >/dev/null 2>&1 || fail "Docker Compose v2 is required (docker compose). Update Docker Desktop/Compose and rerun."
-  [[ -f .env.example ]] || fail ".env.example is missing. Run this script from the SIGMA repository."
+    command -v docker >/dev/null 2>&1 || fail "Docker CLI not found. Install Docker Desktop/Engine and Compose v2 first."
+    docker compose version >/dev/null 2>&1 || fail "Docker Compose v2 plugin is required."
+    docker info >/dev/null 2>&1 || fail "Docker is installed but its daemon is not running."
 
-  local created_env=0 created_db_env=0 app_key db_password db_root_password
-  if [[ ! -f .env.docker ]]; then
-    cp .env.example .env.docker
-    created_env=1
-  fi
+    prepare_docker_env
 
-  app_key="$(read_env APP_KEY .env.docker)"
-  db_password="$(read_env DB_PASSWORD .env.docker)"
-  [[ -n "$app_key" ]] || app_key="$(new_laravel_key)"
-  [[ -n "$db_password" ]] || db_password="$(new_hex_secret)"
-  set_env APP_KEY "$app_key" .env.docker
-  set_env DB_PASSWORD "$db_password" .env.docker
+    info "Validating Docker Compose configuration."
+    docker compose --env-file .env.docker config --quiet
 
-  # The MySQL root credential is kept in a separate ignored file and is never
-  # injected into the Laravel application, queue worker, or scheduler containers.
-  if [[ ! -f .env.docker.db ]]; then
-    printf '# MySQL container-only credentials; do not commit.\n' > .env.docker.db
-    created_db_env=1
-  fi
-  db_root_password="$(read_env DB_ROOT_PASSWORD .env.docker.db)"
-  [[ -n "$db_root_password" ]] || db_root_password="$(new_hex_secret)"
-  set_env DB_ROOT_PASSWORD "$db_root_password" .env.docker.db
+    info "Building the SIGMA image. The first build downloads the runtime images."
+    docker compose --env-file .env.docker build
 
-  # Set defaults only on first initialization; preserve later local customizations.
-  if [[ "$created_env" -eq 1 ]]; then
-    set_env APP_NAME SGM .env.docker
-    set_env APP_ENV local .env.docker
-    set_env APP_DEBUG false .env.docker
-    set_env APP_URL http://localhost:8000 .env.docker
-    set_env DB_CONNECTION mysql .env.docker
-    set_env DB_HOST db .env.docker
-    set_env DB_PORT 3306 .env.docker
-    set_env DB_DATABASE sgm .env.docker
-    set_env DB_USERNAME sgm .env.docker
-    set_env CACHE_STORE redis .env.docker
-    set_env QUEUE_CONNECTION redis .env.docker
-    set_env SESSION_DRIVER redis .env.docker
-    set_env SESSION_SECURE_COOKIE false .env.docker
-    set_env REDIS_HOST redis .env.docker
-    set_env REDIS_CLIENT phpredis .env.docker
-    set_env MAIL_MAILER log .env.docker
-  fi
-  if [[ "$created_env" -eq 1 ]]; then
-    printf '\n# Managed by the SGM setup script\n' >> .env.docker
-  fi
-  if [[ "$created_db_env" -eq 1 ]]; then
-    printf '# Managed by the SGM setup script\n' >> .env.docker.db
-  fi
+    info "Starting MySQL and Redis."
+    docker compose --env-file .env.docker up -d db redis
 
-  [[ "$(read_env DB_HOST .env.docker)" == "db" ]] || fail ".env.docker must use DB_HOST=db for the bundled MySQL service."
-  [[ "$(read_env REDIS_HOST .env.docker)" == "redis" ]] || fail ".env.docker must use REDIS_HOST=redis for the bundled Redis service."
-  [[ "$(read_env DB_CONNECTION .env.docker)" == "mysql" ]] || fail ".env.docker must use DB_CONNECTION=mysql for the bundled MySQL service."
-  [[ "$(read_env APP_ENV .env.docker)" != "production" ]] || fail "The local Docker setup must not use APP_ENV=production."
-  [[ -n "$(read_env DB_DATABASE .env.docker)" && -n "$(read_env DB_USERNAME .env.docker)" && -n "$(read_env DB_PASSWORD .env.docker)" && -n "$(read_env DB_ROOT_PASSWORD .env.docker.db)" ]] || fail "Docker database name, user and passwords must not be empty."
-  chmod 600 .env.docker .env.docker.db 2>/dev/null || true
+    info "Applying database migrations."
+    docker compose --env-file .env.docker run --rm app php artisan migrate --force
 
-  log "Validating Docker Compose configuration"
-  docker compose --env-file .env.docker --env-file .env.docker.db config --quiet
-
-  log "Building and starting MySQL, Redis, Laravel, queue worker, and scheduler"
-  docker compose --env-file .env.docker --env-file .env.docker.db up -d --build --force-recreate
-
-  log "Waiting for the application container to become available"
-  local ready=0
-  for ((attempt=1; attempt<=120; attempt++)); do
-    if docker compose --env-file .env.docker --env-file .env.docker.db exec -T app php artisan --version >/dev/null 2>&1; then
-      ready=1
-      break
+    if seed_demo_if_requested "local" "docker"; then
+        docker compose --env-file .env.docker run --rm app php artisan db:seed --force
+        printf '\nDemo accounts: admin@example.com, tech@example.com, user@example.com\n'
+        printf 'Initial password: Password123! — change it before exposing this app to a network.\n'
+    else
+        info "Demo data skipped."
     fi
-    sleep 2
-  done
-  [[ "$ready" -eq 1 ]] || {
-    docker compose --env-file .env.docker --env-file .env.docker.db ps || true
-    docker compose --env-file .env.docker --env-file .env.docker.db logs --tail=80 db app || true
-    fail "The application container did not become ready. See the Docker logs above."
-  }
 
-  log "Checking whether this database is new"
-  local db_state
-  db_state="$(docker compose --env-file .env.docker --env-file .env.docker.db exec -T app php -r '$app = require "bootstrap/app.php"; $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); $schema = Illuminate\Support\Facades\Schema::getFacadeRoot(); if ($schema->hasTable("migrations")) { echo "migrated"; } else { echo count($schema->getTables()) === 0 ? "fresh" : "untracked"; }' | tr -d '\r')"
-  [[ "$db_state" == "fresh" || "$db_state" == "migrated" ]] || fail "Database is not an empty new database or a Laravel-migrated database (state: ${db_state:-unknown}). Refusing to modify it. No migrations or seeders were run."
+    if [ "$NO_START" -eq 1 ]; then
+        ok "Docker image and database are prepared; app containers were not started."
+        printf 'Start later with: docker compose --env-file .env.docker up -d app queue schedule\n'
+        return
+    fi
 
-  log "Running pending database migrations"
-  docker compose --env-file .env.docker --env-file .env.docker.db exec -T app php artisan migrate --force
+    info "Starting the application, queue worker and scheduler."
+    docker compose --env-file .env.docker up -d app queue schedule
 
-  if [[ "$db_state" == "fresh" && "$NO_SEED" -eq 0 ]]; then
-    log "Populating the new database with development/demo data"
-    docker compose --env-file .env.docker --env-file .env.docker.db exec -T app php artisan db:seed --force
-  elif [[ "$db_state" == "migrated" ]]; then
-    log "Existing database detected; demo seeders were skipped to prevent duplicate data."
-  else
-    log "--no-seed selected; migrations were applied but demo data was not loaded."
-  fi
+    app_port=$(env_value .env.docker APP_PORT)
+    if command -v curl >/dev/null 2>&1; then
+        attempt=1
+        while [ "$attempt" -le 30 ]; do
+            if curl --fail --silent "http://127.0.0.1:$app_port/up" >/dev/null 2>&1; then
+                ok "Application health endpoint returned HTTP 200."
+                break
+            fi
+            if [ "$attempt" -eq 30 ]; then
+                docker compose --env-file .env.docker logs --tail=80 app || true
+                fail "Application did not become healthy. Inspect logs with docker compose --env-file .env.docker logs -f."
+            fi
+            sleep 2
+            attempt=$((attempt + 1))
+        done
+    else
+        warn "curl is not installed; skipped the host HTTP check. Docker still performs its container health check."
+    fi
 
-  printf '\n[SGM] Docker setup complete.\n'
-  printf '[SGM] Application: http://localhost:8000\n'
-  printf '[SGM] Logs: docker compose --env-file .env.docker --env-file .env.docker.db logs -f app\n'
-  printf '[SGM] Stop: docker compose --env-file .env.docker --env-file .env.docker.db down\n'
-  printf '[SGM] Persistent database and Redis data are stored in named Docker volumes.\n'
-  if [[ "$db_state" == "fresh" && "$NO_SEED" -eq 0 ]]; then
-    printf '\n[SGM] Demo accounts (change their passwords before exposing the app):\n'
-    printf '       Administrator: admin@example.com / Password123!\n'
-    printf '       Technician:    tech@example.com / Password123!\n'
-    printf '       Operator:      user@example.com / Password123!\n'
-    printf '       Synthetic demo users use the password: password\n'
-  fi
+    docker compose --env-file .env.docker ps
+    ok "Docker setup completed."
+    printf '\nApplication URL: http://127.0.0.1:%s\n' "$app_port"
+    printf 'Stop containers without deleting data: docker compose --env-file .env.docker down\n'
 }
 
-setup_local() {
-  log "Checking local development prerequisites"
-  command -v php >/dev/null 2>&1 || fail "PHP was not found. Install PHP 8.5+ with the required extensions, then rerun ./setup.sh --local."
-  command -v composer >/dev/null 2>&1 || fail "Composer was not found. Install Composer 2, then rerun ./setup.sh --local."
-  command -v node >/dev/null 2>&1 || fail "Node.js was not found. Install Node.js 22+, then rerun ./setup.sh --local."
-  command -v npm >/dev/null 2>&1 || fail "npm was not found. Install npm with Node.js 22+, then rerun ./setup.sh --local."
+for argument in "$@"; do
+    case "$argument" in
+        --docker) MODE="docker" ;;
+        --native) MODE="native" ;;
+        --seed-demo) SEED_MODE="yes" ;;
+        --no-seed) SEED_MODE="no" ;;
+        --no-start) NO_START=1 ;;
+        -h|--help) usage; exit 0 ;;
+        *) fail "Unknown option: $argument. Use --help." ;;
+    esac
+done
 
-  php -r 'exit(PHP_VERSION_ID >= 80500 && PHP_VERSION_ID < 90000 ? 0 : 1);' || fail "This project requires PHP 8.5 or newer (composer.json requires ^8.5)."
-  composer --version --no-ansi | grep -Eq 'Composer version 2\.' || fail "Composer 2 is required."
-  node -e 'process.exit(Number(process.versions.node.split(".")[0]) >= 22 ? 0 : 1);' || fail "Node.js 22 or newer is required."
+if [ -z "$MODE" ]; then
+    printf 'SIGMA setup\n\n'
+    printf '  1) Docker (recommended)\n'
+    printf '  2) Native (PHP/Composer/Node installed on this machine)\n'
 
-  local missing=() extension
-  for extension in bcmath ctype curl dom fileinfo filter gd hash intl mbstring openssl pcre pdo pdo_sqlite session tokenizer xml zip; do
-    if ! php -r "exit(extension_loaded('$extension') ? 0 : 1);" >/dev/null 2>&1; then
-      missing+=("$extension")
+    if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then
+        default_choice="1"
+    else
+        default_choice="2"
     fi
-  done
-  ((${#missing[@]} == 0)) || fail "Missing PHP extensions: ${missing[*]}. Install them and rerun the setup."
 
-  if [[ ! -f .env ]]; then
-    cp .env.example .env
-    set_env APP_NAME SGM .env
-    set_env APP_ENV local .env
-    set_env APP_DEBUG true .env
-    set_env APP_URL http://127.0.0.1:8000 .env
-    set_env DB_CONNECTION sqlite .env
-    set_env DB_DATABASE database/database.sqlite .env
-    set_env SESSION_DRIVER database .env
-    set_env CACHE_STORE database .env
-    set_env QUEUE_CONNECTION database .env
-    set_env SESSION_SECURE_COOKIE false .env
-    set_env MAIL_MAILER log .env
-    chmod 600 .env 2>/dev/null || true
-    log "Created a local .env configured for SQLite."
-  else
-    local configured_env
-    configured_env="$(read_env APP_ENV .env | tr -d '\r' | tr -d '"')"
-    [[ "$configured_env" != "production" ]] || fail "Refusing to run a local setup with APP_ENV=production. Use a dedicated development .env."
-    log "Existing .env found; its database and application settings will be preserved."
-  fi
-
-  log "Installing locked PHP and JavaScript dependencies"
-  composer install --no-interaction --prefer-dist
-  npm ci
-
-  if [[ -z "$(read_env APP_KEY .env)" ]]; then
-    log "Generating Laravel APP_KEY"
-    php artisan key:generate
-  fi
-
-  local connection db_path db_state configured_env
-  connection="$(read_env DB_CONNECTION .env | tr -d '\r' | tr -d '"')"
-  local db_host db_url
-  db_host="$(read_env DB_HOST .env | tr -d '\r' | tr -d '"')"
-  db_url="$(read_env DB_URL .env | tr -d '\r' | tr -d '"')"
-  [[ -z "$db_url" ]] || fail "DB_URL is configured. For safety, setup.sh will not migrate a database URL whose target cannot be verified; remove DB_URL and configure local DB_HOST/DB_DATABASE settings."
-  case "$connection" in
-    mysql|mariadb|pgsql|sqlsrv)
-      case "$db_host" in
-        localhost|127.0.0.1|::1) ;;
-        *) fail "Refusing to run migrations against non-local database host '$db_host'. Use --docker or configure a local development database." ;;
-      esac
-      ;;
-  esac
-  if [[ "$connection" == "sqlite" ]]; then
-    db_path="$(read_env DB_DATABASE .env | tr -d '\r' | tr -d '"')"
-    [[ -n "$db_path" ]] || db_path="database/database.sqlite"
-    [[ "$db_path" != ":memory:" ]] || fail "DB_DATABASE=:memory: is not supported by this multi-command setup. Use a persistent SQLite file."
-    if [[ ! -f "$db_path" ]]; then
-      mkdir -p "$(dirname "$db_path")"
-      touch "$db_path"
+    printf 'Choose [1/2] (default %s): ' "$default_choice"
+    if [ -t 0 ]; then
+        IFS= read -r choice || choice=""
+    else
+        choice="$default_choice"
     fi
-  fi
+    [ -n "$choice" ] || choice="$default_choice"
 
-  log "Clearing stale framework configuration before database inspection"
-  php artisan config:clear
-  php artisan route:clear
-  php artisan view:clear
-  php artisan event:clear
-
-  log "Checking whether this database is new"
-  db_state="$(php_db_state | tr -d '\r')"
-  [[ "$db_state" == "fresh" || "$db_state" == "migrated" ]] || fail "Database is not an empty new database or a Laravel-migrated database (state: ${db_state:-unknown}). Refusing to modify it. No migrations or seeders were run."
-
-  log "Running pending database migrations"
-  php artisan migrate --force
-
-  configured_env="$(read_env APP_ENV .env | tr -d '\r' | tr -d '"')"
-  if [[ "$db_state" == "fresh" && "$NO_SEED" -eq 0 && "$configured_env" != "production" ]]; then
-    log "Populating the new database with development/demo data"
-    php artisan db:seed --force
-  elif [[ "$db_state" == "migrated" ]]; then
-    log "Existing database detected; demo seeders were skipped to prevent duplicate data."
-  elif [[ "$NO_SEED" -eq 1 ]]; then
-    log "--no-seed selected; migrations were applied but demo data was not loaded."
-  else
-    log "APP_ENV=production; demo seeders were skipped."
-  fi
-
-  if [[ ! -e public/storage ]]; then
-    php artisan storage:link
-  fi
-  npm run build
-
-  printf '\n[SGM] Local setup complete.\n'
-  printf '[SGM] Start the app, queue worker, scheduler, and Vite with: composer run dev\n'
-  printf '[SGM] Open: http://localhost:8000\n'
-  if [[ "$db_state" == "fresh" && "$NO_SEED" -eq 0 && "$configured_env" != "production" ]]; then
-    printf '\n[SGM] Demo accounts (change their passwords before exposing the app):\n'
-    printf '       Administrator: admin@example.com / Password123!\n'
-    printf '       Technician:    tech@example.com / Password123!\n'
-    printf '       Operator:      user@example.com / Password123!\n'
-    printf '       Synthetic demo users use the password: password\n'
-  fi
-}
-
-if [[ "$MODE" == "docker" ]]; then
-  setup_docker
-else
-  setup_local
+    case "$choice" in
+        1) MODE="docker" ;;
+        2) MODE="native" ;;
+        *) fail "Choose 1 for Docker or 2 for native setup." ;;
+    esac
 fi
+
+case "$MODE" in
+    docker) setup_docker ;;
+    native) setup_native ;;
+    *) fail "Invalid setup mode." ;;
+esac

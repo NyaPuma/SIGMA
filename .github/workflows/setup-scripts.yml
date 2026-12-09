@@ -1,0 +1,82 @@
+name: Setup Script Validation
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  posix:
+    name: POSIX installer (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Check shell syntax
+        run: sh -n setup.sh
+
+      - name: Check help command
+        run: sh setup.sh --help
+
+  windows:
+    name: Windows batch installer
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Parse embedded PowerShell commands
+        shell: pwsh
+        run: |
+          $commands = Get-Content setup.bat | Where-Object { $_ -match '^\s*powershell .* -Command "' }
+          if (-not $commands) { throw 'No embedded PowerShell commands found in setup.bat.' }
+          foreach ($line in $commands) {
+            $start = $line.IndexOf('-Command "')
+            $command = $line.Substring($start + 10).TrimEnd('"')
+            [void][ScriptBlock]::Create($command)
+          }
+
+      - name: Check help command
+        shell: cmd
+        run: setup.bat --help
+
+  compose:
+    name: Docker Compose configuration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Create temporary interpolation files
+        run: |
+          cat > .env.docker <<'EOF'
+          APP_PORT=8000
+          DB_DATABASE=sgm
+          DB_USERNAME=sgm
+          DB_PASSWORD=compose-validation-password
+          MYSQL_ROOT_PASSWORD=compose-validation-root-password
+          EOF
+          cat > .env.docker.runtime <<'EOF'
+          APP_ENV=local
+          DB_CONNECTION=mysql
+          DB_HOST=db
+          DB_PORT=3306
+          DB_DATABASE=sgm
+          DB_USERNAME=sgm
+          DB_PASSWORD=compose-validation-password
+          REDIS_HOST=redis
+          REDIS_CLIENT=phpredis
+          EOF
+
+      - name: Validate Compose model without starting containers
+        run: docker compose --env-file .env.docker config --quiet
