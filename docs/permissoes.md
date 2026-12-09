@@ -1,4 +1,4 @@
-# 🔐 Authorization & Permissions Matrix (RBAC)
+# Authorization & Permissions Matrix (RBAC)
 
 This document strictly defines the Role-Based Access Control (RBAC) applied to the system's routes, controllers, and middleware to ensure data security.
 

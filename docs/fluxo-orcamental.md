@@ -1,5 +1,5 @@
 # Technical Specification: Budget Workflow (System Workflow)
-**Project:** Financial Management and Approval of Repairs     
+**Project:** Financial Management and Approval of Repairs
 **Architecture:** In-House (Internal Corporate)
 
 ---

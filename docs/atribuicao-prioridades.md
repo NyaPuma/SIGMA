@@ -1,6 +1,6 @@
 # Technical Specification: Priority Assignment & AI Module
-**Project:** ACCEPT - ACADEMIC PROJECT  
-**Module:** Urgency Management, SLA and AI-Assisted Triage  
+**Project:** ACCEPT - ACADEMIC PROJECT
+**Module:** Urgency Management, SLA and AI-Assisted Triage
 **Architecture:** In-House (Internal Corporate)
 
 ---
@@ -20,30 +20,28 @@ To ensure greater stability, cost predictability and focus on the administrative
 
 | Level | Visual Color | Operational Impact | Assignment Criterion |
 | :--- | :--- | :--- | :--- |
-| **High** | 🔴 Red | **Critical Downtime / Risk** | Production line fully inoperative. Safety risk or severe cascading damage. |
-| **Medium** | 🟡 Yellow | **Partial Degradation** | Equipment works with limitations or an alternative exists in the room without stopping production. |
-| **Low** | 🟢 Green | **Light Maintenance** | Cosmetic anomaly, lubrication needed or failure in a secondary component. |
-
----
+| **High** | Red | **Critical Downtime / Risk** | Production line fully inoperative. Safety risk or severe cascading damage. |
+| **Medium** | Yellow | **Partial Degradation** | Equipment works with limitations or an alternative exists in the room without stopping production. |
+| **Low** | Green | **Light Maintenance** | Cosmetic anomaly, lubrication needed or failure in a secondary component. | ---
 
 ## 3. Step-by-Step Workflow
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    actor O as Worker (Workstation)
-    participant S as Sistema (Laravel Back-End)
-    participant IA as AIService (NLP Engine)
-    actor A as Administrador
-    actor T as Field Technician
+   autonumber
+   actor O as Worker (Workstation)
+   participant S as Sistema (Laravel Back-End)
+   participant IA as AIService (NLP Engine)
+   actor A as Administrador
+   actor T as Field Technician
 
-    O->>S: Reporta Avaria + Seleciona Prioridade Inicial (Manual)
-    S->>IA: Processes incident text (Admin only)
-    IA-->>A: Displays Priority Suggestion + Technician Recommendation
-    
-    alt Adjustment or Confirmation
-        A->>S: Validates/Changes Final Priority and Assigns Technician
-    end
+   O->>S: Reporta Avaria + Seleciona Prioridade Inicial (Manual)
+   S->>IA: Processes incident text (Admin only)
+   IA-->>A: Displays Priority Suggestion + Technician Recommendation
 
-    S->>T: Envia Ticket com a Prioridade Final Definida
-    T->>S: Executes Intervention based on Priority SLA
+   alt Adjustment or Confirmation
+       A->>S: Validates/Changes Final Priority and Assigns Technician
+   end
+
+   S->>T: Envia Ticket com a Prioridade Final Definida
+   T->>S: Executes Intervention based on Priority SLA

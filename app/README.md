@@ -35,9 +35,7 @@ Imagine SGM as a large, well-organised office building. Each folder is a differe
 | [`Notifications/`](Notifications/README.md) | **Alert desk** | Delivers ticket messages by email and in the in-app notification list. |
 | [`Exports/`](Exports/README.md) | **Report-printing room** | Turns live data into CSV, PDF, or Excel files for download. |
 | [`ValueObjects/`](ValueObjects/README.md) | **Specialised measuring tools** | Encapsulates a single concept (like `Money` or `Email`) so invalid data simply cannot exist. |
-| [`Providers/`](Providers/README.md) | **Wiring diagram / switchboard** | Tells Laravel how to connect all the pieces together (dependency injection, event bindings, boot-up tasks). |
-
-> 💡 *Every folder above has its own `README.md` with deeper explanations and file lists — follow the links to learn more.*
+| [`Providers/`](Providers/README.md) | **Wiring diagram / switchboard** | Tells Laravel how to connect all the pieces together (dependency injection, event bindings, boot-up tasks). | >  *Every folder above has its own `README.md` with deeper explanations and file lists — follow the links to learn more.*
 
 ### How a Single Request Flows Through `app/`
 
@@ -80,9 +78,7 @@ All of this happens in fractions of a second, but every step has a clear owner, 
 | **Services/** | Business logic orchestration & domain services | TicketService, UserService, CurrencyRateService |
 | **Support/** | Stateless helpers shared across layers (see `Support/README.md`) | DateSql, ExportArtifact, MoneyInput, PhotoUploadPolicy, SpreadsheetCell, SqlPattern |
 | **Traits/** | Shared PHP traits for models & services | Auditable (auto-tracking changes) |
-| **ValueObjects/** | Immutable value objects (strongly-typed data) | Email, Money, SerialNumber |
-
----
+| **ValueObjects/** | Immutable value objects (strongly-typed data) | Email, Money, SerialNumber | ---
 
 ## Architecture & Design Patterns
 
@@ -97,30 +93,30 @@ The application is organized in clear, separable layers with distinct responsibi
 │  Middleware (Auth, RBAC, Rate Limiting, Localization)      │
 ├─────────────────────────────────────────────────────────────┤
 │  HTTP Layer: Controllers                                    │
-│  ✓ Parse & validate requests via FormRequest              │
-│  ✓ Authorize via Policies                                 │
-│  ✓ Delegate to Services/Actions                           │
-│  ✓ Return API Resources or Blade views                    │
+│   Parse & validate requests via FormRequest              │
+│   Authorize via Policies                                 │
+│   Delegate to Services/Actions                           │
+│   Return API Resources or Blade views                    │
 ├─────────────────────────────────────────────────────────────┤
 │  Service Layer: Business Logic Orchestration                │
-│  ✓ Coordinate multiple repositories & actions             │
-│  ✓ Implement domain rules & workflows                      │
-│  ✓ Manage transactions & side effects                      │
+│   Coordinate multiple repositories & actions             │
+│   Implement domain rules & workflows                      │
+│   Manage transactions & side effects                      │
 ├─────────────────────────────────────────────────────────────┤
 │  Action Layer: Single-Purpose Commands                      │
-│  ✓ Execute discrete business operations                    │
-│  ✓ Wrapped in jobs for async processing where needed      │
-│  ✓ Throw domain exceptions on validation failures         │
+│   Execute discrete business operations                    │
+│   Wrapped in jobs for async processing where needed      │
+│   Throw domain exceptions on validation failures         │
 ├─────────────────────────────────────────────────────────────┤
 │  Repository Layer: Data Access Abstraction                  │
-│  ✓ Abstract Eloquent queries behind interfaces            │
-│  ✓ Implement query optimization (eager loading, caching)  │
-│  ✓ Provide typed collection results via DTOs              │
+│   Abstract Eloquent queries behind interfaces            │
+│   Implement query optimization (eager loading, caching)  │
+│   Provide typed collection results via DTOs              │
 ├─────────────────────────────────────────────────────────────┤
 │  Model Layer: Eloquent ORM                                  │
-│  ✓ Define table structure, relationships, casts           │
-│  ✓ Attach observers for lifecycle hooks                   │
-│  ✓ Implement accessors for computed properties            │
+│   Define table structure, relationships, casts           │
+│   Attach observers for lifecycle hooks                   │
+│   Implement accessors for computed properties            │
 ├─────────────────────────────────────────────────────────────┤
 │  Database: MySQL (production) / SQLite (development)        │
 └─────────────────────────────────────────────────────────────┘
@@ -175,51 +171,51 @@ The application is organized in clear, separable layers with distinct responsibi
 ## Layer Responsibilities
 
 ### Controllers (`Http/Controllers/`)
-- ✓ Receive HTTP requests from routes
-- ✓ Validate input via `FormRequest` classes
-- ✓ Check authorization via Policies
-- ✓ Call Services or Actions
-- ✓ Transform results into Views or API Resources
-- ✗ Should NOT contain business logic, queries, or database access
+- Receive HTTP requests from routes
+- Validate input via `FormRequest` classes
+- Check authorization via Policies
+- Call Services or Actions
+- Transform results into Views or API Resources
+- Should NOT contain business logic, queries, or database access
 
 ### Services (`Services/`)
-- ✓ Orchestrate complex business workflows
-- ✓ Coordinate multiple repositories
-- ✓ Implement domain rules (e.g., "only admins can approve budgets")
-- ✓ Manage transactions and side effects
-- ✓ Throw domain-specific exceptions
-- ✗ Should NOT handle HTTP concerns (requests, responses)
+- Orchestrate complex business workflows
+- Coordinate multiple repositories
+- Implement domain rules (e.g., "only admins can approve budgets")
+- Manage transactions and side effects
+- Throw domain-specific exceptions
+- Should NOT handle HTTP concerns (requests, responses)
 
 ### Actions (`Actions/`)
-- ✓ Execute discrete, single-purpose operations
-- ✓ Implement domain commands (e.g., CreateUserAction)
-- ✓ Return typed results (DTOs, Models)
-- ✓ Throw validation exceptions on failure
-- ✗ Should NOT orchestrate multiple steps (use Services instead)
+- Execute discrete, single-purpose operations
+- Implement domain commands (e.g., CreateUserAction)
+- Return typed results (DTOs, Models)
+- Throw validation exceptions on failure
+- Should NOT orchestrate multiple steps (use Services instead)
 
 ### Repositories (`Repositories/`)
-- ✓ Abstract database queries
-- ✓ Implement query optimization (eager loading, caching)
-- ✓ Return typed collections via DTOs or Models
-- ✓ Handle soft deletes, filtering, pagination
-- ✗ Should NOT contain business logic or authorization checks
+- Abstract database queries
+- Implement query optimization (eager loading, caching)
+- Return typed collections via DTOs or Models
+- Handle soft deletes, filtering, pagination
+- Should NOT contain business logic or authorization checks
 
 ### Models (`Models/`)
-- ✓ Define table structure and relationships
-- ✓ Implement casts and mutators
-- ✓ Attach observers and scopes
-- ✓ Provide accessors for computed properties
-- ✗ Should NOT contain business logic (use Services instead)
+- Define table structure and relationships
+- Implement casts and mutators
+- Attach observers and scopes
+- Provide accessors for computed properties
+- Should NOT contain business logic (use Services instead)
 
 ---
 
 ## Code Standards & Conventions
 
 ### Type Safety
-- ✅ **Declare strict types** at file top: `declare(strict_types=1);`
-- ✅ **Type all parameters**: `function handle(User $user, string $name): void`
-- ✅ **Type all returns**: `public function getUser(): ?User`
-- ✅ **Use proper return types**: Not just `mixed` or no type
+- **Declare strict types** at file top: `declare(strict_types=1);`
+- **Type all parameters**: `function handle(User $user, string $name): void`
+- **Type all returns**: `public function getUser(): ?User`
+- **Use proper return types**: Not just `mixed` or no type
 
 ### Naming Conventions
 - **Classes**: PascalCase (e.g., `CreateUserAction`, `UserService`)
@@ -229,29 +225,29 @@ The application is organized in clear, separable layers with distinct responsibi
 - **Routes**: snake_case with dots (e.g., `tickets.create`, `api.users.store`)
 
 ### Authorization
-- ✅ Use Policies for model-specific authorization
-- ✅ Use Gates for application-wide rules
-- ✅ Call `$this->authorize()` in controllers before mutating data
-- ✗ Never trust `$request->user()` without authorization
+- Use Policies for model-specific authorization
+- Use Gates for application-wide rules
+- Call `$this->authorize()` in controllers before mutating data
+- Never trust `$request->user()` without authorization
 
 ### Validation
-- ✅ Use dedicated FormRequest classes
-- ✅ Implement `authorize()` method for permission checks
-- ✅ Define rules in `rules()` method
-- ✗ Never use `$request->all()` or `$request->validate()` in controllers
+- Use dedicated FormRequest classes
+- Implement `authorize()` method for permission checks
+- Define rules in `rules()` method
+- Never use `$request->all()` or `$request->validate()` in controllers
 
 ### Error Handling
-- ✅ Throw domain-specific exceptions from Services/Actions
-- ✅ Catch and handle exceptions at controller level
-- ✅ Return appropriate HTTP status codes
-- ✗ Never return error objects in successful responses
+- Throw domain-specific exceptions from Services/Actions
+- Catch and handle exceptions at controller level
+- Return appropriate HTTP status codes
+- Never return error objects in successful responses
 
 ### Database Access
-- ✅ Use Repositories for querying
-- ✅ Use Eager loading (`with()`) to prevent N+1 queries
-- ✅ Use `select()` to fetch only needed columns
-- ✅ Use `lazy()` or `chunk()` for large datasets
-- ✗ Never use raw SQL unless absolutely necessary
+- Use Repositories for querying
+- Use Eager loading (`with()`) to prevent N+1 queries
+- Use `select()` to fetch only needed columns
+- Use `lazy()` or `chunk()` for large datasets
+- Never use raw SQL unless absolutely necessary
 
 ---
 
@@ -444,7 +440,7 @@ vendor/bin/pint app/                # Format code
 
 ---
 
-**Last Updated**: September 1, 2026  
+**Last Updated**: September 1, 2026
 **Status**: Production-Ready
 
 - `docs/refactor/` — Codebase normalization progress and tracking

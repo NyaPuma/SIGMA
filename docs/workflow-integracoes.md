@@ -54,7 +54,7 @@
                                   │                       │
                                   │                       ▼
                                   ▼ ◄─────────────────────┘
-                      Technician Completes Repair 
+                      Technician Completes Repair
                 (Hours Log and Stock Consumption)
                                   │
                                   ▼

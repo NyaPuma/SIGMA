@@ -28,32 +28,32 @@ A comprehensive guide to the architecture, design patterns, and technical decisi
 │                        User Interface Layer                   │
 │  (Blade Templates, Alpine.js, Tailwind CSS, Vite)           │
 └────────────────┬─────────────────────────────────────────────┘
-                 │
-                 ▼
+                │
+                ▼
 ┌──────────────────────────────────────────────────────────────┐
 │                      HTTP Layer                              │
 │  Routes → Middleware → Controllers → FormRequests            │
 └────────────────┬─────────────────────────────────────────────┘
-                 │
-                 ▼
+                │
+                ▼
 ┌──────────────────────────────────────────────────────────────┐
 │                    Service Layer                             │
 │  Services (Business Logic) + Actions (Discrete Operations)   │
 └────────────────┬─────────────────────────────────────────────┘
-                 │
-                 ▼
+                │
+                ▼
 ┌──────────────────────────────────────────────────────────────┐
 │                   Repository Layer                           │
 │  Repositories (Data Access Abstraction)                      │
 └────────────────┬─────────────────────────────────────────────┘
-                 │
-                 ▼
+                │
+                ▼
 ┌──────────────────────────────────────────────────────────────┐
 │                    Model Layer                               │
 │  Eloquent ORM Models + Observers + Scopes                    │
 └────────────────┬─────────────────────────────────────────────┘
-                 │
-                 ▼
+                │
+                ▼
 ┌──────────────────────────────────────────────────────────────┐
 │                  Database Layer                              │
 │  MySQL (Production) / SQLite (Development) + Redis Cache     │
@@ -81,9 +81,9 @@ A comprehensive guide to the architecture, design patterns, and technical decisi
 - **Routes** — HTTP endpoint definitions
 
 **Constraints:**
-- ✗ Should NOT contain business logic
-- ✗ Should NOT directly query the database
-- ✗ Should NOT perform complex calculations
+- Should NOT contain business logic
+- Should NOT directly query the database
+- Should NOT perform complex calculations
 
 ### 2. **Service Layer** (`app/Services/`)
 
@@ -143,9 +143,9 @@ Repositories/
 │   ├── UserRepositoryContract
 │   └── ...
 └── Implementations/
-    ├── TicketRepository
-    ├── UserRepository
-    └── ...
+   ├── TicketRepository
+   ├── UserRepository
+   └── ...
 ```
 
 **Benefits:**
@@ -174,18 +174,18 @@ Repositories/
 ```php
 class Ticket extends Model
 {
-    protected static function booted(): void
-    {
-        static::observe(TicketObserver::class);
-    }
+   protected static function booted(): void
+   {
+       static::observe(TicketObserver::class);
+   }
 }
 
 class TicketObserver
 {
-    public function created(Ticket $ticket): void
-    {
-        // Audit trail, notifications, cache invalidation
-    }
+   public function created(Ticket $ticket): void
+   {
+       // Audit trail, notifications, cache invalidation
+   }
 }
 ```
 
@@ -215,31 +215,31 @@ class TicketObserver
 // Contract
 interface UserRepositoryContract
 {
-    public function find(int $id): ?User;
-    public function all(): Collection;
-    public function save(User $user): bool;
+   public function find(int $id): ?User;
+   public function all(): Collection;
+   public function save(User $user): bool;
 }
 
 // Implementation
 class UserRepository implements UserRepositoryContract
 {
-    public function find(int $id): ?User
-    {
-        return User::with(['profile', 'roles'])->find($id);
-    }
+   public function find(int $id): ?User
+   {
+       return User::with(['profile', 'roles'])->find($id);
+   }
 }
 
 // Usage
 class UserService
 {
-    public function __construct(
-        private readonly UserRepositoryContract $users,
-    ) {}
+   public function __construct(
+       private readonly UserRepositoryContract $users,
+   ) {}
 
-    public function getUser(int $id): ?User
-    {
-        return $this->users->find($id);
-    }
+   public function getUser(int $id): ?User
+   {
+       return $this->users->find($id);
+   }
 }
 ```
 
@@ -251,38 +251,38 @@ class UserService
 ```php
 class CreateUserAction
 {
-    public function __invoke(CreateUserData $data): User
-    {
-        $user = User::create([
-            'name' => $data->name,
-            'email' => $data->email,
-            'password' => Hash::make($data->password),
-        ]);
+   public function __invoke(CreateUserData $data): User
+   {
+       $user = User::create([
+           'name' => $data->name,
+           'email' => $data->email,
+           'password' => Hash::make($data->password),
+       ]);
 
-        event(new UserCreated($user));
+       event(new UserCreated($user));
 
-        return $user;
-    }
+       return $user;
+   }
 }
 
 // Usage in Controller
 public function store(StoreUserRequest $request): Response
 {
-    $data = CreateUserData::fromRequest($request);
-    $user = (new CreateUserAction())($data);
-    
-    return redirect()->route('users.show', $user);
+   $data = CreateUserData::fromRequest($request);
+   $user = (new CreateUserAction())($data);
+
+   return redirect()->route('users.show', $user);
 }
 
 // Usage in Job
 class SendWelcomeEmailJob implements ShouldQueue
 {
-    public function handle(): void
-    {
-        $data = CreateUserData::fromArray([...]);
-        $user = (new CreateUserAction())($data);
-        // Send email...
-    }
+   public function handle(): void
+   {
+       $data = CreateUserData::fromArray([...]);
+       $user = (new CreateUserAction())($data);
+       // Send email...
+   }
 }
 ```
 
@@ -294,35 +294,35 @@ class SendWelcomeEmailJob implements ShouldQueue
 ```php
 final readonly class CreateTicketData
 {
-    public function __construct(
-        public string $title,
-        public string $description,
-        public string $priority,
-        public int $equipmentId,
-        public int $reportedById,
-    ) {}
+   public function __construct(
+       public string $title,
+       public string $description,
+       public string $priority,
+       public int $equipmentId,
+       public int $reportedById,
+   ) {}
 
-    public static function fromRequest(StoreTicketRequest $request): self
-    {
-        return new self(
-            title: $request->validated('title'),
-            description: $request->validated('description'),
-            priority: $request->validated('priority'),
-            equipmentId: $request->validated('equipment_id'),
-            reportedById: $request->user()->id,
-        );
-    }
+   public static function fromRequest(StoreTicketRequest $request): self
+   {
+       return new self(
+           title: $request->validated('title'),
+           description: $request->validated('description'),
+           priority: $request->validated('priority'),
+           equipmentId: $request->validated('equipment_id'),
+           reportedById: $request->user()->id,
+       );
+   }
 
-    public function toArray(): array
-    {
-        return [
-            'title' => $this->title,
-            'description' => $this->description,
-            'priority' => $this->priority,
-            'equipment_id' => $this->equipmentId,
-            'reported_by' => $this->reportedById,
-        ];
-    }
+   public function toArray(): array
+   {
+       return [
+           'title' => $this->title,
+           'description' => $this->description,
+           'priority' => $this->priority,
+           'equipment_id' => $this->equipmentId,
+           'reported_by' => $this->reportedById,
+       ];
+   }
 }
 ```
 
@@ -334,25 +334,25 @@ final readonly class CreateTicketData
 ```php
 class TicketObserver
 {
-    public function created(Ticket $ticket): void
-    {
-        // Create audit entry
-        $ticket->createAudit('created', auth()->id());
-        
-        // Notify assigned technician
-        Notification::send($ticket->assignedTechnician, 
-            new TicketAssignedNotification($ticket)
-        );
-        
-        // Invalidate dashboard cache
-        Cache::forget('dashboard_tickets');
-    }
+   public function created(Ticket $ticket): void
+   {
+       // Create audit entry
+       $ticket->createAudit('created', auth()->id());
 
-    public function updated(Ticket $ticket): void
-    {
-        // Update audit trail
-        $ticket->createAudit('updated', auth()->id());
-    }
+       // Notify assigned technician
+       Notification::send($ticket->assignedTechnician,
+           new TicketAssignedNotification($ticket)
+       );
+
+       // Invalidate dashboard cache
+       Cache::forget('dashboard_tickets');
+   }
+
+   public function updated(Ticket $ticket): void
+   {
+       // Update audit trail
+       $ticket->createAudit('updated', auth()->id());
+   }
 }
 ```
 
@@ -364,30 +364,30 @@ class TicketObserver
 ```php
 class TicketPolicy
 {
-    public function view(User $user, Ticket $ticket): bool
-    {
-        return $user->isAdmin() 
-            || $user->id === $ticket->reported_by
-            || $user->id === $ticket->assigned_to;
-    }
+   public function view(User $user, Ticket $ticket): bool
+   {
+       return $user->isAdmin()
+           || $user->id === $ticket->reported_by
+           || $user->id === $ticket->assigned_to;
+   }
 
-    public function update(User $user, Ticket $ticket): bool
-    {
-        return $user->isAdmin() 
-            || $user->isTechnician() && $user->id === $ticket->assigned_to;
-    }
+   public function update(User $user, Ticket $ticket): bool
+   {
+       return $user->isAdmin()
+           || $user->isTechnician() && $user->id === $ticket->assigned_to;
+   }
 
-    public function approve(User $user, Ticket $ticket): bool
-    {
-        return $user->isAdmin() && $ticket->hasPendingBudget();
-    }
+   public function approve(User $user, Ticket $ticket): bool
+   {
+       return $user->isAdmin() && $ticket->hasPendingBudget();
+   }
 }
 
 // Usage in Controller
 public function update(UpdateTicketRequest $request, Ticket $ticket): Response
 {
-    $this->authorize('update', $ticket);
-    // ... update logic
+   $this->authorize('update', $ticket);
+   // ... update logic
 }
 ```
 
@@ -399,30 +399,30 @@ public function update(UpdateTicketRequest $request, Ticket $ticket): Response
 ```php
 final readonly class Money
 {
-    private function __construct(
-        public int $cents,
-        public string $currency = 'EUR',
-    ) {}
+   private function __construct(
+       public int $cents,
+       public string $currency = 'EUR',
+   ) {}
 
-    public static function fromFloat(float $amount, string $currency = 'EUR'): self
-    {
-        return new self(
-            cents: (int) round($amount * 100),
-            currency: $currency,
-        );
-    }
+   public static function fromFloat(float $amount, string $currency = 'EUR'): self
+   {
+       return new self(
+           cents: (int) round($amount * 100),
+           currency: $currency,
+       );
+   }
 
-    public function add(Money $other): Money
-    {
-        if ($this->currency !== $other->currency) {
-            throw new InvalidArgumentException('Cannot add different currencies');
-        }
+   public function add(Money $other): Money
+   {
+       if ($this->currency !== $other->currency) {
+           throw new InvalidArgumentException('Cannot add different currencies');
+       }
 
-        return new Money(
-            cents: $this->cents + $other->cents,
-            currency: $this->currency,
-        );
-    }
+       return new Money(
+           cents: $this->cents + $other->cents,
+           currency: $this->currency,
+       );
+   }
 }
 ```
 
@@ -520,9 +520,9 @@ app/
 │   ├── Auditable.php
 │   └── HasTimestamps.php
 └── ValueObjects/                 # Immutable value objects
-    ├── Email.php
-    ├── Money.php
-    └── SerialNumber.php
+   ├── Email.php
+   ├── Money.php
+   └── SerialNumber.php
 ```
 
 ### Configuration (`config/`)
@@ -549,9 +549,9 @@ database/
 │   ├── 0001_01_01_000002_create_tickets_table.php
 │   └── ...
 └── seeders/                      # Database seeders
-    ├── DatabaseSeeder.php
-    ├── UsersSeeder.php
-    └── ...
+   ├── DatabaseSeeder.php
+   ├── UsersSeeder.php
+   └── ...
 ```
 
 ### Frontend (`resources/`)
@@ -571,9 +571,9 @@ resources/
 │   ├── pages/
 │   └── components/
 └── css/                          # Stylesheets
-    ├── app.css
-    ├── tokens.css
-    └── pages/
+   ├── app.css
+   ├── tokens.css
+   └── pages/
 ```
 
 ### Routes (`routes/`)
@@ -605,57 +605,57 @@ tests/
 
 ```
 HTTP Request
-    ↓
+   ↓
 Route Dispatcher (routes/web.php or routes/api.php)
-    ↓
+   ↓
 Global Middleware (CORS, body parsing, session)
-    ↓
+   ↓
 Route Middleware (auth, RBAC, rate limiting)
-    ↓
+   ↓
 Controller
-    ├── Parse input
-    ├── FormRequest validation
-    ├── Policy authorization check
-    ├── Delegate to Service/Action
-    └── Return Response (View/JSON/Redirect)
-        ↓
-    Service/Action
-    ├── Validate business logic
-    ├── Call Repository/Models
-    ├── Dispatch events
-    ├── Return result
-    └── ↓
-    Repository/Model
-    ├── Query database
-    ├── Apply eager loading
-    ├── Use caching
-    └── Return Models/Collections
-        ↓
-    Eloquent ORM
-    ├── Execute SQL
-    ├── Trigger observers
-    └── Return results
-        ↓
-    Database (MySQL/SQLite)
-    └── Persistent storage
+   ├── Parse input
+   ├── FormRequest validation
+   ├── Policy authorization check
+   ├── Delegate to Service/Action
+   └── Return Response (View/JSON/Redirect)
+       ↓
+   Service/Action
+   ├── Validate business logic
+   ├── Call Repository/Models
+   ├── Dispatch events
+   ├── Return result
+   └── ↓
+   Repository/Model
+   ├── Query database
+   ├── Apply eager loading
+   ├── Use caching
+   └── Return Models/Collections
+       ↓
+   Eloquent ORM
+   ├── Execute SQL
+   ├── Trigger observers
+   └── Return results
+       ↓
+   Database (MySQL/SQLite)
+   └── Persistent storage
 ```
 
 ### Async Job Flow
 
 ```
 Enqueued Job
-    ↓
+   ↓
 Queue Worker (Redis/database)
-    ↓
+   ↓
 Job Class (implements ShouldQueue)
-    ├── Deserialize job data
-    ├── Call Action or Service
-    ├── Handle success or failure
-    └── Log and monitor
-        ↓
-    Database/External Service
-    ├── Execute side effects
-    └── Send notifications
+   ├── Deserialize job data
+   ├── Call Action or Service
+   ├── Handle success or failure
+   └── Log and monitor
+       ↓
+   Database/External Service
+   ├── Execute side effects
+   └── Send notifications
 ```
 
 ---
@@ -671,17 +671,13 @@ Job Class (implements ShouldQueue)
 | **EquipmentService** | Equipment management | `createEquipment()`, `updateStatus()` |
 | **CurrencyRateService** | Currency conversion | `updateRates()`, `convert()`, `getRate()` |
 | **LocalizationService** | User preference formatting | `formatDate()`, `formatCurrency()`, `formatNumber()` |
-| **NotificationCreatorService** | Notification creation | `createForUser()`, `createForAdminsMany()` |
-
-### Core Repositories
+| **NotificationCreatorService** | Notification creation | `createForUser()`, `createForAdminsMany()` | ### Core Repositories
 
 | Repository | Purpose | Key Methods |
 |-----------|---------|-------------|
 | **TicketRepository** | Ticket data access | `find()`, `all()`, `search()`, `getForUser()` |
 | **UserRepository** | User data access | `find()`, `findByEmail()`, `all()` |
-| **EquipmentRepository** | Equipment data access | `find()`, `getByRoom()`, `getLowStock()` |
-
----
+| **EquipmentRepository** | Equipment data access | `find()`, `getByRoom()`, `getLowStock()` | ---
 
 ## Security Architecture
 
@@ -691,13 +687,13 @@ Job Class (implements ShouldQueue)
 
 ```
 Web Request
-    ├── Session cookie → Laravel session store
-    └── Session verified → User authenticated
+   ├── Session cookie → Laravel session store
+   └── Session verified → User authenticated
 
 API Request
-    ├── Authorization: Bearer {token}
-    ├── Token verified via HMAC-SHA256
-    └── User authenticated
+   ├── Authorization: Bearer {token}
+   ├── Token verified via HMAC-SHA256
+   └── User authenticated
 ```
 
 ### Authorization (RBAC)
@@ -857,5 +853,5 @@ GET http://127.0.0.1/health
 
 ---
 
-**Last Updated**: September 1, 2026  
+**Last Updated**: September 1, 2026
 **Status**: Production-Ready

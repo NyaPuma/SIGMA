@@ -13,9 +13,7 @@ Frontend source assets for the SGM application: Blade templates, JavaScript modu
 | **`views/`** | Blade template files (HTML + PHP) | `views/app.blade.php` (main layout) |
 | **`js/`** | JavaScript source modules (ES6+) | `js/bootstrap.ts` (app initialization) |
 | **`css/`** | Stylesheet source (Tailwind, custom CSS) | `css/app.css` (main stylesheet) |
-| **`docs/`** | Internal design and architecture documentation | Design system specs, component guides |
-
----
+| **`docs/`** | Internal design and architecture documentation | Design system specs, component guides | ---
 
 ## Build Process (Vite)
 
@@ -26,7 +24,7 @@ resources/
 ├── js/              ← JavaScript source
 │   └── bootstrap.ts (entry point)
 └── css/             ← Stylesheets
-    └── app.css (entry point)
+   └── app.css (entry point)
 ```
 
 ### Output (via `npm run build`)
@@ -85,53 +83,51 @@ views/
 | `pages/equipment/` | Equipment management | `GET /equipment`, `/equipment/{id}` |
 | `pages/stock/` | Stock/inventory management | `GET /stock/*` |
 | `errors/404.blade.php` | Not found error | Any non-existent route |
-| `errors/500.blade.php` | Server error | Unhandled exceptions |
-
-### Blade Components
+| `errors/500.blade.php` | Server error | Unhandled exceptions | ### Blade Components
 
 #### Location: `resources/views/components/`
 
 **Button Components** (`button/button.blade.php`):
 ```blade
 <x-button.button type="submit" color="primary">
-    Save Changes
+   Save Changes
 </x-button.button>
 ```
 
 **Card Components** (`card/card.blade.php`, `card/badge.blade.php`):
 ```blade
 <x-card.card title="Summary">
-    <x-card.badge color="success">Active</x-card.badge>
+   <x-card.badge color="success">Active</x-card.badge>
 </x-card.card>
 ```
 
 **Input Components** (`input/input.blade.php`, `input/password.blade.php`):
 ```blade
-<x-input.input 
-    name="email" 
-    type="email" 
-    required 
-    label="Email Address" 
+<x-input.input
+   name="email"
+   type="email"
+   required
+   label="Email Address"
 />
 ```
 
 **Alert Components** (`card/alert.blade.php`):
 ```blade
 <x-card.alert type="danger">
-    This action cannot be undone.
+   This action cannot be undone.
 </x-card.alert>
 ```
 
 ### Blade Conventions
 
-- ✅ Use `{{ }}` for echo (auto-escapes HTML)
-- ✅ Use `{!! !!}` only for trusted content (HTML, Markdown-rendered)
-- ✅ Use `@if`, `@foreach`, `@forelse` for control structures
-- ✅ Use `@each` for looping with sub-templates
-- ✅ Use `@csrf` for CSRF token on forms
-- ✅ Use `{{ old('field') }}` to repopulate form fields
-- ✅ Use `{{ __('key') }}` for localized strings
-- ✗ Never use `eval()` or raw user data in templates
+- Use `{{ }}` for echo (auto-escapes HTML)
+- Use `{!! !!}` only for trusted content (HTML, Markdown-rendered)
+- Use `@if`, `@foreach`, `@forelse` for control structures
+- Use `@each` for looping with sub-templates
+- Use `@csrf` for CSRF token on forms
+- Use `{{ old('field') }}` to repopulate form fields
+- Use `{{ __('key') }}` for localized strings
+- Never use `eval()` or raw user data in templates
 
 ### Inline Scripts
 
@@ -140,18 +136,17 @@ Three sanctioned patterns for inline `<script>` tags:
 1. **Anti-FOUC Theme Script** (in `<head>`):
 ```blade
 <script type="module">
-    const theme = localStorage.getItem('theme') || 
-                  (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-theme', theme);
+   const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+   document.documentElement.setAttribute('data-theme', theme);
 </script>
 ```
 
 2. **i18n Bootstrap** (locale configuration):
 ```blade
 <script>
-    window.SGM_LOCALE = @json(app()->getLocale());
-    window.SGM_UI_I18N = @json(__('ui'));
-    // ... other translation globals
+   window.SGM_LOCALE = @json(app()->getLocale());
+   window.SGM_UI_I18N = @json(__('ui'));
+   // ... other translation globals
 </script>
 ```
 
@@ -162,7 +157,7 @@ Three sanctioned patterns for inline `<script>` tags:
 </script>
 ```
 
-❌ **Prohibited**: Inline event handlers (`onclick`, `onload`), dynamic script generation, or user-driven content in scripts.
+**Prohibited**: Inline event handlers (`onclick`, `onload`), dynamic script generation, or user-driven content in scripts.
 
 ---
 
@@ -190,8 +185,8 @@ js/
 │   ├── axios.ts             # HTTP client setup
 │   └── alpine.ts            # Alpine.js setup
 └── bootstrap/               # Startup configuration
-    ├── page-registry.ts     # Page initialization registry
-    └── locale-config.ts     # i18n configuration
+   ├── page-registry.ts     # Page initialization registry
+   └── locale-config.ts     # i18n configuration
 ```
 
 ### Key Modules
@@ -207,9 +202,9 @@ export function logout(): Promise<void>
 #### `core/api.ts` — API Client
 ```typescript
 export async function apiCall(
-    method: string,
-    url: string,
-    data?: Record<string, any>
+   method: string,
+   url: string,
+   data?: Record<string, any>
 ): Promise<any>
 ```
 
@@ -232,23 +227,23 @@ export function formatDateTime(date: Date): string
 **Data Components** (form state, UI state):
 ```html
 <div x-data="{ open: false }">
-    <button @click="open = !open">Toggle</button>
-    <div x-show="open">Content</div>
+   <button @click="open = !open">Toggle</button>
+   <div x-show="open">Content</div>
 </div>
 ```
 
 **Event Handling** (form submission, API calls):
 ```html
 <form @submit.prevent="handleSubmit">
-    <input x-model="email" type="email" />
-    <button type="submit">Submit</button>
+   <input x-model="email" type="email" />
+   <button type="submit">Submit</button>
 </form>
 ```
 
 **Conditional Rendering**:
 ```html
 <template x-if="authenticated">
-    <div>Welcome, {{ userName }}!</div>
+   <div>Welcome, {{ userName }}!</div>
 </template>
 ```
 
@@ -258,10 +253,10 @@ Pages are registered in `bootstrap/page-registry.ts`:
 
 ```typescript
 const pages: Record<string, () => void> = {
-    'dashboard': () => import('../pages/dashboard'),
-    'tickets': () => import('../pages/tickets/render'),
-    'equipment': () => import('../pages/equipments-form'),
-    // ...
+   'dashboard': () => import('../pages/dashboard'),
+   'tickets': () => import('../pages/tickets/render'),
+   'equipment': () => import('../pages/equipments-form'),
+   // ...
 };
 ```
 
@@ -270,7 +265,7 @@ Each page module exports a default function that initializes page-specific behav
 ```typescript
 // pages/tickets/render.ts
 export default function initialize() {
-    // Set up event listeners, fetch data, render components
+   // Set up event listeners, fetch data, render components
 }
 ```
 
@@ -288,10 +283,10 @@ css/
 ├── layout.css               # Page layouts (grid, sidebar)
 ├── components.css           # Component styles
 └── pages/                   # Page-specific styles
-    ├── dashboard.css
-    ├── tickets.css
-    ├── equipment.css
-    └── stock.css
+   ├── dashboard.css
+   ├── tickets.css
+   ├── equipment.css
+   └── stock.css
 ```
 
 ### Design Tokens
@@ -325,26 +320,26 @@ css/
 **Utility Classes** (from Tailwind):
 ```html
 <div class="flex gap-4 p-6 bg-gray-100 rounded-lg">
-    <span class="text-lg font-semibold text-gray-900">Title</span>
+   <span class="text-lg font-semibold text-gray-900">Title</span>
 </div>
 ```
 
 **Custom Components** (via `@apply`):
 ```css
 @layer components {
-    .btn-primary {
-        @apply px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600;
-    }
+   .btn-primary {
+       @apply px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600;
+   }
 }
 ```
 
 **Theme Variants** (dark mode):
 ```css
 @media (prefers-color-scheme: dark) {
-    :root {
-        --color-bg: #1a1a1a;
-        --color-text: #ffffff;
-    }
+   :root {
+       --color-bg: #1a1a1a;
+       --color-text: #ffffff;
+   }
 }
 ```
 
@@ -400,33 +395,33 @@ npm run test:coverage    # Coverage report
 ## Performance Optimization
 
 ### Asset Loading
-- ✅ Use `@vite()` helper for cache-busting asset URLs
-- ✅ Lazy load images with `loading="lazy"`
-- ✅ Use WebP images with PNG fallbacks
-- ✅ Defer non-critical JavaScript with `async` or `defer`
+- Use `@vite()` helper for cache-busting asset URLs
+- Lazy load images with `loading="lazy"`
+- Use WebP images with PNG fallbacks
+- Defer non-critical JavaScript with `async` or `defer`
 
 ### CSS
-- ✅ Use Tailwind utilities instead of custom CSS where possible
-- ✅ Avoid inline styles (use classes)
-- ✅ Use CSS variables for theming
-- ✗ Never embed images or fonts as base64 (use assets folder)
+- Use Tailwind utilities instead of custom CSS where possible
+- Avoid inline styles (use classes)
+- Use CSS variables for theming
+- Never embed images or fonts as base64 (use assets folder)
 
 ### JavaScript
-- ✅ Use Alpine.js for simple interactivity (avoid Vue/React)
-- ✅ Minimize DOM manipulation (batch updates)
-- ✅ Use event delegation for dynamic elements
-- ✅ Cache DOM queries in variables
-- ✗ Never load large libraries for simple tasks
+- Use Alpine.js for simple interactivity (avoid Vue/React)
+- Minimize DOM manipulation (batch updates)
+- Use event delegation for dynamic elements
+- Cache DOM queries in variables
+- Never load large libraries for simple tasks
 
 ---
 
 ## Browser Support
 
-- ✅ Chrome / Edge 90+
-- ✅ Firefox 88+
-- ✅ Safari 14+
-- ✅ Mobile browsers (iOS Safari 14+, Chrome Mobile 90+)
-- ❌ Internet Explorer 11 (not supported)
+- Chrome / Edge 90+
+- Firefox 88+
+- Safari 14+
+- Mobile browsers (iOS Safari 14+, Chrome Mobile 90+)
+- Internet Explorer 11 (not supported)
 
 ---
 
@@ -439,5 +434,5 @@ npm run test:coverage    # Coverage report
 
 ---
 
-**Last Updated**: September 1, 2026  
+**Last Updated**: September 1, 2026
 **Status**: Production-Ready

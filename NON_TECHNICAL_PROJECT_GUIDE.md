@@ -41,9 +41,7 @@ SGM helps companies manage their maintenance operations. Here is what it handles
 | **AI Recommendations** | Uses artificial intelligence (OpenAI) to suggest the best technician for each job. |
 | **Reporting & Analytics** | Dashboards with charts, exportable reports (CSV, Excel, PDF). |
 | **Audit Trail** | An unchangeable log of every action taken in the system. |
-| **Multi-Language** | Supports 50+ languages with per-user preferences. |
-
-### Who Built This?
+| **Multi-Language** | Supports 50+ languages with per-user preferences. | ### Who Built This?
 
 This is a final-year project by **Andre Moreira** at **CESAE Digital**, completed in 2026.
 
@@ -59,9 +57,7 @@ This is a final-year project by **Andre Moreira** at **CESAE Digital**, complete
 | Build Tool | Vite | Packages and optimizes frontend files |
 | AI | OpenAI API | Artificial intelligence for smart recommendations |
 | Testing | PHPUnit with ~1774 tests | Automated quality checks |
-| Deployment | Docker with FrankenPHP/Octane | Containerized deployment for production |
-
----
+| Deployment | Docker with FrankenPHP/Octane | Containerized deployment for production | ---
 
 ## How to Run This Project
 
@@ -173,86 +169,86 @@ databases, and does not delete Docker volumes.
 
 ## Root-Level Files & Folders
 
-### 📂 Folder: Root Directory
+### Folder: Root Directory
 
 **Real-World Analogy & Purpose:** This is the top of the filing cabinet -- everything in the project is organized into sub-folders here.
 
 ---
 
-### 📄 File: `README.md`
+### File: `README.md`
 
-**🎯 What is this file's main job?**
+** What is this file's main job?**
 This is the project's front page -- it tells developers what SGM is, how to set it up, and how to contribute.
 
-**🔄 Step-by-Step Breakdown:**
+** Step-by-Step Breakdown:**
 1. **Project Introduction:** Explains what SGM does (maintenance management)
 2. **Tech Stack Table:** Lists all the technologies used
 3. **Feature List:** Describes every major feature
 4. **Setup Instructions:** Step-by-step guide to get the project running
 5. **Architecture Overview:** High-level explanation of how the code is organized
 
-**📥 Inputs & 📤 Outputs:**
+** Inputs &  Outputs:**
 - **Information Needed:** None (this is a read-only document)
 - **End Result:** Developer understands the project and can set it up
 
 ---
 
-### 📄 File: `composer.json`
+### File: `composer.json`
 
-**🎯 What is this file's main job?**
+** What is this file's main job?**
 This is the shopping list for PHP libraries. It tells the computer which pre-built tools and features to download so the project can work.
 
-**🔄 Step-by-Step Breakdown:**
+** Step-by-Step Breakdown:**
 1. **Project Identity:** Declares the project name (`sgm/app`), description, and license (MIT)
 2. **PHP Version Requirement:** Requires PHP 8.5 or newer
 3. **Required Libraries (47 packages):** Includes Laravel framework, database tools, authentication, Excel export, PDF generation, email sending, API documentation, AI integration (OpenAI), and more
 4. **Development Libraries (12 packages):** Testing tools, code quality checkers, static analysis
 5. **Auto-Discovery:** Tells Laravel which library features to load automatically
 
-**📥 Inputs & 📤 Outputs:**
+** Inputs &  Outputs:**
 - **Information Needed:** None (read by `composer install` command)
 - **End Result:** A `vendor/` folder with all PHP libraries downloaded
 
 ---
 
-### 📄 File: `package.json`
+### File: `package.json`
 
-**🎯 What is this file's main job?**
+** What is this file's main job?**
 This is the shopping list for JavaScript libraries -- the tools needed to build the visual interface.
 
-**🔄 Step-by-Step Breakdown:**
+** Step-by-Step Breakdown:**
 1. **Project Scripts:** Defines commands like `dev` (development) and `build` (production) -- there is no lint script
 2. **Frontend Libraries:** Includes Tailwind CSS (styling), Alpine.js (interactivity), FullCalendar (scheduling), Chart.js (charts), Vite (build tool)
 3. **Development Tools:** Tailwind CSS is processed by the `@tailwindcss/vite` plugin -- no ESLint or PostCSS configuration is used
 
-**📥 Inputs & 📤 Outputs:**
+** Inputs &  Outputs:**
 - **Information Needed:** None (read by `npm install` command)
 - **End Result:** A `node_modules/` folder with all JavaScript libraries downloaded
 
 ---
 
-### 📄 File: `artisan`
+### File: `artisan`
 
-**🎯 What is this file's main job?**
+** What is this file's main job?**
 This is the command-line remote control for the system. It lets developers run tasks without opening a web browser -- things like creating databases, clearing caches, or running background jobs.
 
-**🔄 Step-by-Step Breakdown:**
+** Step-by-Step Breakdown:**
 1. **Trigger:** Developer types `php artisan <command>` in the terminal
 2. **Bootstrap:** Loads the system configuration and connects to the database
 3. **Command Execution:** Runs the requested task (migrate, seed, serve, test, etc.)
 
-**📥 Inputs & 📤 Outputs:**
+** Inputs &  Outputs:**
 - **Information Needed:** A command name (e.g., `migrate`, `serve`, `test`)
 - **End Result:** The requested task is performed and results are printed to the terminal
 
 ---
 
-### 📄 File: `Dockerfile`
+### File: `Dockerfile`
 
-**🎯 What is this file's main job?**
+** What is this file's main job?**
 This is a recipe for building a self-contained "box" (Docker container) that has everything the system needs to run -- like a pre-built kitchen that can be shipped anywhere and work immediately.
 
-**🔄 Step-by-Step Breakdown:**
+** Step-by-Step Breakdown:**
 1. **Base Image:** Starts with a PHP 8.5 image with all necessary extensions
 2. **System Dependencies:** Installs libraries for ZIP, GD (image processing), and other needs
 3. **PHP Configuration:** Enables required PHP extensions and adjusts memory/timeout settings
@@ -262,23 +258,23 @@ This is a recipe for building a self-contained "box" (Docker container) that has
 7. **Security:** Creates a non-root user for safety
 8. **Startup:** Configures the server to start when the container launches
 
-**📥 Inputs & 📤 Outputs:**
+** Inputs &  Outputs:**
 - **Information Needed:** The project source code and `.env` configuration
 - **End Result:** A Docker image that can run the application anywhere
 
 ---
 
-### 📄 File: `compose.yaml`
+### File: `compose.yaml`
 
-**🎯 What is this file's main job?**
+** What is this file's main job?**
 This is the orchestration plan for running the several "boxes" the application needs at the same time, already connected as a team.
 
-**🔄 Step-by-Step Breakdown:**
+** Step-by-Step Breakdown:**
 1. **Services Defined:**
-   - `app`: the application server (built from the `Dockerfile`), reachable at `http://localhost:8000`
-   - `queue`: the worker that processes background jobs (exports, notifications)
-   - `schedule`: the cron-like runner that fires the planned maintenance checks
-   - `redis`: the cache server the three above share
+  - `app`: the application server (built from the `Dockerfile`), reachable at `http://localhost:8000`
+  - `queue`: the worker that processes background jobs (exports, notifications)
+  - `schedule`: the cron-like runner that fires the planned maintenance checks
+  - `redis`: the cache server the three above share
 2. **Networking:** All services can talk to each other via internal names
 3. **Storage:** A persistent volume so the cache survives restarts
 4. **Health Checks:** `app` is polled every 30 seconds and restarted if it stops answering
@@ -287,32 +283,32 @@ There used to be a second file, `docker-compose.yml`, with a MySQL database. It 
 
 ---
 
-### 📄 File: `phpunit.xml`
+### File: `phpunit.xml`
 
-**🎯 What is this file's main job?**
+** What is this file's main job?**
 This is the configuration for the automated testing system. It tells the test runner where to find tests, how to set up the test environment, and what to measure.
 
-**🔄 Step-by-Step Breakdown:**
+** Step-by-Step Breakdown:**
 1. **Test Suites:** Defines three test groups:
-   - `unit`: Tests individual pieces in isolation (fastest)
-   - `feature`: Tests complete user workflows (medium speed)
-   - `database`: Tests database interactions (slower)
+  - `unit`: Tests individual pieces in isolation (fastest)
+  - `feature`: Tests complete user workflows (medium speed)
+  - `database`: Tests database interactions (slower)
 2. **Environment:** Uses SQLite in-memory database for tests (fast, no permanent changes)
 3. **Coverage:** Measures code coverage with V8 provider (tracks which lines are tested)
 4. **Logging:** Records test results in JUnit XML format
 
-**📥 Inputs & 📤 Outputs:**
+** Inputs &  Outputs:**
 - **Information Needed:** `php artisan test` or `vendor/bin/phpunit` command
 - **End Result:** Test results showing pass/fail status for ~1774 tests
 
 ---
 
-### 📄 File: `.env.example`
+### File: `.env.example`
 
-**🎯 What is this file's main job?**
+** What is this file's main job?**
 This is a blank form showing all the settings the system needs. Developers copy this to `.env` and fill in their own values -- like filling out a template application form.
 
-**🔄 Step-by-Step Breakdown:**
+** Step-by-Step Breakdown:**
 1. **App Settings:** Application name, default language (Portuguese), maintenance mode toggle
 2. **Database:** MySQL connection details (host, port, username, password, database name)
 3. **Session & Cache:** Where to store user sessions and cached data
@@ -324,24 +320,24 @@ This is a blank form showing all the settings the system needs. Developers copy 
 9. **Uploads:** Photo size limits (2MB max, 4096px max dimension)
 10. **Backups:** 30-day retention with optional cloud storage
 
-**📥 Inputs & 📤 Outputs:**
+** Inputs &  Outputs:**
 - **Information Needed:** Developer fills in their own values
 - **End Result:** System knows how to connect to databases, send emails, and use AI
 
 ---
 
-### 📄 File: `vite.config.js`
+### File: `vite.config.js`
 
-**🎯 What is this file's main job?**
+** What is this file's main job?**
 This is the blueprint for the frontend build system. It tells the build tool how to package CSS, JavaScript, and other assets for the browser.
 
-**🔄 Step-by-Step Breakdown:**
+** Step-by-Step Breakdown:**
 1. **Entry Points:** Identifies which files to compile (`resources/css/app.css`, `resources/js/app.js`)
 2. **Plugins:** Tailwind CSS (styling), Laravel plugin (asset management)
 3. **Code Splitting:** Automatically breaks large files into smaller chunks for faster loading
 4. **Asset Hashing:** Adds unique filenames so browsers always get the latest version
 
-**📥 Inputs & 📤 Outputs:**
+** Inputs &  Outputs:**
 - **Information Needed:** Source files in `resources/css/` and `resources/js/`
 - **End Result:** Optimized files in `public/build/` ready for browsers
 
@@ -365,70 +361,70 @@ This separation means if one part breaks, the rest keeps working -- and it's eas
 
 ---
 
-### 📂 Folder: `app/Actions/`
+### Folder: `app/Actions/`
 
 **Real-World Analogy & Purpose:** These are the specialized workers. Each one does exactly one job and does it well. They never get distracted by other tasks.
 
-**📄 File: `ApproveBudgetAction.php`**
+** File: `ApproveBudgetAction.php`**
 - **Main Job:** Processes a manager's decision on a repair budget request
 - **What Happens:** When a technician says "this repair costs 500 EUR," a manager either approves or rejects it. This action records that decision and notifies the technician.
 - **Input:** Ticket ID, decision (approve/reject), optional feedback message
 - **Output:** Budget decision recorded, notification sent to the requester
 - **Business Rule:** You cannot approve a budget on a ticket that is already closed
 
-**📄 File: `AssignTechnicianAction.php`**
+** File: `AssignTechnicianAction.php`**
 - **Main Job:** Assigns or removes a technician from a repair job
 - **What Happens:** An admin picks which technician should handle a specific ticket
 - **Input:** Ticket ID, technician ID (or null to unassign)
 - **Output:** Technician assignment updated, assignment record created
 - **Business Rule:** Only admins can assign technicians
 
-**📄 File: `CreateTicketAction.php`**
+** File: `CreateTicketAction.php`**
 - **Main Job:** Creates a new repair report when something breaks
 - **What Happens:** A user fills out a form describing what broke, where it is, and how urgent it is. This action saves it as a ticket in the system.
 - **Input:** Title, description, priority level, optional equipment/room location
 - **Output:** New ticket created with "Open" status, admin notified
 - **Business Rule:** The reporter is automatically recorded as the ticket creator
 
-**📄 File: `CreatePublicTicketAction.php`**
+** File: `CreatePublicTicketAction.php`**
 - **Main Job:** Lets anyone report a problem by scanning a QR code -- no account needed
 - **What Happens:** A visitor scans a QR code on a machine, fills out a simple form, and the system creates a ticket
 - **Input:** Problem type, description, equipment ID, optional photos
 - **Output:** New ticket created, admin notified
 - **Business Rule:** Public tickets cannot be assigned a priority above "Medium" for safety
 
-**📄 File: `SubmitBudgetAction.php`**
+** File: `SubmitBudgetAction.php`**
 - **Main Job:** Records an estimated cost for a repair
 - **What Happens:** A technician estimates how much a repair will cost and submits it for approval
 - **Input:** Ticket ID, estimated amount, optional details
 - **Output:** Budget request created in "Pending" status
 - **Business Rule:** Cannot submit a budget on a closed ticket; cannot submit duplicate budgets
 
-**📄 File: `ScheduleTicketAction.php`**
+** File: `ScheduleTicketAction.php`**
 - **Main Job:** Puts a repair job on the calendar
 - **What Happens:** A technician picks a date/time window for when the repair will happen
 - **Input:** Ticket ID, scheduled date/time, optional end time
 - **Output:** Ticket marked as scheduled, calendar event created
 - **Business Rule:** Cannot schedule a ticket that is already closed or cancelled
 
-**📄 File: `MaintenancePlanActions.php`**
+** File: `MaintenancePlanActions.php`**
 - **Main Job:** Manages preventive maintenance schedules
 - **What Happens:** An admin creates a plan like "check HVAC every 30 days" and the system automatically generates tickets when it's time
 - **Input:** Equipment ID, interval type (days/hours/cycles), interval value, associated parts
 - **Output:** Maintenance plan created, future tickets will be auto-generated
 
-**💡 Extra Notes:**
+** Extra Notes:**
 - All actions use database transactions -- if any step fails, everything is undone so no partial data is saved
 - Each action is a `final readonly` class with a single `execute()` method
 - Guard clauses at the top prevent invalid operations before any work begins
 
 ---
 
-### 📂 Folder: `app/DTOs/` (Data Transfer Objects)
+### Folder: `app/DTOs/` (Data Transfer Objects)
 
 **Real-World Analogy & Purpose:** These are sealed envelopes that carry validated data from one part of the system to another. They make sure the information inside is complete, properly formatted, and safe before it gets processed.
 
-**📄 Key Files:**
+** Key Files:**
 - `CreateTicketData.php` -- Carries new ticket information (title, description, priority)
 - `StoreEquipmentData.php` -- Carries equipment creation data (name, serial number, location)
 - `BudgetSubmissionData.php` -- Carries budget estimate with amount normalization
@@ -446,11 +442,11 @@ This separation means if one part breaks, the rest keeps working -- and it's eas
 
 ---
 
-### 📂 Folder: `app/Enums/` (Enumeration Classes)
+### Folder: `app/Enums/` (Enumeration Classes)
 
 **Real-World Analogy & Purpose:** These are the drop-down menus of the system -- predefined lists of allowed values that keep everyone speaking the same language.
 
-**📄 Key Enums:**
+** Key Enums:**
 
 | Enum | What It Controls | Example Values |
 |------|-----------------|----------------|
@@ -459,9 +455,7 @@ This separation means if one part breaks, the rest keeps working -- and it's eas
 | `TicketPriorityEnum` | How urgent a repair is | Low, Medium, High, Critical |
 | `BudgetStatusEnum` | Budget request state | Pending, Approved, Rejected |
 | `StockMovementTypeEnum` | Inventory transaction type | In, Out, Adjust, Return |
-| `NotificationTypeEnum` | What triggered a notification | Budget Request, Ticket Created, Low Stock |
-
-**How They Work:**
+| `NotificationTypeEnum` | What triggered a notification | Budget Request, Ticket Created, Low Stock | **How They Work:**
 - Each enum has a `label()` method that returns a human-readable name in the user's language
 - Each has a `color()` method for visual display (green = good, red = bad, yellow = warning)
 - Each has a `normalize()` method that safely converts any input to the correct enum value
@@ -470,11 +464,11 @@ This separation means if one part breaks, the rest keeps working -- and it's eas
 
 ---
 
-### 📂 Folder: `app/Models/` (Database Tables)
+### Folder: `app/Models/` (Database Tables)
 
 **Real-World Analogy & Purpose:** These are the blueprints for every type of data the system stores. Each model defines what columns a table has and how different tables relate to each other.
 
-**📄 Key Models:**
+** Key Models:**
 
 | Model | What It Stores | Key Relationships |
 |-------|---------------|-------------------|
@@ -487,20 +481,18 @@ This separation means if one part breaks, the rest keeps working -- and it's eas
 | `MaintenancePlan` | Preventive maintenance schedules | Belongs to equipment, has many parts |
 | `Audit` | Unchangeable log of all actions | Belongs to a user, tracks any model |
 | `Notification` | In-app and email alerts | Belongs to a user |
-| `TicketWorkflowHistory` | Step-by-step ticket lifecycle log | Belongs to a ticket, records every status change |
-
-**Business Rules:**
+| `TicketWorkflowHistory` | Step-by-step ticket lifecycle log | Belongs to a ticket, records every status change | **Business Rules:**
 - Most models use "soft deletes" -- data is marked as deleted but kept in the database
 - Core models (Equipment, Ticket, Room, Part) automatically create audit records when changed
 - The `Audit` model is completely immutable -- it cannot be updated or deleted by anyone
 
 ---
 
-### 📂 Folder: `app/Services/` (Business Logic)
+### Folder: `app/Services/` (Business Logic)
 
 **Real-World Analogy & Purpose:** These are the department managers. They handle complex tasks that involve multiple steps, decisions, and coordination between different parts of the system.
 
-**📄 Key Services:**
+** Key Services:**
 
 | Service | What It Manages |
 |---------|----------------|
@@ -513,15 +505,13 @@ This separation means if one part breaks, the rest keeps working -- and it's eas
 | `CalendarService` | Scheduled events for the calendar view |
 | `ThemePresetService` | 28 visual themes (14 color families x light/dark) |
 | `TechnicianAssignmentService` | Logic for matching technicians to tickets |
-| `LocalizationService` | Formats dates, numbers, and currency per locale |
+| `LocalizationService` | Formats dates, numbers, and currency per locale | ---
 
----
-
-### 📂 Folder: `app/Http/Controllers/` (Request Handlers)
+### Folder: `app/Http/Controllers/` (Request Handlers)
 
 **Real-World Analogy & Purpose:** These are the front desk clerks. When a user clicks a button or submits a form, the request comes here first. The controller figures out what to do and delegates to the right department.
 
-**📄 Key Controllers:**
+** Key Controllers:**
 
 | Controller | Handles |
 |-----------|---------|
@@ -535,9 +525,7 @@ This separation means if one part breaks, the rest keeps working -- and it's eas
 | `AnalyticsController` | Dashboard data and reports |
 | `DashboardController` | Main dashboard with charts and summaries |
 | `PublicTicketController` | Guest ticket submission via QR codes |
-| `QrCodeController` | Generating QR codes for equipment |
-
-**How They Work:**
+| `QrCodeController` | Generating QR codes for equipment | **How They Work:**
 1. User sends a request (click, form submit, API call)
 2. Controller checks if the user is allowed to do this (authorization)
 3. Controller passes the request to a Service or Action
@@ -546,11 +534,11 @@ This separation means if one part breaks, the rest keeps working -- and it's eas
 
 ---
 
-### 📂 Folder: `app/Http/Middleware/` (Security Guards)
+### Folder: `app/Http/Middleware/` (Security Guards)
 
 **Real-World Analogy & Purpose:** These are the security checkpoints. Every request passes through them before reaching a controller. They verify identity, check permissions, and enforce rules.
 
-**📄 Key Middleware:**
+** Key Middleware:**
 
 | Middleware | What It Checks |
 |-----------|----------------|
@@ -559,17 +547,15 @@ This separation means if one part breaks, the rest keeps working -- and it's eas
 | `CsrfMiddleware` | Is this request legitimate (not a fake form submission)? |
 | `RateLimitMiddleware` | Is this user making too many requests (spam/abuse prevention)? |
 | `SecurityHeaders` | Adds security headers to prevent common attacks |
-| `SetLocaleMiddleware` | What language should this user see? |
-
-**Business Rule:** The system locks accounts after 5 failed login attempts for 15 minutes.
+| `SetLocaleMiddleware` | What language should this user see? | **Business Rule:** The system locks accounts after 5 failed login attempts for 15 minutes.
 
 ---
 
-### 📂 Folder: `app/Policies/` (Access Control)
+### Folder: `app/Policies/` (Access Control)
 
 **Real-World Analogy & Purpose:** These are the permission cards. Before any action is taken, the system checks: "Is this person allowed to do this?"
 
-**📄 Key Policies:**
+** Key Policies:**
 
 | Policy | Rules |
 |--------|-------|
@@ -577,15 +563,13 @@ This separation means if one part breaks, the rest keeps working -- and it's eas
 | `EquipmentPolicy` | Admins/Technicians can view; only Admins can create/edit/delete |
 | `UserPolicy` | Admins manage users; users can edit their own profile; no self-deletion |
 | `AuditPolicy` | Only Admins can view the audit trail |
-| `StockMovementPolicy` | Admins/Technicians can view and record stock movements; only Admins can delete |
+| `StockMovementPolicy` | Admins/Technicians can view and record stock movements; only Admins can delete | ---
 
----
-
-### 📂 Folder: `app/Repositories/` (Data Access)
+### Folder: `app/Repositories/` (Data Access)
 
 **Real-World Analogy & Purpose:** These are the librarians. When a Service needs data from the database, it asks the Repository -- never touching the database directly. This keeps data access organized and testable.
 
-**📄 Key Repositories:**
+** Key Repositories:**
 - `TicketRepository` -- Fetches tickets with filters, pagination, and relationships
 - `EquipmentRepository` -- CRUD operations for equipment
 - `RoomRepository` -- CRUD for rooms with active/inactive status
@@ -595,11 +579,11 @@ This separation means if one part breaks, the rest keeps working -- and it's eas
 
 ---
 
-### 📂 Folder: `app/Events/` & `app/Listeners/` (Event System)
+### Folder: `app/Events/` & `app/Listeners/` (Event System)
 
 **Real-World Analogy & Purpose:** Events are announcements ("A ticket was just created!"). Listeners are the follow-up teams that react to those announcements (send an email, log the change, notify the admin).
 
-**📄 How It Works:**
+** How It Works:**
 1. A ticket is created --> `TicketCreated` event fires
 2. `SendTicketCreatedNotification` listener catches it --> sends email to admin
 3. A ticket status changes --> `TicketStatusChanged` event fires
@@ -608,11 +592,11 @@ This separation means if one part breaks, the rest keeps working -- and it's eas
 
 ---
 
-### 📂 Folder: `app/Jobs/` (Background Tasks)
+### Folder: `app/Jobs/` (Background Tasks)
 
 **Real-World Analogy & Purpose:** These are tasks that take time to complete, so they're sent to a background queue to process while the user keeps working. Like ordering food at a restaurant -- you don't stand in the kitchen waiting; you sit down and the kitchen handles it.
 
-**📄 Key Jobs:**
+** Key Jobs:**
 - `ExportCsvJob` -- Generates a CSV report (runs in background)
 - `ExportExcelJob` -- Generates an Excel spreadsheet
 - `ExportPdfJob` -- Generates a PDF report
@@ -625,11 +609,11 @@ This separation means if one part breaks, the rest keeps working -- and it's eas
 
 ---
 
-### 📂 Folder: `app/Providers/` (Wiring Diagram)
+### Folder: `app/Providers/` (Wiring Diagram)
 
 **Real-World Analogy & Purpose:** This is the electrical wiring that connects everything. When the system starts up, these files tell it where to find each component and how they connect.
 
-**📄 Key Providers:**
+** Key Providers:**
 - `AppServiceProvider` -- The master wiring file. Registers all repositories, services, policies, observers, and Blade formatting rules
 - `EventServiceProvider` -- Maps events to their listeners (which reaction goes with which announcement)
 
@@ -639,7 +623,7 @@ This separation means if one part breaks, the rest keeps working -- and it's eas
 
 **Real-World Analogy & Purpose:** This is the control room. Every setting the system needs -- database connections, email servers, cache rules, security policies -- is defined here.
 
-**📄 Key Config Files:**
+** Key Config Files:**
 
 | File | What It Controls |
 |------|-----------------|
@@ -651,9 +635,7 @@ This separation means if one part breaks, the rest keeps working -- and it's eas
 | `queue.php` | Background job processing settings |
 | `cache.php` | Temporary data storage settings |
 | `openai.php` | AI service configuration |
-| `locales.php` | Supported languages and formatting rules |
-
-**Business Rule:** The system defaults to Portuguese (pt-PT) but supports 50+ languages.
+| `locales.php` | Supported languages and formatting rules | **Business Rule:** The system defaults to Portuguese (pt-PT) but supports 50+ languages.
 
 ---
 
@@ -661,7 +643,7 @@ This separation means if one part breaks, the rest keeps working -- and it's eas
 
 **Real-World Analogy & Purpose:** This room contains the architectural blueprints for the database (migrations), test data generators (factories), and starter data (seeders).
 
-**📄 Key Subdirectories:**
+** Key Subdirectories:**
 
 ### `database/migrations/`
 These are the step-by-step instructions for building the database. Each migration either creates a new table, adds a column, or modifies existing structure. They run in order and cannot be renamed (the system tracks which ones have run).
@@ -681,11 +663,11 @@ Reference data in CSV format -- things like equipment categories, part categorie
 
 **Real-World Analogy & Purpose:** This is where all the visual elements are designed and built -- the pages users see, the styles that make them look good, and the scripts that make them interactive.
 
-### 📂 Folder: `resources/views/` (Page Templates)
+### Folder: `resources/views/` (Page Templates)
 
 **Real-World Analogy & Purpose:** These are the blueprints for every page in the application. They define the layout, structure, and content of each screen.
 
-**📄 Key View Categories:**
+** Key View Categories:**
 
 | Category | What It Renders |
 |----------|----------------|
@@ -696,15 +678,13 @@ Reference data in CSV format -- things like equipment categories, part categorie
 | `errors/` | Error pages (403 Forbidden, 404 Not Found, 500 Server Error) |
 | `calendar/` | Full-page calendar for scheduling |
 | `reports/` | Report generation pages |
-| `preferences/` | User preference settings (language, currency, date format) |
+| `preferences/` | User preference settings (language, currency, date format) | **Business Rule:** All user-facing text uses translation keys (`__('key')`) -- no hardcoded English or Portuguese in templates.
 
-**Business Rule:** All user-facing text uses translation keys (`__('key')`) -- no hardcoded English or Portuguese in templates.
-
-### 📂 Folder: `resources/js/` (Client-Side Scripts)
+### Folder: `resources/js/` (Client-Side Scripts)
 
 **Real-World Analogy & Purpose:** These are the behind-the-scenes actors that make buttons work, forms validate in real-time, and pages feel alive without reloading.
 
-**📄 Key JavaScript Categories:**
+** Key JavaScript Categories:**
 
 | Directory | Purpose |
 |-----------|---------|
@@ -713,15 +693,13 @@ Reference data in CSV format -- things like equipment categories, part categorie
 | `pages/` | Page-specific scripts: ticket forms, equipment management, analytics charts, stock tracking |
 | `services/` | API interaction helpers (autocomplete orchestration) |
 | `utils/` | Utility functions: API client with auth headers, localized number/currency formatting |
-| `auth/` | Login form handling (credentials only -- the app has no multi-factor authentication) |
+| `auth/` | Login form handling (credentials only -- the app has no multi-factor authentication) | **Business Rule:** JavaScript uses design tokens (CSS variables) for colors, so dark mode works automatically.
 
-**Business Rule:** JavaScript uses design tokens (CSS variables) for colors, so dark mode works automatically.
-
-### 📂 Folder: `resources/css/` (Styles)
+### Folder: `resources/css/` (Styles)
 
 **Real-World Analogy & Purpose:** This is the paint department. It defines all colors, fonts, spacing, and visual rules.
 
-**📄 Key CSS Files:**
+** Key CSS Files:**
 - `tokens.css` -- The master color palette and spacing rules (design tokens)
 - `base.css` -- Reset styles and base element formatting
 - `layout.css` -- Page shell structure (sidebar, main content area)
@@ -742,15 +720,13 @@ Reference data in CSV format -- things like equipment categories, part categorie
 
 **Real-World Analogy & Purpose:** This is the switchboard that routes every incoming request to the right handler. When a user visits a URL, the routes file decides which controller handles it.
 
-**📄 Key Route Files:**
+** Key Route Files:**
 
 | File | Handles |
 |------|---------|
 | `api.php` | API endpoints (JSON responses) -- protected by authentication |
 | `web.php` | Web pages (HTML views) -- mix of public and protected pages |
-| `console.php` | Scheduled tasks (daily backup, low stock check, telemetry simulation) |
-
-**📄 Example Routes:**
+| `console.php` | Scheduled tasks (daily backup, low stock check, telemetry simulation) | ** Example Routes:**
 
 | URL | Method | What Happens |
 |-----|--------|-------------|
@@ -762,9 +738,7 @@ Reference data in CSV format -- things like equipment categories, part categorie
 | `/api/stock-movements` | POST | Record a stock movement |
 | `/api/reports/export/csv` | GET | Download a CSV report |
 | `/dashboard` | GET | Show the main dashboard page |
-| `/tickets` | GET | Show the ticket management page |
-
-**Business Rule:** Most API routes require authentication. Guest-only routes (login, register, password reset) use special middleware to prevent authenticated users from accessing them.
+| `/tickets` | GET | Show the ticket management page | **Business Rule:** Most API routes require authentication. Guest-only routes (login, register, password reset) use special middleware to prevent authenticated users from accessing them.
 
 ---
 
@@ -772,11 +746,11 @@ Reference data in CSV format -- things like equipment categories, part categorie
 
 **Real-World Analogy & Purpose:** This is the testing laboratory where automated tests verify that every feature works correctly. There are ~1774 tests organized by type.
 
-### 📂 Folder: `tests/Unit/` (Isolated Tests)
+### Folder: `tests/Unit/` (Isolated Tests)
 
 **Real-World Analogy & Purpose:** These test individual components in isolation -- like testing that a car's engine works without needing to drive the whole car.
 
-**📄 Test Categories:**
+** Test Categories:**
 - `Actions/` -- Tests for each action class (create ticket, approve budget, etc.)
 - `DTOs/` -- Tests that data packages validate correctly
 - `Enums/` -- Tests that enum values are correct
@@ -787,11 +761,11 @@ Reference data in CSV format -- things like equipment categories, part categorie
 - `Jobs/` -- Tests that background jobs work
 - `ValueObjects/` -- Tests for special value types
 
-### 📂 Folder: `tests/Feature/` (Workflow Tests)
+### Folder: `tests/Feature/` (Workflow Tests)
 
 **Real-World Analogy & Purpose:** These test complete user workflows -- like testing that a customer can walk in, order food, eat, pay, and leave without issues.
 
-**📄 Test Categories:**
+** Test Categories:**
 - `API/Controllers/` -- Tests for every API endpoint (~30 test files)
 - `Middleware/` -- Tests for security middleware
 - `Domain/` -- Tests for ticket lifecycle and status management
@@ -800,11 +774,11 @@ Reference data in CSV format -- things like equipment categories, part categorie
 - `Repositories/` -- Tests for data access layer
 - `Validation/` -- Tests for input validation edge cases
 
-### 📂 Folder: `tests/Security/` (Penetration Testing)
+### Folder: `tests/Security/` (Penetration Testing)
 
 **Real-World Analogy & Purpose:** These tests try to break into the system to find vulnerabilities -- like a security firm hired to test the locks.
 
-**📄 Security Test Categories:**
+** Security Test Categories:**
 
 | Test | What It Checks |
 |------|----------------|
@@ -820,13 +794,11 @@ Reference data in CSV format -- things like equipment categories, part categorie
 | `PathTraversal/` | Can someone access files outside the allowed directory? |
 | `FileUpload/` | Can someone upload dangerous files? |
 | `UserEnumeration/` | Can someone figure out which email addresses exist? |
-| `Headers/` | Are security headers properly configured? |
-
-### 📂 Folder: `tests/Performance/` (Stress Testing)
+| `Headers/` | Are security headers properly configured? | ### Folder: `tests/Performance/` (Stress Testing)
 
 **Real-World Analogy & Purpose:** These tests measure how fast the system runs and how much load it can handle -- like testing a bridge to see how many cars can cross at once.
 
-**📄 Performance Test Categories:**
+** Performance Test Categories:**
 
 | Test | What It Measures |
 |------|-----------------|
@@ -836,22 +808,20 @@ Reference data in CSV format -- things like equipment categories, part categorie
 | `MemoryPerformance/` | Memory usage and leak detection |
 | `DashboardPerformance/` | Dashboard loading speed with large datasets |
 | `SearchPerformance/` | Search and filtering speed |
-| `ReportsPerformance/` | Report generation speed |
-
-### 📂 Folder: `tests/Integration/` (Connected Systems Tests)
+| `ReportsPerformance/` | Report generation speed | ### Folder: `tests/Integration/` (Connected Systems Tests)
 
 **Real-World Analogy & Purpose:** These test that different parts of the system work together correctly -- like testing that the kitchen, cash register, and delivery service all coordinate properly.
 
-**📄 Test Categories:**
+** Test Categories:**
 - `Database/` -- Foreign key integrity, soft deletes, model lifecycle
 - `Events/` -- ticket events reaching their notification listeners
 - `Mail/` -- Email delivery via Mailgun
 
-### 📂 Folder: `tests/Fixtures/` (Test Helpers)
+### Folder: `tests/Fixtures/` (Test Helpers)
 
 **Real-World Analogy & Purpose:** These are the props and scripts used during testing -- fake data generators, helper functions, and reusable test setups.
 
-**📄 Key Fixtures:**
+** Key Fixtures:**
 - `Builders/` -- Create test data with specific configurations (e.g., "a high-priority ticket assigned to a technician")
 - `Datasets/` -- Reference data for testing (all possible priority levels, statuses, roles)
 - `Fakes/` -- Mock replacements for external services (e.g., a fake notification service that doesn't actually send emails)
@@ -863,7 +833,7 @@ Reference data in CSV format -- things like equipment categories, part categorie
 
 **Real-World Analogy & Purpose:** This is the developer library -- reference documentation for understanding architectural decisions and the API.
 
-**📄 Key Files:**
+** Key Files:**
 - `docs/architecture/README.md` -- Architecture Decision Records (ADRs) that explain *why* certain technical choices were made
 - `docs/openapi/README.md` -- API documentation generated from code annotations (run `composer docs:generate` to update)
 
@@ -958,8 +928,6 @@ Reference data in CSV format -- things like equipment categories, part categorie
 | **Tailwind CSS** | A styling framework that uses utility classes for rapid design |
 | **Alpine.js** | A lightweight JavaScript library for adding interactivity |
 | **FullCalendar** | A calendar component for scheduling and event display |
-| **OpenAI** | The company behind ChatGPT -- used for AI-powered technician recommendations |
-
----
+| **OpenAI** | The company behind ChatGPT -- used for AI-powered technician recommendations | ---
 
 *This guide was generated for the SGM project by Andre Moreira at CESAE Digital, 2026.*

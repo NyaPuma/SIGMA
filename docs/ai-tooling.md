@@ -22,38 +22,20 @@ relevant skill rather than duplicating them in every agent instruction file.
 
 ## MCP inventory
 
-### Laravel Boost — recommended, currently disabled
+### Laravel Boost
 
-The project contains an OpenCode v2 MCP entry in `opencode.jsonc`, intentionally
-disabled until Laravel Boost is installed. Boost is the most relevant project MCP
-because it understands the installed Laravel ecosystem and can expose application
-metadata, database connections/schema and queries, application/browser logs, URL
-resolution, and package-aware Laravel documentation search.
+Laravel Boost is installed as a dev dependency in this workspace and enabled in
+`opencode.jsonc` (`php artisan boost:mcp`). It exposes Laravel-aware context
+(application metadata, DB/schema/query tools, logs, routes, package docs).
 
-To install it locally:
-
-```bash
-composer require laravel/boost --dev
-php artisan boost:install
-```
-
-During installation, select OpenCode and the MCP integration. Then inspect the generated
-configuration and keep exactly one `laravel-boost` registration. If the registration in
-`opencode.jsonc` is the one being used, change `disabled` to `false`. Verify it with:
+Keep it local-only: never point Boost or any DB MCP at production credentials or
+production data.
 
 ```bash
-opencode mcp list
+composer require laravel/boost --dev   # already done in this workspace
+php artisan boost:install --mcp --no-interaction
+php artisan boost:update   # optional; review generated changes
 ```
-
-The dependency is listed under Composer `suggest`, not `require-dev`, so a normal
-`composer install` does not add a package or alter `composer.lock`. This is deliberate:
-the MCP includes database-query and PHP execution capabilities, so it should be enabled
-only in a developer environment with a local, disposable or otherwise approved database.
-Never connect this MCP to production credentials or production data.
-
-Use `php artisan boost:update` after package changes when you want to refresh Boost's
-generated guidelines and skills. Review generated changes before committing them; do not
-overwrite the repository's existing `AGENTS.md` guidance.
 
 ### Not enabled as project-wide MCPs
 

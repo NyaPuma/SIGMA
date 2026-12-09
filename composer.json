@@ -24,6 +24,7 @@
         "fakerphp/faker": "^1.23",
         "kkomelin/laravel-translatable-string-exporter": "^1.26",
         "larastan/larastan": "^3.10",
+        "laravel/boost": "^2.11",
         "laravel/pail": "^1.2.2",
         "laravel/pint": "^1.29",
         "laravel/sail": "^1.41",

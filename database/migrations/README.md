@@ -4,7 +4,7 @@
 
 ## What Is a Migration? (plain English)
 
-A **migration** is a **versioned change to the database structure** — a small, dated set of instructions that says: *"create this table"*, *"add this column"*, or *"change this thing"*. 
+A **migration** is a **versioned change to the database structure** — a small, dated set of instructions that says: *"create this table"*, *"add this column"*, or *"change this thing"*.
 
 Think of the database tables like a set of filing cabinets you build up over time. A migration is the instruction sheet for assembling one cabinet (or adding one drawer). Because every change is saved in its own file with a date in the name, the whole history of how the database grew is preserved. If we ever need to rebuild the database from scratch, the app simply replays all the migrations **in order** from the beginning.
 
