@@ -146,4 +146,3 @@ return [
     'Sem notificações' => 'Bildiriş yoxdur',
     'Erro ao carregar' => 'Yükləmə xətası',
 ];
-
