@@ -9,13 +9,13 @@ class UserPreference extends Model
 {
     // (no factory)
 
+    protected $connection = 'core';
+
     /**
      * The attributes that are mass assignable.
      *
      * @var list<string>
      */
-    protected $connection = 'core';
-
     protected $fillable = [
         'user_id',
         'language',
