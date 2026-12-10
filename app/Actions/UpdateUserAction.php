@@ -10,7 +10,7 @@ final readonly class UpdateUserAction
 {
     public function execute(User $user, UpdateUserData $data): User
     {
-        return DB::transaction(function () use ($user, $data) {
+        return DB::connection('core')->transaction(function () use ($user, $data) {
             $attributes = [
                 'name' => $data->name ? trim($data->name) : $user->name,
                 'email' => $data->email ? trim(strtolower($data->email)) : $user->email,

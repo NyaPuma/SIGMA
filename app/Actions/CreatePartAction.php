@@ -18,7 +18,7 @@ final readonly class CreatePartAction
 
     public function execute(StorePartData $data): Part
     {
-        return DB::transaction(function () use ($data) {
+        return DB::connection('inventory')->transaction(function () use ($data) {
             $part = Part::create([
                 'sku' => $data->sku,
                 'name' => $data->name,

@@ -68,7 +68,7 @@ final class TicketBudgetController extends Controller
         $thresholdRaw = config('services.custom.budget.threshold', 0);
         $threshold = is_numeric($thresholdRaw) ? (float) $thresholdRaw : 0.0;
 
-        return DB::transaction(function () use ($ticket, $data, $user, $threshold): JsonResponse {
+        return DB::connection('maintenance')->transaction(function () use ($ticket, $data, $user, $threshold): JsonResponse {
             // The route model was read before authorization and validation ran. Another request
             // may have claimed the ticket or ruled on the previous budget in the meantime, so the
             // rules are checked again against the committed row and all writes land as one unit.

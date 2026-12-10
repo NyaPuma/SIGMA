@@ -28,7 +28,7 @@ final readonly class CreatePreventiveTicketAction
 
         $resolvedTechnician = $this->resolveTechnician($technician);
 
-        return DB::transaction(function () use ($admin, $title, $description, $resolvedTechnician, $openStatusId, $scheduledAt) {
+        return DB::connection('maintenance')->transaction(function () use ($admin, $title, $description, $resolvedTechnician, $openStatusId, $scheduledAt) {
             $ticket = Ticket::create([
                 'user_id' => $admin->id,
                 'assigned_to' => $resolvedTechnician?->id,

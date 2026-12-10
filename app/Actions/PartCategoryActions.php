@@ -11,7 +11,7 @@ final readonly class PartCategoryActions
 {
     public function create(string $name, bool $active = true): PartCategory
     {
-        return DB::transaction(function () use ($name, $active) {
+        return DB::connection('inventory')->transaction(function () use ($name, $active) {
             return PartCategory::create([
                 'name' => trim($name),
                 'active' => $active,
@@ -21,7 +21,7 @@ final readonly class PartCategoryActions
 
     public function update(PartCategory $category, string $name, bool $active = true): PartCategory
     {
-        return DB::transaction(function () use ($category, $name, $active) {
+        return DB::connection('inventory')->transaction(function () use ($category, $name, $active) {
             $category->update([
                 'name' => trim($name),
                 'active' => $active,

@@ -12,7 +12,7 @@ final readonly class UpdateSupplierAction
 {
     public function execute(Supplier $supplier, UpdateSupplierData $data): Supplier
     {
-        return DB::transaction(function () use ($supplier, $data) {
+        return DB::connection('inventory')->transaction(function () use ($supplier, $data) {
             $supplier->update([
                 'name' => $data->name,
                 'nif' => $data->nif,

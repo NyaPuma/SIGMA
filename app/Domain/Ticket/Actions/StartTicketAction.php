@@ -21,7 +21,7 @@ final readonly class StartTicketAction
     {
         $inProgressStatusId = $this->statusService->getByName(TicketStatusEnum::InProgress);
 
-        return DB::transaction(function () use ($ticket, $inProgressStatusId, $user) {
+        return DB::connection('maintenance')->transaction(function () use ($ticket, $inProgressStatusId, $user) {
             $this->lockTicketRow($ticket);
 
             if ($ticket->status_id === $inProgressStatusId) {

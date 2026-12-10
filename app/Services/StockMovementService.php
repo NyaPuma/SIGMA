@@ -41,7 +41,7 @@ final class StockMovementService
             throw new InvalidArgumentException('A movement quantity cannot be zero.');
         }
 
-        return DB::transaction(function () use ($part, $movementType, $quantity, $reason, $ticketId, $equipmentId, $user, $unitPriceSnapshot) {
+        return DB::connection('inventory')->transaction(function () use ($part, $movementType, $quantity, $reason, $ticketId, $equipmentId, $user, $unitPriceSnapshot) {
             $locked = Part::query()->lockForUpdate()->find($part->id);
 
             if ($locked === null) {

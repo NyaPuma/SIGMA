@@ -27,7 +27,7 @@ final readonly class ScheduleMaintenanceAction
 
         $scheduledAt = Carbon::parse($data->scheduledAt);
 
-        return DB::transaction(function () use ($creator, $data, $openStatusId, $scheduledAt): Ticket {
+        return DB::connection('maintenance')->transaction(function () use ($creator, $data, $openStatusId, $scheduledAt): Ticket {
             $ticket = Ticket::create([
                 // Only 30 characters fit tickets.reference, and uniqid() is 13 long: the full
                 // value overflowed the column on MySQL/PostgreSQL (SQLite silently ignores the

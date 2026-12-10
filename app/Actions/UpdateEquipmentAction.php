@@ -10,7 +10,7 @@ final readonly class UpdateEquipmentAction
 {
     public function execute(Equipment $equipment, UpdateEquipmentData $data): Equipment
     {
-        return DB::transaction(function () use ($equipment, $data) {
+        return DB::connection('assets')->transaction(function () use ($equipment, $data) {
             $equipment->update([
                 'name' => $data->name ? trim($data->name) : $equipment->name,
                 'serial' => $data->serial !== null ? strtoupper(trim($data->serial)) : $equipment->serial,

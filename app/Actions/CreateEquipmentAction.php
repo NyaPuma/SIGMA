@@ -10,7 +10,7 @@ final readonly class CreateEquipmentAction
 {
     public function execute(StoreEquipmentData $data): Equipment
     {
-        return DB::transaction(function () use ($data) {
+        return DB::connection('assets')->transaction(function () use ($data) {
             $equipment = Equipment::create([
                 'name' => trim($data->name),
                 'serial' => strtoupper(trim($data->serial)),

@@ -19,7 +19,7 @@ final readonly class CreateTicketAction
     {
         $openStatusId = $this->statusService->getByName(TicketStatusEnum::Open);
 
-        return DB::transaction(function () use ($user, $data, $openStatusId) {
+        return DB::connection('maintenance')->transaction(function () use ($user, $data, $openStatusId) {
             $ticket = Ticket::create([
                 'title' => trim($data->title),
                 'description' => trim($data->description),

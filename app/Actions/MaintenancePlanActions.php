@@ -24,7 +24,7 @@ final readonly class MaintenancePlanActions
         bool $active = true,
         array $parts = [],
     ): MaintenancePlan {
-        return DB::transaction(function () use ($equipment, $name, $intervalType, $intervalValue, $description, $active, $parts) {
+        return DB::connection('maintenance')->transaction(function () use ($equipment, $name, $intervalType, $intervalValue, $description, $active, $parts) {
             $plan = MaintenancePlan::create([
                 'equipment_id' => $equipment->id,
                 'name' => trim($name),
@@ -52,7 +52,7 @@ final readonly class MaintenancePlanActions
         bool $active = true,
         array $parts = [],
     ): MaintenancePlan {
-        return DB::transaction(function () use ($plan, $name, $intervalType, $intervalValue, $description, $active, $parts) {
+        return DB::connection('maintenance')->transaction(function () use ($plan, $name, $intervalType, $intervalValue, $description, $active, $parts) {
             $plan->update([
                 'name' => trim($name),
                 'interval_type' => $intervalType->value,

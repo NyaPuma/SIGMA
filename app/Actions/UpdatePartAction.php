@@ -12,7 +12,7 @@ final readonly class UpdatePartAction
 {
     public function execute(Part $part, UpdatePartData $data): Part
     {
-        return DB::transaction(function () use ($part, $data) {
+        return DB::connection('inventory')->transaction(function () use ($part, $data) {
             $part->update([
                 'sku' => $data->sku,
                 'name' => $data->name,

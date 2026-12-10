@@ -132,7 +132,7 @@ class SimulateTelemetry extends Command
                 continue;
             }
 
-            DB::transaction(function () use ($systemUser, $equipment, $anomaly, $openStatusId, &$ticketsCreated) {
+            DB::connection('maintenance')->transaction(function () use ($systemUser, $equipment, $anomaly, $openStatusId, &$ticketsCreated) {
                 $ticket = Ticket::create([
                     'user_id' => $systemUser->id,
                     'equipment_id' => $equipment->id,
