@@ -54,9 +54,72 @@ which still holds the migrations table.
 ## Upgrading from the single database
 
 The previous Compose stack used one `db` service and a `mysql-data` volume.
-The split stack mounts six new volumes and does not read the old one. Dump the
-old database before switching, then restore it into `sgm_core` (or split its
-tables across the six databases) before running migrations.
+The split stack mounts six new volumes and does not read the old one, so the
+data has to be moved explicitly.
+
+1. Stop the application containers, keeping the old database running:
+
+   ```sh
+   docker compose --env-file .env.docker stop app queue schedule
+   ```
+
+2. Dump the old database:
+
+   ```sh
+   docker compose --env-file .env.docker exec db \
+     sh -c 'mysqldump --single-transaction -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"' \
+     > sgm-old.sql
+   ```
+
+3. Switch to this version and prepare the six databases with their new
+   schema: `./setup.sh --docker --no-start` (it also starts them and applies
+   the migrations). `setup.sh` keeps an existing `DB_DATABASE` as
+   `DB_CORE_DATABASE`, so the default connection stays aligned with `db-core`.
+
+4. Load the old dump into a scratch database on `db-core`:
+
+   ```sh
+   docker compose --env-file .env.docker exec -T db-core \
+     sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -e "CREATE DATABASE sgm_old"'
+   docker compose --env-file .env.docker exec -T db-core \
+     sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" sgm_old' < sgm-old.sql
+   ```
+
+5. Copy each module's data from the scratch database into its own database.
+   The pattern (replace `db-assets` and `sgm_assets` with the module's
+   `DB_<MODULE>_HOST` and `DB_<MODULE>_DATABASE`):
+
+   ```sh
+   docker compose --env-file .env.docker exec -T db-core sh -c '
+     mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --no-create-info --complete-insert --skip-triggers \
+       sgm_old equipments equipment_categories rooms |
+       mysql -h db-assets -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" sgm_assets
+   '
+   ```
+
+   The data-only dump keeps the schema (and the intra-module foreign keys)
+   created by the migrations instead of the old cross-module constraints.
+
+   | Destination | Tables to copy |
+   | --- | --- |
+   | core (`db-core`) | `users`, `user_profiles`, `user_preferences`, `password_reset_tokens` |
+   | assets (`db-assets`) | `equipments`, `equipment_categories`, `rooms` |
+   | maintenance (`db-maintenance`) | `tickets`, `ticket_types`, `ticket_statuses`, `ticket_comments`, `ticket_attachments`, `ticket_workflow_history`, `maintenance_plans`, `maintenance_plan_part` |
+   | inventory (`db-inventory`) | `parts`, `part_categories`, `suppliers`, `part_supplier`, `stock_movements`, `tax_rates` |
+   | platform (`db-platform`) | `notifications`, `audits`, `currency_rates`, `system_settings`, `theme_settings` |
+   | infrastructure (`db-infrastructure`) | `sessions`, `cache`, `cache_locks`, `jobs`, `job_batches`, `failed_jobs` |
+
+   For core, dump from `sgm_old` and pipe into `mysql "$MYSQL_DATABASE"` on the
+   same container. The migrations table is not copied: the fresh migrations
+   already recorded it in the core database.
+
+6. Drop the scratch database, then check the cross-module references:
+
+   ```sh
+   docker compose --env-file .env.docker exec -T db-core \
+     sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" -e "DROP DATABASE sgm_old"'
+   docker compose --env-file .env.docker run --rm app php artisan db:check-integrity
+   ```
 
 ## Backup and restore
 

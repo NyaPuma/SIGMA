@@ -291,6 +291,11 @@ prepare_docker_env() {
     [ -n "$db_name" ] || db_name="sgm"
     [ "$db_name" != "laravel" ] || db_name="sgm"
 
+    # An existing single database becomes the core database, so the default
+    # connection never points at a database that no Compose service creates.
+    core_db=$(env_value .env.docker DB_CORE_DATABASE)
+    [ -n "$core_db" ] || core_db="$db_name"
+
     db_user=$(env_value .env.docker DB_USERNAME)
     [ -n "$db_user" ] && [ "$db_user" != "root" ] || db_user="sgm"
 
@@ -303,13 +308,15 @@ prepare_docker_env() {
     set_env .env.docker DB_CONNECTION "mysql"
     set_env .env.docker DB_HOST "db-core"
     set_env .env.docker DB_PORT "3306"
-    set_env .env.docker DB_DATABASE "$db_name"
+    set_env .env.docker DB_DATABASE "$core_db"
     set_env .env.docker DB_USERNAME "$db_user"
     set_env .env.docker DB_PASSWORD "$db_password"
     set_env .env.docker MYSQL_ROOT_PASSWORD "$root_password"
 
     # One physical database per module, each served by its own Compose service.
-    for module in core assets maintenance inventory platform infrastructure; do
+    set_env .env.docker DB_CORE_DATABASE "$core_db"
+    set_env .env.docker DB_CORE_HOST "db-core"
+    for module in assets maintenance inventory platform infrastructure; do
         module_key=$(printf '%s' "$module" | tr '[:lower:]' '[:upper:]')
         module_db=$(env_value .env.docker "DB_${module_key}_DATABASE")
         [ -n "$module_db" ] || module_db="sgm_${module}"
