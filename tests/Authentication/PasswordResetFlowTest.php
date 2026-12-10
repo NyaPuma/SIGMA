@@ -5,7 +5,6 @@ namespace Tests\Authentication;
 use App\Enums\UserRoleEnum;
 use App\Mail\PasswordResetMail;
 use App\Models\User;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
@@ -41,7 +40,7 @@ class PasswordResetFlowTest extends FeatureTestCase
         $token = $response->json('token');
         $this->assertNotEmpty($token);
 
-        $record = DB::table('password_reset_tokens')->where('email', $user->email)->first();
+        $record = $this->dbTable('password_reset_tokens')->where('email', $user->email)->first();
         $this->assertNotNull($record);
         $this->assertTrue(Hash::check($token, $record->token));
 
@@ -129,7 +128,7 @@ class PasswordResetFlowTest extends FeatureTestCase
 
         $response->assertOk();
 
-        $record = DB::table('password_reset_tokens')->where('email', $user->email)->first();
+        $record = $this->dbTable('password_reset_tokens')->where('email', $user->email)->first();
         $this->assertNotNull($record);
     }
 
@@ -151,7 +150,7 @@ class PasswordResetFlowTest extends FeatureTestCase
         $response->assertOk();
         $this->assertTrue(Hash::check('Nova-password-1', $user->fresh()->password));
         $this->assertNull($user->fresh()->api_token);
-        $this->assertEquals(0, DB::table('password_reset_tokens')->where('email', $user->email)->count());
+        $this->assertEquals(0, $this->dbTable('password_reset_tokens')->where('email', $user->email)->count());
     }
 
     #[Test]
@@ -174,7 +173,7 @@ class PasswordResetFlowTest extends FeatureTestCase
     {
         $user = $this->createUser();
 
-        DB::table('password_reset_tokens')->insert([
+        $this->dbTable('password_reset_tokens')->insert([
             'email' => $user->email,
             'token' => Hash::make('token-antigo'),
             'created_at' => now()->subHours(2),

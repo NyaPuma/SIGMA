@@ -7,7 +7,6 @@ use App\Models\User;
 use App\Models\UserProfile;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -148,7 +147,7 @@ class CustomAuthMiddlewareTest extends TestCase
         $user = User::factory()->create([
             'api_token' => bin2hex(random_bytes(32)), // Generate random token
         ]);
-        DB::table('users')->where('id', $user->id)->update(['profile_id' => null]);
+        $this->dbTable('users')->where('id', $user->id)->update(['profile_id' => null]);
 
         // Create a protected route that requires authentication only (no role restriction)
         Route::middleware(['custom.auth'])->get('/protected-auth', function () {
@@ -180,7 +179,7 @@ class CustomAuthMiddlewareTest extends TestCase
         $user = User::factory()->create([
             'api_token' => bin2hex(random_bytes(32)), // Generate random token
         ]);
-        DB::table('users')->where('id', $user->id)->update(['profile_id' => null]);
+        $this->dbTable('users')->where('id', $user->id)->update(['profile_id' => null]);
 
         // Create a protected route that requires authentication only (no role restriction)
         Route::middleware(['custom.auth'])->get('/protected-auth', function () {

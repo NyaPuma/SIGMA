@@ -7,7 +7,6 @@ use App\Models\User;
 use App\Models\UserProfile;
 use Database\Seeders\NotificationSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class NotificationSeederTest extends TestCase
@@ -25,9 +24,9 @@ class NotificationSeederTest extends TestCase
         // the session is UTC and the seeder must complete without throwing.
         $this->seed(NotificationSeeder::class);
 
-        $this->assertEquals(60, DB::table('notifications')->count());
+        $this->assertEquals(60, $this->dbTable('notifications')->count());
 
-        $createdAtValues = DB::table('notifications')->pluck('created_at');
+        $createdAtValues = $this->dbTable('notifications')->pluck('created_at');
         $this->assertTrue(
             $createdAtValues->isNotEmpty(),
             'The seeder must produce notifications.',

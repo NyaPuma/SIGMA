@@ -8,7 +8,6 @@ use App\Models\UserProfile;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -144,7 +143,7 @@ class RoleMiddlewareTest extends TestCase
         $user = User::factory()->create([
             'api_token' => bin2hex(random_bytes(32)), // Generate random token
         ]);
-        DB::table('users')->where('id', $user->id)->update(['profile_id' => null]);
+        $this->dbTable('users')->where('id', $user->id)->update(['profile_id' => null]);
 
         // Create a protected route that requires technician role only
         Route::middleware(['custom.auth', 'role:technician'])->get('/protected-technician', function () {
@@ -262,7 +261,7 @@ class RoleMiddlewareTest extends TestCase
             'api_token' => bin2hex(random_bytes(32)),
             'active' => true,
         ]);
-        DB::table('users')->where('id', $user->id)->update(['profile_id' => null]);
+        $this->dbTable('users')->where('id', $user->id)->update(['profile_id' => null]);
         $user->refresh();
 
         /** @var Authenticatable $user */

@@ -20,7 +20,6 @@ use App\Services\TicketStatusService;
 use App\Services\UserService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\DB;
 use Tests\Base\FeatureTestCase;
 use Tests\Concerns\CreatesTickets;
 use Tests\Concerns\CreatesUsers;
@@ -150,7 +149,7 @@ class ServicesTest extends FeatureTestCase
 
         $this->passwordReset->resetPassword($user, 'nova-password');
 
-        $this->assertTrue(DB::table('password_reset_tokens')->where('email', 'reset@example.com')->doesntExist());
+        $this->assertTrue($this->dbTable('password_reset_tokens')->where('email', 'reset@example.com')->doesntExist());
         $this->assertNull($user->fresh()->api_token);
     }
 

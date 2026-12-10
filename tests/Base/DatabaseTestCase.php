@@ -24,7 +24,7 @@ abstract class DatabaseTestCase extends TestCase
     protected function assertDatabaseHasTable(string $table): void
     {
         $this->assertTrue(
-            Schema::hasTable($table),
+            Schema::connection($this->connectionForTable($table))->hasTable($table),
             "Database table '{$table}' does not exist."
         );
     }
@@ -32,7 +32,7 @@ abstract class DatabaseTestCase extends TestCase
     protected function assertDatabaseMissingTable(string $table): void
     {
         $this->assertFalse(
-            Schema::hasTable($table),
+            Schema::connection($this->connectionForTable($table))->hasTable($table),
             "Database table '{$table}' exists but should not."
         );
     }
@@ -40,7 +40,7 @@ abstract class DatabaseTestCase extends TestCase
     protected function assertDatabaseHasColumn(string $table, string $column): void
     {
         $this->assertTrue(
-            Schema::hasColumn($table, $column),
+            Schema::connection($this->connectionForTable($table))->hasColumn($table, $column),
             "Database table '{$table}' does not have column '{$column}'."
         );
     }
@@ -48,7 +48,7 @@ abstract class DatabaseTestCase extends TestCase
     protected function assertDatabaseMissingColumn(string $table, string $column): void
     {
         $this->assertFalse(
-            Schema::hasColumn($table, $column),
+            Schema::connection($this->connectionForTable($table))->hasColumn($table, $column),
             "Database table '{$table}' has column '{$column}' but should not."
         );
     }
@@ -56,7 +56,7 @@ abstract class DatabaseTestCase extends TestCase
     protected function assertDatabaseHasIndex(string $table, string $index): void
     {
         $this->assertTrue(
-            Schema::hasIndex($table, $index),
+            Schema::connection($this->connectionForTable($table))->hasIndex($table, $index),
             "Database table '{$table}' does not have index '{$index}'."
         );
     }
@@ -64,7 +64,7 @@ abstract class DatabaseTestCase extends TestCase
     protected function assertDatabaseMissingIndex(string $table, string $index): void
     {
         $this->assertFalse(
-            Schema::hasIndex($table, $index),
+            Schema::connection($this->connectionForTable($table))->hasIndex($table, $index),
             "Database table '{$table}' has index '{$index}' but should not."
         );
     }
@@ -87,9 +87,11 @@ abstract class DatabaseTestCase extends TestCase
 
     private function foreignKeyExists(string $table, string $foreign): bool
     {
-        if (DB::connection()->getDriverName() === 'sqlite') {
+        $connection = DB::connection($this->connectionForTable($table));
+
+        if ($connection->getDriverName() === 'sqlite') {
             $quotedTable = str_replace('"', '""', $table);
-            $foreignKeys = DB::select("PRAGMA foreign_key_list(\"{$quotedTable}\")");
+            $foreignKeys = $connection->select("PRAGMA foreign_key_list(\"{$quotedTable}\")");
 
             foreach ($foreignKeys as $foreignKey) {
                 if (in_array($foreign, [
@@ -105,10 +107,10 @@ abstract class DatabaseTestCase extends TestCase
             return false;
         }
 
-        $driver = DB::connection()->getDriverName();
+        $driver = $connection->getDriverName();
 
         if ($driver === 'mysql') {
-            return DB::select(
+            return $connection->select(
                 'SELECT CONSTRAINT_NAME FROM information_schema.KEY_COLUMN_USAGE
                  WHERE TABLE_SCHEMA = DATABASE()
                    AND TABLE_NAME = ?
@@ -118,7 +120,7 @@ abstract class DatabaseTestCase extends TestCase
         }
 
         if ($driver === 'pgsql') {
-            return DB::select(
+            return $connection->select(
                 'SELECT constraint_name FROM information_schema.table_constraints
                  WHERE table_schema = current_schema()
                    AND table_name = ?
