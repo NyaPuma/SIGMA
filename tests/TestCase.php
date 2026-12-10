@@ -212,6 +212,40 @@ abstract class TestCase extends BaseTestCase
         return DB::connection($this->connectionForTable($table))->table($table);
     }
 
+    /**
+     * Enable the query log on every connection the suite transacts. Models
+     * query their module connection, so DB::enableQueryLog() alone (which
+     * only covers the default connection) records nothing for them.
+     */
+    protected function enableQueryLog(): void
+    {
+        foreach ($this->connectionsToTransact as $name) {
+            DB::connection($name)->flushQueryLog();
+            DB::connection($name)->enableQueryLog();
+        }
+    }
+
+    protected function disableQueryLog(): void
+    {
+        foreach ($this->connectionsToTransact as $name) {
+            DB::connection($name)->disableQueryLog();
+        }
+    }
+
+    /**
+     * @return list<array{query: string, bindings: array<mixed>, time: float|null}>
+     */
+    protected function getQueryLog(): array
+    {
+        $log = [];
+
+        foreach ($this->connectionsToTransact as $name) {
+            $log = [...$log, ...DB::connection($name)->getQueryLog()];
+        }
+
+        return array_values($log);
+    }
+
     private function moduleConnectionFor(mixed $table): ?string
     {
         return is_string($table) ? DatabaseModules::connectionFor($table) : null;

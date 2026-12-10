@@ -16,13 +16,13 @@ class FixTicketEncoding extends Command
 
     public function handle(): int
     {
-        if (DB::connection()->getDriverName() !== 'mysql') {
+        if (DB::connection('maintenance')->getDriverName() !== 'mysql') {
             $this->error('This command only works on MySQL connections.');
 
             return self::FAILURE;
         }
 
-        if (! Schema::hasTable('tickets')) {
+        if (! Schema::connection('maintenance')->hasTable('tickets')) {
             $this->error('The tickets table does not exist.');
 
             return self::FAILURE;
@@ -42,7 +42,7 @@ class FixTicketEncoding extends Command
         $total = 0;
 
         foreach ($columns as $column) {
-            if (! Schema::hasColumn('tickets', $column)) {
+            if (! Schema::connection('maintenance')->hasColumn('tickets', $column)) {
                 continue;
             }
 
@@ -57,7 +57,7 @@ class FixTicketEncoding extends Command
             if (! $dryRun) {
                 $idList = implode(',', $ids);
 
-                DB::statement(
+                DB::connection('maintenance')->statement(
                     "UPDATE `tickets` SET `{$column}` = CONVERT(CAST(CONVERT(`{$column}` USING latin1) AS BINARY) USING utf8mb4) WHERE `id` IN ({$idList});"
                 );
             }
@@ -93,7 +93,7 @@ class FixTicketEncoding extends Command
     /** @return array<int, int> */
     private function affectedIds(string $column): array
     {
-        $candidates = DB::table('tickets')
+        $candidates = DB::connection('maintenance')->table('tickets')
             ->select('id', $column)
             ->whereRaw(
                 new SqlFragment("`{$column}` LIKE BINARY CONCAT('%', CONVERT(0xC383 USING utf8mb4), '%') OR `{$column}` LIKE BINARY CONCAT('%', CONVERT(0xC282 USING utf8mb4), '%')")

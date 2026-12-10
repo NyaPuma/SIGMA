@@ -12,7 +12,6 @@ use App\Models\TicketStatus;
 use App\Models\User;
 use App\Models\UserProfile;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -43,12 +42,12 @@ class NPlusOneQueryTest extends TestCase
             $tickets[] = Ticket::factory()->create(['user_id' => $user->id]);
         }
 
-        DB::enableQueryLog();
+        $this->enableQueryLog();
 
         Ticket::with('user')->get();
 
-        $queryCount = count(DB::getQueryLog());
-        DB::disableQueryLog();
+        $queryCount = count($this->getQueryLog());
+        $this->disableQueryLog();
 
         $this->assertLessThanOrEqual(2, $queryCount, "Expected 2 queries, got {$queryCount}");
     }
@@ -61,12 +60,12 @@ class NPlusOneQueryTest extends TestCase
             TicketComment::factory()->count(3)->create(['ticket_id' => $ticket->id]);
         }
 
-        DB::enableQueryLog();
+        $this->enableQueryLog();
 
         Ticket::with('comments')->get();
 
-        $queryCount = count(DB::getQueryLog());
-        DB::disableQueryLog();
+        $queryCount = count($this->getQueryLog());
+        $this->disableQueryLog();
 
         $this->assertLessThanOrEqual(2, $queryCount, "Expected 2 queries, got {$queryCount}");
     }
@@ -82,12 +81,12 @@ class NPlusOneQueryTest extends TestCase
             $tickets[] = Ticket::factory()->create(['equipment_id' => $equipment->id]);
         }
 
-        DB::enableQueryLog();
+        $this->enableQueryLog();
 
         Ticket::with('equipment')->get();
 
-        $queryCount = count(DB::getQueryLog());
-        DB::disableQueryLog();
+        $queryCount = count($this->getQueryLog());
+        $this->disableQueryLog();
 
         $this->assertLessThanOrEqual(2, $queryCount, "Expected 2 queries, got {$queryCount}");
     }
@@ -108,12 +107,12 @@ class NPlusOneQueryTest extends TestCase
             ]);
         }
 
-        DB::enableQueryLog();
+        $this->enableQueryLog();
 
         Ticket::with(['user', 'equipment', 'room', 'status'])->get();
 
-        $queryCount = count(DB::getQueryLog());
-        DB::disableQueryLog();
+        $queryCount = count($this->getQueryLog());
+        $this->disableQueryLog();
 
         $this->assertLessThanOrEqual(5, $queryCount, "Expected 5 queries, got {$queryCount}");
     }
@@ -128,15 +127,15 @@ class NPlusOneQueryTest extends TestCase
             $tickets[] = Ticket::factory()->create(['user_id' => $user->id]);
         }
 
-        DB::enableQueryLog();
+        $this->enableQueryLog();
 
         $tickets = Ticket::all();
         foreach ($tickets as $ticket) {
             $user = $ticket->user; // This triggers N+1
         }
 
-        $queryCount = count(DB::getQueryLog());
-        DB::disableQueryLog();
+        $queryCount = count($this->getQueryLog());
+        $this->disableQueryLog();
 
         $this->assertGreaterThan(10, $queryCount, "N+1 detected: {$queryCount} queries for 10 tickets");
     }
@@ -151,15 +150,15 @@ class NPlusOneQueryTest extends TestCase
             $tickets[] = Ticket::factory()->create(['user_id' => $user->id]);
         }
 
-        DB::enableQueryLog();
+        $this->enableQueryLog();
 
         $tickets = Ticket::with('user')->get();
         foreach ($tickets as $ticket) {
             $user = $ticket->user; // No additional queries
         }
 
-        $queryCount = count(DB::getQueryLog());
-        DB::disableQueryLog();
+        $queryCount = count($this->getQueryLog());
+        $this->disableQueryLog();
 
         $this->assertLessThanOrEqual(2, $queryCount, "Expected 2 queries, got {$queryCount}");
     }
@@ -180,12 +179,12 @@ class NPlusOneQueryTest extends TestCase
             }
         }
 
-        DB::enableQueryLog();
+        $this->enableQueryLog();
 
         TicketComment::with('user')->get();
 
-        $queryCount = count(DB::getQueryLog());
-        DB::disableQueryLog();
+        $queryCount = count($this->getQueryLog());
+        $this->disableQueryLog();
 
         $this->assertLessThanOrEqual(2, $queryCount, "Expected 2 queries, got {$queryCount}");
     }
@@ -196,12 +195,12 @@ class NPlusOneQueryTest extends TestCase
         $rooms = Room::factory()->count(5)->create();
         $equipments = Equipment::factory()->count(20)->create(['room_id' => $rooms->random()->id]);
 
-        DB::enableQueryLog();
+        $this->enableQueryLog();
 
         Equipment::with('room')->get();
 
-        $queryCount = count(DB::getQueryLog());
-        DB::disableQueryLog();
+        $queryCount = count($this->getQueryLog());
+        $this->disableQueryLog();
 
         $this->assertLessThanOrEqual(2, $queryCount, "Expected 2 queries, got {$queryCount}");
     }

@@ -328,7 +328,7 @@ final class SystemSettingsService
     public function applyOverrides(): void
     {
         try {
-            if (! Schema::hasTable('system_settings')) {
+            if (! Schema::connection('platform')->hasTable('system_settings')) {
                 return;
             }
         } catch (\Throwable $e) {

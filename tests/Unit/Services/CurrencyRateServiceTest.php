@@ -10,7 +10,6 @@ use App\Services\CurrencyRateService;
 use App\Services\FeatureFlagService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -46,13 +45,12 @@ final class CurrencyRateServiceTest extends TestCase
      */
     private function measuredQueries(callable $operation): array
     {
-        DB::flushQueryLog();
-        DB::enableQueryLog();
+        $this->enableQueryLog();
         $operation();
-        DB::disableQueryLog();
+        $this->disableQueryLog();
 
         return array_values(array_filter(
-            DB::getQueryLog(),
+            $this->getQueryLog(),
             fn (array $log): bool => str_contains($log['query'], 'currency_rates')
         ));
     }
