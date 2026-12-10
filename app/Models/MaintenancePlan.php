@@ -25,6 +25,8 @@ final class MaintenancePlan extends Model
 
     use SoftDeletes;
 
+    protected $connection = 'maintenance';
+
     protected $fillable = [
         'equipment_id',
         'name',

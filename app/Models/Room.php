@@ -31,6 +31,8 @@ final class Room extends Model
         });
     }
 
+    protected $connection = 'assets';
+
     protected $fillable = [
         'name',
         'code',

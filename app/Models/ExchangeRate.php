@@ -12,6 +12,8 @@ final class ExchangeRate extends Model
 {
     protected $table = 'currency_rates';
 
+    protected $connection = 'platform';
+
     /**
      * The attributes that are mass assignable.
      *

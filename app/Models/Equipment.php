@@ -34,6 +34,8 @@ final class Equipment extends Model
      */
     protected $table = 'equipments';
 
+    protected $connection = 'assets';
+
     protected $fillable = [
         'name',
         'serial',

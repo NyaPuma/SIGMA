@@ -62,6 +62,8 @@ final class Ticket extends Model
     }
 
     /** @var list<string> */
+    protected $connection = 'maintenance';
+
     protected $fillable = [
         'title', 'description', 'priority', 'user_id', 'assigned_to',
         'reporter_name', 'reporter_contact', 'source',

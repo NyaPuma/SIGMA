@@ -14,6 +14,8 @@ class UserPreference extends Model
      *
      * @var list<string>
      */
+    protected $connection = 'core';
+
     protected $fillable = [
         'user_id',
         'language',

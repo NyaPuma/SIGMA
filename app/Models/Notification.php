@@ -21,6 +21,8 @@ final class Notification extends Model
     // (no factory)
     use SoftDeletes;
 
+    protected $connection = 'platform';
+
     protected $fillable = [
         'user_id',
         'title',

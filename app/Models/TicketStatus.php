@@ -29,6 +29,8 @@ final class TicketStatus extends Model
         });
     }
 
+    protected $connection = 'maintenance';
+
     protected $fillable = [
         'code',
         'name',

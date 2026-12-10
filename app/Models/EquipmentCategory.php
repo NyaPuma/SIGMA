@@ -20,6 +20,8 @@ final class EquipmentCategory extends Model
 
     protected $table = 'equipment_categories';
 
+    protected $connection = 'assets';
+
     protected $fillable = [
         'name',
         'active',

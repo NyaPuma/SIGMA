@@ -37,6 +37,8 @@ class User extends Authenticatable
 
     protected $table = 'users';
 
+    protected $connection = 'core';
+
     /** @var list<string> */
     protected $fillable = [
         'name',

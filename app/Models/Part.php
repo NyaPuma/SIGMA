@@ -29,6 +29,8 @@ final class Part extends Model
 
     use SoftDeletes;
 
+    protected $connection = 'inventory';
+
     protected $fillable = [
         'sku',
         'name',

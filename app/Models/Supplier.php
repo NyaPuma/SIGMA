@@ -18,6 +18,8 @@ final class Supplier extends Model
 
     use SoftDeletes;
 
+    protected $connection = 'inventory';
+
     protected $fillable = [
         'name',
         'nif',

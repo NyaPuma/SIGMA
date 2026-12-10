@@ -16,6 +16,8 @@ final class StockMovement extends Model
     /** @use HasFactory<StockMovementFactory> */
     use HasFactory;
 
+    protected $connection = 'inventory';
+
     protected $fillable = [
         'part_id',
         'ticket_id',
