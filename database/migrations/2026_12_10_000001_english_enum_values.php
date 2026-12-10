@@ -8,23 +8,34 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
     /**
+     * @var array<string, string>
+     */
+    private const CONNECTIONS = [
+        'tickets' => 'maintenance',
+        'ticket_types' => 'maintenance',
+        'ticket_statuses' => 'maintenance',
+        'equipments' => 'assets',
+        'users' => 'core',
+    ];
+
+    /**
      * English is the application's source language, so enum-backed values are
      * stored in English too. Existing rows are migrated; no data is dropped.
      */
     public function up(): void
     {
-        $driver = DB::connection()->getDriverName();
+        $driver = DB::connection('maintenance')->getDriverName();
 
         if ($driver === 'pgsql') {
-            DB::statement('ALTER TABLE tickets DROP CONSTRAINT IF EXISTS tickets_priority_check');
-            DB::statement('ALTER TABLE equipments DROP CONSTRAINT IF EXISTS equipments_status_check');
+            DB::connection('maintenance')->statement('ALTER TABLE tickets DROP CONSTRAINT IF EXISTS tickets_priority_check');
+            DB::connection('assets')->statement('ALTER TABLE equipments DROP CONSTRAINT IF EXISTS equipments_status_check');
         }
 
-        Schema::table('tickets', function (Blueprint $table) {
+        Schema::connection('maintenance')->table('tickets', function (Blueprint $table) {
             $table->string('priority', 20)->default('medium')->change();
         });
 
-        Schema::table('equipments', function (Blueprint $table) {
+        Schema::connection('assets')->table('equipments', function (Blueprint $table) {
             $table->string('status', 20)->default('operational')->change();
         });
 
@@ -69,17 +80,17 @@ return new class extends Migration
             'claro-castanho' => 'light-brown', 'escuro-castanho' => 'dark-brown',
         ]);
 
-        DB::table('ticket_types')->where('name', 'Rede / Internet')->update(['name' => 'Network / Internet']);
-        DB::table('ticket_types')->where('name', 'Rede')->update(['name' => 'Network']);
+        DB::connection('maintenance')->table('ticket_types')->where('name', 'Rede / Internet')->update(['name' => 'Network / Internet']);
+        DB::connection('maintenance')->table('ticket_types')->where('name', 'Rede')->update(['name' => 'Network']);
 
-        DB::table('ticket_types')->where('code', 'REDE')->update(['code' => 'NETWORK']);
-        DB::table('ticket_types')->where('name', 'Network / Internet')->update([
+        DB::connection('maintenance')->table('ticket_types')->where('code', 'REDE')->update(['code' => 'NETWORK']);
+        DB::connection('maintenance')->table('ticket_types')->where('name', 'Network / Internet')->update([
             'description' => 'Connection failures, cabling, Wi-Fi, routers or local server access.',
         ]);
-        DB::table('ticket_types')->where('name', 'Hardware')->update([
+        DB::connection('maintenance')->table('ticket_types')->where('name', 'Hardware')->update([
             'description' => 'Physical problems in computers, printers, peripherals or components.',
         ]);
-        DB::table('ticket_types')->where('name', 'Software')->update([
+        DB::connection('maintenance')->table('ticket_types')->where('name', 'Software')->update([
             'description' => 'Problems with the operating system, applications, licenses or slow software.',
         ]);
     }
@@ -133,19 +144,19 @@ return new class extends Migration
     private function mapColumn(string $table, string $column, array $values): void
     {
         foreach ($values as $old => $new) {
-            DB::table($table)->where($column, $old)->update([$column => $new]);
+            DB::connection(self::CONNECTIONS[$table])->table($table)->where($column, $old)->update([$column => $new]);
         }
     }
 
     private function mapStatus(string $oldName, string $newName, string $newCode): void
     {
-        $row = DB::table('ticket_statuses')->where('name', $oldName)->first();
+        $row = DB::connection('maintenance')->table('ticket_statuses')->where('name', $oldName)->first();
 
         if ($row === null) {
             return;
         }
 
-        DB::table('ticket_statuses')->where('id', $row->id)->update([
+        DB::connection('maintenance')->table('ticket_statuses')->where('id', $row->id)->update([
             'name' => $newName,
             'code' => $newCode,
         ]);

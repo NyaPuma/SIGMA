@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('user_preferences', function (Blueprint $table) {
+        Schema::connection('core')->table('user_preferences', function (Blueprint $table) {
             // Number format: defines decimal and thousand separators
             // Format: json with decimal_separator and thousand_separator
             // Example: {"decimal": ",", "thousand": "."} for pt-PT
@@ -22,7 +22,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('user_preferences', function (Blueprint $table) {
+        Schema::connection('core')->table('user_preferences', function (Blueprint $table) {
             $table->dropColumn('number_format');
         });
     }

@@ -29,17 +29,31 @@ return new class extends Migration
         'tickets' => ['resolved_by', 'closed_by', 'budget_approved_by'],
     ];
 
+    /**
+     * @var array<string, string>
+     */
+    private const CONNECTIONS = [
+        'part_supplier' => 'inventory',
+        'maintenance_plan_part' => 'maintenance',
+        'parts' => 'inventory',
+        'ticket_attachments' => 'maintenance',
+        'ticket_comments' => 'maintenance',
+        'tickets' => 'maintenance',
+    ];
+
     public function up(): void
     {
         foreach (self::TABLES as $table => $columns) {
+            $schema = Schema::connection(self::CONNECTIONS[$table]);
+
             foreach ($columns as $column) {
                 $name = $this->indexName($table, $column);
 
-                if (Schema::hasIndex($table, $name) || $this->leadingIndexOn($table, $column) !== null) {
+                if ($schema->hasIndex($table, $name) || $this->leadingIndexOn($table, $column) !== null) {
                     continue;
                 }
 
-                Schema::table($table, fn (Blueprint $blueprint) => $blueprint->index($column, $name));
+                $schema->table($table, fn (Blueprint $blueprint) => $blueprint->index($column, $name));
             }
         }
     }
@@ -47,13 +61,15 @@ return new class extends Migration
     public function down(): void
     {
         foreach (self::TABLES as $table => $columns) {
+            $schema = Schema::connection(self::CONNECTIONS[$table]);
+
             foreach ($columns as $column) {
                 $name = $this->indexName($table, $column);
 
                 // Drop only what this migration created. An auto-generated `*_foreign`
                 // index belongs to the constraint and to the migration that added it.
-                if (Schema::hasIndex($table, $name)) {
-                    Schema::table($table, fn (Blueprint $blueprint) => $blueprint->dropIndex($name));
+                if ($schema->hasIndex($table, $name)) {
+                    $schema->table($table, fn (Blueprint $blueprint) => $blueprint->dropIndex($name));
                 }
             }
         }
@@ -70,7 +86,7 @@ return new class extends Migration
      */
     private function leadingIndexOn(string $table, string $column): ?string
     {
-        foreach (Schema::getIndexes($table) as $index) {
+        foreach (Schema::connection(self::CONNECTIONS[$table])->getIndexes($table) as $index) {
             $first = $index['columns'][0] ?? null;
 
             if (is_string($first) && mb_strtolower($first) === mb_strtolower($column)) {

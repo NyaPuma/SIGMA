@@ -14,7 +14,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('ticket_types', function (Blueprint $table) {
+        Schema::connection('maintenance')->create('ticket_types', function (Blueprint $table) {
             $table->id();
 
             $table->string('code', 50)
@@ -48,7 +48,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('ticket_statuses', function (Blueprint $table) {
+        Schema::connection('maintenance')->create('ticket_statuses', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('type_id')
@@ -92,7 +92,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('tickets', function (Blueprint $table) {
+        Schema::connection('maintenance')->create('tickets', function (Blueprint $table) {
             $table->id();
 
             /*
@@ -110,24 +110,23 @@ return new class extends Migration
             |--------------------------------------------------------------------------
             */
 
+            // Cross-module references (assets, core) are indexed columns, not
+            // foreign keys: a constraint cannot span database connections.
             $table->foreignId('equipment_id')
                 ->nullable()
-                ->constrained('equipments')
-                ->nullOnDelete();
+                ->index();
 
             $table->foreignId('user_id')
-                ->constrained('users')
-                ->cascadeOnDelete();
+                ->nullable()
+                ->index();
 
             $table->foreignId('assigned_to')
                 ->nullable()
-                ->constrained('users')
-                ->nullOnDelete();
+                ->index();
 
             $table->foreignId('room_id')
                 ->nullable()
-                ->constrained('rooms')
-                ->nullOnDelete();
+                ->index();
 
             $table->foreignId('status_id')
                 ->nullable()
@@ -237,13 +236,11 @@ return new class extends Migration
 
             $table->foreignId('resolved_by')
                 ->nullable()
-                ->constrained('users')
-                ->nullOnDelete();
+                ->index();
 
             $table->foreignId('closed_by')
                 ->nullable()
-                ->constrained('users')
-                ->nullOnDelete();
+                ->index();
 
             /*
             |--------------------------------------------------------------------------
@@ -281,8 +278,7 @@ return new class extends Migration
 
             $table->foreignId('budget_approved_by')
                 ->nullable()
-                ->constrained('users')
-                ->nullOnDelete();
+                ->index();
 
             /*
             |--------------------------------------------------------------------------
@@ -367,7 +363,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('ticket_workflow_history', function (Blueprint $table) {
+        Schema::connection('maintenance')->create('ticket_workflow_history', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('ticket_id')
@@ -385,9 +381,7 @@ return new class extends Migration
                 ->nullOnDelete();
 
             $table->foreignId('technician_id')
-                ->nullable()
-                ->constrained('users')
-                ->nullOnDelete();
+                ->nullable();
 
             $table->text('comment')
                 ->nullable();
@@ -408,9 +402,9 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('ticket_workflow_history');
-        Schema::dropIfExists('tickets');
-        Schema::dropIfExists('ticket_statuses');
-        Schema::dropIfExists('ticket_types');
+        Schema::connection('maintenance')->dropIfExists('ticket_workflow_history');
+        Schema::connection('maintenance')->dropIfExists('tickets');
+        Schema::connection('maintenance')->dropIfExists('ticket_statuses');
+        Schema::connection('maintenance')->dropIfExists('ticket_types');
     }
 };

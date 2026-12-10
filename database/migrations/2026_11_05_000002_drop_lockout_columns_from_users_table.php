@@ -22,18 +22,18 @@ return new class extends Migration
 
     public function up(): void
     {
-        if (Schema::hasColumn('users', 'locked_until') && $this->hasIndex(self::LOCKED_UNTIL_INDEX)) {
-            Schema::table('users', function (Blueprint $table) {
+        if (Schema::connection('core')->hasColumn('users', 'locked_until') && $this->hasIndex(self::LOCKED_UNTIL_INDEX)) {
+            Schema::connection('core')->table('users', function (Blueprint $table) {
                 $table->dropIndex(self::LOCKED_UNTIL_INDEX);
             });
         }
 
         foreach (['login_attempts', 'locked_until'] as $column) {
-            if (! Schema::hasColumn('users', $column)) {
+            if (! Schema::connection('core')->hasColumn('users', $column)) {
                 continue;
             }
 
-            Schema::table('users', function (Blueprint $table) use ($column) {
+            Schema::connection('core')->table('users', function (Blueprint $table) use ($column) {
                 $table->dropColumn($column);
             });
         }
@@ -43,19 +43,19 @@ return new class extends Migration
     {
         $restoredLockoutColumn = false;
 
-        Schema::table('users', function (Blueprint $table) use (&$restoredLockoutColumn) {
-            if (! Schema::hasColumn('users', 'login_attempts')) {
+        Schema::connection('core')->table('users', function (Blueprint $table) use (&$restoredLockoutColumn) {
+            if (! Schema::connection('core')->hasColumn('users', 'login_attempts')) {
                 $table->unsignedInteger('login_attempts')->default(0);
             }
 
-            if (! Schema::hasColumn('users', 'locked_until')) {
+            if (! Schema::connection('core')->hasColumn('users', 'locked_until')) {
                 $table->timestamp('locked_until')->nullable();
                 $restoredLockoutColumn = true;
             }
         });
 
         if ($restoredLockoutColumn && ! $this->hasIndex(self::LOCKED_UNTIL_INDEX)) {
-            Schema::table('users', function (Blueprint $table) {
+            Schema::connection('core')->table('users', function (Blueprint $table) {
                 $table->index('locked_until', self::LOCKED_UNTIL_INDEX);
             });
         }
@@ -66,7 +66,7 @@ return new class extends Migration
      */
     private function hasIndex(string $name): bool
     {
-        foreach (Schema::getIndexes('users') as $index) {
+        foreach (Schema::connection('core')->getIndexes('users') as $index) {
             if (($index['name'] ?? null) === $name) {
                 return true;
             }

@@ -8,14 +8,14 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
+        Schema::connection('core')->table('users', function (Blueprint $table) {
             $table->string('locale', 10)->nullable()->default('pt-PT')->after('email');
         });
     }
 
     public function down(): void
     {
-        Schema::table('users', function (Blueprint $table) {
+        Schema::connection('core')->table('users', function (Blueprint $table) {
             $table->dropColumn('locale');
         });
     }

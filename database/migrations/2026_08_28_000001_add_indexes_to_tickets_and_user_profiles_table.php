@@ -15,22 +15,22 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('tickets', function (Blueprint $table) {
+        Schema::connection('maintenance')->table('tickets', function (Blueprint $table) {
             $table->index('recommended_technician_id');
         });
 
-        Schema::table('user_profiles', function (Blueprint $table) {
+        Schema::connection('core')->table('user_profiles', function (Blueprint $table) {
             $table->index('deleted_at');
         });
     }
 
     public function down(): void
     {
-        Schema::table('tickets', function (Blueprint $table) {
+        Schema::connection('maintenance')->table('tickets', function (Blueprint $table) {
             $table->dropIndex(['recommended_technician_id']);
         });
 
-        Schema::table('user_profiles', function (Blueprint $table) {
+        Schema::connection('core')->table('user_profiles', function (Blueprint $table) {
             $table->dropIndex(['deleted_at']);
         });
     }

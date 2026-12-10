@@ -14,7 +14,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('equipment_categories', function (Blueprint $table) {
+        Schema::connection('assets')->create('equipment_categories', function (Blueprint $table) {
             $table->id();
 
             $table->string('name', 100)
@@ -45,7 +45,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('equipments', function (Blueprint $table) {
+        Schema::connection('assets')->create('equipments', function (Blueprint $table) {
             $table->id();
 
             /*
@@ -163,7 +163,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('equipments');
-        Schema::dropIfExists('equipment_categories');
+        Schema::connection('assets')->dropIfExists('equipments');
+        Schema::connection('assets')->dropIfExists('equipment_categories');
     }
 };

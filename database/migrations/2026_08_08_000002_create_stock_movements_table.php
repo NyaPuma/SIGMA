@@ -14,7 +14,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('stock_movements', function (Blueprint $table) {
+        Schema::connection('inventory')->create('stock_movements', function (Blueprint $table) {
             $table->id();
 
             /*
@@ -27,20 +27,16 @@ return new class extends Migration
                 ->constrained('parts')
                 ->cascadeOnDelete();
 
+            // Cross-module references (maintenance, assets, core): indexed, not constrained.
             $table->foreignId('ticket_id')
-                ->nullable()
-                ->constrained('tickets')
-                ->nullOnDelete();
+                ->nullable();
 
             $table->foreignId('equipment_id')
-                ->nullable()
-                ->constrained('equipments')
-                ->nullOnDelete();
+                ->nullable();
 
             $table->foreignId('user_id')
                 ->nullable()
-                ->constrained('users')
-                ->nullOnDelete();
+                ->index();
 
             /*
             |--------------------------------------------------------------------------
@@ -91,6 +87,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('stock_movements');
+        Schema::connection('inventory')->dropIfExists('stock_movements');
     }
 };

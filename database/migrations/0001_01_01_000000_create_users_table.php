@@ -14,7 +14,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('user_profiles', function (Blueprint $table) {
+        Schema::connection('core')->create('user_profiles', function (Blueprint $table) {
             $table->id();
 
             $table->string('name', 100)
@@ -38,7 +38,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('users', function (Blueprint $table) {
+        Schema::connection('core')->create('users', function (Blueprint $table) {
             $table->id();
 
             /*
@@ -162,7 +162,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('password_reset_tokens', function (Blueprint $table) {
+        Schema::connection('core')->create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email', 255)
                 ->primary();
 
@@ -179,14 +179,13 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('sessions', function (Blueprint $table) {
+        Schema::connection('infrastructure')->create('sessions', function (Blueprint $table) {
             $table->string('id')
                 ->primary();
 
+            // Cross-module reference to core.users: no foreign key across connections.
             $table->foreignId('user_id')
-                ->nullable()
-                ->constrained('users')
-                ->nullOnDelete();
+                ->nullable();
 
             $table->string('ip_address', 45)
                 ->nullable();
@@ -214,9 +213,9 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('sessions');
-        Schema::dropIfExists('password_reset_tokens');
-        Schema::dropIfExists('users');
-        Schema::dropIfExists('user_profiles');
+        Schema::connection('infrastructure')->dropIfExists('sessions');
+        Schema::connection('core')->dropIfExists('password_reset_tokens');
+        Schema::connection('core')->dropIfExists('users');
+        Schema::connection('core')->dropIfExists('user_profiles');
     }
 };

@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('audits', function (Blueprint $table) {
+        Schema::connection('platform')->create('audits', function (Blueprint $table) {
             $table->id();
 
             /*
@@ -17,10 +17,10 @@ return new class extends Migration
             |--------------------------------------------------------------------------
             */
 
+            // Cross-module reference to core.users: indexed, not constrained.
             $table->foreignId('user_id')
                 ->nullable()
-                ->constrained('users')
-                ->nullOnDelete();
+                ->index();
 
             /*
             |--------------------------------------------------------------------------
@@ -109,6 +109,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('audits');
+        Schema::connection('platform')->dropIfExists('audits');
     }
 };

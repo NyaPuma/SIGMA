@@ -17,7 +17,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('tickets', function (Blueprint $table) {
+        Schema::connection('maintenance')->table('tickets', function (Blueprint $table) {
             $table->index(['deleted_at', 'opened_at'], 'tickets_deleted_at_opened_idx');
             $table->index(['deleted_at', 'resolved_at'], 'tickets_deleted_at_resolved_idx');
         });
@@ -25,7 +25,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('tickets', function (Blueprint $table) {
+        Schema::connection('maintenance')->table('tickets', function (Blueprint $table) {
             $table->dropIndex('tickets_deleted_at_opened_idx');
             $table->dropIndex('tickets_deleted_at_resolved_idx');
         });

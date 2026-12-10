@@ -14,7 +14,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('part_categories', function (Blueprint $table) {
+        Schema::connection('inventory')->create('part_categories', function (Blueprint $table) {
             $table->id();
 
             $table->string('name', 100)
@@ -39,7 +39,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('tax_rates', function (Blueprint $table) {
+        Schema::connection('inventory')->create('tax_rates', function (Blueprint $table) {
             $table->id();
 
             $table->string('name', 100);
@@ -68,7 +68,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('parts', function (Blueprint $table) {
+        Schema::connection('inventory')->create('parts', function (Blueprint $table) {
             $table->id();
 
             /*
@@ -191,7 +191,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('suppliers', function (Blueprint $table) {
+        Schema::connection('inventory')->create('suppliers', function (Blueprint $table) {
             $table->id();
 
             $table->string('name', 150);
@@ -228,7 +228,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('part_supplier', function (Blueprint $table) {
+        Schema::connection('inventory')->create('part_supplier', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('part_id')
@@ -259,10 +259,10 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('part_supplier');
-        Schema::dropIfExists('suppliers');
-        Schema::dropIfExists('parts');
-        Schema::dropIfExists('tax_rates');
-        Schema::dropIfExists('part_categories');
+        Schema::connection('inventory')->dropIfExists('part_supplier');
+        Schema::connection('inventory')->dropIfExists('suppliers');
+        Schema::connection('inventory')->dropIfExists('parts');
+        Schema::connection('inventory')->dropIfExists('tax_rates');
+        Schema::connection('inventory')->dropIfExists('part_categories');
     }
 };
