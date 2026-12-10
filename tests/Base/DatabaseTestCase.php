@@ -3,13 +3,13 @@
 namespace Tests\Base;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use OpenAI\Laravel\Facades\OpenAI;
+use Tests\TestCase;
 
-abstract class DatabaseTestCase extends BaseTestCase
+abstract class DatabaseTestCase extends TestCase
 {
     use RefreshDatabase;
     use WithFaker;

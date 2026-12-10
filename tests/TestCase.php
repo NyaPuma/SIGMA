@@ -9,6 +9,32 @@ use OpenAI\Laravel\Facades\OpenAI;
 
 abstract class TestCase extends BaseTestCase
 {
+    /**
+     * Keep every module's in-memory database alive between tests and roll its
+     * writes back with the test.
+     *
+     * RefreshDatabase reads this property; an inherited connectionsToTransact()
+     * method would be shadowed by the trait the test classes use themselves.
+     *
+     * @var list<string>
+     */
+    protected array $connectionsToTransact = [];
+
+    protected function refreshApplication(): void
+    {
+        parent::refreshApplication();
+
+        $this->connectionsToTransact = [
+            config('database.default'),
+            'core',
+            'assets',
+            'maintenance',
+            'inventory',
+            'platform',
+            'infrastructure',
+        ];
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
