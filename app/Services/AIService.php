@@ -9,7 +9,6 @@ use App\Enums\UserRoleEnum;
 use App\Models\Ticket;
 use App\Models\User;
 use Exception;
-use Illuminate\Database\Eloquent\Builder;
 use OpenAI\Laravel\Facades\OpenAI;
 use OpenAI\Responses\Chat\CreateResponse;
 
@@ -39,16 +38,18 @@ final class AIService
 
         $technicians = User::whereHas('profile', fn ($q) => $q->where('name', UserRoleEnum::Technician->value))
             ->where('active', true)
-            ->withCount(['assignedTickets as active_tickets' => function (Builder $query) {
-                $closedStatusId = $this->statusService->getByName(TicketStatusEnum::Closed);
-                $cancelledStatusId = $this->statusService->getByName(TicketStatusEnum::Cancelled);
-                $statusIds = array_filter([$closedStatusId, $cancelledStatusId]);
-
-                if (! empty($statusIds)) {
-                    $query->whereNotIn('status_id', $statusIds);
-                }
-            }])
             ->get(['id', 'name']);
+
+        $closedStatusId = $this->statusService->getByName(TicketStatusEnum::Closed);
+        $cancelledStatusId = $this->statusService->getByName(TicketStatusEnum::Cancelled);
+        $statusIds = array_filter([$closedStatusId, $cancelledStatusId]);
+
+        $activeTickets = Ticket::query()
+            ->whereIn('assigned_to', $technicians->pluck('id'))
+            ->when($statusIds !== [], fn ($query) => $query->whereNotIn('status_id', $statusIds))
+            ->selectRaw('assigned_to, COUNT(*) as total')
+            ->groupBy('assigned_to')
+            ->pluck('total', 'assigned_to');
 
         // Immediate fallback if no operational team is available
         if ($technicians->isEmpty()) {
@@ -81,7 +82,9 @@ final class AIService
         foreach ($technicians as $technician) {
             $offeredIds[] = (int) $technician->id;
             $specialty = $specialties[($technician->id % 3) + 1];
-            $prompt .= "- ID: {$technician->id} | Name: {$technician->name} | Specialty: {$specialty} | Current Workload: {$technician->active_tickets} tickets\n";
+            $workload = $activeTickets[$technician->id] ?? 0;
+            $workload = is_numeric($workload) ? (int) $workload : 0;
+            $prompt .= "- ID: {$technician->id} | Name: {$technician->name} | Specialty: {$specialty} | Current Workload: {$workload} tickets\n";
         }
 
         $prompt .= "\n--- SELECTION CRITERIA ---\n";

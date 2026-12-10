@@ -20,7 +20,7 @@ final class PasswordResetService
         $normalizedEmail = strtolower(trim($email));
         $token = Str::random(64);
 
-        DB::table('password_reset_tokens')->updateOrInsert(
+        DB::connection('core')->table('password_reset_tokens')->updateOrInsert(
             ['email' => $normalizedEmail],
             ['token' => Hash::make($token), 'created_at' => now()]
         );
@@ -35,7 +35,7 @@ final class PasswordResetService
     {
         $normalizedEmail = strtolower(trim($email));
 
-        $record = DB::table('password_reset_tokens')
+        $record = DB::connection('core')->table('password_reset_tokens')
             ->where('email', $normalizedEmail)
             ->latest('created_at')
             ->first();
@@ -48,7 +48,7 @@ final class PasswordResetService
             $createdAt = Carbon::parse(is_string($record->created_at) ? $record->created_at : null);
 
             if ($createdAt->diffInMinutes(now()) > 60) {
-                DB::table('password_reset_tokens')->where('email', $normalizedEmail)->delete();
+                DB::connection('core')->table('password_reset_tokens')->where('email', $normalizedEmail)->delete();
 
                 return null;
             }
@@ -66,6 +66,6 @@ final class PasswordResetService
         $user->api_token = null;
         $user->save();
 
-        DB::table('password_reset_tokens')->where('email', strtolower(trim($user->email)))->delete();
+        DB::connection('core')->table('password_reset_tokens')->where('email', strtolower(trim($user->email)))->delete();
     }
 }

@@ -16,7 +16,6 @@ use App\Models\User;
 use App\Services\EquipmentService;
 use App\Services\ThemePresetService;
 use App\Services\TicketStatusService;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -349,19 +348,30 @@ final class UiController extends Controller
             return response()->json(['message' => __('common.access_prohibited_to_your_profile')], 403);
         }
 
-        $picket = User::query()
+        $inProgressStatusId = app(TicketStatusService::class)->getByName(TicketStatusEnum::InProgress);
+
+        $picketUsers = User::query()
             ->whereHas('profile', fn ($q) => $q->where('name', UserRoleEnum::Technician->value))
             ->where('active', true)
-            ->withCount([
-                'assignedTickets as in_progress_tickets' => fn (Builder $q) => $q
-                    ->whereHas('status', fn (Builder $s) => $s->where('name', TicketStatusEnum::InProgress->value)),
-            ])
-            ->get(['id', 'name'])
-            ->map(fn (User $user) => [
-                'id' => $user->id,
-                'name' => $user->name,
-                'in_progress_tickets' => $user->in_progress_tickets,
-            ])
+            ->get(['id', 'name']);
+
+        $inProgressCounts = Ticket::query()
+            ->whereIn('assigned_to', $picketUsers->pluck('id'))
+            ->where('status_id', $inProgressStatusId)
+            ->selectRaw('assigned_to, COUNT(*) as total')
+            ->groupBy('assigned_to')
+            ->pluck('total', 'assigned_to');
+
+        $picket = $picketUsers
+            ->map(function (User $user) use ($inProgressCounts): array {
+                $count = $inProgressCounts[$user->id] ?? 0;
+
+                return [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'in_progress_tickets' => is_numeric($count) ? (int) $count : 0,
+                ];
+            })
             ->values();
 
         return response()->json([

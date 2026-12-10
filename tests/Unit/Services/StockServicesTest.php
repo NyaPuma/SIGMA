@@ -3,11 +3,15 @@
 namespace Tests\Unit\Services;
 
 use App\Enums\StockMovementTypeEnum;
+use App\Models\Equipment;
 use App\Models\Part;
+use App\Models\StockMovement;
 use App\Models\TaxRate;
+use App\Models\Ticket;
 use App\Services\LowStockAlertService;
 use App\Services\NotificationCreatorService;
 use App\Services\PartPriceCalculator;
+use App\Services\StockDashboardService;
 use App\Services\StockMovementService;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Base\FeatureTestCase;
@@ -202,5 +206,39 @@ class StockServicesTest extends FeatureTestCase
         ]);
 
         $this->assertSame(0, $this->lowStockAlertService->notifyAdminsForLowStock());
+    }
+
+    #[Test]
+    public function dashboard_costs_aggregate_on_inventory_and_resolve_names_from_other_modules(): void
+    {
+        $equipment = Equipment::factory()->create(['name' => 'Press A']);
+        $ticket = Ticket::factory()->create(['reference' => 'TKT-CROSS-1']);
+        $part = Part::factory()->create();
+
+        StockMovement::factory()->count(2)->sequence(
+            ['quantity' => -2, 'unit_price_snapshot' => 10.0],
+            ['quantity' => -3, 'unit_price_snapshot' => 5.0],
+        )->create([
+            'part_id' => $part->id,
+            'movement_type' => StockMovementTypeEnum::Out->value,
+            'equipment_id' => $equipment->id,
+            'ticket_id' => $ticket->id,
+        ]);
+
+        $service = app(StockDashboardService::class);
+
+        $byEquipment = $service->costByEquipment();
+        $this->assertCount(1, $byEquipment);
+        $this->assertSame($equipment->id, $byEquipment->first()['equipment_id']);
+        $this->assertSame('Press A', $byEquipment->first()['equipment_name']);
+        $this->assertSame(5, $byEquipment->first()['total_quantity']);
+        $this->assertSame(35.0, $byEquipment->first()['total_value']);
+
+        $byTicket = $service->costByTicket();
+        $this->assertCount(1, $byTicket);
+        $this->assertSame($ticket->id, $byTicket->first()['ticket_id']);
+        $this->assertSame('TKT-CROSS-1', $byTicket->first()['ticket_reference']);
+        $this->assertSame(5, $byTicket->first()['total_quantity']);
+        $this->assertSame(35.0, $byTicket->first()['total_value']);
     }
 }

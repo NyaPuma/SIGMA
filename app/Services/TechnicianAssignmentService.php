@@ -9,7 +9,6 @@ use App\Enums\TicketStatusEnum;
 use App\Enums\UserRoleEnum;
 use App\Models\Ticket;
 use App\Models\User;
-use Illuminate\Database\Eloquent\Builder;
 
 final class TechnicianAssignmentService
 {
@@ -24,10 +23,27 @@ final class TechnicianAssignmentService
     {
         $inProgressStatusId = $this->statusService->getByName(TicketStatusEnum::InProgress);
 
-        return User::whereHas('profile', fn ($q) => $q->where('name', UserRoleEnum::Technician->value))
+        $technicians = User::whereHas('profile', fn ($q) => $q->where('name', UserRoleEnum::Technician->value))
             ->where('active', true)
-            ->withCount(['assignedTickets' => fn (Builder $q) => $q->where('status_id', $inProgressStatusId)])
-            ->orderBy('assigned_tickets_count', 'asc')
+            ->get();
+
+        if ($technicians->isEmpty()) {
+            return null;
+        }
+
+        $workload = Ticket::query()
+            ->whereIn('assigned_to', $technicians->pluck('id'))
+            ->where('status_id', $inProgressStatusId)
+            ->selectRaw('assigned_to, COUNT(*) as total')
+            ->groupBy('assigned_to')
+            ->pluck('total', 'assigned_to');
+
+        return $technicians
+            ->sortBy(function (User $technician) use ($workload): int {
+                $count = $workload[$technician->id] ?? 0;
+
+                return is_numeric($count) ? (int) $count : 0;
+            })
             ->first();
     }
 
