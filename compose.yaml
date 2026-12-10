@@ -1,3 +1,25 @@
+x-database-hosts: &database-hosts
+  DB_CORE_HOST: db-core
+  DB_ASSETS_HOST: db-assets
+  DB_MAINTENANCE_HOST: db-maintenance
+  DB_INVENTORY_HOST: db-inventory
+  DB_PLATFORM_HOST: db-platform
+  DB_INFRASTRUCTURE_HOST: db-infrastructure
+
+x-mysql: &mysql
+  image: mysql:8.4
+  restart: unless-stopped
+  environment: &mysql-environment
+    MYSQL_USER: ${DB_USERNAME:-sgm}
+    MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.docker}
+    MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env.docker}
+  healthcheck:
+    test: ["CMD-SHELL", "mysqladmin ping --host=127.0.0.1 --user=root --password=\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+    interval: 5s
+    timeout: 5s
+    retries: 20
+    start_period: 30s
+
 services:
   app:
     build: .
@@ -8,10 +30,21 @@ services:
       - "127.0.0.1:${APP_PORT:-8000}:80"
     env_file:
       - .env.docker.runtime
+    environment: *database-hosts
     volumes:
       - app-storage:/app/storage
     depends_on:
-      db:
+      db-core:
+        condition: service_healthy
+      db-assets:
+        condition: service_healthy
+      db-maintenance:
+        condition: service_healthy
+      db-inventory:
+        condition: service_healthy
+      db-platform:
+        condition: service_healthy
+      db-infrastructure:
         condition: service_healthy
       redis:
         condition: service_healthy
@@ -30,10 +63,21 @@ services:
     command: php artisan queue:work --sleep=3 --tries=3 --timeout=300 --max-time=3600
     env_file:
       - .env.docker.runtime
+    environment: *database-hosts
     volumes:
       - app-storage:/app/storage
     depends_on:
-      db:
+      db-core:
+        condition: service_healthy
+      db-assets:
+        condition: service_healthy
+      db-maintenance:
+        condition: service_healthy
+      db-inventory:
+        condition: service_healthy
+      db-platform:
+        condition: service_healthy
+      db-infrastructure:
         condition: service_healthy
       redis:
         condition: service_healthy
@@ -46,31 +90,78 @@ services:
     command: php artisan schedule:work
     env_file:
       - .env.docker.runtime
+    environment: *database-hosts
     volumes:
       - app-storage:/app/storage
     depends_on:
-      db:
+      db-core:
+        condition: service_healthy
+      db-assets:
+        condition: service_healthy
+      db-maintenance:
+        condition: service_healthy
+      db-inventory:
+        condition: service_healthy
+      db-platform:
+        condition: service_healthy
+      db-infrastructure:
         condition: service_healthy
       redis:
         condition: service_healthy
 
-  db:
-    image: mysql:8.4
-    container_name: projeto-final-cesae-db
-    restart: unless-stopped
+  db-core:
+    <<: *mysql
+    container_name: projeto-final-cesae-db-core
     environment:
-      MYSQL_DATABASE: ${DB_DATABASE:-sgm}
-      MYSQL_USER: ${DB_USERNAME:-sgm}
-      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env.docker}
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env.docker}
+      <<: *mysql-environment
+      MYSQL_DATABASE: ${DB_CORE_DATABASE:-sgm_core}
     volumes:
-      - mysql-data:/var/lib/mysql
-    healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping --host=127.0.0.1 --user=root --password=\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
-      interval: 5s
-      timeout: 5s
-      retries: 20
-      start_period: 30s
+      - mysql-core-data:/var/lib/mysql
+
+  db-assets:
+    <<: *mysql
+    container_name: projeto-final-cesae-db-assets
+    environment:
+      <<: *mysql-environment
+      MYSQL_DATABASE: ${DB_ASSETS_DATABASE:-sgm_assets}
+    volumes:
+      - mysql-assets-data:/var/lib/mysql
+
+  db-maintenance:
+    <<: *mysql
+    container_name: projeto-final-cesae-db-maintenance
+    environment:
+      <<: *mysql-environment
+      MYSQL_DATABASE: ${DB_MAINTENANCE_DATABASE:-sgm_maintenance}
+    volumes:
+      - mysql-maintenance-data:/var/lib/mysql
+
+  db-inventory:
+    <<: *mysql
+    container_name: projeto-final-cesae-db-inventory
+    environment:
+      <<: *mysql-environment
+      MYSQL_DATABASE: ${DB_INVENTORY_DATABASE:-sgm_inventory}
+    volumes:
+      - mysql-inventory-data:/var/lib/mysql
+
+  db-platform:
+    <<: *mysql
+    container_name: projeto-final-cesae-db-platform
+    environment:
+      <<: *mysql-environment
+      MYSQL_DATABASE: ${DB_PLATFORM_DATABASE:-sgm_platform}
+    volumes:
+      - mysql-platform-data:/var/lib/mysql
+
+  db-infrastructure:
+    <<: *mysql
+    container_name: projeto-final-cesae-db-infrastructure
+    environment:
+      <<: *mysql-environment
+      MYSQL_DATABASE: ${DB_INFRASTRUCTURE_DATABASE:-sgm_infrastructure}
+    volumes:
+      - mysql-infrastructure-data:/var/lib/mysql
 
   redis:
     image: redis:7-alpine
@@ -87,6 +178,11 @@ services:
       start_period: 10s
 
 volumes:
-  mysql-data:
+  mysql-core-data:
+  mysql-assets-data:
+  mysql-maintenance-data:
+  mysql-inventory-data:
+  mysql-platform-data:
+  mysql-infrastructure-data:
   redis-data:
   app-storage:

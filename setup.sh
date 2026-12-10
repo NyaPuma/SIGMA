@@ -197,6 +197,12 @@ setup_native() {
     [ "$db_path" != ":memory:" ] || fail "A persistent SQLite file is required; set DB_DATABASE=database/database.sqlite."
     set_env .env DB_DATABASE "$db_path"
 
+    # Native mode is a single SQLite file; every module connection points at it.
+    for module in core assets maintenance inventory platform infrastructure; do
+        module_key=$(printf '%s' "$module" | tr '[:lower:]' '[:upper:]')
+        set_env .env "DB_${module_key}_DATABASE" "$db_path"
+    done
+
     db_dir=$(dirname "$db_path")
     mkdir -p "$db_dir"
     if [ ! -f "$db_path" ]; then
@@ -295,12 +301,21 @@ prepare_docker_env() {
     set_env .env.docker APP_KEY "$app_key"
     set_env .env.docker APP_PORT "$app_port"
     set_env .env.docker DB_CONNECTION "mysql"
-    set_env .env.docker DB_HOST "db"
+    set_env .env.docker DB_HOST "db-core"
     set_env .env.docker DB_PORT "3306"
     set_env .env.docker DB_DATABASE "$db_name"
     set_env .env.docker DB_USERNAME "$db_user"
     set_env .env.docker DB_PASSWORD "$db_password"
     set_env .env.docker MYSQL_ROOT_PASSWORD "$root_password"
+
+    # One physical database per module, each served by its own Compose service.
+    for module in core assets maintenance inventory platform infrastructure; do
+        module_key=$(printf '%s' "$module" | tr '[:lower:]' '[:upper:]')
+        module_db=$(env_value .env.docker "DB_${module_key}_DATABASE")
+        [ -n "$module_db" ] || module_db="sgm_${module}"
+        set_env .env.docker "DB_${module_key}_DATABASE" "$module_db"
+        set_env .env.docker "DB_${module_key}_HOST" "db-${module}"
+    done
     set_env .env.docker SESSION_DRIVER "redis"
     set_env .env.docker SESSION_SECURE_COOKIE "false"
     set_env .env.docker CACHE_STORE "redis"
@@ -331,8 +346,9 @@ setup_docker() {
     info "Building the SIGMA image. The first build downloads the runtime images."
     docker compose --env-file .env.docker build
 
-    info "Starting MySQL and Redis."
-    docker compose --env-file .env.docker up -d db redis
+    info "Starting the six MySQL databases and Redis."
+    docker compose --env-file .env.docker up -d \
+        db-core db-assets db-maintenance db-inventory db-platform db-infrastructure redis
 
     info "Applying database migrations."
     docker compose --env-file .env.docker run --rm app php artisan migrate --force

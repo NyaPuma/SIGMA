@@ -16,6 +16,13 @@ use ZipArchive;
 
 class DatabaseBackup extends Command
 {
+    /**
+     * The module connections backed up when no connection is selected.
+     *
+     * @var list<string>
+     */
+    private const MODULES = ['core', 'assets', 'maintenance', 'inventory', 'platform', 'infrastructure'];
+
     protected $aliases = ['backup:run'];
 
     protected $signature = 'db:backup
@@ -29,15 +36,14 @@ class DatabaseBackup extends Command
 
     public function handle(): int
     {
-        $rawConnection = $this->option('connection') ?? config('backup.database.connection') ?? config('database.default');
-        $connection = is_string($rawConnection) ? $rawConnection : (is_scalar($rawConnection) ? (string) $rawConnection : '');
-        /** @var array<string, mixed>|null $config */
-        $config = config("database.connections.{$connection}");
+        $connections = $this->connections();
 
-        if (! $config) {
-            $this->error("The connection '{$connection}' was not found in config/database.php");
+        foreach ($connections as $connection) {
+            if ($this->connectionConfig($connection) === null) {
+                $this->error("The connection '{$connection}' was not found in config/database.php");
 
-            return self::FAILURE;
+                return self::FAILURE;
+            }
         }
 
         $rawBackupDir = $this->option('path') ?? config('backup.database.destination.path', null);
@@ -45,32 +51,16 @@ class DatabaseBackup extends Command
         File::makeDirectory($backupDir, 0755, true, true);
 
         $timestamp = now()->format('Y-m-d_His');
-        $filename = "backup_{$timestamp}.sql";
-        $filepath = rtrim($backupDir, DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR.$filename;
         $artifacts = [];
-
-        $this->info("Starting backup of connection: {$connection}");
-        /** @var array<string, mixed> $config */
-        $driverRaw = $config['driver'] ?? null;
-        $driver = is_string($driverRaw) ? $driverRaw : '';
-        $this->info("Driver: {$driver}");
+        $filepath = null;
+        $connection = null;
 
         try {
-            match ($driver) {
-                'mysql' => $this->backupMysql($config, $filepath),
-                'pgsql' => $this->backupPostgres($config, $filepath),
-                'sqlite' => $this->backupSqlite($config, $filepath),
-                default => throw new RuntimeException("Unsupported driver: {$driver}"),
-            };
-
-            $this->info("Backup created successfully: {$filepath}");
-            $this->info('Original size: '.number_format(File::size($filepath)).' bytes');
-
-            if (! $this->option('no-compress') && config('backup.database.compression', true)) {
-                $filepath = $this->compressBackup($filepath);
+            foreach ($connections as $connection) {
+                $filepath = rtrim($backupDir, DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR."backup_{$timestamp}_{$connection}.sql";
+                $artifacts[] = $this->backupConnection($connection, $filepath);
+                $filepath = null;
             }
-
-            $artifacts[] = $filepath;
 
             if ((bool) config('backup.storage.enabled', true)) {
                 $storageArchive = $this->createStorageArchive($backupDir, $timestamp);
@@ -103,8 +93,9 @@ class DatabaseBackup extends Command
                 // Backup failure reporting must never hide the original failure.
             }
 
-            // Remove the incomplete file if the process failed
-            foreach (array_unique([...$artifacts, $filepath]) as $artifact) {
+            // Remove the incomplete file and the artifacts of this run if it failed
+            $incomplete = $filepath !== null ? [$filepath, $filepath.'.gz'] : [];
+            foreach (array_unique([...$artifacts, ...$incomplete]) as $artifact) {
                 if (File::exists($artifact)) {
                     File::delete($artifact);
                 }
@@ -112,6 +103,75 @@ class DatabaseBackup extends Command
 
             return self::FAILURE;
         }
+    }
+
+    /**
+     * The connections to back up: an explicit selection, or every module.
+     *
+     * @return list<string>
+     */
+    private function connections(): array
+    {
+        $selected = $this->option('connection') ?? config('backup.database.connection');
+
+        if (is_scalar($selected) && (string) $selected !== '') {
+            return [(string) $selected];
+        }
+
+        return self::MODULES;
+    }
+
+    /**
+     * The connection's configuration, or null when the connection is not defined.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function connectionConfig(string $connection): ?array
+    {
+        $config = config("database.connections.{$connection}");
+
+        if (! is_array($config)) {
+            return null;
+        }
+
+        $typed = [];
+        foreach ($config as $key => $value) {
+            if (is_string($key)) {
+                $typed[$key] = $value;
+            }
+        }
+
+        return $typed;
+    }
+
+    private function backupConnection(string $connection, string $filepath): string
+    {
+        $config = $this->connectionConfig($connection);
+
+        if ($config === null) {
+            throw new RuntimeException("The connection '{$connection}' was not found in config/database.php");
+        }
+
+        $this->info("Starting backup of connection: {$connection}");
+        $driverRaw = $config['driver'] ?? null;
+        $driver = is_string($driverRaw) ? $driverRaw : '';
+        $this->info("Driver: {$driver}");
+
+        match ($driver) {
+            'mysql' => $this->backupMysql($config, $filepath),
+            'pgsql' => $this->backupPostgres($config, $filepath),
+            'sqlite' => $this->backupSqlite($config, $filepath),
+            default => throw new RuntimeException("Unsupported driver: {$driver}"),
+        };
+
+        $this->info("Backup created successfully: {$filepath}");
+        $this->info('Original size: '.number_format(File::size($filepath)).' bytes');
+
+        if (! $this->option('no-compress') && config('backup.database.compression', true)) {
+            return $this->compressBackup($filepath);
+        }
+
+        return $filepath;
     }
 
     /**
