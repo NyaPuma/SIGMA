@@ -54,6 +54,12 @@
         <env name="CACHE_STORE" value="array"/>
         <env name="DB_CONNECTION" value="sqlite"/>
         <env name="DB_DATABASE" value=":memory:"/>
+        <env name="DB_CORE_DATABASE" value=":memory:"/>
+        <env name="DB_ASSETS_DATABASE" value=":memory:"/>
+        <env name="DB_MAINTENANCE_DATABASE" value=":memory:"/>
+        <env name="DB_INVENTORY_DATABASE" value=":memory:"/>
+        <env name="DB_PLATFORM_DATABASE" value=":memory:"/>
+        <env name="DB_INFRASTRUCTURE_DATABASE" value=":memory:"/>
         <env name="DB_URL" value=""/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>

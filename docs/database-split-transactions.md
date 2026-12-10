@@ -85,16 +85,14 @@ These write one module only and need no cross-module handling:
 - `maintenance`: `app/Actions/MaintenancePlanActions.php:27`,
   `app/Actions/MaintenancePlanActions.php:55`
 
-## Remaining limitation
+## Nested transactions
 
-Every `DB::transaction` above opens on the **default** connection, not on the
-module connection that owns its writes. In production the module writes are
-therefore not actually covered by that transaction (the test suite hides this
-because `RefreshDatabase` wraps every connection). The owner is the module
-listed for each site; the resolution is to open the transaction on that
-module's connection, e.g. `DB::connection('maintenance')->transaction(...)`.
-Nested pairs (`TicketWorkflowService` -> `CloseTicketAction`, `CreatePartAction`
--> `StockMovementService`) have the same limitation.
+Every transaction above opens on the module connection that owns its writes
+(`DB::connection('<module>')->transaction(...)`). Nested pairs
+(`TicketWorkflowService` -> `CloseTicketAction` on `maintenance`,
+`CreatePartAction` -> `StockMovementService` on `inventory`) therefore run on
+the same connection, and Laravel turns the inner transaction into a savepoint
+of the outer one instead of a second, independent transaction.
 
 The pivot between `MaintenancePlan` (`maintenance`) and `Part` (`inventory`) is
 no longer an Eloquent `belongsToMany`: `MaintenancePlan::loadParts()` reads

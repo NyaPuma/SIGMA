@@ -17,7 +17,8 @@ class PartitionAudits extends Command
 
     public function handle(): int
     {
-        $driver = DB::connection()->getDriverName();
+        // The audits table is owned by the platform module.
+        $driver = DB::connection('platform')->getDriverName();
 
         if ($driver !== 'mysql') {
             $this->warn("Native RANGE partitioning in this implementation only supports MySQL/MariaDB. Current driver: {$driver}");
@@ -73,7 +74,7 @@ class PartitionAudits extends Command
             if ($dryRun) {
                 $this->info("[DRY-RUN] Would execute SQL: {$sql}");
             } else {
-                DB::statement($sql);
+                DB::connection('platform')->statement($sql);
                 $this->info("Partition created on MySQL: {$partitionName} (data < '{$upperBound}')");
             }
         }
@@ -99,7 +100,7 @@ class PartitionAudits extends Command
                 if ($dryRun) {
                     $this->info("[DRY-RUN] Would execute SQL to drop: {$sql}");
                 } else {
-                    DB::statement($sql);
+                    DB::connection('platform')->statement($sql);
                     $this->warn("Old partition removed successfully (DROP PARTITION): {$partition}");
                 }
             }
@@ -113,9 +114,10 @@ class PartitionAudits extends Command
      */
     private function getExistingPartitions(): array
     {
-        $databaseName = DB::connection()->getDatabaseName();
+        $connection = DB::connection('platform');
+        $databaseName = $connection->getDatabaseName();
 
-        $names = DB::table('information_schema.partitions')
+        $names = $connection->table('information_schema.partitions')
             ->where('table_schema', $databaseName)
             ->where('table_name', 'audits')
             ->whereNotNull('partition_name')

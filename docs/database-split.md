@@ -51,6 +51,31 @@ which still holds the migrations table.
   applies each migration on its module connection while tracking progress in
   the default connection's `migrations` table.
 
+## Destructive commands in split mode
+
+`migrate:fresh` and `db:wipe` are **not split-aware**: they act on the default
+connection only, which in split mode is the core database.
+
+- `php artisan migrate:fresh` drops every table on the default connection and
+  then runs all migrations. The module connections still hold their tables, so
+  it aborts with "table already exists" after the core database has already
+  been wiped. The other five databases keep their old data, leaving a
+  half-reset deployment.
+- `php artisan db:wipe` empties only the default connection.
+
+To reset a split deployment, wipe each connection explicitly and then migrate:
+
+```sh
+for connection in core assets maintenance inventory platform infrastructure; do
+  php artisan db:wipe --database="$connection" --force
+done
+php artisan migrate --force
+```
+
+Alternatively run `migrate:fresh` against a scratch deployment. Never run
+these commands against a database whose data you want to keep; take a backup
+first (`php artisan db:backup`).
+
 ## Upgrading from the single database
 
 The previous Compose stack used one `db` service and a `mysql-data` volume.

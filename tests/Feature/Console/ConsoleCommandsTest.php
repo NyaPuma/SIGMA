@@ -11,6 +11,7 @@ use App\Services\TicketStatusService;
 use Illuminate\Process\FakeProcessResult;
 use Illuminate\Process\PendingProcess;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Process;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Base\DatabaseTestCase;
@@ -30,10 +31,16 @@ class ConsoleCommandsTest extends DatabaseTestCase
     #[Test]
     public function db_backup_fails_gracefully_for_unknown_connection(): void
     {
+        Log::spy();
+
         $exitCode = Artisan::call('db:backup', ['--connection' => 'nonexistent']);
 
         $this->assertEquals(1, $exitCode);
         $this->assertStringContainsString('was not found', Artisan::output());
+
+        Log::shouldHaveReceived('error')->withArgs(
+            static fn (string $message, array $context): bool => $context['connection'] === 'nonexistent'
+        )->once();
     }
 
     #[Test]

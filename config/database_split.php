@@ -29,6 +29,7 @@ return [
     'tickets.recommended_technician_id' => ['users', 'core'],
     'ticket_comments.user_id' => ['users', 'core'],
     'ticket_attachments.user_id' => ['users', 'core'],
+    'ticket_workflow_history.technician_id' => ['users', 'core'],
 
     // maintenance -> assets
     'tickets.equipment_id' => ['equipments', 'assets'],

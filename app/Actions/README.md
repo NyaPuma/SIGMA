@@ -251,17 +251,17 @@ Single-responsibility action classes that encapsulate business operations. Each 
 
 ### `create(Equipment $equipment, string $name, MaintenancePlanIntervalTypeEnum $intervalType, int $intervalValue, ?string $description = null, bool $active = true, array $parts = []): MaintenancePlan`
 
-1. Opens `DB::transaction`.
+1. Opens `DB::connection('maintenance')->transaction`.
 2. Creates `MaintenancePlan` with: `equipment_id`, `name` (trimmed), `interval_type`, `interval_value`, `description` (trimmed or null), `active`.
 3. Calls private `syncParts($plan, $parts)`.
-4. Returns `$plan->load(['equipment', 'parts'])`.
+4. Returns `$plan->load('equipment')->loadParts()`.
 
 ### `update(MaintenancePlan $plan, string $name, MaintenancePlanIntervalTypeEnum $intervalType, int $intervalValue, ?string $description = null, bool $active = true, array $parts = []): MaintenancePlan`
 
-1. Opens `DB::transaction`.
+1. Opens `DB::connection('maintenance')->transaction`.
 2. Updates the plan with: `name` (trimmed), `interval_type`, `interval_value`, `description` (trimmed or null), `active`.
 3. Calls private `syncParts($plan, $parts)`.
-4. Returns `$plan->load(['equipment', 'parts'])`.
+4. Returns `$plan->load('equipment')->loadParts()`.
 
 ### `private syncParts(MaintenancePlan $plan, array $parts): void`
 
@@ -269,7 +269,7 @@ Single-responsibility action classes that encapsulate business operations. Each 
 2. Skips entries where `$partId < 1`.
 3. Throws `InvalidArgumentException` if `$quantity < 1`.
 4. Builds a payload: `[$partId => ['expected_quantity' => $quantity]]`.
-5. Calls `$plan->parts()->sync($payload)`.
+5. Writes it directly on the plan's connection: deletes the plan's rows from `maintenance_plan_part` and inserts the payload with timestamps. A `belongsToMany` is impossible because the pivot is on `maintenance` and `parts` on `inventory`.
 
 **Who calls it and when:**
 - `MaintenancePlanController::store()` at `app/Http/Controllers/MaintenancePlanController.php:136` -- creates a plan.

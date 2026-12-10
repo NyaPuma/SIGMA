@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Config;
 
-use Illuminate\Support\Env;
 use Illuminate\Support\Facades\DB;
 use PDO;
 use Tests\TestCase;
@@ -22,16 +21,25 @@ final class ModuleConnectionsTest extends TestCase
         }
     }
 
+    public function test_framework_stores_default_to_the_infrastructure_connection(): void
+    {
+        $this->assertSame('infrastructure', config('session.connection'));
+        $this->assertSame('infrastructure', config('cache.stores.database.connection'));
+        $this->assertSame('infrastructure', config('cache.stores.database.lock_connection'));
+        $this->assertSame('infrastructure', config('queue.connections.database.connection'));
+    }
+
     public function test_module_connections_are_distinct_in_split_configuration(): void
     {
-        $repository = Env::getRepository();
         $previous = [];
 
         // Emulate a split deployment where every module points at its own database.
+        // $_SERVER is written directly because phpunit.xml pins the DB_<MODULE>_DATABASE
+        // variables and Dotenv's immutable repository refuses to overwrite them.
         foreach (self::MODULES as $module) {
             $key = 'DB_'.strtoupper($module).'_DATABASE';
-            $previous[$key] = $repository->get($key);
-            $repository->set($key, "sgm_{$module}");
+            $previous[$key] = $_SERVER[$key] ?? null;
+            $_SERVER[$key] = "sgm_{$module}";
         }
 
         try {
@@ -55,7 +63,11 @@ final class ModuleConnectionsTest extends TestCase
             $this->assertCount(count(self::MODULES), array_unique(array_map('spl_object_id', $pdos)));
         } finally {
             foreach ($previous as $key => $value) {
-                $value === null ? $repository->clear($key) : $repository->set($key, $value);
+                if ($value === null) {
+                    unset($_SERVER[$key]);
+                } else {
+                    $_SERVER[$key] = $value;
+                }
             }
         }
     }

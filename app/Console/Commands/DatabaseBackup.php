@@ -38,14 +38,6 @@ class DatabaseBackup extends Command
     {
         $connections = $this->connections();
 
-        foreach ($connections as $connection) {
-            if ($this->connectionConfig($connection) === null) {
-                $this->error("The connection '{$connection}' was not found in config/database.php");
-
-                return self::FAILURE;
-            }
-        }
-
         $rawBackupDir = $this->option('path') ?? config('backup.database.destination.path', null);
         $backupDir = is_string($rawBackupDir) ? $rawBackupDir : storage_path('app/backups');
         File::makeDirectory($backupDir, 0755, true, true);
@@ -53,13 +45,20 @@ class DatabaseBackup extends Command
         $timestamp = now()->format('Y-m-d_His');
         $artifacts = [];
         $filepath = null;
-        $connection = null;
+        $activeConnection = null;
 
         try {
             foreach ($connections as $connection) {
+                $activeConnection = $connection;
+
+                if ($this->connectionConfig($connection) === null) {
+                    throw new RuntimeException("The connection '{$connection}' was not found in config/database.php");
+                }
+
                 $filepath = rtrim($backupDir, DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR."backup_{$timestamp}_{$connection}.sql";
                 $artifacts[] = $this->backupConnection($connection, $filepath);
                 $filepath = null;
+                $activeConnection = null;
             }
 
             if ((bool) config('backup.storage.enabled', true)) {
@@ -83,7 +82,9 @@ class DatabaseBackup extends Command
             $this->error("Failed to create the backup: {$e->getMessage()}");
             Log::error('Application backup failed', [
                 'metric' => 'backup.failure',
-                'connection' => $connection,
+                // The connection being backed up when it failed, or null for
+                // failures that are not tied to one (storage archive, upload).
+                'connection' => $activeConnection,
                 'exception' => $e->getMessage(),
             ]);
 

@@ -14,9 +14,9 @@ Eloquent ORM models representing the persistence layer and domain entities of th
 | [`Equipment.php`](Equipment.php) | `equipments` | `belongsTo(EquipmentCategory)`, `belongsTo(Room)`, `hasMany(Ticket)`, `hasMany(MaintenancePlan)` | Hardware assets, serial numbers, warranty tracking, and physical location allocations. |
 | [`EquipmentCategory.php`](EquipmentCategory.php) | `equipment_categories` | `hasMany(Equipment)` | Grouping classification for hardware equipment assets. |
 | [`ExchangeRate.php`](ExchangeRate.php) | `currency_rates` | None | Stored currency exchange-rate conversion for a single base-to-target pair, fetched twice per day. |
-| [`MaintenancePlan.php`](MaintenancePlan.php) | `maintenance_plans` | `belongsTo(Equipment)`, `belongsToMany(Part)` | Preventive maintenance routines, recurrence intervals, and expected part consumption. |
+| [`MaintenancePlan.php`](MaintenancePlan.php) | `maintenance_plans` | `belongsTo(Equipment)`, `loadParts()` | Preventive maintenance routines, recurrence intervals, and expected part consumption. |
 | [`Notification.php`](Notification.php) | `notifications` | `belongsTo(User)`, `morphTo(notifiable)` | In-app, email, and system alert notifications with read/unread tracking. |
-| [`Part.php`](Part.php) | `parts` | `belongsTo(PartCategory)`, `belongsTo(TaxRate)`, `belongsToMany(Supplier)`, `hasMany(StockMovement)`, `belongsToMany(MaintenancePlan)` | Inventory stock items, SKU references, pricing, stock levels, and threshold limits. |
+| [`Part.php`](Part.php) | `parts` | `belongsTo(PartCategory)`, `belongsTo(TaxRate)`, `belongsToMany(Supplier)`, `hasMany(StockMovement)` | Inventory stock items, SKU references, pricing, stock levels, and threshold limits. |
 | [`PartCategory.php`](PartCategory.php) | `part_categories` | `hasMany(Part)` | Taxonomy grouping for spare parts and consumable stock items. |
 | [`Room.php`](Room.php) | `rooms` | `hasMany(Equipment)`, `hasMany(Ticket)` | Physical facility rooms, buildings, and floors where equipment is stationed. |
 | [`StockMovement.php`](StockMovement.php) | `stock_movements` | `belongsTo(Part)`, `belongsTo(Ticket)`, `belongsTo(Equipment)`, `belongsTo(User)` | Inventory transactions (stock in, stock out, consumption in ticket interventions, adjustments). |
@@ -221,7 +221,6 @@ Eloquent ORM models representing the persistence layer and domain entities of th
  - `taxRate(): BelongsTo(TaxRate)` -- the applied VAT rate (FK: `tax_rate_id`)
  - `suppliers(): BelongsToMany(Supplier)` -- all Suppliers that supply this part (junction table: `part_supplier`; pivot fields: `price`, `supplier_ref`, `lead_time_days`; timestamps)
  - `movements(): HasMany(StockMovement)` -- all StockMovement records for this part
- - `maintenancePlans(): BelongsToMany(MaintenancePlan)` -- all MaintenancePlans that include this part (junction table: `maintenance_plan_part`; pivot field: `expected_quantity`; timestamps)
 - **Traits:**
  - `Auditable` -- automatically writes an `Audit` row on every create/update/delete
  - `HasFactory` -- factory support
@@ -244,7 +243,7 @@ Eloquent ORM models representing the persistence layer and domain entities of th
 - **WHERE/WHEN it's used:**
  - **Created:** `CreatePartAction`, `PartController`, `StorePartRequest`
  - **Read:** `PartService` (listing/search), `StockDashboardService` (dashboard metrics using `active()`, `lowStock()` scopes), `StockReportController` (PDF/Excel exports), `StockUiController` (dropdown lists), `StockMovementController` (selecting a part for a movement), `LowStockAlertService` (low-stock detection), `AnalyticsDashboardService`
- - **Relationship access:** `StockMovement->part`, `MaintenancePlan->parts`, `Supplier->parts`
+ - **Relationship access:** `StockMovement->part`, `MaintenancePlan::loadParts()`, `Supplier->parts`
 
 ---
 
@@ -688,7 +687,7 @@ Eloquent ORM models representing the persistence layer and domain entities of th
  - Unique constraint on `(maintenance_plan_id, part_id)`
 - **Relationships:**
  - `equipment(): BelongsTo(Equipment)` -- the Equipment this plan is for
- - `parts(): BelongsToMany(Part)` -- all Parts expected to be consumed by this plan (junction table: `maintenance_plan_part`; pivot field: `expected_quantity`; timestamps)
+ - `loadParts(): self` -- reads `maintenance_plan_part` on the maintenance connection, loads the matching Parts from inventory and attaches the pivot (`expected_quantity`) to each one. A `belongsToMany` is impossible because the pivot and `parts` live on different connections.
 - **Traits:**
  - `HasFactory` -- factory support
  - `SoftDeletes` -- soft-delete support
@@ -700,7 +699,7 @@ Eloquent ORM models representing the persistence layer and domain entities of th
 - **WHERE/WHEN it's used:**
  - **Created:** `MaintenancePlanController`, `MaintenancePlanActions`, `StoreMaintenancePlanRequest`/`UpdateMaintenancePlanRequest`
  - **Read:** `MaintenancePlanController` (listing with eager-loaded equipment), `Equipment->maintenancePlans` relationship
- - **Relationship access:** `Equipment->maintenancePlans`, `Part->maintenancePlans`
+ - **Relationship access:** `Equipment->maintenancePlans`, `MaintenancePlan::loadParts()`
 
 ---
 

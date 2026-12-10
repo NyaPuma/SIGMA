@@ -50,9 +50,9 @@ Artisan console commands for database maintenance, data repair, feature-flag ove
 - **Description:** "Creates a database backup using native tools (mysqldump/sqlite3)"
 
 ### What `handle()` does (step by step)
-1. Resolves the connection: `--connection` option, else `config('backup.database.connection')`, else the app default DB connection. Rejects with `FAILURE` if the connection does not exist in `config/database.php`.
+1. Resolves the connections: the `--connection` option, else `config('backup.database.connection')`; when neither is set it backs up every module connection (`core`, `assets`, `maintenance`, `inventory`, `platform`, `infrastructure`). A selected connection missing from `config/database.php` fails the run with `FAILURE`.
 2. Resolves the destination dir: `--path` option, else `config('backup.database.destination.path', storage_path('app/backups'))`; creates it (`0755`, recursive, force).
-3. Builds a timestamped filename `backup_YYYY-mm-dd_HHMMSS.sql`.
+3. For each connection, builds a timestamped filename `backup_YYYY-mm-dd_HHMMSS_<connection>.sql`.
 4. `match ($config['driver'])`:
   - `mysql` → `backupMysql()`: runs `mysqldump -h ... -P ... -u ... <db> <--ignore-table=db.table...> --routines --triggers --single-transaction --result-file=<path>`. The password is injected **not on the CLI** but via the `MYSQL_PWD` process env var to avoid exposing it in the process table. Honours `config('backup.database.exclude_tables', [])` for `--ignore-table`. 10-minute process timeout.
   - `sqlite` → `backupSqlite()`: verifies the SQLite file exists, then pipes `sqlite3 <db> .dump > <path>`. 10-minute timeout.
