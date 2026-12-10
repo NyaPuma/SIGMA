@@ -16,13 +16,13 @@ class NotificationSeeder extends Seeder
             return;
         }
 
-        if (DB::table('notifications')->exists()) {
+        if (DB::connection('platform')->table('notifications')->exists()) {
             $this->command?->info('Notifications were already seeded.');
 
             return;
         }
 
-        $userIds = DB::table('users')->whereNull('deleted_at')->pluck('id')->all();
+        $userIds = DB::connection('core')->table('users')->whereNull('deleted_at')->pluck('id')->all();
 
         if (empty($userIds)) {
             $this->command->error('No users to associate with notifications.');
@@ -100,7 +100,7 @@ class NotificationSeeder extends Seeder
         }
 
         foreach (array_chunk($rows, 100) as $chunk) {
-            DB::table('notifications')->insert($chunk);
+            DB::connection('platform')->table('notifications')->insert($chunk);
         }
 
         $this->command?->info('Notifications seeded successfully.');

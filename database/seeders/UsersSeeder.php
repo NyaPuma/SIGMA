@@ -19,7 +19,7 @@ class UsersSeeder extends Seeder
             return;
         }
 
-        $profileIds = DB::table('user_profiles')->pluck('id', 'name');
+        $profileIds = DB::connection('core')->table('user_profiles')->pluck('id', 'name');
 
         $defaultUsers = [
             [
@@ -46,7 +46,7 @@ class UsersSeeder extends Seeder
         ];
 
         foreach ($defaultUsers as $user) {
-            DB::table('users')->updateOrInsert(
+            DB::connection('core')->table('users')->updateOrInsert(
                 ['email' => $user['email']],
                 [
                     'name' => $user['name'],
@@ -64,7 +64,7 @@ class UsersSeeder extends Seeder
         }
 
         $targetCount = 30;
-        $currentCount = DB::table('users')->count();
+        $currentCount = DB::connection('core')->table('users')->count();
 
         $names = OperationalData::technicianNames();
         $nameIndex = 0;
@@ -85,7 +85,7 @@ class UsersSeeder extends Seeder
             // Realistic active status: ~85% active, ~15% inactive
             $isActive = (rand(1, 100) <= 85);
 
-            DB::table('users')->updateOrInsert(
+            DB::connection('core')->table('users')->updateOrInsert(
                 ['email' => $email],
                 [
                     'name' => $name,
@@ -104,17 +104,17 @@ class UsersSeeder extends Seeder
 
         // Ensure realistic distribution by explicitly setting some users as inactive
         // 15% of users should be inactive
-        $totalUsers = DB::table('users')->count();
+        $totalUsers = DB::connection('core')->table('users')->count();
         $inactiveCount = (int) floor($totalUsers * 0.15);
 
         $defaultUserEmails = collect($defaultUsers)->pluck('email');
-        $activeUsers = DB::table('users')
+        $activeUsers = DB::connection('core')->table('users')
             ->where('active', true)
             ->whereNotIn('email', $defaultUserEmails)
             ->pluck('id')
             ->shuffle()
             ->take($inactiveCount);
 
-        DB::table('users')->whereIn('id', $activeUsers)->update(['active' => false]);
+        DB::connection('core')->table('users')->whereIn('id', $activeUsers)->update(['active' => false]);
     }
 }

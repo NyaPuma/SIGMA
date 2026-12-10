@@ -17,7 +17,7 @@ class RoomsSeeder extends Seeder
         ];
 
         foreach ($rooms as $room) {
-            DB::table('rooms')->updateOrInsert(
+            DB::connection('assets')->table('rooms')->updateOrInsert(
                 ['name' => $room['name']],
                 [
                     'name' => $room['name'],
@@ -33,16 +33,16 @@ class RoomsSeeder extends Seeder
             );
         }
 
-        $catalogCount = DB::table('rooms')->where('code', 'like', 'ROOM-C%')->count();
+        $catalogCount = DB::connection('assets')->table('rooms')->where('code', 'like', 'ROOM-C%')->count();
 
         foreach (OperationalData::rooms() as $room) {
-            if (DB::table('rooms')->where('name', $room['name'])->exists()) {
+            if (DB::connection('assets')->table('rooms')->where('name', $room['name'])->exists()) {
                 continue;
             }
 
             $catalogCount++;
 
-            DB::table('rooms')->insert([
+            DB::connection('assets')->table('rooms')->insert([
                 'name' => $room['name'],
                 'code' => sprintf('ROOM-C%02d', $catalogCount),
                 'building' => $room['building'],
@@ -56,7 +56,7 @@ class RoomsSeeder extends Seeder
         }
 
         $targetCount = 45;
-        $currentCount = DB::table('rooms')->count();
+        $currentCount = DB::connection('assets')->table('rooms')->count();
         $buildings = ['Industrial Pavilion 1', 'Industrial Pavilion 2', 'North Pavilion', 'South Pavilion', 'Central Building'];
         $zones = ['North Zone', 'South Zone', 'Central Zone', 'East Zone'];
 
@@ -67,7 +67,7 @@ class RoomsSeeder extends Seeder
             $name = sprintf('%s · Sector %03d', $zone, $index);
             $code = sprintf('ROOM-%03d', $index);
 
-            DB::table('rooms')->updateOrInsert(
+            DB::connection('assets')->table('rooms')->updateOrInsert(
                 ['name' => $name],
                 [
                     'name' => $name,
@@ -84,11 +84,11 @@ class RoomsSeeder extends Seeder
         }
 
         // Ensure realistic distribution: ~85% active, ~15% inactive
-        $totalRooms = DB::table('rooms')->count();
+        $totalRooms = DB::connection('assets')->table('rooms')->count();
         $inactiveCount = (int) floor($totalRooms * 0.15);
 
-        $activeRooms = DB::table('rooms')->where('active', true)->pluck('id')->shuffle()->take($inactiveCount);
+        $activeRooms = DB::connection('assets')->table('rooms')->where('active', true)->pluck('id')->shuffle()->take($inactiveCount);
 
-        DB::table('rooms')->whereIn('id', $activeRooms)->update(['active' => false]);
+        DB::connection('assets')->table('rooms')->whereIn('id', $activeRooms)->update(['active' => false]);
     }
 }

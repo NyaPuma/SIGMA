@@ -17,20 +17,20 @@ class EquipmentCategoriesSeeder extends Seeder
         ];
 
         foreach ($categories as $category) {
-            DB::table('equipment_categories')->updateOrInsert(
+            DB::connection('assets')->table('equipment_categories')->updateOrInsert(
                 ['name' => $category['name']],
                 ['name' => $category['name'], 'active' => true, 'created_at' => now(), 'updated_at' => now()]
             );
         }
 
         $targetCount = 30;
-        $currentCount = DB::table('equipment_categories')->count();
+        $currentCount = DB::connection('assets')->table('equipment_categories')->count();
 
         for ($i = 1; $i <= $targetCount - $currentCount; $i++) {
             $index = $i + $currentCount;
             $name = sprintf('Category %03d', $index);
 
-            DB::table('equipment_categories')->updateOrInsert(
+            DB::connection('assets')->table('equipment_categories')->updateOrInsert(
                 ['name' => $name],
                 ['name' => $name, 'active' => true, 'created_at' => now(), 'updated_at' => now()]
             );

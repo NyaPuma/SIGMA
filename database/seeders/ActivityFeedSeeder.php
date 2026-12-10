@@ -23,20 +23,20 @@ class ActivityFeedSeeder extends Seeder
             return;
         }
 
-        if (DB::table('audits')->where('url', self::SEED_MARKER)->exists()) {
+        if (DB::connection('platform')->table('audits')->where('url', self::SEED_MARKER)->exists()) {
             $this->command?->info('Audits were already seeded.');
 
             return;
         }
 
-        $technicianIds = DB::table('users')
+        $technicianIds = DB::connection('core')->table('users')
             ->join('user_profiles', 'users.profile_id', '=', 'user_profiles.id')
             ->where('user_profiles.name', 'technician')
             ->whereNull('users.deleted_at')
             ->pluck('users.id')
             ->all();
 
-        $adminId = DB::table('users')->where('email', 'admin@example.com')->value('id');
+        $adminId = DB::connection('core')->table('users')->where('email', 'admin@example.com')->value('id');
 
         if (empty($technicianIds)) {
             $this->command->error('No technicians to associate with the audit. Run UsersSeeder first.');
@@ -44,15 +44,15 @@ class ActivityFeedSeeder extends Seeder
             return;
         }
 
-        $tickets = DB::table('tickets')
+        $tickets = DB::connection('maintenance')->table('tickets')
             ->whereNull('deleted_at')
             ->orderByDesc('created_at')
             ->limit(20)
             ->get(['id', 'title']);
 
-        $parts = DB::table('parts')->whereNull('deleted_at')->limit(8)->get(['id', 'name']);
-        $equipments = DB::table('equipments')->whereNull('deleted_at')->limit(6)->get(['id', 'name']);
-        $rooms = DB::table('rooms')->whereNull('deleted_at')->limit(4)->get(['id', 'name']);
+        $parts = DB::connection('inventory')->table('parts')->whereNull('deleted_at')->limit(8)->get(['id', 'name']);
+        $equipments = DB::connection('assets')->table('equipments')->whereNull('deleted_at')->limit(6)->get(['id', 'name']);
+        $rooms = DB::connection('assets')->table('rooms')->whereNull('deleted_at')->limit(4)->get(['id', 'name']);
 
         $audits = [];
         $now = Carbon::now();
@@ -146,7 +146,7 @@ class ActivityFeedSeeder extends Seeder
         ];
 
         foreach (array_chunk($audits, 100) as $chunk) {
-            DB::table('audits')->insert($chunk);
+            DB::connection('platform')->table('audits')->insert($chunk);
         }
 
         $this->command?->info('Activity feed seeded successfully.');

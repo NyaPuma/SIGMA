@@ -10,8 +10,8 @@ class EquipmentsSeeder extends Seeder
 {
     public function run(): void
     {
-        $roomIds = DB::table('rooms')->pluck('id')->all();
-        $categories = DB::table('equipment_categories')->pluck('id', 'name')->all();
+        $roomIds = DB::connection('assets')->table('rooms')->pluck('id')->all();
+        $categories = DB::connection('assets')->table('equipment_categories')->pluck('id', 'name')->all();
 
         if (empty($roomIds) || empty($categories)) {
             return;
@@ -25,7 +25,7 @@ class EquipmentsSeeder extends Seeder
         ];
 
         foreach ($equipment as $item) {
-            DB::table('equipments')->updateOrInsert(
+            DB::connection('assets')->table('equipments')->updateOrInsert(
                 ['serial' => $item['serial']],
                 [
                     'name' => $item['name'],
@@ -43,7 +43,7 @@ class EquipmentsSeeder extends Seeder
         }
 
         foreach (OperationalData::equipmentCatalog() as $item) {
-            DB::table('equipments')->updateOrInsert(
+            DB::connection('assets')->table('equipments')->updateOrInsert(
                 ['serial' => $item['serial']],
                 [
                     'name' => $item['name'],
@@ -62,7 +62,7 @@ class EquipmentsSeeder extends Seeder
         }
 
         $targetCount = 40;
-        $currentCount = DB::table('equipments')->count();
+        $currentCount = DB::connection('assets')->table('equipments')->count();
         $categoriesIds = array_values($categories);
 
         for ($i = 1; $i <= $targetCount - $currentCount; $i++) {
@@ -71,7 +71,7 @@ class EquipmentsSeeder extends Seeder
             $roomId = $roomIds[array_rand($roomIds)] ?? 1;
             $categoryId = $categoriesIds[array_rand($categoriesIds)] ?? 1;
 
-            DB::table('equipments')->updateOrInsert(
+            DB::connection('assets')->table('equipments')->updateOrInsert(
                 ['serial' => $serial],
                 [
                     'name' => sprintf('Operational Equipment %03d', $index),
@@ -87,7 +87,7 @@ class EquipmentsSeeder extends Seeder
         }
 
         // Ensure realistic distribution: ~80% operational, ~10% maintenance, ~5% faulty, ~5% retired
-        $totalEquipments = DB::table('equipments')->count();
+        $totalEquipments = DB::connection('assets')->table('equipments')->count();
 
         $operationalCount = (int) floor($totalEquipments * 0.80);
         $maintenanceCount = (int) floor($totalEquipments * 0.10);
@@ -95,22 +95,22 @@ class EquipmentsSeeder extends Seeder
         $withdrawnCount = $totalEquipments - $operationalCount - $maintenanceCount - $brokenCount;
 
         // Get all equipment IDs
-        $equipmentIds = DB::table('equipments')->pluck('id')->shuffle()->all();
+        $equipmentIds = DB::connection('assets')->table('equipments')->pluck('id')->shuffle()->all();
 
         // Mark 80% as operational
-        DB::table('equipments')->whereIn('id', array_slice($equipmentIds, 0, $operationalCount))
+        DB::connection('assets')->table('equipments')->whereIn('id', array_slice($equipmentIds, 0, $operationalCount))
             ->update(['status' => 'operational']);
 
         // Mark 10% as maintenance
-        DB::table('equipments')->whereIn('id', array_slice($equipmentIds, $operationalCount, $maintenanceCount))
+        DB::connection('assets')->table('equipments')->whereIn('id', array_slice($equipmentIds, $operationalCount, $maintenanceCount))
             ->update(['status' => 'maintenance']);
 
         // Mark 5% as broken
-        DB::table('equipments')->whereIn('id', array_slice($equipmentIds, $operationalCount + $maintenanceCount, $brokenCount))
+        DB::connection('assets')->table('equipments')->whereIn('id', array_slice($equipmentIds, $operationalCount + $maintenanceCount, $brokenCount))
             ->update(['status' => 'faulty']);
 
         // Mark remaining as withdrawn
-        DB::table('equipments')->whereIn('id', array_slice($equipmentIds, $operationalCount + $maintenanceCount + $brokenCount))
+        DB::connection('assets')->table('equipments')->whereIn('id', array_slice($equipmentIds, $operationalCount + $maintenanceCount + $brokenCount))
             ->update(['status' => 'retired']);
     }
 }

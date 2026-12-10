@@ -150,7 +150,7 @@ class StockDataSeeder extends Seeder
             if ($initial > 0) {
                 $createdAt = $this->randomDateWithin($windowStart, $windowEnd);
 
-                DB::table('stock_movements')->insert([
+                DB::connection('inventory')->table('stock_movements')->insert([
                     'part_id' => $part->id,
                     'user_id' => $technicians->isNotEmpty() ? $technicians->random()->id : null,
                     'movement_type' => StockMovementTypeEnum::In->value,
@@ -184,7 +184,7 @@ class StockDataSeeder extends Seeder
                 $stockAfter = max(0, $stockAfter + $quantity);
                 $createdAt = $this->randomDateWithin($windowStart, $windowEnd);
 
-                DB::table('stock_movements')->insert([
+                DB::connection('inventory')->table('stock_movements')->insert([
                     'part_id' => $part->id,
                     'user_id' => $technicians->isNotEmpty() ? $technicians->random()->id : null,
                     'movement_type' => $type->value,
@@ -224,7 +224,7 @@ class StockDataSeeder extends Seeder
 
             $createdAt = $this->randomDateWithin($windowEnd->copy()->startOfMonth(), $windowEnd);
 
-            DB::table('stock_movements')->insert([
+            DB::connection('inventory')->table('stock_movements')->insert([
                 'part_id' => $part->id,
                 'user_id' => $technicians->isNotEmpty() ? $technicians->random()->id : null,
                 'movement_type' => StockMovementTypeEnum::Adjust->value,
@@ -249,10 +249,17 @@ class StockDataSeeder extends Seeder
                     'equipment_id' => $equipment->id,
                 ]);
 
-                $plan->parts()->attach(
-                    $parts->random(rand(2, 5))->pluck('id')->all(),
-                    ['expected_quantity' => rand(1, 4)],
-                );
+                // The pivot lives on maintenance while parts live on inventory,
+                // so it is written directly instead of through a relation.
+                $rows = $parts->random(rand(2, 5))->map(fn (Part $part): array => [
+                    'maintenance_plan_id' => $plan->id,
+                    'part_id' => $part->id,
+                    'expected_quantity' => rand(1, 4),
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ])->all();
+
+                DB::connection('maintenance')->table('maintenance_plan_part')->insert($rows);
             });
 
         $this->command?->info('Stock data seeded successfully.');
