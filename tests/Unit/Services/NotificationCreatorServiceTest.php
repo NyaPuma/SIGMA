@@ -75,7 +75,8 @@ class NotificationCreatorServiceTest extends FeatureTestCase
             userId: $nonexistentUserId,
             title: 'Forced failure',
             message: 'Teste',
-            type: 'ticket_closed',
+            // The type column only accepts known enum values, so this write fails.
+            type: 'not_a_valid_type',
             link: '/ui/tickets/1',
         );
 

@@ -89,14 +89,6 @@ final class Part extends Model
         return $this->hasMany(StockMovement::class);
     }
 
-    /** @return BelongsToMany<MaintenancePlan, $this, Pivot> */
-    public function maintenancePlans(): BelongsToMany
-    {
-        return $this->belongsToMany(MaintenancePlan::class, 'maintenance_plan_part')
-            ->withPivot(['expected_quantity'])
-            ->withTimestamps();
-    }
-
     /** @param Builder<Part> $query
      *  @return Builder<Part> */
     public function scopeActive(Builder $query): Builder

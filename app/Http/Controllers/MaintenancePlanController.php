@@ -79,7 +79,7 @@ final class MaintenancePlanController extends Controller
         $this->authorize('view', $plan);
 
         return response()->json([
-            'plan' => new MaintenancePlanResource($plan->load(['equipment', 'parts'])),
+            'plan' => new MaintenancePlanResource($plan->load('equipment')->loadParts()),
         ]);
     }
 

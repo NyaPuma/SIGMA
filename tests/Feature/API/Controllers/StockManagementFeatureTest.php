@@ -242,7 +242,8 @@ class StockManagementFeatureTest extends FeatureTestCase
             ]);
 
         $response->assertStatus(201)
-            ->assertJsonPath('plan.name', 'Annual review');
+            ->assertJsonPath('plan.name', 'Annual review')
+            ->assertJsonCount(2, 'plan.parts');
 
         $this->assertDatabaseHas('maintenance_plan_part', [
             'part_id' => $partOne->id,
