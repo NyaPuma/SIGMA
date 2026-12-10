@@ -18,10 +18,10 @@ class TaxRateFactory extends Factory
     {
         return [
             'name' => $this->faker->unique()->randomElement([
-                'Isento',
-                'Taxa Reduzida',
-                'Taxa Intermédia',
-                'Taxa Normal',
+                'Exempt',
+                'Reduced rate',
+                'Intermediate rate',
+                'Standard rate',
             ]),
             'percent' => $this->faker->randomElement([0, 6, 13, 23]),
             'is_default' => false,
@@ -32,7 +32,7 @@ class TaxRateFactory extends Factory
     public function normal(): static
     {
         return $this->state(fn () => [
-            'name' => 'Taxa Normal',
+            'name' => 'Standard rate',
             'percent' => 23,
             'is_default' => true,
         ]);

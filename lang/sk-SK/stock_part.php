@@ -8,5 +8,5 @@ return [
     'details' => 'Zobraziť podrobnosti',
     'edit' => 'Upraviť',
     'empty' => 'S aplikovanými filtrami sa nenašiel žiadny diel',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Prah, od ktorého rozpočet vyžaduje schválenie.',
+    'threshold_above_which_a_budget_needs_approval' => 'Prah, od ktorého rozpočet vyžaduje schválenie.',
 ];

@@ -140,7 +140,7 @@ final class PartController extends Controller
         Cache::forget('stock_dashboard_summary');
 
         return response()->json([
-            'message' => __('messages.Peça criada com sucesso.'),
+            'message' => __('messages.part_created_successfully_2'),
             'part' => new PartResource($part),
         ], 201);
     }
@@ -193,7 +193,7 @@ final class PartController extends Controller
         Cache::forget('stock_dashboard_summary');
 
         return response()->json([
-            'message' => __('messages.Peça atualizada com sucesso.'),
+            'message' => __('messages.part_updated_successfully_2'),
             'part' => new PartResource($part),
         ]);
     }
@@ -222,7 +222,7 @@ final class PartController extends Controller
         Cache::forget('stock_dashboard_summary');
 
         return response()->json([
-            'message' => __('messages.Peça eliminada com sucesso.'),
+            'message' => __('messages.part_deleted_successfully_2'),
         ]);
     }
 }

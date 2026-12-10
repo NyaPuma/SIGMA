@@ -203,7 +203,7 @@ class TicketWorkflowFeatureTest extends TestCase
             'in_progress_at' => now()->subHours(3),
             'minutes_spent' => 240,
             'actual_cost' => 87.25,
-            'technical_report' => 'Diagnóstico feito na véspera',
+            'technical_report' => 'Diagnosis made the day before',
         ]);
 
         $this->withHeader('X-Auth-Token', $technician->api_token)
@@ -214,7 +214,7 @@ class TicketWorkflowFeatureTest extends TestCase
         $this->assertTrue($ticket->hasStatus(TicketStatusEnum::Closed));
         $this->assertEquals(240, $ticket->minutes_spent);
         $this->assertEquals(87.25, (float) $ticket->actual_cost);
-        $this->assertSame('Diagnóstico feito na véspera', $ticket->technical_report);
+        $this->assertSame('Diagnosis made the day before', $ticket->technical_report);
     }
 
     public function test_cannot_close_non_in_progress_ticket(): void
@@ -417,7 +417,7 @@ class TicketWorkflowFeatureTest extends TestCase
             'status_id' => $inProgressId,
             'assigned_to' => $technician->id,
             'in_progress_at' => now()->subHours(2),
-            'technical_report' => 'Relatório parcial já registado.',
+            'technical_report' => 'Partial report already recorded.',
         ]);
 
         $response = $this->withHeader('X-Auth-Token', $technician->api_token)
@@ -427,7 +427,7 @@ class TicketWorkflowFeatureTest extends TestCase
 
         $response->assertOk();
         $ticket->refresh();
-        $this->assertEquals('Relatório parcial já registado.', $ticket->technical_report);
+        $this->assertEquals('Partial report already recorded.', $ticket->technical_report);
     }
 
     public function test_close_final_returns_409_with_higher_priority_pending(): void

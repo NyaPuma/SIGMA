@@ -61,6 +61,8 @@ final class Ticket extends Model
         });
     }
 
+    protected $connection = 'maintenance';
+
     /** @var list<string> */
     protected $fillable = [
         'title', 'description', 'priority', 'user_id', 'assigned_to',

@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Το σχόλιο προστέθηκε',
     'attachment_added' => 'Το συνημμένο προστέθηκε',
     'budget_request' => 'Αίτημα προϋπολογισμού',
-    'Estatísticas' => 'Στατιστικά',
+    'statistics' => 'Στατιστικά',
 ];

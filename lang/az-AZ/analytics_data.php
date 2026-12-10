@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Şərh əlavə edildi',
     'attachment_added' => 'Qoşma əlavə edildi',
     'budget_request' => 'Büdcə sorğusu',
-    'Estatísticas' => 'Statistika',
+    'statistics' => 'Statistika',
 ];

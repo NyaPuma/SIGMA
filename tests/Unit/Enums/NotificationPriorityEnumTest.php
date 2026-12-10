@@ -8,6 +8,11 @@ use Tests\TestCase;
 
 class NotificationPriorityEnumTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+    }
+
     #[Test]
     public function it_has_correct_values(): void
     {
@@ -20,10 +25,10 @@ class NotificationPriorityEnumTest extends TestCase
     #[Test]
     public function it_returns_labels_in_portuguese(): void
     {
-        $this->assertEquals('Baixa', NotificationPriorityEnum::Low->label());
+        $this->assertEquals('Low', NotificationPriorityEnum::Low->label());
         $this->assertEquals('Normal', NotificationPriorityEnum::Normal->label());
-        $this->assertEquals('Alta', NotificationPriorityEnum::High->label());
-        $this->assertEquals('Urgente', NotificationPriorityEnum::Urgent->label());
+        $this->assertEquals('High', NotificationPriorityEnum::High->label());
+        $this->assertEquals('Urgent', NotificationPriorityEnum::Urgent->label());
     }
 
     #[Test]

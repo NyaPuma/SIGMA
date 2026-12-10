@@ -42,182 +42,182 @@ final class SystemSettingsService
     {
         return [
             'app' => [
-                'label' => __('common.Aplicação'),
-                'description' => __('common.Identidade e preferências gerais da aplicação.'),
+                'label' => __('common.application'),
+                'description' => __('common.general_application_identity_and_preferences'),
                 'fields' => [
                     'app.name' => [
-                        'label' => __('common.Nome da aplicação'),
+                        'label' => __('common.application_name'),
                         'type' => 'text',
-                        'default' => 'Gestão de Avarias',
-                        'help' => __('common.Nome exibido no título e nas notificações por e-mail.'),
+                        'default' => 'Fault Management',
+                        'help' => __('common.name_displayed_in_title_and_email_notifications'),
                     ],
                     'app.locale' => [
-                        'label' => __('common.Idioma predefinido'),
+                        'label' => __('common.default_language'),
                         'type' => 'select',
-                        'default' => 'pt-PT',
+                        'default' => 'en-US',
                         'options' => $this->localeOptions(),
-                        'help' => __('common.Idioma usado quando o utilizador não escolheu outro.'),
+                        'help' => __('common.language_used_when_the_user_did_not_choose_another'),
                     ],
                     'app.timezone' => [
-                        'label' => __('common.Fuso horário'),
+                        'label' => __('common.time_zone'),
                         'type' => 'select',
                         'default' => 'UTC',
                         'options' => $this->timezones(),
-                        'help' => __('messages.Fuso horário usado nas datas e horas do sistema.'),
+                        'help' => __('messages.time_zone_used_in_system_dates_and_times'),
                     ],
                 ],
             ],
             'auth' => [
-                'label' => __('auth.Autenticação'),
-                'description' => __('auth.Limites de segurança do login e validade das sessões.'),
+                'label' => __('auth.authentication'),
+                'description' => __('auth.login_security_limits_and_session_validity'),
                 'fields' => [
                     'services.custom.auth.max_attempts' => [
-                        'label' => __('auth.Tentativas de login'),
+                        'label' => __('auth.login_attempts'),
                         'type' => 'number',
                         'min' => 1,
                         'max' => 20,
                         'default' => 5,
-                        'help' => __('common.Número máximo de tentativas antes do bloqueio (1–20).'),
+                        'help' => __('common.maximum_number_of_attempts_before_blocking_1_20'),
                     ],
                     'services.custom.auth.lockout_minutes' => [
-                        'label' => __('common.Bloqueio (minutos)'),
+                        'label' => __('common.blocking_minutes'),
                         'type' => 'number',
                         'min' => 1,
                         'max' => 120,
                         'unit' => 'min',
                         'default' => 15,
-                        'help' => __('common.Tempo de bloqueio após exceder as tentativas (1–120).'),
+                        'help' => __('common.blocking_time_after_exceeding_retries_1_120'),
                     ],
                     'services.custom.auth.token_expiry_days' => [
-                        'label' => __('common.Validade do token (dias)'),
+                        'label' => __('common.token_validity_days'),
                         'type' => 'number',
                         'min' => 1,
                         'max' => 365,
                         'default' => 30,
-                        'help' => __('auth.Dias de validade dos tokens de autenticação (1–365).'),
+                        'help' => __('auth.authentication_tokens_validity_days_1_365'),
                     ],
                 ],
             ],
             'budget' => [
-                'label' => __('common.Orçamentos'),
-                'description' => __('stock_part.Limiar a partir do qual um orçamento precisa de aprovação.'),
+                'label' => __('common.budgets'),
+                'description' => __('stock_part.threshold_above_which_a_budget_needs_approval'),
                 'fields' => [
                     'services.custom.budget.threshold' => [
-                        'label' => __('common.Limiar de aprovação (€)'),
+                        'label' => __('common.approval_threshold_eur'),
                         'type' => 'float',
                         'min' => 0,
                         'max' => 100000,
                         'step' => 0.5,
                         'unit' => '€',
                         'default' => 50.0,
-                        'help' => __('common.Orçamentos acima deste valor pedem autorização (0–100000).'),
+                        'help' => __('common.budgets_above_this_value_require_authorization_0_100000'),
                     ],
                 ],
             ],
             'ai' => [
-                'label' => __('common.Inteligência Artificial'),
-                'description' => __('tickets.Modelo usado nas recomendações automáticas de tickets.'),
+                'label' => __('common.artificial_intelligence'),
+                'description' => __('tickets.model_used_in_automatic_ticket_recommendations'),
                 'fields' => [
                     'services.custom.ai.model' => [
-                        'label' => __('common.Modelo'),
+                        'label' => __('common.model'),
                         'type' => 'text',
                         'default' => 'gpt-4o-mini',
-                        'help' => __('common.Identificador do modelo (ex.: gpt-4o-mini, gpt-4o).'),
+                        'help' => __('common.model_identifier_e_g_gpt_4o_mini_gpt_4o'),
                     ],
                     'services.custom.ai.temperature' => [
-                        'label' => __('common.Temperatura'),
+                        'label' => __('common.temperature'),
                         'type' => 'float',
                         'min' => 0,
                         'max' => 2,
                         'step' => 0.1,
                         'default' => 0.1,
-                        'help' => __('common.Criatividade das respostas — 0 é mais determinístico (0–2).'),
+                        'help' => __('common.creativity_of_responses_0_is_most_deterministic_0_2'),
                     ],
                 ],
             ],
             'analytics' => [
                 'label' => __('common.Analytics'),
-                'description' => __('dashboard.Parâmetros usados nos cálculos do painel de análise.'),
+                'description' => __('dashboard.parameters_used_in_analysis_panel_calculations'),
                 'fields' => [
                     'services.custom.analytics.system_availability' => [
-                        'label' => __('messages.Disponibilidade do sistema (%)'),
+                        'label' => __('messages.system_availability'),
                         'type' => 'float',
                         'min' => 0,
                         'max' => 100,
                         'step' => 0.1,
                         'unit' => '%',
                         'default' => 99.9,
-                        'help' => __('common.Meta de disponibilidade apresentada no relatório (0–100).'),
+                        'help' => __('common.availability_target_presented_in_the_report_0_100'),
                     ],
                 ],
             ],
             'pagination' => [
-                'label' => __('common.Paginação'),
-                'description' => __('auth.Número de registos por página em cada contexto.'),
+                'label' => __('common.pagination'),
+                'description' => __('auth.number_of_records_per_page_in_each_context'),
                 'fields' => [
                     'services.custom.pagination.default_per_page' => [
-                        'label' => __('common.Padrão por página'),
+                        'label' => __('common.pattern_per_page'),
                         'type' => 'number',
                         'min' => 5,
                         'max' => 100,
                         'default' => 15,
-                        'help' => __('tickets.Listagens gerais (tickets, equipamentos) — 5 a 100.'),
+                        'help' => __('tickets.general_listings_tickets_equipment_5_to_100'),
                     ],
                     'services.custom.pagination.admin_per_page' => [
-                        'label' => __('common.Administração por página'),
+                        'label' => __('common.administration_per_page'),
                         'type' => 'number',
                         'min' => 10,
                         'max' => 200,
                         'default' => 50,
-                        'help' => __('common.Listagens de administração (auditoria, utilizadores) — 10 a 200.'),
+                        'help' => __('common.administration_listings_audit_users_10_to_200'),
                     ],
                 ],
             ],
             'tokens' => [
-                'label' => __('common.Tokens de API'),
-                'description' => __('common.Comprimento dos tokens gerados para acesso à API.'),
+                'label' => __('common.api_tokens'),
+                'description' => __('common.length_of_tokens_generated_for_api_access'),
                 'fields' => [
                     'services.custom.tokens.length' => [
-                        'label' => __('common.Comprimento do token'),
+                        'label' => __('common.token_length'),
                         'type' => 'number',
                         'min' => 20,
                         'max' => 128,
                         'default' => 60,
-                        'help' => __('common.Caracteres do token de API (20–128).'),
+                        'help' => __('common.api_token_characters_20_128'),
                     ],
                 ],
             ],
             'notification' => [
-                'label' => __('common.Notificações'),
-                'description' => __('messages.Canal predefinido de envio de e-mails do sistema.'),
+                'label' => __('common.notifications'),
+                'description' => __('messages.the_system_s_default_email_sending_channel'),
                 'fields' => [
                     'services.custom.notification.mailer' => [
-                        'label' => __('common.Transporte de e-mail'),
+                        'label' => __('common.email_transport'),
                         'type' => 'select',
                         'default' => 'mailgun_fallback',
                         'options' => $this->mailers(),
-                        'help' => __('common.Transporte usado para e-mails automáticos.'),
+                        'help' => __('common.transport_used_for_automatic_emails'),
                     ],
                 ],
             ],
             'backup' => [
                 'label' => __('ui.Backups'),
-                'description' => __('common.Conservação e compressão das cópias de segurança da base de dados.'),
+                'description' => __('common.preservation_and_compression_of_database_backup_copies'),
                 'fields' => [
                     'backup.retention.days' => [
-                        'label' => __('common.Dias de retenção'),
+                        'label' => __('common.retention_days'),
                         'type' => 'number',
                         'min' => 1,
                         'max' => 365,
                         'unit' => 'dias',
                         'default' => 30,
-                        'help' => __('ui.Backups mais antigos que este número de dias são apagados (1–365).'),
+                        'help' => __('ui.backups_older_than_this_number_of_days_are_deleted_1_365'),
                     ],
                     'backup.database.compression' => [
-                        'label' => __('ui.Comprimir backups'),
+                        'label' => __('ui.compress_backups'),
                         'type' => 'bool',
                         'default' => true,
-                        'help' => __('common.Compressão gzip das cópias de segurança.'),
+                        'help' => __('common.gzip_compression_of_backups'),
                     ],
                 ],
             ],
@@ -328,7 +328,7 @@ final class SystemSettingsService
     public function applyOverrides(): void
     {
         try {
-            if (! Schema::hasTable('system_settings')) {
+            if (! Schema::connection('platform')->hasTable('system_settings')) {
                 return;
             }
         } catch (\Throwable $e) {
@@ -454,7 +454,7 @@ final class SystemSettingsService
         $keys = is_array($mailers) ? array_keys($mailers) : [];
 
         $labels = [
-            'log' => __('auth.Registo (log)'),
+            'log' => __('auth.record_log'),
             'smtp' => 'SMTP',
             'sendmail' => 'Sendmail',
             'mailgun' => 'Mailgun',
@@ -462,10 +462,10 @@ final class SystemSettingsService
             'ses' => 'Amazon SES',
             'postmark' => 'Postmark',
             'resend' => 'Resend',
-            'mailgun_fallback' => __('ui.Mailgun → SendGrid (fallback)'),
+            'mailgun_fallback' => __('ui.mailgun_sendgrid_fallback'),
             'failover' => __('common.Failover'),
-            'roundrobin' => __('common.Round-robin'),
-            'array' => __('common.Array (teste)'),
+            'roundrobin' => __('common.round_robin'),
+            'array' => __('common.array_test'),
         ];
 
         $options = [];

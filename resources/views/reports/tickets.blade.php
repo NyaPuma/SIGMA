@@ -2,7 +2,7 @@
 <html lang="pt">
 <head>
     <meta charset="utf-8">
-    <title>{{ __('tickets.Relatório Consolidado de Tickets') }}</title>
+    <title>{{ __('tickets.consolidated_ticket_report') }}</title>
     <style>
         @page { size: A4 landscape; margin: 36px 32px 48px; }
         * { box-sizing: border-box; }
@@ -116,19 +116,19 @@
     <table class="report-header">
         <tr>
             <td>
-                <div class="report-eyebrow">{{ __('common.Relatório Analítico') }}</div>
-                <h1 class="report-title">{{ __('tickets.Relatório Consolidado de Tickets') }}</h1>
+                <div class="report-eyebrow">{{ __('common.analytical_report') }}</div>
+                <h1 class="report-title">{{ __('tickets.consolidated_ticket_report') }}</h1>
                 <div class="report-subtitle">
-                    {{ __('tickets.Análise dos estados operacionais, tempos de resolução e custos.') }}
+                    {{ __('tickets.analysis_of_operational_statuses_resolution_times_and_costs') }}
                 </div>
             </td>
             <td class="report-meta">
-                <div><strong>{{ __('tickets.Emitido em:') }}</strong> {{ app(\App\Services\LocalizationService::class)->formatDateTime(now()) }}</div>
-                <div><strong>{{ __('tickets.Registos:') }}</strong> {{ $tickets->count() }}</div>
+                <div><strong>{{ __('tickets.issued_on') }}</strong> {{ app(\App\Services\LocalizationService::class)->formatDateTime(now()) }}</div>
+                <div><strong>{{ __('tickets.records') }}</strong> {{ $tickets->count() }}</div>
                 @if ($truncated ?? false)
-                    <div class="report-warning">{{ __('tickets.Relatório limitado aos :total registos mais recentes.', ['total' => $maxRecords]) }}</div>
+                    <div class="report-warning">{{ __('tickets.report_limited_to_the_total_most_recent_records', ['total' => $maxRecords]) }}</div>
                 @endif
-                <div><strong>{{ __('tickets.Gerado automaticamente') }}</strong></div>
+                <div><strong>{{ __('tickets.automatically_generated') }}</strong></div>
             </td>
         </tr>
     </table>
@@ -136,23 +136,23 @@
     <table class="summary">
         <tr>
             <td>
-                <div class="label">{{ __('tickets.Total Tickets') }}</div>
+                <div class="label">{{ __('tickets.total_tickets') }}</div>
                 <div class="value">{{ $tickets->count() }}</div>
             </td>
             <td>
-                <div class="label">{{ __('common.Duração Total') }}</div>
+                <div class="label">{{ __('common.total_duration') }}</div>
                 <div class="value">{{ $tickets->sum('minutes_spent') }}<span class="unit-min"> {{ __('analytics.minutes') }}</span></div>
             </td>
             <td>
-                <div class="label">{{ __('common.Custo Total') }}</div>
+                <div class="label">{{ __('common.total_cost') }}</div>
                 <div class="value">{{ app(\App\Services\LocalizationService::class)->formatCurrency((float) $tickets->sum('actual_cost')) }}</div>
             </td>
             <td>
-                <div class="label">{{ __('common.Orçamento Total') }}</div>
+                <div class="label">{{ __('common.total_budget') }}</div>
                 <div class="value">{{ app(\App\Services\LocalizationService::class)->formatCurrency((float) $tickets->sum('budget_amount')) }}</div>
             </td>
             <td>
-                <div class="label">{{ __('common.Fechados') }}</div>
+                <div class="label">{{ __('common.closed_3') }}</div>
                 <div class="value">{{ $tickets->where('status.name', \App\Enums\TicketStatusEnum::Closed->value)->count() }}</div>
             </td>
         </tr>
@@ -162,17 +162,17 @@
         <thead>
             <tr>
                 <th>{{ __('common.ID') }}</th>
-                <th>{{ __('common.Título do Incidente') }}</th>
-                <th>{{ __('common.Estado') }}</th>
-                <th>{{ __('common.Prioridade') }}</th>
-                <th class="text-center">{{ __('common.Urg.') }}</th>
-                <th>{{ __('common.Abertura') }}</th>
-                <th>{{ __('common.Em Curso') }}</th>
-                <th>{{ __('common.Fecho') }}</th>
-                <th class="text-right">{{ __('common.Duração') }}</th>
-                <th class="text-right">{{ __('common.Custo') }}</th>
-                <th>{{ __('common.Orçam. Est.') }}</th>
-                <th class="text-right">{{ __('common.Orçam. Valor') }}</th>
+                <th>{{ __('common.incident_title') }}</th>
+                <th>{{ __('common.state') }}</th>
+                <th>{{ __('common.priority') }}</th>
+                <th class="text-center">{{ __('common.urg') }}</th>
+                <th>{{ __('common.opening') }}</th>
+                <th>{{ __('common.ongoing') }}</th>
+                <th>{{ __('common.closing') }}</th>
+                <th class="text-right">{{ __('common.duration') }}</th>
+                <th class="text-right">{{ __('common.cost') }}</th>
+                <th>{{ __('common.budget_est') }}</th>
+                <th class="text-right">{{ __('common.budget_value') }}</th>
             </tr>
         </thead>
         <tbody>
@@ -181,12 +181,12 @@
                     <td class="font-mono">#{{ $t->id }}</td>
                     <td class="title-cell">{{ $t->title }}</td>
                     <td>
-                        <span class="badge badge-{{ str_replace([' ', 'ç', 'á'], ['-', 'c', 'a'], strtolower((string) ($t->status?->name ?? 'default'))) }}">
+                        <span class="badge badge-{{ str_replace([' '], ['-'], strtolower((string) ($t->status?->name ?? 'default'))) }}">
                             {{ \App\Enums\TicketStatusEnum::tryFrom((string) ($t->status?->name ?? ''))?->label() ?? ucfirst((string) ($t->status?->name ?? '—')) }}
                         </span>
                     </td>
                     <td>
-                        <span class="badge-pri pri-{{ str_replace('í', 'i', (string) ($t->priority ?? 'baixa')) }}">
+                        <span class="badge-pri pri-{{ (string) ($t->priority ?? 'low') }}">
                             {{ \App\Enums\TicketPriorityEnum::tryFrom((string) ($t->priority ?? ''))?->label() ?? ucfirst((string) ($t->priority ?? '—')) }}
                         </span>
                     </td>
@@ -226,7 +226,7 @@
             @empty
                 <tr>
                     <td colspan="12" class="text-center text-muted empty-row">
-                        {{ __('tickets.Sem registos de tickets para os parâmetros selecionados.') }}
+                        {{ __('tickets.no_ticket_records_found_for_the_selected_parameters') }}
                     </td>
                 </tr>
             @endforelse
@@ -235,7 +235,7 @@
         @if($tickets->isNotEmpty())
             <tfoot>
                 <tr>
-                    <td colspan="8">{{ __('common.Total Consolidado') }}</td>
+                    <td colspan="8">{{ __('common.consolidated_total') }}</td>
                     <td class="text-right">{{ $tickets->sum('minutes_spent') }} m</td>
                     <td class="text-right">{{ app(\App\Services\LocalizationService::class)->formatCurrency((float) $tickets->sum('actual_cost')) }}</td>
                     <td></td>
@@ -249,7 +249,7 @@
         <table>
             <tr>
                 <td class="brand">{{ config('app.name') }}</td>
-                <td class="page-num-cell">{{ __('common.Página') }} <span class="page-num"></span></td>
+                <td class="page-num-cell">{{ __('common.page') }} <span class="page-num"></span></td>
             </tr>
         </table>
     </div>

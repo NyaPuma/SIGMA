@@ -7,7 +7,6 @@ use App\Models\User;
 use App\Models\UserProfile;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
@@ -195,7 +194,7 @@ class ApiAuthTest extends TestCase
             'active' => true,
         ]);
 
-        DB::table('users')->where('id', $user->id)->update(['profile_id' => null]);
+        $this->dbTable('users')->where('id', $user->id)->update(['profile_id' => null]);
 
         $response = $this->withHeader('X-Auth-Token', $user->api_token)
             ->getJson('/api/test-auth');

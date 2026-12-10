@@ -8,5 +8,5 @@ return [
     'details' => 'დეტალების ნახვა',
     'edit' => 'რედაქტირება',
     'empty' => 'გამოყენებული ფილტრებით ნაწილი ვერ მოიძებნა',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'ზღვარი, რომლის ზემოთაც ბიუჯეტს დამტკიცება სჭირდება.',
+    'threshold_above_which_a_budget_needs_approval' => 'ზღვარი, რომლის ზემოთაც ბიუჯეტს დამტკიცება სჭირდება.',
 ];

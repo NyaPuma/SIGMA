@@ -37,19 +37,19 @@ class SqlInjectionTest extends FeatureTestCase
     {
         $operator = $this->createRegularUser();
 
-        $xssPayload = "<script>alert('XSS')</script>Avaria no motor";
+        $xssPayload = "<script>alert('XSS')</script>Engine fault";
 
         $response = $this->withHeader('X-Auth-Token', $operator->api_token)
             ->actingAs($operator)
             ->postJson('/api/tickets', [
-                'title' => 'Avaria XSS Test',
+                'title' => 'XSS Test Fault',
                 'description' => $xssPayload,
-                'priority' => 'média',
+                'priority' => 'medium',
             ]);
 
         $response->assertStatus(201);
         $this->assertDatabaseHas('tickets', [
-            'title' => 'Avaria XSS Test',
+            'title' => 'XSS Test Fault',
         ]);
     }
 

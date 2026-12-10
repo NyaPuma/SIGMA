@@ -41,8 +41,8 @@ final class ChangePasswordRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'current_password' => __('auth.palavra-passe atual'),
-            'new_password' => __('auth.nova palavra-passe'),
+            'current_password' => __('auth.current_password_2'),
+            'new_password' => __('auth.new_password_4'),
         ];
     }
 
@@ -54,10 +54,10 @@ final class ChangePasswordRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'current_password.required' => __('auth.A palavra-passe atual é obrigatória.'),
-            'current_password.current_password' => __('auth.A palavra-passe atual está incorreta.'),
-            'new_password.required' => __('auth.A nova palavra-passe é obrigatória.'),
-            'new_password.different' => __('auth.A nova palavra-passe deve ser diferente da palavra-passe atual.'),
+            'current_password.required' => __('auth.the_current_password_is_required'),
+            'current_password.current_password' => __('auth.the_current_password_is_incorrect'),
+            'new_password.required' => __('auth.the_new_password_is_mandatory'),
+            'new_password.different' => __('auth.the_new_password_must_be_different_from_the_current_password'),
         ];
     }
 }

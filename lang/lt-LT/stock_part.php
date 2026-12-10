@@ -8,5 +8,5 @@ return [
     'details' => 'Peržiūrėti details',
     'edit' => 'Redaguoti',
     'empty' => 'Ne parts found witval tvale applied filters',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Ribinė suma, nuo kurios sąmatai reikia patvirtinimo.',
+    'threshold_above_which_a_budget_needs_approval' => 'Ribinė suma, nuo kurios sąmatai reikia patvirtinimo.',
 ];

@@ -116,9 +116,9 @@ async function loadRecentTickets() {
                         <td class="py-2.5 font-semibold truncate max-w-[180px]">${escapeHtml(t.title)}</td>
                         <td class="py-2.5">
                             <span class="px-2 py-0.5 rounded text-xs font-bold uppercase ${
-                                t.priority === 'alta' ? 'bg-danger/10 text-danger' :
-                                t.priority === 'média' ? 'bg-warning/10 text-warning' : 'bg-success/10 text-success'
-                            }">${escapeHtml(t.priority_label || t.priority || 'média')}</span>
+                                t.priority === 'high' ? 'bg-danger/10 text-danger' :
+                                t.priority === 'medium' ? 'bg-warning/10 text-warning' : 'bg-success/10 text-success'
+                            }">${escapeHtml(t.priority_label || t.priority || 'medium')}</span>
                         </td>
                         <td class="py-2.5 text-right">
                             <a href="/ui/tickets/${t.id}" class="text-primary hover:underline font-bold">${i18n().view || 'View'}</a>
@@ -149,7 +149,7 @@ async function loadTechnicalPicket() {
         if (!res.ok) throw new Error();
         const data = await res.json();
         const picket = Array.isArray(data.picket) ? data.picket : [];
-        const label = i18n().inProgress || 'em curso';
+        const label = i18n().inProgress || 'In progress';
 
         if (picket.length === 0) {
             container.innerHTML = `<p class="text-xs text-(--text-soft) py-2">${i18n().noRecent || 'No active technicians.'}</p>`;

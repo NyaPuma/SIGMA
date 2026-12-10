@@ -8,5 +8,5 @@ return [
     'details' => 'Ara d-dettalji',
     'edit' => 'ббедла',
     'empty' => 'Ma nstabet ebda biċċa bil-filtri applikati',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Il-limitu li minnu baġit jeħtieġ approvazzjoni.',
+    'threshold_above_which_a_budget_needs_approval' => 'Il-limitu li minnu baġit jeħtieġ approvazzjoni.',
 ];

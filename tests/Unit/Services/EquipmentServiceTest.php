@@ -38,8 +38,8 @@ class EquipmentServiceTest extends FeatureTestCase
     public function it_filters_equipment_by_name(): void
     {
         Equipment::factory()->create(['name' => 'Impressora Laser']);
-        Equipment::factory()->create(['name' => 'Portátil']);
-        Equipment::factory()->create(['name' => 'Servidor']);
+        Equipment::factory()->create(['name' => 'Laptop']);
+        Equipment::factory()->create(['name' => 'Server']);
 
         $result = $this->service->listPaginated('impress');
 
@@ -62,44 +62,44 @@ class EquipmentServiceTest extends FeatureTestCase
     #[Test]
     public function it_does_not_return_false_positives_when_searching_wildcard_characters(): void
     {
-        Equipment::factory()->create(['name' => 'Câmara AB_CD', 'serial' => 'CAM-1']);
-        Equipment::factory()->create(['name' => 'Câmara ABXCD', 'serial' => 'CAM-2']);
+        Equipment::factory()->create(['name' => 'Chamber AB_CD', 'serial' => 'CAM-1']);
+        Equipment::factory()->create(['name' => 'Chamber ABXCD', 'serial' => 'CAM-2']);
 
         $result = $this->service->listPaginated('AB_CD');
 
         $this->assertCount(1, $result->items());
-        $this->assertEquals('Câmara AB_CD', $result->items()[0]->name);
+        $this->assertEquals('Chamber AB_CD', $result->items()[0]->name);
     }
 
     #[Test]
     public function it_matches_a_literal_percent_when_searching(): void
     {
-        Equipment::factory()->create(['name' => 'Álcool 70% iso', 'serial' => 'ALC-1']);
+        Equipment::factory()->create(['name' => 'Isopropyl alcohol 70%', 'serial' => 'ALC-1']);
         Equipment::factory()->create(['name' => 'Impressora 3D', 'serial' => 'PRI-1']);
 
         $result = $this->service->listPaginated('70%');
 
         $this->assertCount(1, $result->items());
-        $this->assertEquals('Álcool 70% iso', $result->items()[0]->name);
+        $this->assertEquals('Isopropyl alcohol 70%', $result->items()[0]->name);
     }
 
     #[Test]
     public function it_filters_by_active_status(): void
     {
-        Equipment::factory()->create(['name' => 'Operacional', 'status' => 'operacional']);
-        Equipment::factory()->create(['name' => 'Em Manutenção', 'status' => 'manutenção']);
-        Equipment::factory()->create(['name' => 'Avariado', 'status' => 'avariado']);
+        Equipment::factory()->create(['name' => 'Operational', 'status' => 'operational']);
+        Equipment::factory()->create(['name' => 'Under Maintenance', 'status' => 'maintenance']);
+        Equipment::factory()->create(['name' => 'Faulty', 'status' => 'faulty']);
 
-        $operational = $this->service->listPaginated(null, 'operacional');
-        $maintenance = $this->service->listPaginated(null, 'manutenção');
-        $broken = $this->service->listPaginated(null, 'avariado');
+        $operational = $this->service->listPaginated(null, 'operational');
+        $maintenance = $this->service->listPaginated(null, 'maintenance');
+        $broken = $this->service->listPaginated(null, 'faulty');
 
         $this->assertEquals(1, $operational->total());
-        $this->assertEquals('Operacional', $operational->items()[0]->name);
+        $this->assertEquals('Operational', $operational->items()[0]->name);
         $this->assertEquals(1, $maintenance->total());
-        $this->assertEquals('Em Manutenção', $maintenance->items()[0]->name);
+        $this->assertEquals('Under Maintenance', $maintenance->items()[0]->name);
         $this->assertEquals(1, $broken->total());
-        $this->assertEquals('Avariado', $broken->items()[0]->name);
+        $this->assertEquals('Faulty', $broken->items()[0]->name);
     }
 
     #[Test]

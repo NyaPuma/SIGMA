@@ -11,39 +11,39 @@ class NotificationSeeder extends Seeder
     public function run(): void
     {
         if (app()->environment('production')) {
-            $this->command->error('ABORTADO: Este seeder não deve ser executado em produção!');
+            $this->command->error('ABORTED: this seeder must not run in production!');
 
             return;
         }
 
-        if (DB::table('notifications')->exists()) {
-            $this->command?->info('Notificações já semeadas anteriormente.');
+        if (DB::connection('platform')->table('notifications')->exists()) {
+            $this->command?->info('Notifications were already seeded.');
 
             return;
         }
 
-        $userIds = DB::table('users')->whereNull('deleted_at')->pluck('id')->all();
+        $userIds = DB::connection('core')->table('users')->whereNull('deleted_at')->pluck('id')->all();
 
         if (empty($userIds)) {
-            $this->command->error('Sem utilizadores para associar às notificações.');
+            $this->command->error('No users to associate with notifications.');
 
             return;
         }
 
         $templates = [
-            'ticket_created' => ['title' => 'Novo ticket registado', 'message' => 'Foi registado um novo pedido de intervenção aguardando triagem.'],
-            'ticket_updated' => ['title' => 'Ticket atualizado', 'message' => 'O estado de um ticket foi atualizado pela equipa de manutenção.'],
-            'ticket_assigned' => ['title' => 'Intervenção atribuída', 'message' => 'Foi-lhe atribuída uma nova intervenção para resolução.'],
-            'ticket_closed' => ['title' => 'Ticket encerrado', 'message' => 'A intervenção foi concluída e o ticket encerrado com sucesso.'],
-            'comment_added' => ['title' => 'Novo comentário', 'message' => 'Foi adicionado um comentário ao ticket da sua responsabilidade.'],
-            'attachment_added' => ['title' => 'Novo anexo', 'message' => 'Foram adicionadas fotografias de apoio ao registo da avaria.'],
-            'budget_requested' => ['title' => 'Pedido de orçamento', 'message' => 'A intervenção requer orçamento antes de prosseguir.'],
-            'budget_approved' => ['title' => 'Orçamento aprovado', 'message' => 'O orçamento solicitado foi aprovado pela direção.'],
-            'budget_rejected' => ['title' => 'Orçamento rejeitado', 'message' => 'O orçamento solicitado foi rejeitado pela direção.'],
-            'budget_submitted' => ['title' => 'Orçamento submetido', 'message' => 'O orçamento foi submetido para aprovação.'],
-            'priority_override' => ['title' => 'Prioridade alterada', 'message' => 'A prioridade do ticket foi alterada manualmente.'],
-            'low_stock' => ['title' => 'Stock baixo', 'message' => 'Uma peça atingiu o nível mínimo de stock.'],
-            'system' => ['title' => 'Aviso do sistema', 'message' => 'Ocorreu um evento automático relevante para a operação.'],
+            'ticket_created' => ['title' => 'New ticket registered', 'message' => 'A new intervention request was registered and is awaiting triage.'],
+            'ticket_updated' => ['title' => 'Ticket updated', 'message' => 'The maintenance team updated a ticket status.'],
+            'ticket_assigned' => ['title' => 'Intervention assigned', 'message' => 'A new intervention was assigned to you for resolution.'],
+            'ticket_closed' => ['title' => 'Ticket closed', 'message' => 'The intervention was completed and the ticket closed successfully.'],
+            'comment_added' => ['title' => 'New comment', 'message' => 'A comment was added to a ticket you are responsible for.'],
+            'attachment_added' => ['title' => 'New attachment', 'message' => 'Supporting photos were added to the fault record.'],
+            'budget_requested' => ['title' => 'Budget request', 'message' => 'The intervention requires a budget before proceeding.'],
+            'budget_approved' => ['title' => 'Budget approved', 'message' => 'The requested budget was approved by management.'],
+            'budget_rejected' => ['title' => 'Budget rejected', 'message' => 'The requested budget was rejected by management.'],
+            'budget_submitted' => ['title' => 'Budget submitted', 'message' => 'The budget was submitted for approval.'],
+            'priority_override' => ['title' => 'Priority changed', 'message' => 'The ticket priority was changed manually.'],
+            'low_stock' => ['title' => 'Low stock', 'message' => 'A part reached the minimum stock level.'],
+            'system' => ['title' => 'System notice', 'message' => 'An automatic event relevant to operations occurred.'],
         ];
 
         $typeWeights = [
@@ -100,10 +100,10 @@ class NotificationSeeder extends Seeder
         }
 
         foreach (array_chunk($rows, 100) as $chunk) {
-            DB::table('notifications')->insert($chunk);
+            DB::connection('platform')->table('notifications')->insert($chunk);
         }
 
-        $this->command?->info('Notificações semeadas com sucesso.');
+        $this->command?->info('Notifications seeded successfully.');
     }
 
     /**

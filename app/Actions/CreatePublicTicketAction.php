@@ -27,7 +27,7 @@ final readonly class CreatePublicTicketAction
     ): Ticket {
         $openStatusId = $this->statusService->getByName(TicketStatusEnum::Open);
 
-        return DB::transaction(function () use ($equipment, $problemType, $description, $reporterName, $reporterContact, $openStatusId) {
+        return DB::connection('maintenance')->transaction(function () use ($equipment, $problemType, $description, $reporterName, $reporterContact, $openStatusId) {
             $ticket = Ticket::create([
                 'title' => trim($problemType->label().' — '.$equipment->name),
                 'description' => trim($description),

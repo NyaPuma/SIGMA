@@ -55,7 +55,7 @@ export default function passwordStrengthComponent() {
             const translations = window.SGM_UI_I18N || {};
             const labels = {
                 weak: translations.passwordWeak || 'Fraca',
-                medium: translations.passwordMedium || 'Média',
+                medium: translations.passwordMedium || 'Medium',
                 strong: translations.passwordStrong || 'Forte',
             };
 

@@ -36,13 +36,13 @@ class ExportJobsTest extends FeatureTestCase
     {
         Storage::fake('local');
         $user = $this->createAdmin();
-        $this->createTicket(['title' => 'Relatório CSV']);
+        $this->createTicket(['title' => 'CSV Report']);
 
         (new ExportCsvJob($user->id))->handle(app(AnalyticsService::class));
 
         $this->assertDatabaseHas('notifications', [
             'user_id' => $user->id,
-            'title' => 'Exportação CSV concluída',
+            'title' => 'CSV export completed',
             'type' => 'system',
         ]);
 
@@ -54,13 +54,13 @@ class ExportJobsTest extends FeatureTestCase
     {
         Storage::fake('local');
         $user = $this->createAdmin();
-        $this->createTicket(['title' => 'Relatório PDF']);
+        $this->createTicket(['title' => 'PDF Report']);
 
         (new ExportPdfJob($user->id))->handle(app(AnalyticsService::class));
 
         $this->assertDatabaseHas('notifications', [
             'user_id' => $user->id,
-            'title' => 'Exportação PDF concluída',
+            'title' => 'PDF export completed',
             'type' => 'system',
         ]);
 
@@ -72,13 +72,13 @@ class ExportJobsTest extends FeatureTestCase
     {
         Storage::fake('local');
         $user = $this->createAdmin();
-        $this->createTicket(['title' => 'Relatório Excel']);
+        $this->createTicket(['title' => 'Excel Report']);
 
         (new ExportExcelJob($user->id))->handle();
 
         $this->assertDatabaseHas('notifications', [
             'user_id' => $user->id,
-            'title' => 'Exportação Excel concluída',
+            'title' => 'Excel export completed',
             'type' => 'system',
         ]);
 
@@ -93,7 +93,7 @@ class ExportJobsTest extends FeatureTestCase
         Storage::fake('local');
         Storage::fake('public');
         $user = $this->createAdmin();
-        $this->createTicket(['title' => 'Relatório CSV']);
+        $this->createTicket(['title' => 'CSV Report']);
 
         (new ExportCsvJob($user->id))->handle(app(AnalyticsService::class));
 
@@ -109,7 +109,7 @@ class ExportJobsTest extends FeatureTestCase
     {
         Storage::fake('local');
         $user = $this->createAdmin(['locale' => 'en-GB']);
-        $this->createTicket(['title' => 'Relatório Excel']);
+        $this->createTicket(['title' => 'Excel Report']);
 
         (new ExportExcelJob($user->id))->handle();
 
@@ -125,7 +125,7 @@ class ExportJobsTest extends FeatureTestCase
         Storage::fake('local');
         $default = config('app.locale');
         $user = $this->createAdmin(['locale' => 'en-GB']);
-        $this->createTicket(['title' => 'Relatório Excel']);
+        $this->createTicket(['title' => 'Excel Report']);
 
         ExportExcelJob::dispatchSync($user->id);
         $this->assertSame('en-GB', App::getLocale());
@@ -148,7 +148,7 @@ class ExportJobsTest extends FeatureTestCase
             'time_format' => 'H:i',
             'number_format' => '{"decimal":",","thousand":"."}',
         ]);
-        $this->createTicket(['title' => 'Relatório Excel']);
+        $this->createTicket(['title' => 'Excel Report']);
 
         ExportExcelJob::dispatchSync($user->id);
 
@@ -170,7 +170,7 @@ class ExportJobsTest extends FeatureTestCase
             'time_format' => 'H:i',
             'number_format' => '{"decimal":",","thousand":"."}',
         ]);
-        $this->createTicket(['title' => 'Relatório Excel']);
+        $this->createTicket(['title' => 'Excel Report']);
 
         ExportExcelJob::dispatchSync($user->id);
         $this->assertSame('2026-01-31', app(LocalizationService::class)->formatDate('2026-01-31'));

@@ -8,12 +8,12 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('ticket_attachments', function (Blueprint $table) {
+        Schema::connection('maintenance')->create('ticket_attachments', function (Blueprint $table) {
             $table->id();
 
             /*
             |--------------------------------------------------------------------------
-            | Relações
+            | Relationships
             |--------------------------------------------------------------------------
             */
 
@@ -21,13 +21,13 @@ return new class extends Migration
                 ->constrained('tickets')
                 ->cascadeOnDelete();
 
+            // Cross-module reference to core.users: indexed, not constrained.
             $table->foreignId('user_id')
-                ->constrained('users')
-                ->cascadeOnDelete();
+                ->index();
 
             /*
             |--------------------------------------------------------------------------
-            | Informação do Ficheiro
+            | File Information
             |--------------------------------------------------------------------------
             */
 
@@ -65,11 +65,11 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | Índices
+            | Indexes
             |--------------------------------------------------------------------------
             */
 
-            // Listagem de anexos por ticket (mais frequente)
+            // Attachment listing per ticket (most frequent)
             $table->index(
                 ['ticket_id', 'created_at'],
                 'attachments_ticket_created_idx'
@@ -109,6 +109,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('ticket_attachments');
+        Schema::connection('maintenance')->dropIfExists('ticket_attachments');
     }
 };

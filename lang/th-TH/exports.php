@@ -40,7 +40,7 @@ return [
     'csv_stock_min' => 'สต็อกขั้นต่ำ',
     'csv_location' => 'ตำแหน่ง',
     'csv_price_cost' => 'ราคาทุน',
-    'csv_tax' => 'VAT',
+    'csv_tax' => 'ภาษีมูลค่าเพิ่ม',
     'csv_price_with_tax' => 'ราคารวม VAT',
     'csv_stock_value' => 'มูลค่าสต็อก',
     'csv_low_stock' => 'สต็อกต่ำ.csv',

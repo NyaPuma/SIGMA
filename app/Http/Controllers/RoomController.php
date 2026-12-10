@@ -57,7 +57,7 @@ final class RoomController extends Controller
         $room = $this->createRoomAction->execute($data);
 
         return response()->json([
-            'message' => __('messages.Sala criada com sucesso.'),
+            'message' => __('messages.room_created_successfully'),
             'room' => new RoomResource($room),
         ], 201);
     }
@@ -75,7 +75,7 @@ final class RoomController extends Controller
         $updatedRoom = $this->updateRoomAction->execute($room, $data);
 
         return response()->json([
-            'message' => __('messages.Sala atualizada com sucesso.'),
+            'message' => __('messages.room_updated_successfully'),
             'room' => new RoomResource($updatedRoom),
         ]);
     }
@@ -92,7 +92,7 @@ final class RoomController extends Controller
         $this->roomRepository->inactivate($room);
 
         return response()->json([
-            'message' => __('messages.Sala inativada com sucesso.'),
+            'message' => __('messages.room_successfully_inactivated'),
         ]);
     }
 }

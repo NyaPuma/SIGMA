@@ -18,6 +18,8 @@ final class TaxRate extends Model
 
     use SoftDeletes;
 
+    protected $connection = 'inventory';
+
     protected $fillable = [
         'name',
         'percent',

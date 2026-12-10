@@ -21,6 +21,8 @@ final class TicketWorkflowHistory extends Model
 
     protected $table = 'ticket_workflow_history';
 
+    protected $connection = 'maintenance';
+
     protected $fillable = [
         'ticket_id',
         'origin_status_id',

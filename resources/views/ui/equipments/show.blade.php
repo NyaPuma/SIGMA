@@ -10,7 +10,7 @@
     // so only prefix it again when it starts with an actual number.
     $roomFloor = $equipment->room?->floor;
     $roomFloorLabel = $roomFloor
-        ? (preg_match('/^\d/', trim($roomFloor)) ? __('common.Piso :floor', ['floor' => $roomFloor]) : trim($roomFloor))
+        ? (preg_match('/^\d/', trim($roomFloor)) ? __('common.floor_floor', ['floor' => $roomFloor]) : trim($roomFloor))
         : null;
 
     // --- Inline icons (Heroicons outline — consistent with the existing convention) ---
@@ -43,25 +43,25 @@
 >
     <x-slot:actions>
         <x-ui.page-actions.group>
-            <x-ui.page-actions.back-button href="/ui/equipments" :label="__('equipment.Voltar aos Equipamentos')" />
+            <x-ui.page-actions.back-button href="/ui/equipments" :label="__('equipment.return_to_equipment_2')" />
 
             @if(! isset($user) || ! $user || ! $user->isTechnician())
                 <x-ui.page-actions.create-link
                     :href="route('ui.tickets.create') . '?equipment_id=' . $equipment->id"
-                    :label="__('tickets.Abrir Ticket')"
+                    :label="__('tickets.open_ticket')"
                 />
             @endif
 
             @if(isset($user) && $user && $user->isAdmin())
                 <x-ui.page-actions.create-link
                     :href="route('ui.equipments.qr', $equipment)"
-                    :label="__('common.Código QR')"
+                    :label="__('common.qr_code')"
                     :icon="$icon['qr']"
                 />
 
                 <x-ui.page-actions.create-link
                     :href="route('ui.equipments.edit', $equipment)"
-                    :label="__('equipment.Editar Equipamento')"
+                    :label="__('equipment.edit_equipment')"
                     :icon="$icon['pencil']"
                 />
             @endif
@@ -76,13 +76,13 @@
             <div class="flex items-center gap-4 bg-[var(--surface)] px-5 py-4">
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl {{ $equipment->active ? 'bg-success/10 text-success' : 'bg-[var(--surface-2)] text-[var(--text-soft)]' }}" aria-hidden="true">{!! $icon['check5'] !!}</span>
                 <div class="min-w-0">
-                    <p class="truncate text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Estado') }}</p>
+                    <p class="truncate text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.state') }}</p>
                     <p class="mt-1 flex items-center gap-1.5 text-sm font-bold text-[var(--text)]">
                         <span class="relative flex h-2 w-2" aria-hidden="true">
                             <span class="absolute inline-flex h-full w-full animate-ping rounded-full opacity-50 {{ $equipment->active ? 'bg-success' : 'bg-[var(--border)]' }}"></span>
                             <span class="relative inline-flex h-2 w-2 rounded-full {{ $equipment->active ? 'bg-success' : 'bg-[var(--border)]' }}"></span>
                         </span>
-                        {{ $equipment->active ? __('equipment.Ativo') : __('equipment.Inativo') }}
+                        {{ $equipment->active ? __('equipment.active') : __('equipment.inactive_2') }}
                     </p>
                     <x-ui.text.badge kind="equipmentStatus" :value="$equipment->status" size="badge" class="mt-1.5" />
                 </div>
@@ -91,23 +91,23 @@
             <div class="flex items-center gap-4 bg-[var(--surface)] px-5 py-4">
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">{!! $icon['tag5'] !!}</span>
                 <div class="min-w-0">
-                    <p class="truncate text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Categoria') }}</p>
-                    <p class="mt-1 truncate text-sm font-bold text-[var(--text)]">{{ $equipment->category?->name ?? __('common.Sem categoria') }}</p>
+                    <p class="truncate text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.category') }}</p>
+                    <p class="mt-1 truncate text-sm font-bold text-[var(--text)]">{{ $equipment->category?->name ?? __('common.uncategorized') }}</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-4 bg-[var(--surface)] px-5 py-4">
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">{!! $icon['pin5'] !!}</span>
                 <div class="min-w-0">
-                    <p class="truncate text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('room.Sala') }}</p>
-                    <p class="mt-1 truncate text-sm font-bold text-[var(--text)]">{{ $equipment->room?->name ?? __('common.Não associada') }}</p>
+                    <p class="truncate text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('room.room') }}</p>
+                    <p class="mt-1 truncate text-sm font-bold text-[var(--text)]">{{ $equipment->room?->name ?? __('common.not_associated') }}</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-4 bg-[var(--surface)] px-5 py-4">
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl {{ $warrantyExpired ? 'bg-danger/10 text-danger' : 'bg-success/10 text-success' }}" aria-hidden="true">{!! $icon['shield5'] !!}</span>
                 <div class="min-w-0">
-                    <p class="truncate text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Garantia') }}</p>
+                    <p class="truncate text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.guarantee') }}</p>
                     <p class="mt-1 text-sm font-bold {{ $warrantyExpired ? 'text-danger' : 'text-[var(--text)]' }}">
                         {{ $equipment->warranty_until ? (app(\App\Services\LocalizationService::class)->formatDate($equipment->warranty_until) ?: '—') : '—' }}
                     </p>
@@ -121,41 +121,41 @@
     {{-- =================================================================== --}}
     <div class="mb-8 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
         <x-ui.stats.stat-card
-            :label="__('dashboard.Tickets Abertos')"
+            :label="__('dashboard.open_tickets')"
             :icon="$icon['inbox']"
             icon-class="text-[var(--text-soft)]"
-            :sublabel="__('common.por resolver')"
+            :sublabel="__('common.unresolved')"
             :tone="$openTicketsCount > 0 ? 'warning' : null"
         >{{ $openTicketsCount }}</x-ui.stats.stat-card>
 
         <x-ui.stats.stat-card
-            :label="__('common.Em Curso')"
+            :label="__('common.ongoing')"
             :icon="$icon['wrench']"
             icon-class="text-[var(--text-soft)]"
-            :sublabel="__('common.intervenções')"
+            :sublabel="__('common.interventions')"
             :tone="$inProgressTicketsCount > 0 ? 'info' : null"
         >{{ $inProgressTicketsCount }}</x-ui.stats.stat-card>
 
         <x-ui.stats.stat-card
-            :label="__('tickets.Total Tickets')"
+            :label="__('tickets.total_tickets')"
             :icon="$icon['ticket5']"
             icon-class="text-[var(--text-soft)]"
-            :sublabel="__('common.histórico')"
+            :sublabel="__('common.history_2')"
         >{{ $tickets->count() }}</x-ui.stats.stat-card>
 
         <x-ui.stats.stat-card
-            :label="__('common.Garantia')"
+            :label="__('common.guarantee')"
             :icon="$icon['shield5']"
             icon-class="{{ $warrantyExpired ? 'text-danger' : 'text-[var(--text-soft)]' }}"
-            :sublabel="$warrantyExpired ? __('common.expirada') : __('common.fim da cobertura')"
+            :sublabel="$warrantyExpired ? __('common.expired') : __('common.end_of_coverage')"
             :tone="$warrantyExpired ? 'danger' : null"
         >{{ app(\App\Services\LocalizationService::class)->formatDate($equipment->warranty_until) ?: '—' }}</x-ui.stats.stat-card>
 
         <x-ui.stats.stat-card
-            :label="__('common.Estado')"
+            :label="__('common.state')"
             :icon="$icon['gear']"
             icon-class="text-[var(--text-soft)]"
-            :sublabel="$equipment->active ? __('equipment.ativo') : __('equipment.inativo')"
+            :sublabel="$equipment->active ? __('equipment.active_2') : __('equipment.inactive_4')"
         >{{ ucfirst($equipment->status) }}</x-ui.stats.stat-card>
     </div>
 
@@ -169,64 +169,64 @@
             {{-- Equipment Information --}}
             <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm">
                 <div class="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-3">
-                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('equipment.Informação do Equipamento') }}</h2>
-                    <span class="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ $equipment->asset_tag ?? __('common.sem etiqueta') }}</span>
+                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('equipment.equipment_information') }}</h2>
+                    <span class="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ $equipment->asset_tag ?? __('common.no_tag') }}</span>
                 </div>
 
                 <dl class="grid gap-x-6 gap-y-4 sm:grid-cols-2">
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Número de Série') }}</dt>
-                        <dd class="mt-1 font-mono text-xs font-semibold text-[var(--text)]">{{ $equipment->serial ?? __('common.Não definido') }}</dd>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.serial_number') }}</dt>
+                        <dd class="mt-1 font-mono text-xs font-semibold text-[var(--text)]">{{ $equipment->serial ?? __('common.not_defined_2') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('equipment.Etiqueta de Ativo') }}</dt>
-                        <dd class="mt-1 font-mono text-xs font-semibold text-[var(--text)]">{{ $equipment->asset_tag ?? __('common.Não definida') }}</dd>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('equipment.asset_tag') }}</dt>
+                        <dd class="mt-1 font-mono text-xs font-semibold text-[var(--text)]">{{ $equipment->asset_tag ?? __('common.not_defined') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Marca') }}</dt>
-                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $equipment->brand ?? __('common.Não definida') }}</dd>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.mark') }}</dt>
+                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $equipment->brand ?? __('common.not_defined') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Modelo') }}</dt>
-                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $equipment->model ?? __('common.Não definido') }}</dd>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.model') }}</dt>
+                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $equipment->model ?? __('common.not_defined_2') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Fabricante') }}</dt>
-                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $equipment->manufacturer ?? __('common.Não definido') }}</dd>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.manufacturer') }}</dt>
+                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $equipment->manufacturer ?? __('common.not_defined_2') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Categoria') }}</dt>
-                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $equipment->category?->name ?? __('common.Sem categoria') }}</dd>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.category') }}</dt>
+                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $equipment->category?->name ?? __('common.uncategorized') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Data de Compra') }}</dt>
-                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ app(\App\Services\LocalizationService::class)->formatDate($equipment->purchase_date) ?: __('common.Não definida') }}</dd>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.purchase_date') }}</dt>
+                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ app(\App\Services\LocalizationService::class)->formatDate($equipment->purchase_date) ?: __('common.not_defined') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Fim de Garantia') }}</dt>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.end_of_warranty') }}</dt>
                         <dd class="mt-1 text-xs font-semibold {{ $warrantyExpired ? 'text-danger' : 'text-[var(--text)]' }}">
-                            {{ app(\App\Services\LocalizationService::class)->formatDate($equipment->warranty_until) ?: __('common.Não definido') }}
+                            {{ app(\App\Services\LocalizationService::class)->formatDate($equipment->warranty_until) ?: __('common.not_defined_2') }}
                             @if($equipment->warranty_until)
                                 <span class="ml-1 inline-flex items-center gap-1">
                                     <span aria-hidden="true">{!! $warrantyExpired ? $icon['shieldWarn'] : $icon['shield'] !!}</span>
-                                    @if($warrantyExpired)<span>· {{ __('common.expirada') }}</span>@endif
+                                    @if($warrantyExpired)<span>· {{ __('common.expired') }}</span>@endif
                                 </span>
                             @endif
                         </dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Registado em') }}</dt>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.registered_in_2') }}</dt>
                         <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ app(\App\Services\LocalizationService::class)->formatDateTime($equipment->created_at) ?: '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Última atualização') }}</dt>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.last_update') }}</dt>
                         <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ app(\App\Services\LocalizationService::class)->formatDateTime($equipment->updated_at) ?: '—' }}</dd>
                     </div>
                 </dl>
 
                 @if($equipment->notes)
                     <div class="mt-6 border-t border-[var(--border)] pt-4">
-                        <h3 class="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Notas') }}</h3>
+                        <h3 class="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.notes') }}</h3>
                         <p class="rounded-xl border border-warning/20 bg-warning/5 p-3 text-xs leading-6 text-[var(--text)]">{{ $equipment->notes }}</p>
                     </div>
                 @endif
@@ -235,7 +235,7 @@
             {{-- Associated Room --}}
             <div class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
                 <div class="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
-                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('room.Sala Associada') }}</h2>
+                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('room.associated_room') }}</h2>
                     <span class="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-xs font-bold text-[var(--text-soft)]">{{ $equipment->room?->code ?? '—' }}</span>
                 </div>
 
@@ -245,19 +245,19 @@
                             <div>
                                 <p class="text-sm font-bold text-[var(--text)] group-hover:text-primary">{{ $equipment->room->name }}</p>
                                 <p class="mt-1 text-xs text-[var(--text-soft)]">
-                                    {{ implode(' · ', array_filter([$equipment->room->building, $roomFloorLabel, $equipment->room->location])) ?: __('common.Sem localização registada.') }}
+                                    {{ implode(' · ', array_filter([$equipment->room->building, $roomFloorLabel, $equipment->room->location])) ?: __('common.no_registered_location') }}
                                 </p>
                             </div>
                             <span class="shrink-0 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1 text-xs font-bold text-[var(--text-soft)] transition group-hover:border-primary/30 group-hover:text-primary">
-                                {{ __('room.Ver sala') }} →
+                                {{ __('room.view_room') }} →
                             </span>
                         </div>
                     </a>
                 @else
                     <div class="px-6 py-10 text-center">
                         <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-2)] text-[var(--text-soft)]" aria-hidden="true">{!! $icon['pinLg'] !!}</div>
-                        <p class="text-xs font-semibold text-[var(--text)]">{{ __('equipment.Sem sala associada a este equipamento.') }}</p>
-                        <p class="mt-1 text-xs text-[var(--text-soft)]">{{ __('equipment.Associe o equipamento a uma sala através da edição.') }}</p>
+                        <p class="text-xs font-semibold text-[var(--text)]">{{ __('equipment.no_room_associated_with_this_equipment') }}</p>
+                        <p class="mt-1 text-xs text-[var(--text-soft)]">{{ __('equipment.associate_the_equipment_with_a_room_through_editing') }}</p>
                     </div>
                 @endif
             </div>
@@ -269,17 +269,17 @@
             {{-- Recent Tickets --}}
             <div class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
                 <div class="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
-                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('tickets.Tickets Recentes') }}</h2>
+                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('tickets.recent_tickets') }}</h2>
                     <a href="/ui/tickets" class="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-xs font-bold text-primary transition hover:bg-[var(--border)]">
-                        {{ __('common.Ver todos') }}
+                        {{ __('common.see_all_2') }}
                     </a>
                 </div>
 
                 @if($tickets->isEmpty())
                     <div class="px-6 py-10 text-center">
                         <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-2)] text-[var(--text-soft)]" aria-hidden="true">{!! $icon['ticketLg'] !!}</div>
-                        <p class="text-xs font-semibold text-[var(--text)]">{{ __('tickets.Sem tickets associados a este equipamento.') }}</p>
-                        <p class="mt-1 text-xs text-[var(--text-soft)]">{{ __('tickets.Os tickets criados para este equipamento aparecerão aqui.') }}</p>
+                        <p class="text-xs font-semibold text-[var(--text)]">{{ __('tickets.no_tickets_associated_with_this_equipment') }}</p>
+                        <p class="mt-1 text-xs text-[var(--text-soft)]">{{ __('tickets.tickets_created_for_this_equipment_will_appear_here') }}</p>
                     </div>
                 @else
                     <ul class="divide-y divide-[var(--border)]">
@@ -295,10 +295,10 @@
                                     <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--text-soft)]">
                                         <span class="font-mono font-semibold">{{ $ticket->reference }}</span>
                                         <x-ui.text.badge kind="ticketStatus" :value="$ticket->status?->name" size="badge">
-                                            {{ \App\Enums\TicketStatusEnum::normalize((string) ($ticket->status?->name ?? ''))?->label() ?? __('common.Sem estado') }}
+                                            {{ \App\Enums\TicketStatusEnum::normalize((string) ($ticket->status?->name ?? ''))?->label() ?? __('common.stateless') }}
                                         </x-ui.text.badge>
                                         <span>
-                                            {{ $ticket->technician ? __('common.Técnico: :name', ['name' => $ticket->technician->name]) : __('common.Por atribuir') }}
+                                            {{ $ticket->technician ? __('common.technician_name', ['name' => $ticket->technician->name]) : __('common.to_be_assigned') }}
                                         </span>
                                         <span class="ml-auto">{{ app(\App\Services\LocalizationService::class)->formatDate($ticket->opened_at) ?: app(\App\Services\LocalizationService::class)->formatDate($ticket->created_at) }}</span>
                                     </div>
@@ -312,15 +312,15 @@
             {{-- Audit --}}
             <div class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
                 <div class="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
-                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('auth.Registo de Auditoria') }}</h2>
+                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('auth.audit_log') }}</h2>
                     <span class="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-xs font-bold text-[var(--text-soft)]">{{ $audits->count() }}</span>
                 </div>
 
                 @if($audits->isEmpty())
                     <div class="px-6 py-10 text-center">
                         <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-2)] text-[var(--text-soft)]" aria-hidden="true">{!! $icon['doc'] !!}</div>
-                        <p class="text-xs font-semibold text-[var(--text)]">{{ __('common.Sem alterações registadas.') }}</p>
-                        <p class="mt-1 text-xs text-[var(--text-soft)]">{{ __('equipment.As ações efetuadas neste equipamento serão registadas automaticamente.') }}</p>
+                        <p class="text-xs font-semibold text-[var(--text)]">{{ __('common.no_changes_recorded') }}</p>
+                        <p class="mt-1 text-xs text-[var(--text-soft)]">{{ __('equipment.actions_performed_on_this_equipment_will_be_automatically_re') }}</p>
                     </div>
                 @else
                     <ul class="divide-y divide-[var(--border)]">
@@ -331,9 +331,9 @@
                                     <span class="text-xs text-[var(--text-soft)]">{{ app(\App\Services\LocalizationService::class)->formatDateTime($audit->created_at) ?: '—' }}</span>
                                 </div>
                                 <p class="mt-1.5 text-xs text-[var(--text-soft)]">
-                                    {{ $audit->user?->name ?? __('messages.Sistema') }}
+                                    {{ $audit->user?->name ?? __('messages.system') }}
                                     @if($audit->event === 'updated' && ! empty($audit->new_values))
-                                        · <span class="text-[var(--text)]">{{ __('common.:count campo(s) alterado(s)', ['count' => count($audit->new_values)]) }}</span>
+                                        · <span class="text-[var(--text)]">{{ __('common.count_field_s_changed', ['count' => count($audit->new_values)]) }}</span>
                                     @endif
                                 </p>
                             </li>

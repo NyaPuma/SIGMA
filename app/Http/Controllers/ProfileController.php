@@ -22,7 +22,7 @@ final class ProfileController extends Controller
 
         if (! Hash::check($request->string('current_password')->toString(), $user->password)) {
             return response()->json([
-                'message' => __('auth.Password atual incorreta'),
+                'message' => __('auth.incorrect_current_password'),
             ], 403);
         }
 
@@ -32,7 +32,7 @@ final class ProfileController extends Controller
         $this->revokeTokens($userService, $request, $user);
 
         return response()->json([
-            'message' => __('messages.Password alterada com sucesso.'),
+            'message' => __('messages.password_changed_successfully'),
             're_authentication_required' => true,
         ]);
     }
@@ -66,7 +66,7 @@ final class ProfileController extends Controller
         }
 
         return response()->json([
-            'message' => __('messages.Perfil atualizado com sucesso.'),
+            'message' => __('messages.profile_updated_successfully'),
             're_authentication_required' => $reauthenticated,
             'user' => new UserResource($user),
         ]);

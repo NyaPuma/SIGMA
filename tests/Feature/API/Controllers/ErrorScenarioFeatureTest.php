@@ -107,7 +107,7 @@ class ErrorScenarioFeatureTest extends TestCase
             ->postJson('/api/tickets', [
                 'title' => 'Test ticket from inactive user',
                 'description' => 'This should be rejected',
-                'priority' => 'baixa',
+                'priority' => 'low',
             ]);
 
         $response->assertStatus(401);

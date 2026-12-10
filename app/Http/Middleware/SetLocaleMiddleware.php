@@ -18,7 +18,7 @@ final class SetLocaleMiddleware
     /**
      * Default locale applied when no preference is found.
      */
-    public const DEFAULT_LOCALE = 'pt-PT';
+    public const DEFAULT_LOCALE = 'en-US';
 
     /**
      * Resolves the locale to use in the request and sets it on the application.

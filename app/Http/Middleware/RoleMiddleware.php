@@ -46,7 +46,7 @@ final class RoleMiddleware
     {
         if ($request->expectsJson() || $request->wantsJson()) {
             return response()->json([
-                'message' => __('auth.Autenticação necessária.'),
+                'message' => __('auth.authentication_required_2'),
             ], 401);
         }
 
@@ -64,7 +64,7 @@ final class RoleMiddleware
     {
         if ($request->expectsJson() || $request->wantsJson()) {
             return response()->json([
-                'message' => __('validation.Perfil inválido.'),
+                'message' => __('validation.invalid_profile'),
             ], 403);
         }
 
@@ -78,10 +78,10 @@ final class RoleMiddleware
     {
         if ($request->expectsJson() || $request->wantsJson()) {
             return response()->json([
-                'message' => __('common.Acesso proibido para o seu perfil.'),
+                'message' => __('common.access_prohibited_to_your_profile'),
             ], 403);
         }
 
-        return redirect('/ui')->with('error', __('common.Não tem permissões para aceder a esta página.'));
+        return redirect('/ui')->with('error', __('common.you_do_not_have_permissions_to_access_this_page'));
     }
 }

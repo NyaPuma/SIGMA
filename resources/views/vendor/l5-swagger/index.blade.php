@@ -4,36 +4,36 @@
     $user = auth()->user() ?? (object) ['profile' => null];
 
     $swaggerTranslations = [
-        'Authorize' => __('common.Autorizar'),
-        'Explore' => __('common.Explorar'),
-        'Filter by tag' => __('ui.Filtrar por etiqueta'),
-        'Show/Hide' => __('common.Mostrar/Ocultar'),
-        'List Operations' => __('common.Listar operações'),
-        'Expand Operations' => __('common.Expandir operações'),
-        'Collapse Operations' => __('common.Recolher operações'),
-        'Try it out' => __('common.Experimentar'),
-        'Execute' => __('common.Executar'),
-        'Clear' => __('common.Limpar'),
-        'Cancel' => __('ui.Cancelar'),
-        'Servers' => __('common.Servidores'),
-        'Server' => __('common.Servidor'),
-        'Responses' => __('common.Respostas'),
-        'Response' => __('common.Resposta'),
-        'Request body' => __('common.Corpo do pedido'),
-        'Request URL' => __('common.URL do pedido'),
-        'Response headers' => __('common.Cabeçalhos da resposta'),
-        'Response body' => __('common.Corpo da resposta'),
+        'Authorize' => __('common.authorize'),
+        'Explore' => __('common.explore'),
+        'Filter by tag' => __('ui.filter_by_tag'),
+        'Show/Hide' => __('common.show_hide'),
+        'List Operations' => __('common.list_operations'),
+        'Expand Operations' => __('common.expand_operations'),
+        'Collapse Operations' => __('common.collapse_operations'),
+        'Try it out' => __('common.try'),
+        'Execute' => __('common.to_execute'),
+        'Clear' => __('common.to_clean'),
+        'Cancel' => __('ui.cancel'),
+        'Servers' => __('common.servers'),
+        'Server' => __('common.server'),
+        'Responses' => __('common.answers'),
+        'Response' => __('common.response'),
+        'Request body' => __('common.order_body'),
+        'Request URL' => __('common.order_url'),
+        'Response headers' => __('common.response_headers'),
+        'Response body' => __('common.response_body'),
         'Curl' => __('common.cURL'),
-        'Copy' => __('common.Copiar'),
-        'Download' => __('ui.Descarregar'),
-        'Loading...' => __('ui.A carregar...'),
-        'No operations defined in spec!' => __('common.Não existem operações definidas na especificação.'),
+        'Copy' => __('common.copy'),
+        'Download' => __('ui.download'),
+        'Loading...' => __('ui.loading'),
+        'No operations defined in spec!' => __('common.there_are_no_operations_defined_in_the_specification'),
         'Schemas' => __('common.Schemas'),
-        'Models' => __('common.Modelos'),
-        'Parameters' => __('common.Parâmetros'),
-        'Parameter' => __('common.Parâmetro'),
-        'Example Value' => __('common.Valor de exemplo'),
-        'Copy to clipboard' => __('common.Copiar para a área de transferência'),
+        'Models' => __('common.models'),
+        'Parameters' => __('common.parameters'),
+        'Parameter' => __('common.parameter'),
+        'Example Value' => __('common.example_value'),
+        'Copy to clipboard' => __('common.copy_to_clipboard'),
     ];
 @endphp
 
@@ -67,15 +67,15 @@
                 <circle cx="11" cy="11" r="7" />
                 <path d="M20 20L17 17" />
             </svg>
-        <input id="swaggerSearch" type="text" placeholder="{{ __('ui.Pesquisar endpoint...') }}" class="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] outline-none focus:border-primary transition-all" aria-label="{{ __('ui.Pesquisar endpoint...') }}">
+        <input id="swaggerSearch" type="text" placeholder="{{ __('ui.search_endpoint') }}" class="w-full pl-10 pr-4 py-2 text-xs rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] outline-none focus:border-primary transition-all" aria-label="{{ __('ui.search_endpoint') }}">
         </div>
 
         <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
             <button id="expandAll" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-[var(--border)] bg-[var(--surface-2)] hover:bg-[var(--border)] text-[var(--text)] transition cursor-pointer">
-                {{ __('common.Expandir tudo') }}
+                {{ __('common.expand_all') }}
             </button>
             <button id="collapseAll" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-[var(--border)] bg-[var(--surface-2)] hover:bg-[var(--border)] text-[var(--text)] transition cursor-pointer">
-                {{ __('common.Recolher tudo') }}
+                {{ __('common.collect_all') }}
             </button>
         </div>
     </div>
@@ -99,7 +99,7 @@
         data-use-pkce="{{ (bool) config('l5-swagger.defaults.ui.authorization.oauth2.use_pkce_with_authorization_code_grant') ? 'true' : 'false' }}"
     ></div>
 
-    <button id="scrollTop" class="fixed bottom-6 right-6 h-10 w-10 rounded-xl bg-primary text-(--on-primary) font-bold shadow-lg flex items-center justify-center hover:bg-primary-hover transition cursor-pointer" aria-label="{{ __('common.Voltar ao topo') }}">
+    <button id="scrollTop" class="fixed bottom-6 right-6 h-10 w-10 rounded-xl bg-primary text-(--on-primary) font-bold shadow-lg flex items-center justify-center hover:bg-primary-hover transition cursor-pointer" aria-label="{{ __('common.back_to_top') }}">
         ↑
     </button>
 @endsection
@@ -111,7 +111,7 @@
     <script src="{{ l5_swagger_asset($documentation, 'swagger-ui-bundle.js') }}"></script>
     <script src="{{ l5_swagger_asset($documentation, 'swagger-ui-standalone-preset.js') }}"></script>
 
-    {{-- Inicialização nativa do L5-Swagger --}}
+    {{-- Native L5-Swagger initialization --}}
     <script>
         window.onload = function() {
             const url = "{!! $urlsToDocs[$documentationTitle] ?? (is_array($urlsToDocs) ? reset($urlsToDocs) : '') !!}";

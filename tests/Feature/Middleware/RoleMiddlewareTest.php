@@ -8,7 +8,6 @@ use App\Models\UserProfile;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -84,7 +83,7 @@ class RoleMiddlewareTest extends TestCase
 
         $response->assertStatus(403);
         $response->assertJson([
-            'message' => 'Acesso proibido para o seu perfil.',
+            'message' => 'Access prohibited to your profile.',
         ]);
     }
 
@@ -104,7 +103,7 @@ class RoleMiddlewareTest extends TestCase
 
         $response->assertStatus(401);
         $response->assertJson([
-            'message' => 'Token inválido ou utilizador inativo.',
+            'message' => 'Invalid token or inactive user.',
         ]);
     }
 
@@ -133,7 +132,7 @@ class RoleMiddlewareTest extends TestCase
 
         $response->assertStatus(401);
         $response->assertJson([
-            'message' => 'Token inválido ou utilizador inativo.',
+            'message' => 'Invalid token or inactive user.',
         ]);
     }
 
@@ -144,7 +143,7 @@ class RoleMiddlewareTest extends TestCase
         $user = User::factory()->create([
             'api_token' => bin2hex(random_bytes(32)), // Generate random token
         ]);
-        DB::table('users')->where('id', $user->id)->update(['profile_id' => null]);
+        $this->dbTable('users')->where('id', $user->id)->update(['profile_id' => null]);
 
         // Create a protected route that requires technician role only
         Route::middleware(['custom.auth', 'role:technician'])->get('/protected-technician', function () {
@@ -159,7 +158,7 @@ class RoleMiddlewareTest extends TestCase
 
         $response->assertStatus(403);
         $response->assertJson([
-            'message' => 'Perfil inválido.',
+            'message' => 'Invalid profile.',
         ]);
     }
 
@@ -248,7 +247,7 @@ class RoleMiddlewareTest extends TestCase
         $response = $this->getJson('/standalone-role');
 
         $response->assertStatus(401);
-        $response->assertJson(['message' => 'Autenticação necessária.']);
+        $response->assertJson(['message' => 'Authentication required.']);
     }
 
     #[Test]
@@ -262,14 +261,14 @@ class RoleMiddlewareTest extends TestCase
             'api_token' => bin2hex(random_bytes(32)),
             'active' => true,
         ]);
-        DB::table('users')->where('id', $user->id)->update(['profile_id' => null]);
+        $this->dbTable('users')->where('id', $user->id)->update(['profile_id' => null]);
         $user->refresh();
 
         /** @var Authenticatable $user */
         $response = $this->actingAs($user)->getJson('/standalone-role');
 
         $response->assertStatus(403);
-        $response->assertJson(['message' => 'Perfil inválido.']);
+        $response->assertJson(['message' => 'Invalid profile.']);
     }
 
     #[Test]

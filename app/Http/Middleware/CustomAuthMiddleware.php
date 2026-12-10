@@ -154,7 +154,7 @@ final class CustomAuthMiddleware
     {
         if ($request->expectsJson() || $request->wantsJson()) {
             return response()->json([
-                'message' => __('auth.Autenticação necessária. Envie X-Auth-Token no cabeçalho.'),
+                'message' => __('auth.authentication_required_send_x_auth_token_in_the_header'),
                 'error_code' => 401,
             ], 401);
         }
@@ -169,7 +169,7 @@ final class CustomAuthMiddleware
     {
         if ($request->expectsJson() || $request->wantsJson()) {
             $response = response()->json([
-                'message' => __('equipment.Token inválido ou utilizador inativo.'),
+                'message' => __('equipment.invalid_token_or_inactive_user'),
                 'error_code' => 401,
                 'errors' => ['api_token' => ['Invalid or user is inactive.']],
             ], 401);
@@ -195,7 +195,7 @@ final class CustomAuthMiddleware
     {
         if ($request->expectsJson() || $request->wantsJson()) {
             return response()->json([
-                'message' => __('validation.Perfil inválido.'),
+                'message' => __('validation.invalid_profile'),
                 'error_code' => 403,
                 'errors' => ['profile_id' => ['User must have a valid profile assigned.']],
             ], 403);
@@ -211,7 +211,7 @@ final class CustomAuthMiddleware
     {
         if ($request->expectsJson() || $request->wantsJson()) {
             return response()->json([
-                'message' => __('auth.Token expirado. Faça login novamente.'),
+                'message' => __('auth.expired_token_log_in_again'),
                 'error_code' => 401,
             ], 401);
         }

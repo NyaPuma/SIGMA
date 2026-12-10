@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Դիտողություն ավելացվեց',
     'attachment_added' => 'Կից ֆայլ ավելացվեց',
     'budget_request' => 'Բյուջեի հայտ',
-    'Estatísticas' => 'Վիճակագրություն',
+    'statistics' => 'Վիճակագրություն',
 ];

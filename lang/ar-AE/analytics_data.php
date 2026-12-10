@@ -13,5 +13,5 @@ return [
     'comment_added' => 'تمت إضافة تعليق',
     'attachment_added' => 'تمت إضافة مرفق',
     'budget_request' => 'طلب ميزانية',
-    'Estatísticas' => 'الإحصائيات',
+    'statistics' => 'الإحصائيات',
 ];

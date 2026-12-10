@@ -34,11 +34,11 @@ class AuditableTraitTest extends TestCase
         Equipment::resetResolvedUserId();
         Room::resetResolvedUserId();
 
-        TicketType::firstOrCreate(['name' => 'avaria', 'description' => 'Avaria']);
-        $typeId = TicketType::where('name', 'avaria')->first()->id;
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Open->value, 'description' => 'Aberto', 'type_id' => $typeId]);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::InProgress->value, 'description' => 'Em Curso', 'type_id' => $typeId]);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Closed->value, 'description' => 'Fechado', 'type_id' => $typeId]);
+        TicketType::firstOrCreate(['name' => 'breakdown', 'description' => 'Breakdown']);
+        $typeId = TicketType::where('name', 'breakdown')->first()->id;
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Open->value, 'description' => 'Open', 'type_id' => $typeId]);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::InProgress->value, 'description' => 'Ongoing', 'type_id' => $typeId]);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Closed->value, 'description' => 'Closed', 'type_id' => $typeId]);
         UserProfile::firstOrCreate(['name' => UserRoleEnum::User->value]);
         UserProfile::firstOrCreate(['name' => UserRoleEnum::Technician->value]);
         UserProfile::firstOrCreate(['name' => UserRoleEnum::Admin->value]);
@@ -145,8 +145,8 @@ class AuditableTraitTest extends TestCase
         $ticket->delete();
         $ticket->restore();
 
-        // O enum `audits.event` prevê 'restored'; sem o listener correspondente o
-        // `restore()` não deixava qualquer rasto de quem reactivou o registo.
+        // The `audits.event` enum provides 'restored'; without the matching listener
+        // `restore()` left no trace of who reactivated the record.
         $audit = Audit::where('auditable_id', $ticketId)
             ->where('auditable_type', Ticket::class)
             ->where('event', 'restored')

@@ -8,5 +8,5 @@ return [
     'details' => 'Προβολή λεπτομερειών',
     'edit' => 'Επεξεργασία',
     'empty' => 'Δεν βρέθηκε κανένα ανταλλακτικό με τα εφαρμοσμένα φίλτρα',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Όριο από το οποίο ένας προϋπολογισμός χρειάζεται έγκριση.',
+    'threshold_above_which_a_budget_needs_approval' => 'Όριο από το οποίο ένας προϋπολογισμός χρειάζεται έγκριση.',
 ];

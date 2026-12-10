@@ -20,10 +20,10 @@ enum StockMovementTypeEnum: string
     public function label(): string
     {
         return match ($this) {
-            self::In => __('common.Entrada'),
-            self::Out => __('common.Saída'),
-            self::Adjust => __('common.Ajuste'),
-            self::Return => __('common.Devolução'),
+            self::In => __('common.prohibited'),
+            self::Out => __('common.exit'),
+            self::Adjust => __('common.adjustment'),
+            self::Return => __('common.return'),
         };
     }
 

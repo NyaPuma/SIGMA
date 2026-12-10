@@ -40,7 +40,7 @@ return [
     'csv_stock_min' => 'Tồn kho tối thiểu',
     'csv_location' => 'Vị trí',
     'csv_price_cost' => 'Giá vốn',
-    'csv_tax' => 'VAT',
+    'csv_tax' => 'Thuế GTGT',
     'csv_price_with_tax' => 'Giá gồm VAT',
     'csv_stock_value' => 'Giá trị tồn kho',
     'csv_low_stock' => 'ton-kho-thap.csv',

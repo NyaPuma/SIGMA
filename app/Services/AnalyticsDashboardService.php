@@ -14,8 +14,10 @@ use App\Enums\StockMovementTypeEnum;
 use App\Enums\TicketPriorityEnum;
 use App\Enums\TicketStatusEnum;
 use App\Models\Audit;
+use App\Models\Equipment;
 use App\Models\Notification;
 use App\Models\Part;
+use App\Models\Room;
 use App\Models\StockMovement;
 use App\Models\Ticket;
 use App\Models\UserProfile;
@@ -233,18 +235,24 @@ final class AnalyticsDashboardService
     private function roomBreakdown(Builder $baseQuery): array
     {
         $rows = (clone $baseQuery)
-            ->leftJoin('rooms', 'tickets.room_id', '=', 'rooms.id')
-            ->select('rooms.name', DB::raw('COUNT(*) as total'))
             ->whereNotNull('tickets.room_id')
-            ->groupBy('rooms.id', 'rooms.name')
+            ->select('tickets.room_id', DB::raw('COUNT(*) as total'))
+            ->groupBy('tickets.room_id')
             ->orderByDesc('total')
             ->limit(8)
             ->get();
 
+        $names = Room::withTrashed()
+            ->whereIn('id', $rows->pluck('room_id')->filter()->all())
+            ->pluck('name', 'id');
+
         return [
-            'labels' => $rows->pluck('name')
-                ->map(static fn (mixed $value): string => is_scalar($value) ? (string) $value : '')
-                ->values(),
+            'labels' => $rows->map(function (mixed $row) use ($names): string {
+                $id = data_get($row, 'room_id');
+                $name = is_numeric($id) ? ($names[(int) $id] ?? null) : null;
+
+                return is_scalar($name) ? (string) $name : '';
+            })->values(),
             'data' => $rows->pluck('total')
                 ->map(static fn (mixed $value): int => is_numeric($value) ? (int) $value : 0)
                 ->values(),
@@ -320,20 +328,26 @@ final class AnalyticsDashboardService
     private function costByEquipment(): array
     {
         $rows = Ticket::query()
-            ->leftJoin('equipments', 'tickets.equipment_id', '=', 'equipments.id')
-            ->select('equipments.name', DB::raw('COALESCE(SUM(tickets.actual_cost), 0) as total'))
             ->whereNull('tickets.deleted_at')
             ->whereNotNull('tickets.equipment_id')
             ->whereNotNull('tickets.actual_cost')
-            ->groupBy('equipments.id', 'equipments.name')
+            ->select('tickets.equipment_id', DB::raw('COALESCE(SUM(tickets.actual_cost), 0) as total'))
+            ->groupBy('tickets.equipment_id')
             ->orderByDesc('total')
             ->limit(8)
             ->get();
 
+        $names = Equipment::withTrashed()
+            ->whereIn('id', $rows->pluck('equipment_id')->filter()->all())
+            ->pluck('name', 'id');
+
         return [
-            'labels' => $rows->pluck('name')
-                ->map(static fn (mixed $value): string => is_scalar($value) ? (string) $value : '')
-                ->values(),
+            'labels' => $rows->map(function (mixed $row) use ($names): string {
+                $id = data_get($row, 'equipment_id');
+                $name = is_numeric($id) ? ($names[(int) $id] ?? null) : null;
+
+                return is_scalar($name) ? (string) $name : '';
+            })->values(),
             'data' => $rows->pluck('total')
                 ->map(static fn (mixed $value): float => is_numeric($value) ? round((float) $value, 2) : 0.0)
                 ->values(),

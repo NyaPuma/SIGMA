@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Comment added',
     'attachment_added' => 'Attachment added',
     'budget_request' => 'Budget request',
-    'Estatísticas' => 'Statistics',
+    'statistics' => 'Statistics',
 ];

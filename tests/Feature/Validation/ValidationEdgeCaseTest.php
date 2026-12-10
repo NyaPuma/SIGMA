@@ -43,14 +43,14 @@ class ValidationEdgeCaseTest extends TestCase
 
         $response = $this->withHeader('X-Auth-Token', $user->api_token)
             ->postJson('/api/tickets', [
-                'title' => 'Teste com acentos: çãõéíóú & símbolos: @#$% 123',
-                'description' => 'Descrição com caracteres especiais: áéíóúçñ',
+                'title' => 'Accent test: çãõéíóú & symbols: @#$% 123',
+                'description' => 'Description with special characters: áéíóúçñ',
                 'priority' => TicketPriorityEnum::Medium->value,
             ]);
 
         $response->assertStatus(201);
         $this->assertDatabaseHas('tickets', [
-            'title' => 'Teste com acentos: çãõéíóú & símbolos: @#$% 123',
+            'title' => 'Accent test: çãõéíóú & symbols: @#$% 123',
         ]);
     }
 
@@ -157,14 +157,14 @@ class ValidationEdgeCaseTest extends TestCase
 
         $response = $this->withHeader('X-Auth-Token', $user->api_token)
             ->postJson('/api/tickets', [
-                'title' => 'ðŸŒ Teste Unicode: ä½ å¥½ä¸–ç•Œ Olá Mundo ðŸŽ‰',
+                'title' => 'ðŸŒ Unicode test: ä½ å¥½ä¸–ç•Œ Hello World ðŸŽ‰',
                 'description' => 'Emoji test: ðŸ”§âš™ï¸ðŸ› ï¸ and Japanese: ãƒ¡ãƒ³ãƒ†ãƒŠãƒ³ã‚¹',
                 'priority' => TicketPriorityEnum::High->value,
             ]);
 
         $response->assertStatus(201);
         $this->assertDatabaseHas('tickets', [
-            'title' => 'ðŸŒ Teste Unicode: ä½ å¥½ä¸–ç•Œ Olá Mundo ðŸŽ‰',
+            'title' => 'ðŸŒ Unicode test: ä½ å¥½ä¸–ç•Œ Hello World ðŸŽ‰',
         ]);
     }
 

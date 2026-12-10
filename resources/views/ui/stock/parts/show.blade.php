@@ -32,9 +32,9 @@
 >
     <x-slot:actions>
         <x-ui.page-actions.group>
-            <x-ui.page-actions.back-button :href="route('ui.stock.parts')" :label="__('stock.Voltar às Peças')" />
+            <x-ui.page-actions.back-button :href="route('ui.stock.parts')" :label="__('stock.return_to_parts')" />
             @if($user && $user->isAdmin())
-                <x-ui.page-actions.create-link :href="route('ui.stock.parts.edit', $part)" :label="__('stock.Editar Peça')" />
+                <x-ui.page-actions.create-link :href="route('ui.stock.parts.edit', $part)" :label="__('stock.edit_part')" />
             @endif
         </x-ui.page-actions.group>
     </x-slot:actions>
@@ -46,30 +46,30 @@
                 <span class="absolute inline-flex h-full w-full animate-ping rounded-full opacity-50 {{ $lowStock ? 'bg-danger' : 'bg-success' }}"></span>
                 <span class="relative inline-flex h-2.5 w-2.5 rounded-full {{ $lowStock ? 'bg-danger' : 'bg-success' }}"></span>
             </span>
-            {{ $lowStock ? __('stock.Stock baixo') : __('stock.Stock OK') }}
+            {{ $lowStock ? __('stock.low_stock_2') : __('stock.stock_ok') }}
         </span>
 
         <span class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2 text-xs font-semibold text-[var(--text-soft)]">
             <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
-            {{ __('stock.Stock atual') }}: <b class="{{ $lowStock ? 'text-danger' : 'text-[var(--text)]' }}">@localizedNumber($part->current_stock)</b>
+            {{ __('stock.current_stock') }}: <b class="{{ $lowStock ? 'text-danger' : 'text-[var(--text)]' }}">@localizedNumber($part->current_stock)</b>
         </span>
 
         <span class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2 text-xs font-semibold text-[var(--text-soft)]">
             <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
-            {{ __('stock.Mínimo') }}: <b class="text-[var(--text)]">@localizedNumber($part->min_stock)</b>
+            {{ __('stock.minimum') }}: <b class="text-[var(--text)]">@localizedNumber($part->min_stock)</b>
         </span>
 
         @if($part->max_stock)
             <span class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2 text-xs font-semibold text-[var(--text-soft)]">
                 <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 11.25l-3-3m0 0l-3 3m3-3v7.5m4.5 5.25a9.75 9.75 0 11-18 0 9.75 9.75 0 0118 0z"/></svg>
-                {{ __('common.Máximo') }}: <b class="text-[var(--text)]">@localizedNumber($part->max_stock)</b>
+                {{ __('common.maximum') }}: <b class="text-[var(--text)]">@localizedNumber($part->max_stock)</b>
             </span>
         @endif
 
         @if($part->location)
             <span class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2 text-xs font-semibold text-[var(--text-soft)]">
                 <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm4.5 0a7.5 7.5 0 11-15 0 7.5 7.5 0 0115 0z"/></svg>
-                {{ __('common.Localização') }}: <b class="text-[var(--text)]">{{ $part->location }}</b>
+                {{ __('common.location') }}: <b class="text-[var(--text)]">{{ $part->location }}</b>
             </span>
         @endif
     </div>
@@ -81,69 +81,69 @@
             {{-- Part Information --}}
             <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm">
                 <div class="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-3">
-                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('stock.Informação da Peça') }}</h2>
-                    <span class="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ $part->active ? __('common.Ativa') : __('common.Inativa') }}</span>
+                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('stock.part_information') }}</h2>
+                    <span class="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ $part->active ? __('common.active') : __('common.inactive') }}</span>
                 </div>
 
                 <dl class="grid gap-x-6 gap-y-4 sm:grid-cols-2">
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Código (SKU)') }}</dt>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.code_sku') }}</dt>
                         <dd class="mt-1 font-mono text-xs font-semibold text-[var(--text)]">{{ $part->sku }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Marca') }}</dt>
-                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $part->brand ?? __('common.Não definida') }}</dd>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.mark') }}</dt>
+                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $part->brand ?? __('common.not_defined') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Referência do fabricante') }}</dt>
-                        <dd class="mt-1 font-mono text-xs font-semibold text-[var(--text)]">{{ $part->manufacturer_ref ?? __('common.Não definida') }}</dd>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.manufacturer_reference') }}</dt>
+                        <dd class="mt-1 font-mono text-xs font-semibold text-[var(--text)]">{{ $part->manufacturer_ref ?? __('common.not_defined') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Categoria') }}</dt>
-                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $part->category?->name ?? __('common.Sem categoria') }}</dd>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.category') }}</dt>
+                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $part->category?->name ?? __('common.uncategorized') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Unidade de medida') }}</dt>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.unit_of_measurement') }}</dt>
                         <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ \App\Enums\PartUnitOfMeasureEnum::normalize($part->unit_of_measure)?->label() ?? $part->unit_of_measure }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Taxa de IVA') }}</dt>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.vat_rate') }}</dt>
                         <dd class="mt-1 text-xs font-semibold text-[var(--text)]">
                             @if($part->taxRate?->percent)
                                 {{ $part->taxRate->name }} ({{ app(\App\Services\LocalizationService::class)->formatPercent((float) $part->taxRate->percent) }})
                             @else
-                                {{ __('common.Isento') }}
+                                {{ __('common.free') }}
                             @endif
                         </dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Preço de custo') }}</dt>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.cost_price') }}</dt>
                         <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ app(\App\Services\LocalizationService::class)->formatCurrency((float) $part->cost_price) }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Preço c/ IVA') }}</dt>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.price_incl_vat') }}</dt>
                         <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ app(\App\Services\LocalizationService::class)->formatCurrency((float) $part->priceWithVat()) }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('stock.Valor em stock') }}</dt>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('stock.value_in_stock') }}</dt>
                         <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ app(\App\Services\LocalizationService::class)->formatCurrency((float) $part->stockValue()) }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Registado em') }}</dt>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.registered_in_2') }}</dt>
                         <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ app(\App\Services\LocalizationService::class)->formatDateTime($part->created_at) ?: '—' }}</dd>
                     </div>
                 </dl>
 
                 @if($part->description)
                     <div class="mt-6 border-t border-[var(--border)] pt-4">
-                        <h3 class="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Descrição') }}</h3>
+                        <h3 class="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.description') }}</h3>
                         <p class="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-3 text-xs leading-6 text-[var(--text)]">{{ $part->description }}</p>
                     </div>
                 @endif
 
                 @if($part->technical_notes)
                     <div class="mt-4">
-                        <h3 class="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Notas técnicas') }}</h3>
+                        <h3 class="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.technical_notes') }}</h3>
                         <p class="rounded-xl border border-warning/20 bg-warning/5 p-3 text-xs leading-6 text-[var(--text)]">{{ $part->technical_notes }}</p>
                     </div>
                 @endif
@@ -152,15 +152,15 @@
             {{-- Suppliers --}}
             <div class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
                 <div class="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
-                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('stock.Fornecedores') }}</h2>
+                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('stock.suppliers') }}</h2>
                     <span class="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-xs font-bold text-[var(--text-soft)]">{{ $part->suppliers->count() }}</span>
                 </div>
 
                 @if($part->suppliers->isEmpty())
                     <div class="px-6 py-10 text-center">
                         <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-2)]"><svg class="h-6 w-6 shrink-0 text-[var(--text-soft)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg></div>
-                        <p class="text-xs font-semibold text-[var(--text)]">{{ __('common.Sem fornecedores associados.') }}</p>
-                        <p class="mt-1 text-xs text-[var(--text-soft)]">{{ __('stock.Associe fornecedores através da edição da peça.') }}</p>
+                        <p class="text-xs font-semibold text-[var(--text)]">{{ __('common.no_associated_suppliers') }}</p>
+                        <p class="mt-1 text-xs text-[var(--text-soft)]">{{ __('stock.associate_suppliers_by_editing_the_part') }}</p>
                     </div>
                 @else
                     <ul class="divide-y divide-[var(--border)]">
@@ -170,7 +170,7 @@
                                     <div>
                                         <p class="text-xs font-bold text-[var(--text)]">{{ $supplier->name }}</p>
                                         <p class="mt-0.5 text-xs text-[var(--text-soft)]">
-                                            {{ $supplier->email ?? $supplier->contact ?? __('common.Sem contacto registado') }}
+                                            {{ $supplier->email ?? $supplier->contact ?? __('common.no_registered_contact') }}
                                         </p>
                                     </div>
                                     <div class="shrink-0 text-right">
@@ -181,7 +181,7 @@
                                             <p class="font-mono text-xs text-[var(--text-soft)]">{{ $supplier->pivot->supplier_ref }}</p>
                                         @endif
                                         @if($supplier->pivot->lead_time_days)
-                                            <p class="mt-0.5 text-xs text-[var(--text-soft)]">{{ __('common.Prazo: :days dias', ['days' => $supplier->pivot->lead_time_days]) }}</p>
+                                            <p class="mt-0.5 text-xs text-[var(--text-soft)]">{{ __('common.deadline_days_days', ['days' => $supplier->pivot->lead_time_days]) }}</p>
                                         @endif
                                     </div>
                                 </div>
@@ -196,17 +196,17 @@
             {{-- Recent Movements --}}
             <div class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
                 <div class="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
-                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('common.Movimentos Recentes') }}</h2>
+                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('common.recent_movements') }}</h2>
                     <a href="{{ route('ui.stock.movements') }}?part_id={{ $part->id }}" class="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-xs font-bold text-primary transition hover:bg-[var(--border)]">
-                        {{ __('common.Ver todos') }}
+                        {{ __('common.see_all_2') }}
                     </a>
                 </div>
 
                 @if($movements->isEmpty())
                     <div class="px-6 py-10 text-center">
                         <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-2)]"><svg class="h-6 w-6 shrink-0 text-[var(--text-soft)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg></div>
-                        <p class="text-xs font-semibold text-[var(--text)]">{{ __('common.Sem movimentos registados.') }}</p>
-                        <p class="mt-1 text-xs text-[var(--text-soft)]">{{ __('stock.Entradas e saídas de stock aparecerão aqui.') }}</p>
+                        <p class="text-xs font-semibold text-[var(--text)]">{{ __('common.no_movements_recorded') }}</p>
+                        <p class="mt-1 text-xs text-[var(--text-soft)]">{{ __('stock.stock_inflows_and_outflows_will_appear_here') }}</p>
                     </div>
                 @else
                     <ul class="divide-y divide-[var(--border)]">
@@ -221,7 +221,7 @@
                                     </span>
                                 </div>
                                 <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--text-soft)]">
-                                    <span>{{ $movementReasonLabels[$movement->reason] ?? $movement->reason ?: __('common.Sem motivo') }}</span>
+                                    <span>{{ $movementReasonLabels[$movement->reason] ?? $movement->reason ?: __('common.no_reason') }}</span>
                                     <span class="ml-auto">{{ app(\App\Services\LocalizationService::class)->formatDateTime($movement->created_at) ?: '—' }}</span>
                                 </div>
                             </li>

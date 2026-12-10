@@ -67,7 +67,7 @@ class ResourcesTest extends FeatureTestCase
         ]);
         $notification = Notification::create([
             'user_id' => $user->id,
-            'title' => 'Notificação',
+            'title' => 'Notification',
             'message' => 'Mensagem',
             'type' => NotificationTypeEnum::TicketCreated->value,
             'link' => '/ui/tickets/1',

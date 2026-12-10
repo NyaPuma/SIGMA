@@ -25,11 +25,11 @@ enum FileTypeEnum: string
     public function label(): string
     {
         return match ($this) {
-            self::Image => __('ticket_media.Imagem'),
-            self::Document => __('common.Documento'),
-            self::Video => __('common.Vídeo'),
-            self::Audio => __('common.Áudio'),
-            self::Other => __('common.Outro'),
+            self::Image => __('ticket_media.image'),
+            self::Document => __('common.document'),
+            self::Video => __('common.video'),
+            self::Audio => __('common.audio'),
+            self::Other => __('common.other'),
         };
     }
 

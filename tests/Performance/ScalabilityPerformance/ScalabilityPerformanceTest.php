@@ -18,7 +18,7 @@ class ScalabilityPerformanceTest extends PerformanceTestCase
                 $this->postJson('/api/tickets', [
                     'title' => 'Concurrent Test Ticket '.$i,
                     'description' => 'Scalability test '.$i,
-                    'priority' => 'média',
+                    'priority' => 'medium',
                 ])->assertStatus(201);
             }
         });
@@ -98,7 +98,7 @@ class ScalabilityPerformanceTest extends PerformanceTestCase
                 $this->postJson('/api/tickets', [
                     'title' => 'Mixed Workload Ticket '.$i,
                     'description' => 'Mixed workload test',
-                    'priority' => 'baixa',
+                    'priority' => 'low',
                 ]);
                 $operations++;
             }

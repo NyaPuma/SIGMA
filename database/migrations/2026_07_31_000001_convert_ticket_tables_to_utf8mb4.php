@@ -14,7 +14,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (DB::connection()->getDriverName() !== 'mysql') {
+        if (DB::connection('maintenance')->getDriverName() !== 'mysql') {
             return;
         }
 
@@ -26,11 +26,11 @@ return new class extends Migration
         ];
 
         foreach ($tables as $table) {
-            if (! Schema::hasTable($table)) {
+            if (! Schema::connection('maintenance')->hasTable($table)) {
                 continue;
             }
 
-            DB::statement("ALTER TABLE `{$table}` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;");
+            DB::connection('maintenance')->statement("ALTER TABLE `{$table}` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;");
         }
     }
 

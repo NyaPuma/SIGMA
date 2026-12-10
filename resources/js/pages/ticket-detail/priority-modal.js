@@ -28,9 +28,9 @@ export function bindPriorityModalActions(fetchTicket) {
                     return;
                 }
             }
-            window.location.href = '/ui/tickets?priority=crítica';
+            window.location.href = '/ui/tickets?priority=critical';
         } catch {
-            window.location.href = '/ui/tickets?priority=crítica';
+            window.location.href = '/ui/tickets?priority=critical';
         }
     });
 

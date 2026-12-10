@@ -12,10 +12,10 @@ class CloseTicketDataTest extends TestCase
     #[Test]
     public function it_creates_dto_from_constructor(): void
     {
-        $dto = new CloseTicketData(actualCost: 45.5, report: 'Resolvido', force: true);
+        $dto = new CloseTicketData(actualCost: 45.5, report: 'Resolved', force: true);
 
         $this->assertEquals(45.5, $dto->actualCost);
-        $this->assertEquals('Resolvido', $dto->report);
+        $this->assertEquals('Resolved', $dto->report);
         $this->assertTrue($dto->force);
     }
 
@@ -24,12 +24,12 @@ class CloseTicketDataTest extends TestCase
     {
         $dto = CloseTicketData::fromRequest([
             'actual_cost' => '78.90',
-            'report' => '  Substituída a fonte de alimentação.  ',
+            'report' => '  Power supply replaced.  ',
             'force' => 'true',
         ]);
 
         $this->assertEquals(78.9, $dto->actualCost);
-        $this->assertEquals('Substituída a fonte de alimentação.', $dto->report);
+        $this->assertEquals('Power supply replaced.', $dto->report);
         $this->assertTrue($dto->force);
     }
 

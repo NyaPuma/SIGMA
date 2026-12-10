@@ -23,11 +23,11 @@ class BudgetDecisionDataTest extends TestCase
     {
         $dto = new BudgetDecisionData(
             decision: BudgetDecisionEnum::Reject,
-            feedback: 'Orçamento demasiado alto'
+            feedback: 'Budget too high'
         );
 
         $this->assertEquals(BudgetDecisionEnum::Reject, $dto->decision);
-        $this->assertEquals('Orçamento demasiado alto', $dto->feedback);
+        $this->assertEquals('Budget too high', $dto->feedback);
     }
 
     #[Test]

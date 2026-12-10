@@ -236,50 +236,50 @@ final class LocaleService
     {
         $names = [
             'EUR' => 'Euro',
-            'USD' => 'Dólar Americano',
-            'GBP' => 'Libra Esterlina',
-            'BRL' => 'Real Brasileiro',
-            'JPY' => 'Iene Japonês',
-            'CNY' => 'Yuan Chinês',
-            'PLN' => 'Złoty Polaco',
-            'ARS' => 'Peso Argentino',
-            'CAD' => 'Dólar Canadiano',
-            'MXN' => 'Peso Mexicano',
-            'INR' => 'Rupia Indiana',
-            'AED' => 'Dirham dos EAU',
-            'KRW' => 'Won Sul-Coreano',
-            'ALL' => 'Lek Albanês',
-            'AZN' => 'Manat Azerbaijano',
-            'BAM' => 'Marco Convertível',
-            'BGN' => 'Lev Búlgaro',
-            'BYN' => 'Rublo Bielorrusso',
-            'CHF' => 'Franco Suíço',
-            'CZK' => 'Coroa Checa',
-            'DKK' => 'Coroa Dinamarquesa',
-            'GEL' => 'Lari Georgiano',
-            'HUF' => 'Florim Húngaro',
-            'ISK' => 'Coroa Islandesa',
-            'MDL' => 'Leu Moldavo',
-            'MKD' => 'Denar Macedónio',
-            'RON' => 'Leu Romeno',
-            'RSD' => 'Dinar Sérvio',
-            'RUB' => 'Rublo Russo',
-            'SEK' => 'Coroa Sueca',
-            'TRY' => 'Lira Turca',
-            'UAH' => 'Hryvnia Ucraniana',
-            'AMD' => 'Dram Arménio',
-            'THB' => 'Baht Tailandês',
-            'VND' => 'Dong Vietnamita',
-            'IDR' => 'Rupia Indonésia',
-            'HKD' => 'Dólar de Hong Kong',
-            'TWD' => 'Dólar Taiwanês',
-            'SGD' => 'Dólar de Singapura',
-            'CLP' => 'Peso Chileno',
-            'COP' => 'Peso Colombiano',
-            'SAR' => 'Rial Saudita',
-            'EGP' => 'Libra Egípcia',
-            'NOK' => 'Coroa Norueguesa',
-            'AUD' => 'Dólar Australiano',
+            'USD' => 'US Dollar',
+            'GBP' => 'Pound Sterling',
+            'BRL' => 'Brazilian Real',
+            'JPY' => 'Japanese Yen',
+            'CNY' => 'Chinese Yuan',
+            'PLN' => 'Polish Złoty',
+            'ARS' => 'Argentine Peso',
+            'CAD' => 'Canadian Dollar',
+            'MXN' => 'Mexican Peso',
+            'INR' => 'Indian Rupee',
+            'AED' => 'UAE Dirham',
+            'KRW' => 'South Korean Won',
+            'ALL' => 'Albanian Lek',
+            'AZN' => 'Azerbaijani Manat',
+            'BAM' => 'Convertible Mark',
+            'BGN' => 'Bulgarian Lev',
+            'BYN' => 'Belarusian Ruble',
+            'CHF' => 'Swiss Franc',
+            'CZK' => 'Czech Koruna',
+            'DKK' => 'Danish Krone',
+            'GEL' => 'Georgian Lari',
+            'HUF' => 'Hungarian Forint',
+            'ISK' => 'Icelandic Króna',
+            'MDL' => 'Moldovan Leu',
+            'MKD' => 'Macedonian Denar',
+            'RON' => 'Romanian Leu',
+            'RSD' => 'Serbian Dinar',
+            'RUB' => 'Russian Ruble',
+            'SEK' => 'Swedish Krona',
+            'TRY' => 'Turkish Lira',
+            'UAH' => 'Ukrainian Hryvnia',
+            'AMD' => 'Armenian Dram',
+            'THB' => 'Thai Baht',
+            'VND' => 'Vietnamese Dong',
+            'IDR' => 'Indonesian Rupiah',
+            'HKD' => 'Hong Kong Dollar',
+            'TWD' => 'New Taiwan Dollar',
+            'SGD' => 'Singapore Dollar',
+            'CLP' => 'Chilean Peso',
+            'COP' => 'Colombian Peso',
+            'SAR' => 'Saudi Riyal',
+            'EGP' => 'Egyptian Pound',
+            'NOK' => 'Norwegian Krone',
+            'AUD' => 'Australian Dollar',
         ];
 
         return $names[strtoupper($currency)] ?? $currency;
@@ -311,7 +311,7 @@ final class LocaleService
     private static function sortByName(array &$locales): void
     {
         if (class_exists(\Collator::class)) {
-            $collator = new \Collator('pt_PT');
+            $collator = new \Collator('en_US');
 
             uasort($locales, static fn (array $a, array $b): int => (int) $collator->compare(
                 $a['name'],
@@ -354,15 +354,15 @@ final class LocaleService
      */
     public static function default(): string
     {
-        $defaultLang = config('locales.default', 'pt');
-        $defaultLang = is_string($defaultLang) && $defaultLang !== '' ? $defaultLang : 'pt';
+        $defaultLang = config('locales.default', 'en');
+        $defaultLang = is_string($defaultLang) && $defaultLang !== '' ? $defaultLang : 'en';
         $meta = self::meta($defaultLang);
 
         if ($meta !== null) {
             return $meta['default_locale'];
         }
 
-        return 'pt-PT';
+        return 'en-US';
     }
 
     /**
@@ -668,16 +668,16 @@ final class LocaleService
                 $isImperial = in_array($unitSys, ['imperial_uk', 'imperial_us'], true);
                 $from = strtolower($fromUnit);
 
-                if ($isImperial && in_array($from, ['km', 'kilometres', 'quilómetros'], true)) {
+                if ($isImperial && in_array($from, ['km', 'kilometres', 'kilometers'], true)) {
                     $converted = $numValue * 0.621371;
                     $unit = 'mi';
-                } elseif ($isImperial && in_array($from, ['m', 'meters', 'metros', ''], true)) {
+                } elseif ($isImperial && in_array($from, ['m', 'meters', ''], true)) {
                     $converted = $numValue * 3.28084;
                     $unit = 'ft';
-                } elseif (! $isImperial && in_array($from, ['mi', 'miles', 'milhas'], true)) {
+                } elseif (! $isImperial && in_array($from, ['mi', 'miles'], true)) {
                     $converted = $numValue / 0.621371;
                     $unit = 'km';
-                } elseif (! $isImperial && in_array($from, ['ft', 'feet', 'pés'], true)) {
+                } elseif (! $isImperial && in_array($from, ['ft', 'feet'], true)) {
                     $converted = $numValue / 0.621371;
                     $unit = 'km';
                 } else {
@@ -690,10 +690,10 @@ final class LocaleService
                 $isImperial = in_array($unitSys, ['imperial_uk', 'imperial_us'], true);
                 $from = strtolower($fromUnit);
 
-                if ($isImperial && in_array($from, ['kg', 'kilos', 'quilogramas', ''], true)) {
+                if ($isImperial && in_array($from, ['kg', 'kilos', 'kilograms', ''], true)) {
                     $converted = $numValue * 2.20462;
                     $unit = 'lbs';
-                } elseif (! $isImperial && in_array($from, ['lbs', 'lb', 'libras'], true)) {
+                } elseif (! $isImperial && in_array($from, ['lbs', 'lb', 'pounds'], true)) {
                     $converted = $numValue / 2.20462;
                     $unit = 'kg';
                 } else {
@@ -706,10 +706,10 @@ final class LocaleService
                 $isUsImperial = ($unitSys === 'imperial_us');
                 $from = strtolower($fromUnit);
 
-                if ($isUsImperial && in_array($from, ['l', 'liter', 'litro', 'litros', ''], true)) {
+                if ($isUsImperial && in_array($from, ['l', 'liter', 'liters', ''], true)) {
                     $converted = $numValue * 0.264172;
                     $unit = 'gal';
-                } elseif (! $isUsImperial && in_array($from, ['gal', 'gallon', 'galão', 'galões'], true)) {
+                } elseif (! $isUsImperial && in_array($from, ['gal', 'gallon', 'gallons'], true)) {
                     $converted = $numValue / 0.264172;
                     $unit = 'L';
                 } else {
@@ -814,13 +814,26 @@ final class LocaleService
         $byCode = self::all();
 
         foreach ($languages as $language) {
+            // Symfony may report `en_GB`; the app keys use `en-GB`.
+            $language = str_replace('_', '-', $language);
+
             if (isset($byCode[$language])) {
                 return $language;
             }
         }
 
+        // A language without a region ("en", or Symfony's implicit default)
+        // resolves to the application default for that language, not to the
+        // first regional variant in alphabetical order.
+        $default = self::default();
+        $defaultBase = strtolower(explode('-', $default)[0]);
+
         foreach ($languages as $language) {
             $base = strtolower(explode('-', $language)[0]);
+
+            if ($base === $defaultBase) {
+                return $default;
+            }
 
             foreach ($byCode as $code => $meta) {
                 if (strtolower(explode('-', $code)[0]) === $base) {

@@ -34,7 +34,7 @@ class SearchPerformanceTest extends PerformanceTestCase
         $this->asAdmin();
 
         $time = $this->measureTime(function () {
-            $this->getJson('/tickets/search?q=Performance&priority=alta')->assertOk();
+            $this->getJson('/tickets/search?q=Performance&priority=high')->assertOk();
         });
 
         $this->assertLessThanOrEqual(self::MAX_SEARCH_MS, $time,
@@ -82,7 +82,7 @@ class SearchPerformanceTest extends PerformanceTestCase
         $this->asAdmin();
 
         $time = $this->measureTime(function () {
-            $this->getJson('/tickets/search?q=Performance&priority=alta&status='.TicketStatusEnum::Open->value.'&date_from='
+            $this->getJson('/tickets/search?q=Performance&priority=high&status='.TicketStatusEnum::Open->value.'&date_from='
                 .now()->subDays(30)->format('Y-m-d').'&date_to='.now()->format('Y-m-d'))->assertOk();
         });
 

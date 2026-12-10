@@ -132,34 +132,34 @@
         <tr>
             <td>
                 {{-- Context Identifier --}}
-                <div class="header-badge">{{ __('common.Segurança de Conta') }}</div>
-                <h1 class="title">{{ __('auth.Pedido de Nova Password') }}</h1>
+                <div class="header-badge">{{ __('common.account_security') }}</div>
+                <h1 class="title">{{ __('auth.new_password_request') }}</h1>
 
-                <p class="text-body">{{ __('common.Olá,') }}</p>
-                <p class="text-body">{{ __('stock.Recebemos uma solicitação para redefinir as credenciais de acesso associadas à sua conta. Para prosseguir com a alteração, utilize o botão de verificação abaixo:') }}</p>
+                <p class="text-body">{{ __('common.hello') }}</p>
+                <p class="text-body">{{ __('stock.we_have_received_a_request_to_reset_the_access_credentials_a') }}</p>
 
                 {{-- Secure Action --}}
                 <div class="btn-container">
                     <a href="{{ $url ?? '#' }}" class="btn-action" target="_blank">
-                        {{ __('auth.Redefinir Password') }}
+                        {{ __('auth.reset_password') }}
                     </a>
                 </div>
 
                 {{-- Regulatory Security Block --}}
                 <div class="security-box">
-                    <span class="security-label">{{ __('common.VALIDADE DO LINK:') }}</span> {{ __('common.Este link expira em :minutes minutos.', ['minutes' => config('auth.passwords.'.config('auth.defaults.passwords').'.expire') ?? 60]) }}<br>
-                    <span class="security-label">{{ __('messages.AVISO:') }}</span> {{ __('auth.Se não solicitou esta alteração, nenhuma ação adicional é necessária e a sua password atual permanecerá segura.') }}
+                    <span class="security-label">{{ __('common.link_validity') }}</span> {{ __('common.this_link_expires_in_minutes_minutes', ['minutes' => config('auth.passwords.'.config('auth.defaults.passwords').'.expire') ?? 60]) }}<br>
+                    <span class="security-label">{{ __('messages.notice') }}</span> {{ __('auth.if_you_did_not_request_this_change_no_further_action_is_requ') }}
                 </div>
 
                 {{-- Raw URL Fallback for Restricted Clients --}}
                 <p class="link-fallback">
-                    {{ __('ui.Se tiver problemas com o botão acima, copie e cole o URL seguinte no seu navegador:') }}<br>
+                    {{ __('ui.if_you_have_problems_with_the_button_above_copy_and_paste_th') }}<br>
                     <a href="{{ $url ?? '#' }}">{{ $url ?? '#' }}</a>
                 </p>
 
                 {{-- System Footer --}}
                 <div class="footer">
-                    <p class="footer-text">{{ __('common.Esta é uma notificação compulsória de segurança • Não responda') }}</p>
+                    <p class="footer-text">{{ __('common.this_is_a_mandatory_security_notification_o_do_not_respond') }}</p>
                 </div>
             </td>
         </tr>

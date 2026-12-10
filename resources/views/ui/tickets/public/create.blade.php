@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ __('common.Comunicar Avaria') }} — {{ __('common.Gestão de Avarias') }}</title>
+    <title>{{ __('common.report_fault') }} — {{ __('common.fault_management') }}</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800" rel="stylesheet">
@@ -37,8 +37,8 @@
                         <svg class="h-5 w-5 shrink-0 text-[var(--text-soft)]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/></svg>
                     </span>
                     <div>
-                        <p class="text-xs font-black uppercase tracking-[0.24em] text-[var(--text-soft)]">{{ __('common.Gestão de Avarias') }}</p>
-                        <h1 class="text-xl font-black tracking-tight text-[var(--text)]">{{ __('common.Comunicar Avaria') }}</h1>
+                        <p class="text-xs font-black uppercase tracking-[0.24em] text-[var(--text-soft)]">{{ __('common.fault_management') }}</p>
+                        <h1 class="text-xl font-black tracking-tight text-[var(--text)]">{{ __('common.report_fault') }}</h1>
                     </div>
                 </div>
             </div>
@@ -49,11 +49,11 @@
                 <div class="border-b border-[var(--border)] bg-[var(--surface-2)]/60 p-6">
                     <div class="flex flex-wrap items-center gap-3">
                         <span class="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-bold text-[var(--text)]">
-                            {{ $equipment->category?->name ?? __('equipment.Equipamento') }}
+                            {{ $equipment->category?->name ?? __('equipment.equipment') }}
                         </span>
                     </div>
                     <h2 class="mt-4 text-lg font-black tracking-tight text-[var(--text)]">{{ $equipment->name }}</h2>
-                    <p class="mt-1 text-xs text-[var(--text-soft)]">{{ __('equipment.Equipamento registado') }}</p>
+                    <p class="mt-1 text-xs text-[var(--text-soft)]">{{ __('equipment.registered_equipment') }}</p>
                 </div>
 
                 {{-- Form --}}
@@ -63,16 +63,16 @@
 
                     @if($errors->any())
                         <div class="rounded-2xl border border-danger/25 bg-danger/10 p-4">
-                            <p class="text-xs font-bold uppercase tracking-wider text-danger">{{ __('common.Verifique os campos assinalados.') }}</p>
+                            <p class="text-xs font-bold uppercase tracking-wider text-danger">{{ __('common.check_the_marked_fields') }}</p>
                         </div>
                     @endif
 
                     {{-- Problem Type --}}
                     <div>
-                        <label for="problem_type" class="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-soft)]">{{ __('common.Tipo de Problema *') }}</label>
+                        <label for="problem_type" class="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-soft)]">{{ __('common.type_of_problem_2') }}</label>
                         <select name="problem_type" id="problem_type" required
                             class="w-full appearance-none rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] px-4 py-3.5 text-sm text-[var(--text)] outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15">
-                            <option value="" disabled {{ old('problem_type') === null ? 'selected' : '' }}>{{ __('common.Selecione o tipo de problema...') }}</option>
+                            <option value="" disabled {{ old('problem_type') === null ? 'selected' : '' }}>{{ __('common.select_the_type_of_problem') }}</option>
                             @foreach($problemTypes as $type)
                                 <option value="{{ $type->value }}" {{ old('problem_type') === $type->value ? 'selected' : '' }}>
                                     {{ $type->label() }}
@@ -86,8 +86,8 @@
 
                     {{-- Description --}}
                     <div>
-                        <label for="description" class="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-soft)]">{{ __('common.Descrição do Problema *') }}</label>
-                        <textarea name="description" id="description" rows="4" required maxlength="5000" placeholder="{{ __('equipment.Descreva de forma objetiva o que se passa com o equipamento...') }}"
+                        <label for="description" class="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-soft)]">{{ __('common.problem_description') }}</label>
+                        <textarea name="description" id="description" rows="4" required maxlength="5000" placeholder="{{ __('equipment.objectively_describe_what_is_happening_with_the_equipment') }}"
                             class="w-full resize-none rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] px-4 py-3.5 text-sm text-[var(--text)] outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15">{{ old('description') }}</textarea>
                         @error('description')
                             <p class="mt-1.5 text-xs font-semibold text-danger">{{ $message }}</p>
@@ -96,13 +96,13 @@
 
                     {{-- Photo (Optional) --}}
                     <div>
-                        <label for="photo" class="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-soft)]">{{ __('ticket_media.Fotografia (Opcional)') }}</label>
+                        <label for="photo" class="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-soft)]">{{ __('ticket_media.photography_optional') }}</label>
                         <div class="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] px-4 py-2.5">
                             <label for="photo" class="cursor-pointer rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] transition hover:bg-[var(--surface-2)]">
-                                {{ __('ticket_media.Escolher ficheiro') }}
+                                {{ __('ticket_media.choose_file') }}
                             </label>
                             <input type="file" name="photo" id="photo" accept="{{ $photoAccept }}" class="hidden">
-                            <span id="photoName" class="truncate text-xs text-[var(--text-soft)]" data-placeholder="{{ __('ticket_media.Nenhum ficheiro selecionado') }}">{{ __('ticket_media.Nenhum ficheiro selecionado') }}</span>
+                            <span id="photoName" class="truncate text-xs text-[var(--text-soft)]" data-placeholder="{{ __('ticket_media.no_files_selected') }}">{{ __('ticket_media.no_files_selected') }}</span>
                         </div>
                         @error('photo')
                             <p class="mt-1.5 text-xs font-semibold text-danger">{{ $message }}</p>
@@ -112,13 +112,13 @@
                     {{-- Reporter (Optional) --}}
                     <div class="grid gap-4 sm:grid-cols-2">
                         <div>
-                            <label for="reporter_name" class="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-soft)]">{{ __('common.O Seu Nome (Opcional)') }}</label>
-                            <input type="text" name="reporter_name" id="reporter_name" maxlength="150" value="{{ old('reporter_name') }}" placeholder="{{ __('common.Ex.: Ana Silva') }}"
+                            <label for="reporter_name" class="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-soft)]">{{ __('common.your_name_optional') }}</label>
+                            <input type="text" name="reporter_name" id="reporter_name" maxlength="150" value="{{ old('reporter_name') }}" placeholder="{{ __('common.example_ana_silva') }}"
                                 class="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] px-4 py-3.5 text-sm text-[var(--text)] outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15">
                         </div>
                         <div>
-                            <label for="reporter_contact" class="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-soft)]">{{ __('common.Contacto (Opcional)') }}</label>
-                            <input type="text" name="reporter_contact" id="reporter_contact" maxlength="150" value="{{ old('reporter_contact') }}" placeholder="{{ __('common.Ex.: 912 345 678') }}"
+                            <label for="reporter_contact" class="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-[var(--text-soft)]">{{ __('common.contact_optional') }}</label>
+                            <input type="text" name="reporter_contact" id="reporter_contact" maxlength="150" value="{{ old('reporter_contact') }}" placeholder="{{ __('common.ex_912_345_678') }}"
                                 class="w-full rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] px-4 py-3.5 text-sm text-[var(--text)] outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15">
                         </div>
                     </div>
@@ -126,11 +126,11 @@
                     {{-- Submit --}}
                     <button type="submit"
                         class="ui-button ui-button--primary inline-flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-4 text-sm font-black shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30">
-                        {{ __('common.Enviar Pedido de Intervenção') }}
+                        {{ __('common.send_intervention_request') }}
                     </button>
 
                     <p class="text-center text-xs leading-5 text-[var(--text-soft)]">
-                        {{ __('common.Ao enviar, receberá um número de referência para acompanhar o estado da intervenção.') }}
+                        {{ __('common.when_sending_you_will_receive_a_reference_number_to_track_th') }}
                     </p>
                 </form>
             </div>

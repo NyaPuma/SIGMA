@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -24,6 +23,8 @@ final class MaintenancePlan extends Model
     use HasFactory;
 
     use SoftDeletes;
+
+    protected $connection = 'maintenance';
 
     protected $fillable = [
         'equipment_id',
@@ -48,12 +49,48 @@ final class MaintenancePlan extends Model
         return $this->belongsTo(Equipment::class);
     }
 
-    /** @return BelongsToMany<Part, $this, Pivot> */
-    public function parts(): BelongsToMany
+    /**
+     * Load the plan's parts across connections.
+     *
+     * `maintenance_plan_part` lives on this model's connection while `parts`
+     * lives on inventory, so an Eloquent belongsToMany cannot query the pivot:
+     * read it here, load the parts separately and attach the pivot values.
+     */
+    public function loadParts(): self
     {
-        return $this->belongsToMany(Part::class, 'maintenance_plan_part')
-            ->withPivot(['expected_quantity'])
-            ->withTimestamps();
+        $pivotRows = $this->getConnection()
+            ->table('maintenance_plan_part')
+            ->where('maintenance_plan_id', $this->getKey())
+            ->get(['part_id', 'expected_quantity']);
+
+        $parts = Part::query()
+            ->whereIn('id', $pivotRows->pluck('part_id'))
+            ->get()
+            ->keyBy('id');
+
+        $resolved = $pivotRows
+            ->map(function (object $row) use ($parts): ?Part {
+                $partId = is_numeric($row->part_id) ? (int) $row->part_id : 0;
+                $part = $parts->get($partId);
+
+                if ($part === null) {
+                    return null;
+                }
+
+                $part->setRelation('pivot', new Pivot([
+                    'maintenance_plan_id' => $this->getKey(),
+                    'part_id' => $partId,
+                    'expected_quantity' => is_numeric($row->expected_quantity) ? (int) $row->expected_quantity : 0,
+                ]));
+
+                return $part;
+            })
+            ->filter()
+            ->values();
+
+        $this->setRelation('parts', $resolved);
+
+        return $this;
     }
 
     /** @param Builder<MaintenancePlan> $query

@@ -32,7 +32,7 @@ final class TicketAssignmentController extends Controller
         // 2. Guard: closed tickets cannot receive a technician
         if ($ticket->hasStatus(TicketStatusEnum::Closed) || $ticket->hasStatus(TicketStatusEnum::Cancelled)) {
             return response()->json([
-                'message' => __('tickets.Não é possível atribuir um técnico a um ticket encerrado.'),
+                'message' => __('tickets.you_cannot_assign_a_technician_to_a_closed_ticket'),
             ], 422);
         }
 
@@ -47,8 +47,8 @@ final class TicketAssignmentController extends Controller
         // 5. Handle assignment failure (invalid/unavailable technician)
         if ($technician === null) {
             $message = $technicianId
-                ? __('validation.Técnico selecionado é inválido ou indisponível.')
-                : __('common.Não existem técnicos disponíveis de momento.');
+                ? __('validation.selected_technician_is_invalid_or_unavailable')
+                : __('common.there_are_no_technicians_available_at_the_moment');
 
             return response()->json(['message' => $message], 422);
         }
@@ -66,7 +66,7 @@ final class TicketAssignmentController extends Controller
         $ticket->loadMissing(['equipment', 'room', 'technician', 'status']);
 
         return response()->json([
-            'message' => __('messages.Técnico atribuído com sucesso.'),
+            'message' => __('messages.successfully_assigned_technician'),
             'ticket' => new TicketResource($ticket),
         ]);
     }

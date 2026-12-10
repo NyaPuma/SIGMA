@@ -33,9 +33,9 @@ class PartFactory extends Factory
             'min_stock' => $this->faker->numberBetween(0, 20),
             'max_stock' => $this->faker->optional()->numberBetween(50, 500),
             'location' => $this->faker->optional()->randomElement([
-                'Armazém A · Prateleira 1',
-                'Armazém A · Prateleira 2',
-                'Armazém B · Gaveta 3',
+                'Warehouse A · Shelf 1',
+                'Warehouse A · Shelf 2',
+                'Warehouse B · Drawer 3',
                 'Oficina · Caixa 5',
             ]),
             'photo' => null,

@@ -12,9 +12,9 @@ class StoreRoomDataTest extends TestCase
     #[Test]
     public function it_creates_dto_from_constructor(): void
     {
-        $dto = new StoreRoomData(name: 'Laboratório', code: 'LAB-1', location: 'Piso 2');
+        $dto = new StoreRoomData(name: 'Laboratory', code: 'LAB-1', location: 'Piso 2');
 
-        $this->assertEquals('Laboratório', $dto->name);
+        $this->assertEquals('Laboratory', $dto->name);
         $this->assertEquals('LAB-1', $dto->code);
         $this->assertEquals('Piso 2', $dto->location);
         $this->assertTrue($dto->active);
@@ -36,7 +36,7 @@ class StoreRoomDataTest extends TestCase
     #[Test]
     public function it_treats_blank_optional_fields_as_null(): void
     {
-        $dto = StoreRoomData::fromRequest(['name' => 'Sala', 'code' => '', 'location' => '   ']);
+        $dto = StoreRoomData::fromRequest(['name' => 'Room', 'code' => '', 'location' => '   ']);
 
         $this->assertNull($dto->code);
         $this->assertNull($dto->location);
@@ -45,10 +45,10 @@ class StoreRoomDataTest extends TestCase
     #[Test]
     public function it_converts_to_array(): void
     {
-        $dto = StoreRoomData::fromRequest(['name' => 'Sala']);
+        $dto = StoreRoomData::fromRequest(['name' => 'Room']);
 
         $this->assertEquals([
-            'name' => 'Sala',
+            'name' => 'Room',
             'code' => null,
             'location' => null,
             'active' => true,

@@ -8,5 +8,5 @@ return [
     'details' => 'Xem chi tiết',
     'edit' => 'Chỉnh sửa',
     'empty' => 'Không tìm thấy phụ tùng với bộ lọc đã áp dụng',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Mức mà ngân sách cần được duyệt.',
+    'threshold_above_which_a_budget_needs_approval' => 'Mức mà ngân sách cần được duyệt.',
 ];

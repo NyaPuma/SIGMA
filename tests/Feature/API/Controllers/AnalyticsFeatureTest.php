@@ -89,7 +89,7 @@ class AnalyticsFeatureTest extends FeatureTestCase
             ->get('/api/analytics/export/csv');
 
         $response->assertOk();
-        $response->assertJsonPath('message', 'Exportação CSV em processamento. Receberá uma notificação quando estiver pronta.');
+        $response->assertJsonPath('message', 'CSV export in processing. You will receive a notification when it is ready.');
     }
 
     public function test_export_pdf_dispatches_processing_message()
@@ -100,7 +100,7 @@ class AnalyticsFeatureTest extends FeatureTestCase
             ->get('/api/analytics/export/pdf');
 
         $response->assertOk();
-        $response->assertJsonPath('message', 'Exportação PDF em processamento. Receberá uma notificação quando estiver pronta.');
+        $response->assertJsonPath('message', 'PDF export in processing. You will receive a notification when it is ready.');
     }
 
     public function test_export_excel_dispatches_processing_message()
@@ -111,6 +111,6 @@ class AnalyticsFeatureTest extends FeatureTestCase
             ->get('/api/analytics/export/excel');
 
         $response->assertOk();
-        $response->assertJsonPath('message', 'Exportação Excel em processamento. Receberá uma notificação quando estiver pronta.');
+        $response->assertJsonPath('message', 'Excel export in processing. You will receive a notification when it is ready.');
     }
 }

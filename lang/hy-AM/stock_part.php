@@ -8,5 +8,5 @@ return [
     'details' => 'Դիտել մանրամասները',
     'edit' => 'Խմբագրել',
     'empty' => 'Զտիչներով մասեր չեն կիրառվել',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Շեմ, որից բարձր բյուջեն հաստատման կարիք ունի:',
+    'threshold_above_which_a_budget_needs_approval' => 'Շեմ, որից բարձր բյուջեն հաստատման կարիք ունի:',
 ];

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', __('common.Gestão de Avarias'))</title>
+    <title>@yield('title', __('common.fault_management'))</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800" rel="stylesheet">
@@ -47,8 +47,8 @@
       data-stock-part-details="{{ __('stock_part.details') }}"
       data-stock-part-edit="{{ __('stock_part.edit') }}"
       data-stock-part-empty="{{ __('stock_part.empty') }}"
-      data-stock-supplier-edit="{{ __('ui.Editar') }}"
-      data-stock-supplier-delete="{{ __('ui.Eliminar') }}"
+      data-stock-supplier-edit="{{ __('ui.edit') }}"
+      data-stock-supplier-delete="{{ __('ui.delete') }}"
       data-pagination-previous="{{ __('pagination.previous') }}"
       data-pagination-next="{{ __('pagination.next') }}"
       data-pagination-page="{{ __('pagination.page') }}"
@@ -66,10 +66,10 @@
       data-stock-dashboard-month="{{ __('stock_dashboard.month') }}"
       data-stock-dashboard-months="{{ __('stock_dashboard.months') }}"
       data-stock-dashboard-consumption="{{ __('stock_dashboard.consumption') }}"
-      data-audit-all-events="{{ __('common.Todas as Ações') }}"
-      data-audit-created="{{ __('auth.Registo Criado') }}"
-      data-audit-updated="{{ __('auth.Registo Atualizado') }}"
-      data-audit-deleted="{{ __('auth.Registo Eliminado') }}"
+      data-audit-all-events="{{ __('common.all_actions') }}"
+      data-audit-created="{{ __('auth.record_created') }}"
+      data-audit-updated="{{ __('auth.updated_registration') }}"
+      data-audit-deleted="{{ __('auth.deleted_record') }}"
       data-analytics-resolution="{{ __('analytics.resolution') }}"
       data-analytics-waiting="{{ __('analytics.waiting') }}"
       data-analytics-open="{{ __('analytics.open') }}"
@@ -125,11 +125,11 @@
             [
                 'href' => 'ui/equipments',
                 'active' => 'ui/equipments*',
-                'label' => __('equipment.Equipamentos'),
+                'label' => __('equipment.equipment_2'),
                 'icon' => $icon['computer'],
                 'exact' => false,
             ],
-            ['href' => 'ui/rooms', 'active' => 'ui/rooms*', 'label' => __('room.Salas'), 'icon' => $icon['door'], 'exact' => false],
+            ['href' => 'ui/rooms', 'active' => 'ui/rooms*', 'label' => __('room.rooms'), 'icon' => $icon['door'], 'exact' => false],
             ['href' => 'calendar', 'active' => 'calendar*', 'label' => __('common.Agenda'), 'icon' => $icon['calendar'], 'exact' => false],
         ];
 
@@ -147,7 +147,7 @@
         $navItems[] = [
             'href' => 'ui/settings/appearance',
             'active' => 'ui/settings/appearance*',
-            'label' => __('ui.Tema'),
+            'label' => __('ui.theme'),
             'icon' => $icon['swatch'],
             'exact' => false,
         ];
@@ -157,11 +157,11 @@
                 [
                     'href' => 'ui/users',
                     'active' => 'ui/users*',
-                    'label' => __('common.Utilizadores'),
+                    'label' => __('common.users'),
                     'icon' => $icon['users'],
                     'exact' => false,
                 ],
-                ['href' => 'ui/audits', 'active' => 'ui/audits*', 'label' => __('common.Auditoria'), 'icon' => $icon['doc'], 'exact' => false],
+                ['href' => 'ui/audits', 'active' => 'ui/audits*', 'label' => __('common.audit'), 'icon' => $icon['doc'], 'exact' => false],
                 [
                     'href' => 'ui/analytics',
                     'active' => 'ui/analytics*',
@@ -172,7 +172,7 @@
                 [
                     'href' => 'ui/settings/system',
                     'active' => 'ui/settings/system*',
-                    'label' => __('common.Definições'),
+                    'label' => __('common.definitions'),
                     'icon' => $icon['gear'],
                     'exact' => false,
                 ],
@@ -189,7 +189,7 @@
 
 
     <a href="#main-content" class="skip-link">
-        {{ __('common.Ir para o conteúdo') }}
+        {{ __('common.go_to_content') }}
     </a>
 
     {{-- Background Gradient and Glow Effects (Glow Blobs) --}}

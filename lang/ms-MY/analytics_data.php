@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Ulasan ditambah',
     'attachment_added' => 'Lampiran ditambah',
     'budget_request' => 'Permintaan belanjawan',
-    'Estatísticas' => 'Statistik',
+    'statistics' => 'Statistik',
 ];

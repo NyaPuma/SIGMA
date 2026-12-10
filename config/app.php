@@ -80,10 +80,10 @@ return [
     |
     */
 
-    // SGM uses European Portuguese as the operational fallback.
-    'locale' => env('APP_LOCALE', 'pt-PT'),
+    // SGM uses American English as the operational fallback.
+    'locale' => env('APP_LOCALE', 'en-US'),
 
-    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'pt-PT'),
+    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en-US'),
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 

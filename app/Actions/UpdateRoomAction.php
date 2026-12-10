@@ -10,7 +10,7 @@ final readonly class UpdateRoomAction
 {
     public function execute(Room $room, UpdateRoomData $data): Room
     {
-        return DB::transaction(function () use ($room, $data) {
+        return DB::connection('assets')->transaction(function () use ($room, $data) {
             $room->update([
                 'name' => $data->name ? trim($data->name) : $room->name,
                 'code' => $data->code ? strtoupper(trim($data->code)) : $room->code,

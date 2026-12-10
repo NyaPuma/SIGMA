@@ -12,7 +12,7 @@ final readonly class CreateSupplierAction
 {
     public function execute(StoreSupplierData $data): Supplier
     {
-        return DB::transaction(function () use ($data) {
+        return DB::connection('inventory')->transaction(function () use ($data) {
             $supplier = Supplier::create([
                 'name' => $data->name,
                 'nif' => $data->nif,

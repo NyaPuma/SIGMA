@@ -8,5 +8,5 @@ return [
     'details' => 'عرض التفاصيل',
     'edit' => 'تعديل',
     'empty' => 'لم يتم العثور على قطع غيار بالفلاتر المطبقة',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'العتبة التي يحتاج عندها الميزانية إلى موافقة.',
+    'threshold_above_which_a_budget_needs_approval' => 'العتبة التي يحتاج عندها الميزانية إلى موافقة.',
 ];

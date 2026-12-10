@@ -32,17 +32,17 @@ class BudgetNotificationServiceTest extends FeatureTestCase
         $admin = $this->createAdmin();
         $ticket = $this->createTicket();
 
-        $this->service->notifyBudgetSubmitted($ticket, 'Orçamento submetido para aprovação.');
+        $this->service->notifyBudgetSubmitted($ticket, 'Budget submitted for approval.');
 
         $this->assertDatabaseHas('notifications', [
             'user_id' => $admin->id,
             'type' => NotificationTypeEnum::BudgetRequest->value,
-            'message' => 'Orçamento submetido para aprovação.',
+            'message' => 'Budget submitted for approval.',
         ]);
         $this->assertDatabaseHas('notifications', [
             'user_id' => $ticket->user_id,
             'type' => NotificationTypeEnum::BudgetSubmitted->value,
-            'message' => 'Orçamento submetido para aprovação.',
+            'message' => 'Budget submitted for approval.',
         ]);
     }
 
@@ -52,7 +52,7 @@ class BudgetNotificationServiceTest extends FeatureTestCase
         $technician = $this->createTechnician();
         $ticket = $this->createTicket(['assigned_to' => $technician->id]);
 
-        $this->service->notifyBudgetAutoApproved($ticket, 'Orçamento auto-aprovado.');
+        $this->service->notifyBudgetAutoApproved($ticket, 'Budget auto-approved.');
 
         $this->assertDatabaseHas('notifications', [
             'user_id' => $technician->id,
@@ -69,7 +69,7 @@ class BudgetNotificationServiceTest extends FeatureTestCase
     {
         $ticket = $this->createTicket();
 
-        $this->service->notifyBudgetDecision($ticket, 'approve', 'Orçamento aprovado.');
+        $this->service->notifyBudgetDecision($ticket, 'approve', 'Budget approved.');
 
         $this->assertDatabaseHas('notifications', [
             'user_id' => $ticket->user_id,
@@ -82,7 +82,7 @@ class BudgetNotificationServiceTest extends FeatureTestCase
     {
         $ticket = $this->createTicket();
 
-        $this->service->notifyBudgetDecision($ticket, 'reject', 'Orçamento recusado.');
+        $this->service->notifyBudgetDecision($ticket, 'reject', 'Budget rejected.');
 
         $this->assertDatabaseHas('notifications', [
             'user_id' => $ticket->user_id,
@@ -110,7 +110,7 @@ class BudgetNotificationServiceTest extends FeatureTestCase
         $admin = $this->createAdmin();
         $ticket = new Ticket(['user_id' => null, 'id' => 1]);
 
-        $this->service->notifyBudgetSubmitted($ticket, 'Sem criador.');
+        $this->service->notifyBudgetSubmitted($ticket, 'No creator.');
 
         $this->assertDatabaseHas('notifications', [
             'user_id' => $admin->id,

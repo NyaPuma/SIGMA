@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('system_settings', function (Blueprint $table) {
+        Schema::connection('platform')->create('system_settings', function (Blueprint $table) {
             $table->id();
             $table->string('key')->unique();
             $table->string('value');
@@ -18,6 +18,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('system_settings');
+        Schema::connection('platform')->dropIfExists('system_settings');
     }
 };

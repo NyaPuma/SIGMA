@@ -8,6 +8,11 @@ use Tests\TestCase;
 
 class PartUnitOfMeasureEnumTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+    }
+
     #[Test]
     public function it_has_correct_values(): void
     {
@@ -40,14 +45,14 @@ class PartUnitOfMeasureEnumTest extends TestCase
     #[Test]
     public function it_returns_correct_labels(): void
     {
-        $this->assertEquals('Unidade', PartUnitOfMeasureEnum::Unit->label());
-        $this->assertEquals('Metro', PartUnitOfMeasureEnum::Meter->label());
-        $this->assertEquals('Litro', PartUnitOfMeasureEnum::Liter->label());
-        $this->assertEquals('Quilograma (kg)', PartUnitOfMeasureEnum::Kg->label());
-        $this->assertEquals('Par', PartUnitOfMeasureEnum::Pair->label());
-        $this->assertEquals('Kit / Conjunto', PartUnitOfMeasureEnum::Set->label());
-        $this->assertEquals('Rolo', PartUnitOfMeasureEnum::Roll->label());
-        $this->assertEquals('Outro', PartUnitOfMeasureEnum::Other->label());
+        $this->assertEquals('Unit', PartUnitOfMeasureEnum::Unit->label());
+        $this->assertEquals('Subway', PartUnitOfMeasureEnum::Meter->label());
+        $this->assertEquals('Liter', PartUnitOfMeasureEnum::Liter->label());
+        $this->assertEquals('Kilogram (kg)', PartUnitOfMeasureEnum::Kg->label());
+        $this->assertEquals('Pair', PartUnitOfMeasureEnum::Pair->label());
+        $this->assertEquals('Kit / Set', PartUnitOfMeasureEnum::Set->label());
+        $this->assertEquals('Roll', PartUnitOfMeasureEnum::Roll->label());
+        $this->assertEquals('Other', PartUnitOfMeasureEnum::Other->label());
     }
 
     #[Test]

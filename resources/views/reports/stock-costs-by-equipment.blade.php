@@ -2,7 +2,7 @@
 <html lang="pt">
 <head>
     <meta charset="utf-8">
-    <title>{{ __('equipment.Custo de Peças por Equipamento') }}</title>
+    <title>{{ __('equipment.cost_of_parts_per_equipment') }}</title>
     <style>
         @page { size: A4; margin: 36px 34px 48px; }
         * { box-sizing: border-box; }
@@ -88,38 +88,38 @@
     <table class="report-header">
         <tr>
             <td>
-                <div class="report-eyebrow">{{ __('stock.Relatório de Stock') }}</div>
-                <h1 class="report-title">{{ __('equipment.Custo de Peças por Equipamento') }}</h1>
+                <div class="report-eyebrow">{{ __('stock.stock_report') }}</div>
+                <h1 class="report-title">{{ __('equipment.cost_of_parts_per_equipment') }}</h1>
                 <div class="report-subtitle">
-                    {{ __('stock.Consumo de peças e respetivo valor nas intervenções de cada equipamento.') }}
+                    {{ __('stock.parts_consumption_and_associated_value_for_each_piece_of_equ') }}
                 </div>
             </td>
             <td class="report-meta">
-                <div><strong>{{ __('common.Período:') }}</strong>
+                <div><strong>{{ __('common.period') }}</strong>
                     @if($from)
-                        {{ app(\App\Services\LocalizationService::class)->formatDate($from) }} {{ __('common.até') }} {{ $to ? app(\App\Services\LocalizationService::class)->formatDate($to) : app(\App\Services\LocalizationService::class)->formatDate(now()) }}
+                        {{ app(\App\Services\LocalizationService::class)->formatDate($from) }} {{ __('common.to') }} {{ $to ? app(\App\Services\LocalizationService::class)->formatDate($to) : app(\App\Services\LocalizationService::class)->formatDate(now()) }}
                     @else
-                        {{ __('common.Histórico completo') }}
+                        {{ __('common.full_history') }}
                     @endif
                 </div>
-                <div><strong>{{ __('common.Emitido em:') }}</strong> {{ app(\App\Services\LocalizationService::class)->formatDateTime(now()) }}</div>
-                <div><strong>{{ __('common.Equipamentos:') }}</strong> {{ $items->count() }}</div>
+                <div><strong>{{ __('common.issued_on') }}</strong> {{ app(\App\Services\LocalizationService::class)->formatDateTime(now()) }}</div>
+                <div><strong>{{ __('common.equipment') }}</strong> {{ $items->count() }}</div>
             </td>
         </tr>
     </table>
 
     @if($items->isEmpty())
         <div class="empty-state">
-            {{ __('stock.Não existem saídas de peças associadas a equipamentos no período selecionado.') }}
+            {{ __('stock.there_are_no_outgoing_part_movements_associated_with_equipme') }}
         </div>
     @else
         <table class="data-table">
             <thead>
                 <tr>
                     <th class="col-rank">#</th>
-                    <th>{{ __('equipment.Equipamento') }}</th>
-                    <th class="right">{{ __('common.Qtd. consumida') }}</th>
-                    <th class="right">{{ __('common.Custo') }}</th>
+                    <th>{{ __('equipment.equipment') }}</th>
+                    <th class="right">{{ __('common.quantity_consumed') }}</th>
+                    <th class="right">{{ __('common.cost') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -128,7 +128,7 @@
                         <td>
                             <span class="rank rank-{{ $i < 3 ? $i + 1 : 'rest' }}">{{ $i + 1 }}</span>
                         </td>
-                        <td class="equipment-name">{{ $item['equipment_name'] ?? __('common.Sem equipamento') }}</td>
+                        <td class="equipment-name">{{ $item['equipment_name'] ?? __('common.no_equipment') }}</td>
                         <td class="right font-mono">
                             {{ (int) $item['total_quantity'] }}
                         </td>
@@ -142,7 +142,7 @@
 
         <table class="footer-total">
             <tr>
-                <td><span class="label">{{ __('stock.Total de custos em peças') }}</span></td>
+                <td><span class="label">{{ __('stock.total_costs_in_parts') }}</span></td>
                 <td><span class="value">{{ app(\App\Services\LocalizationService::class)->formatCurrency((float) $total) }}</span></td>
             </tr>
         </table>
@@ -152,7 +152,7 @@
         <table>
             <tr>
                 <td class="brand">{{ config('app.name') }}</td>
-                <td class="page-num-cell">{{ __('common.Página') }} <span class="page-num"></span></td>
+                <td class="page-num-cell">{{ __('common.page') }} <span class="page-num"></span></td>
             </tr>
         </table>
     </div>

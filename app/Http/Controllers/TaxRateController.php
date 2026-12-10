@@ -78,7 +78,7 @@ final class TaxRateController extends Controller
         );
 
         return response()->json([
-            'message' => __('messages.Taxa de IVA criada com sucesso.'),
+            'message' => __('messages.vat_rate_created_successfully'),
             'tax_rate' => new TaxRateResource($taxRate),
         ], 201);
     }
@@ -124,7 +124,7 @@ final class TaxRateController extends Controller
         );
 
         return response()->json([
-            'message' => __('messages.Taxa de IVA atualizada com sucesso.'),
+            'message' => __('messages.vat_rate_updated_successfully'),
             'tax_rate' => new TaxRateResource($taxRate),
         ]);
     }
@@ -152,7 +152,7 @@ final class TaxRateController extends Controller
         $taxRate->update(['active' => false]);
 
         return response()->json([
-            'message' => __('messages.Taxa de IVA desativada com sucesso.'),
+            'message' => __('messages.vat_rate_successfully_deactivated_2'),
         ]);
     }
 }

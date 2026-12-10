@@ -24,7 +24,7 @@ final readonly class ScheduleTicketAction
             throw new InvalidArgumentException('Scheduled end time cannot be before the start time.');
         }
 
-        return DB::transaction(function () use ($ticket, $scheduledAt, $scheduledEnd) {
+        return DB::connection('maintenance')->transaction(function () use ($ticket, $scheduledAt, $scheduledEnd) {
             $ticket->update([
                 'scheduled_at' => $scheduledAt,
                 'scheduled_end' => $scheduledEnd,

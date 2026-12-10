@@ -29,6 +29,8 @@ final class TicketComment extends Model
 
     use SoftDeletes;
 
+    protected $connection = 'maintenance';
+
     protected $fillable = [
         'ticket_id',
         'user_id',

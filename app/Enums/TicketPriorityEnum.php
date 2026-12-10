@@ -4,10 +4,10 @@ namespace App\Enums;
 
 enum TicketPriorityEnum: string
 {
-    case Low = 'baixa';
-    case Medium = 'média';
-    case High = 'alta';
-    case Critical = 'crítica';
+    case Low = 'low';
+    case Medium = 'medium';
+    case High = 'high';
+    case Critical = 'critical';
 
     /**
      * Return all raw enum values in a simple array.
@@ -20,17 +20,13 @@ enum TicketPriorityEnum: string
     }
 
     /**
-     * Return all accepted values including unaccented variations.
+     * Return all accepted input values.
      *
      * @return array<int, string>
      */
     public static function acceptedValues(): array
     {
-        return [
-            ...self::values(),
-            'media',
-            'critica',
-        ];
+        return self::values();
     }
 
     /**
@@ -39,10 +35,10 @@ enum TicketPriorityEnum: string
     public function label(): string
     {
         return match ($this) {
-            self::Low => __('tickets.Baixa'),
-            self::Medium => __('common.Média'),
-            self::High => __('tickets.Alta'),
-            self::Critical => __('common.Crítica'),
+            self::Low => __('tickets.low'),
+            self::Medium => __('common.medium'),
+            self::High => __('tickets.high'),
+            self::Critical => __('common.review'),
         };
     }
 
@@ -125,10 +121,7 @@ enum TicketPriorityEnum: string
         $sanitized = mb_strtolower(trim($value));
 
         return match ($sanitized) {
-            'low', 'baixa' => self::Low,
-            'medium', 'média', 'media' => self::Medium,
-            'high', 'alta' => self::High,
-            'critical', 'urgent', 'crítica', 'critica' => self::Critical,
+            'urgent' => self::Critical,
             default => self::tryFrom($sanitized),
         };
     }

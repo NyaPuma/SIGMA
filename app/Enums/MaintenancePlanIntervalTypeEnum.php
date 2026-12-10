@@ -19,9 +19,9 @@ enum MaintenancePlanIntervalTypeEnum: string
     public function label(): string
     {
         return match ($this) {
-            self::Days => __('common.Dias'),
-            self::UsageHours => __('common.Horas de uso'),
-            self::Cycles => __('common.Ciclos'),
+            self::Days => __('common.days'),
+            self::UsageHours => __('common.usage_hours'),
+            self::Cycles => __('common.cycles'),
         };
     }
 

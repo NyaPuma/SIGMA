@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Comentariu adăugat',
     'attachment_added' => 'Atașament adăugat',
     'budget_request' => 'Cerere de buget',
-    'Estatísticas' => 'Statistici',
+    'statistics' => 'Statistici',
 ];

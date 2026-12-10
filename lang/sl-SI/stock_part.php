@@ -8,5 +8,5 @@ return [
     'details' => 'Podrobnosti',
     'edit' => 'Uredi',
     'empty' => 'Z uporabljenimi filtri ni najdenih nobenih delov',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Prag, od katerega dalje proračun potrebuje odobritev.',
+    'threshold_above_which_a_budget_needs_approval' => 'Prag, od katerega dalje proračun potrebuje odobritev.',
 ];

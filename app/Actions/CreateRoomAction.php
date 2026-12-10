@@ -10,7 +10,7 @@ final readonly class CreateRoomAction
 {
     public function execute(StoreRoomData $data): Room
     {
-        return DB::transaction(function () use ($data) {
+        return DB::connection('assets')->transaction(function () use ($data) {
             $room = Room::create([
                 'name' => trim($data->name),
                 'code' => $data->code !== null && trim($data->code) !== ''

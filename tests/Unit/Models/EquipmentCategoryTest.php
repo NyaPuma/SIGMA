@@ -13,7 +13,7 @@ class EquipmentCategoryTest extends TestCase
 
     public function test_equipment_category_has_equipments_relationship()
     {
-        $category = EquipmentCategory::factory()->create(['name' => 'Informática']);
+        $category = EquipmentCategory::factory()->create(['name' => 'IT']);
         $equipment = Equipment::factory()->create(['category_id' => $category->id]);
 
         $this->assertTrue($category->equipments->contains($equipment));

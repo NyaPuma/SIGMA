@@ -113,7 +113,7 @@ class ModelLifecycleTest extends FeatureTestCase
         $response = $this->postJson('/tickets', [
             'title' => 'Persistence Test Ticket',
             'description' => 'Full lifecycle test',
-            'priority' => 'média',
+            'priority' => 'medium',
         ]);
         $response->assertStatus(201);
         $ticketId = $response->json('ticket.id');

@@ -47,12 +47,12 @@ final class TicketStatusService
 
         if ($id === null) {
             $code = match ($status) {
-                TicketStatusEnum::Open => 'ABERTA',
-                TicketStatusEnum::InProgress => 'EM_CURSO',
-                TicketStatusEnum::Closed => 'FECHADA',
-                TicketStatusEnum::Cancelled => 'CANCELADA',
-                TicketStatusEnum::PendingBudget => 'PENDENTE_ORCAMENTO',
-                TicketStatusEnum::Rejected => 'RECUSADA',
+                TicketStatusEnum::Open => 'OPEN',
+                TicketStatusEnum::InProgress => 'IN_PROGRESS',
+                TicketStatusEnum::Closed => 'CLOSED',
+                TicketStatusEnum::Cancelled => 'CANCELLED',
+                TicketStatusEnum::PendingBudget => 'PENDING_BUDGET',
+                TicketStatusEnum::Rejected => 'REJECTED',
             };
             $statusModel = TicketStatus::firstOrCreate(['name' => $name], ['code' => $code]);
             $id = $statusModel->id;

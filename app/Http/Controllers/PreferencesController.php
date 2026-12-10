@@ -122,11 +122,11 @@ final class PreferencesController extends Controller
             return response()->json([
                 'success' => true,
                 'language' => $locale,
-                'message' => __('preferences.Idioma atualizado com sucesso.'),
+                'message' => __('preferences.language_updated_successfully'),
             ]);
         }
 
-        return back()->with('success', __('preferences.Idioma atualizado com sucesso.'));
+        return back()->with('success', __('preferences.language_updated_successfully'));
     }
 
     /**
@@ -156,11 +156,11 @@ final class PreferencesController extends Controller
             return response()->json([
                 'success' => true,
                 'currency' => $validated['currency'],
-                'message' => __('preferences.Moeda atualizada com sucesso.'),
+                'message' => __('preferences.currency_updated_successfully'),
             ]);
         }
 
-        return back()->with('success', __('preferences.Moeda atualizada com sucesso.'));
+        return back()->with('success', __('preferences.currency_updated_successfully'));
     }
 
     /**
@@ -190,11 +190,11 @@ final class PreferencesController extends Controller
             return response()->json([
                 'success' => true,
                 'date_format' => $validated['date_format'],
-                'message' => __('preferences.Formato de data atualizado com sucesso.'),
+                'message' => __('preferences.date_format_updated_successfully'),
             ]);
         }
 
-        return back()->with('success', __('preferences.Formato de data atualizado com sucesso.'));
+        return back()->with('success', __('preferences.date_format_updated_successfully'));
     }
 
     /**
@@ -224,11 +224,11 @@ final class PreferencesController extends Controller
             return response()->json([
                 'success' => true,
                 'time_format' => $validated['time_format'],
-                'message' => __('preferences.Formato de hora atualizado com sucesso.'),
+                'message' => __('preferences.time_format_updated_successfully'),
             ]);
         }
 
-        return back()->with('success', __('preferences.Formato de hora atualizado com sucesso.'));
+        return back()->with('success', __('preferences.time_format_updated_successfully'));
     }
 
     /**
@@ -258,11 +258,11 @@ final class PreferencesController extends Controller
             return response()->json([
                 'success' => true,
                 'number_format' => $validated['number_format'],
-                'message' => __('preferences.Formato de números atualizado com sucesso.'),
+                'message' => __('preferences.number_format_updated_successfully'),
             ]);
         }
 
-        return back()->with('success', __('preferences.Formato de números atualizado com sucesso.'));
+        return back()->with('success', __('preferences.number_format_updated_successfully'));
     }
 
     /**
@@ -287,10 +287,10 @@ final class PreferencesController extends Controller
             return response()->json([
                 'success' => true,
                 'preferences' => $validated,
-                'message' => __('preferences.Preferências atualizadas com sucesso.'),
+                'message' => __('preferences.preferences_updated_successfully'),
             ]);
         }
 
-        return back()->with('success', __('preferences.Preferências atualizadas com sucesso.'));
+        return back()->with('success', __('preferences.preferences_updated_successfully'));
     }
 }

@@ -39,8 +39,8 @@ final class AdminController extends Controller
         // 3. Validate status and set the formatted message with i18n
         $isApproved = BudgetStatusEnum::normalize($updatedTicket->budget_status) === BudgetStatusEnum::Approved;
         $message = $isApproved
-            ? __('tickets.Orçamento aprovado. Ticket desbloqueado para intervenção.')
-            : __('common.Orçamento recusado. Reparação abortada.');
+            ? __('tickets.budget_approved_ticket_unlocked_for_intervention')
+            : __('common.budget_rejected_repair_aborted');
 
         $updatedTicket->loadMissing(['equipment', 'room', 'technician', 'status']);
 
@@ -76,7 +76,7 @@ final class AdminController extends Controller
         $ticket->loadMissing(['equipment', 'room', 'technician', 'status']);
 
         return response()->json([
-            'message' => __('messages.Ticket preventivo criado com sucesso.'),
+            'message' => __('messages.preventive_ticket_created_successfully'),
             'ticket' => new TicketResource($ticket),
         ], 201);
     }

@@ -5,7 +5,6 @@ namespace Tests\Unit\Services;
 use App\Enums\UserRoleEnum;
 use App\Models\User;
 use App\Services\PasswordResetService;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\Test;
@@ -35,7 +34,7 @@ class PasswordResetServiceTest extends FeatureTestCase
 
         $this->assertEquals(64, strlen($token));
 
-        $record = DB::table('password_reset_tokens')->where('email', 'joao@example.com')->first();
+        $record = $this->dbTable('password_reset_tokens')->where('email', 'joao@example.com')->first();
 
         $this->assertNotNull($record);
         $this->assertNotEquals($token, $record->token);
@@ -47,7 +46,7 @@ class PasswordResetServiceTest extends FeatureTestCase
     {
         $token = $this->service->createResetToken('JOAO.TESTE@Example.com');
 
-        $record = DB::table('password_reset_tokens')->where('email', 'joao.teste@example.com')->first();
+        $record = $this->dbTable('password_reset_tokens')->where('email', 'joao.teste@example.com')->first();
 
         $this->assertNotNull($record);
         $this->assertNotNull($token);
@@ -59,7 +58,7 @@ class PasswordResetServiceTest extends FeatureTestCase
         $this->service->createResetToken('user@example.com');
         $secondToken = $this->service->createResetToken('user@example.com');
 
-        $records = DB::table('password_reset_tokens')->where('email', 'user@example.com')->count();
+        $records = $this->dbTable('password_reset_tokens')->where('email', 'user@example.com')->count();
 
         $this->assertEquals(1, $records);
         $this->assertNotNull($secondToken);
@@ -113,14 +112,14 @@ class PasswordResetServiceTest extends FeatureTestCase
 
         $token = $this->service->createResetToken($user->email);
 
-        DB::table('password_reset_tokens')
+        $this->dbTable('password_reset_tokens')
             ->where('email', $user->email)
             ->update(['created_at' => now()->subMinutes(61)]);
 
         $result = $this->service->validateToken($user->email, $token);
 
         $this->assertNull($result);
-        $this->assertEquals(0, DB::table('password_reset_tokens')->where('email', $user->email)->count());
+        $this->assertEquals(0, $this->dbTable('password_reset_tokens')->where('email', $user->email)->count());
     }
 
     #[Test]
@@ -134,7 +133,7 @@ class PasswordResetServiceTest extends FeatureTestCase
 
         $token = $this->service->createResetToken($user->email);
 
-        DB::table('password_reset_tokens')
+        $this->dbTable('password_reset_tokens')
             ->where('email', $user->email)
             ->update(['created_at' => now()->subMinutes(30)]);
 
@@ -157,6 +156,6 @@ class PasswordResetServiceTest extends FeatureTestCase
         $this->assertTrue(Hash::check('NovaSenhaSegura456', $user->fresh()->password));
         $this->assertNotEquals('SenhaForte123', $user->fresh()->password);
         $this->assertNull($user->fresh()->api_token);
-        $this->assertEquals(0, DB::table('password_reset_tokens')->where('email', $user->email)->count());
+        $this->assertEquals(0, $this->dbTable('password_reset_tokens')->where('email', $user->email)->count());
     }
 }

@@ -8,5 +8,5 @@ return [
     'details' => 'Прикажи детали',
     'edit' => 'Уреди',
     'empty' => 'Не се најдени делови со применетите филтри',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Праг над кој буџетот бара одобрување.',
+    'threshold_above_which_a_budget_needs_approval' => 'Праг над кој буџетот бара одобрување.',
 ];

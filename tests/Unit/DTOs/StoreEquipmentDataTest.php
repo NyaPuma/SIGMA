@@ -25,11 +25,11 @@ class StoreEquipmentDataTest extends TestCase
     public function it_creates_dto_from_request_and_normalizes_serial(): void
     {
         $dto = StoreEquipmentData::fromRequest([
-            'name' => '  Portátil  ',
+            'name' => '  Laptop  ',
             'serial' => '  lt-2026  ',
         ]);
 
-        $this->assertEquals('Portátil', $dto->name);
+        $this->assertEquals('Laptop', $dto->name);
         $this->assertEquals('LT-2026', $dto->serial);
     }
 
@@ -65,7 +65,7 @@ class StoreEquipmentDataTest extends TestCase
             'manufacturer' => null,
             'purchase_date' => null,
             'warranty_until' => null,
-            'status' => 'operacional',
+            'status' => 'operational',
             'notes' => null,
         ], $dto->toArray());
     }

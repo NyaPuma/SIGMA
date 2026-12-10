@@ -16,7 +16,7 @@ class UserProfilesSeeder extends Seeder
         ];
 
         foreach ($profiles as $profile) {
-            DB::table('user_profiles')->updateOrInsert(
+            DB::connection('core')->table('user_profiles')->updateOrInsert(
                 ['name' => $profile['name']],
                 ['name' => $profile['name'], 'created_at' => now(), 'updated_at' => now()]
             );

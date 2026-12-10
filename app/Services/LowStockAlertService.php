@@ -64,7 +64,7 @@ final class LowStockAlertService
         $entries = [];
 
         foreach ($parts as $part) {
-            $message = __('stock.:part — stock atual :current (mínimo :min)', [
+            $message = __('stock.part_current_stock_current_minimum_min', [
                 'part' => $part->name,
                 'current' => $part->current_stock,
                 'min' => $part->min_stock,

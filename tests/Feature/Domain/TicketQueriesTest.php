@@ -168,14 +168,14 @@ class TicketQueriesTest extends DatabaseTestCase
     #[Test]
     public function top_entities_query_returns_top_equipments_rooms_and_technicians(): void
     {
-        $technicianA = User::factory()->create(['name' => 'Técnica Ana']);
-        $technicianB = User::factory()->create(['name' => 'Técnico Bruno']);
+        $technicianA = User::factory()->create(['name' => 'Ana Technician']);
+        $technicianB = User::factory()->create(['name' => 'Bruno Technician']);
 
-        $roomA = Room::factory()->create(['name' => 'Laboratório A']);
+        $roomA = Room::factory()->create(['name' => 'Laboratory A']);
         $roomB = Room::factory()->create(['name' => 'Sala B']);
 
         $equipmentA = Equipment::factory()->create(['room_id' => $roomA->id, 'name' => 'Impressora A']);
-        $equipmentB = Equipment::factory()->create(['room_id' => $roomB->id, 'name' => 'Portátil B']);
+        $equipmentB = Equipment::factory()->create(['room_id' => $roomB->id, 'name' => 'Laptop B']);
 
         $this->createTicket(['equipment_id' => $equipmentA->id, 'room_id' => $roomA->id, 'assigned_to' => $technicianA->id]);
         $this->createTicket(['equipment_id' => $equipmentA->id, 'room_id' => $roomA->id, 'assigned_to' => $technicianA->id]);
@@ -192,11 +192,11 @@ class TicketQueriesTest extends DatabaseTestCase
         $this->assertEquals(2, $equipments->first()['total']);
         $this->assertEquals('interventions', $equipments->first()['subtitle']);
 
-        $this->assertEquals('Laboratório A', $rooms->first()['name']);
+        $this->assertEquals('Laboratory A', $rooms->first()['name']);
         $this->assertEquals(2, $rooms->first()['total']);
         $this->assertEquals('tickets', $rooms->first()['subtitle']);
 
-        $this->assertEquals('Técnica Ana', $technicians->first()['name']);
+        $this->assertEquals('Ana Technician', $technicians->first()['name']);
         $this->assertEquals(2, $technicians->first()['total']);
         $this->assertEquals('actions', $technicians->first()['subtitle']);
     }

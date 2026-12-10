@@ -11,6 +11,7 @@ use App\Services\TicketStatusService;
 use Illuminate\Process\FakeProcessResult;
 use Illuminate\Process\PendingProcess;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Process;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Base\DatabaseTestCase;
@@ -30,10 +31,16 @@ class ConsoleCommandsTest extends DatabaseTestCase
     #[Test]
     public function db_backup_fails_gracefully_for_unknown_connection(): void
     {
+        Log::spy();
+
         $exitCode = Artisan::call('db:backup', ['--connection' => 'nonexistent']);
 
         $this->assertEquals(1, $exitCode);
         $this->assertStringContainsString('was not found', Artisan::output());
+
+        Log::shouldHaveReceived('error')->withArgs(
+            static fn (string $message, array $context): bool => $context['connection'] === 'nonexistent'
+        )->once();
     }
 
     #[Test]
@@ -107,6 +114,86 @@ class ConsoleCommandsTest extends DatabaseTestCase
         foreach ($artifacts as $artifact) {
             unlink($artifact);
         }
+        @rmdir($backupDir);
+    }
+
+    #[Test]
+    public function db_backup_covers_every_module_connection_by_default(): void
+    {
+        $backupDir = storage_path('app/testing-backups');
+        $modules = ['core', 'assets', 'maintenance', 'inventory', 'platform', 'infrastructure'];
+        $dumpedDatabases = [];
+
+        foreach ($modules as $module) {
+            config(["database.connections.{$module}" => [
+                'driver' => 'pgsql',
+                'host' => "db-{$module}",
+                'port' => 5432,
+                'database' => "sgm_{$module}",
+                'username' => 'sigma_app',
+                'password' => 'super-secret',
+            ]]);
+        }
+
+        config([
+            'backup.database.connection' => null,
+            'backup.storage.enabled' => false,
+            'backup.offsite.enabled' => false,
+        ]);
+
+        $optionValue = static function (string $command, string $option): ?string {
+            if (preg_match('/'.$option.'=(?:"([^"]+)"|\'([^\']+)\'|(\S+))/', $command, $matches) !== 1) {
+                return null;
+            }
+
+            foreach ([1, 2, 3] as $group) {
+                if (($matches[$group] ?? '') !== '') {
+                    return $matches[$group];
+                }
+            }
+
+            return null;
+        };
+
+        // The fake stands in for pg_dump: it records which database was dumped and
+        // writes the dump file the command expects to find afterwards.
+        Process::fake(function (PendingProcess $process) use (&$dumpedDatabases, $optionValue): FakeProcessResult {
+            $command = is_string($process->command) ? $process->command : '';
+
+            if (! str_starts_with($command, 'pg_dump')) {
+                return Process::result();
+            }
+
+            $database = $optionValue($command, '--dbname');
+            if ($database !== null) {
+                $dumpedDatabases[] = $database;
+            }
+
+            $target = $optionValue($command, '--file');
+            if ($target !== null) {
+                file_put_contents($target, "-- pg_dump export\n");
+            }
+
+            return Process::result();
+        });
+
+        $exitCode = Artisan::call('db:backup', [
+            '--path' => $backupDir,
+            '--no-compress' => true,
+        ]);
+
+        $this->assertEquals(0, $exitCode, (string) Artisan::output());
+        $this->assertEqualsCanonicalizing(
+            array_map(static fn (string $module): string => "sgm_{$module}", $modules),
+            $dumpedDatabases
+        );
+
+        foreach ($modules as $module) {
+            $artifacts = glob($backupDir.DIRECTORY_SEPARATOR."backup_*_{$module}.sql") ?: [];
+            $this->assertCount(1, $artifacts, "Missing backup artifact for the {$module} connection.");
+            unlink($artifacts[0]);
+        }
+
         @rmdir($backupDir);
     }
 

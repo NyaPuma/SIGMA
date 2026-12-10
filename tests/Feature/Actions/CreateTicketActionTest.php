@@ -49,8 +49,8 @@ final class CreateTicketActionTest extends TestCase
         $action = new CreateTicketAction(app(TicketStatusService::class));
 
         $ticket = $action->execute($user, new CreateTicketData(
-            title: 'Referência longa',
-            description: 'Descrição',
+            title: 'Long reference',
+            description: 'Description',
             priority: TicketPriorityEnum::Low,
             equipmentId: null,
             roomId: null,

@@ -9,6 +9,8 @@ class UserPreference extends Model
 {
     // (no factory)
 
+    protected $connection = 'core';
+
     /**
      * The attributes that are mass assignable.
      *

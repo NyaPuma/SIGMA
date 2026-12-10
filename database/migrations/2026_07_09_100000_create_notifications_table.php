@@ -8,22 +8,22 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('notifications', function (Blueprint $table) {
+        Schema::connection('platform')->create('notifications', function (Blueprint $table) {
             $table->id();
 
             /*
             |--------------------------------------------------------------------------
-            | Destinatário
+            | Recipient
             |--------------------------------------------------------------------------
             */
 
+            // Cross-module reference to core.users: indexed, not constrained.
             $table->foreignId('user_id')
-                ->constrained('users')
-                ->cascadeOnDelete();
+                ->index();
 
             /*
             |--------------------------------------------------------------------------
-            | Conteúdo
+            | Content
             |--------------------------------------------------------------------------
             */
 
@@ -57,7 +57,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | Estado
+            | Status
             |--------------------------------------------------------------------------
             */
 
@@ -69,7 +69,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | Navegação
+            | Navigation
             |--------------------------------------------------------------------------
             */
 
@@ -78,7 +78,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | Entidade relacionada (Polimórfica)
+            | Related entity (Polymorphic)
             |--------------------------------------------------------------------------
             */
 
@@ -90,7 +90,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | Dados adicionais
+            | Additional data
             |--------------------------------------------------------------------------
             */
 
@@ -99,7 +99,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | Expiração
+            | Expiration
             |--------------------------------------------------------------------------
             */
 
@@ -168,6 +168,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('notifications');
+        Schema::connection('platform')->dropIfExists('notifications');
     }
 };

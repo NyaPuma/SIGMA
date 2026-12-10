@@ -29,11 +29,11 @@ final class TicketStatusChanged extends Notification implements ShouldQueue
      */
     public function via(object $notifiable): array
     {
-        // Ver NewTicketNotification::via() — o canal `database` do framework não é
-        // compatível com o esquema da tabela `notifications` deste projecto, por isso o
-        // INSERT falhava a cada tentativa do job. As linhas do painel são escritas por
-        // `NotificationCreatorService` (fecho, override de prioridade, orçamento, stock
-        // baixo), o que já acontecia independentemente deste canal.
+        // See NewTicketNotification::via() — the framework `database` channel is not
+        // compatible with this project's `notifications` table schema, so the INSERT
+        // failed on every job attempt. Panel rows are written by
+        // `NotificationCreatorService` (closure, priority override, budget, low stock),
+        // which already happened regardless of this channel.
         return ['mail'];
     }
 

@@ -8,23 +8,23 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('audits', function (Blueprint $table) {
+        Schema::connection('platform')->create('audits', function (Blueprint $table) {
             $table->id();
 
             /*
             |--------------------------------------------------------------------------
-            | Utilizador
+            | User
             |--------------------------------------------------------------------------
             */
 
+            // Cross-module reference to core.users: indexed, not constrained.
             $table->foreignId('user_id')
                 ->nullable()
-                ->constrained('users')
-                ->nullOnDelete();
+                ->index();
 
             /*
             |--------------------------------------------------------------------------
-            | Modelo Auditado (Polimórfico)
+            | Audited Model (Polymorphic)
             |--------------------------------------------------------------------------
             */
 
@@ -34,7 +34,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | Evento
+            | Event
             |--------------------------------------------------------------------------
             */
 
@@ -47,7 +47,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | Alterações
+            | Changes
             |--------------------------------------------------------------------------
             */
 
@@ -57,7 +57,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | Informação da Requisição
+            | Request Information
             |--------------------------------------------------------------------------
             */
 
@@ -77,7 +77,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | Índices
+            | Indexes
             |--------------------------------------------------------------------------
             */
 
@@ -109,6 +109,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('audits');
+        Schema::connection('platform')->dropIfExists('audits');
     }
 };

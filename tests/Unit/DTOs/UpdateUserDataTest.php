@@ -22,12 +22,12 @@ class UpdateUserDataTest extends TestCase
     public function it_creates_dto_from_request_and_normalizes_email(): void
     {
         $dto = UpdateUserData::fromRequest([
-            'name' => '  João  ',
+            'name' => '  John  ',
             'email' => '  JOAO@Example.com  ',
             'password' => 'nova-secret',
         ]);
 
-        $this->assertEquals('João', $dto->name);
+        $this->assertEquals('John', $dto->name);
         $this->assertEquals('joao@example.com', $dto->email);
         $this->assertEquals('nova-secret', $dto->password);
         $this->assertTrue($dto->hasPassword());

@@ -3,12 +3,41 @@
 namespace Tests;
 
 use App\Services\TicketStatusService;
+use App\Support\DatabaseModules;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use OpenAI\Laravel\Facades\OpenAI;
 
 abstract class TestCase extends BaseTestCase
 {
+    /**
+     * Keep every module's in-memory database alive between tests and roll its
+     * writes back with the test.
+     *
+     * RefreshDatabase reads this property; an inherited connectionsToTransact()
+     * method would be shadowed by the trait the test classes use themselves.
+     *
+     * @var list<string>
+     */
+    protected array $connectionsToTransact = [];
+
+    protected function refreshApplication(): void
+    {
+        parent::refreshApplication();
+
+        $this->connectionsToTransact = [
+            config('database.default'),
+            'core',
+            'assets',
+            'maintenance',
+            'inventory',
+            'platform',
+            'infrastructure',
+        ];
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -18,7 +47,7 @@ abstract class TestCase extends BaseTestCase
         // The state cache (static + Cache) persists across tests within the same process,
         // but RefreshDatabase resets SQLite auto-increments on every rollback.
         // Without the flush, cached IDs point to wrong states after a re-seed.
-        if (Schema::hasTable('ticket_statuses')) {
+        if (Schema::connection($this->connectionForTable('ticket_statuses'))->hasTable('ticket_statuses')) {
             app(TicketStatusService::class)->flush();
         }
 
@@ -131,5 +160,94 @@ abstract class TestCase extends BaseTestCase
         ];
 
         file_put_contents($manifest, json_encode($stub, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+    }
+
+    /**
+     * Resolve a table name to its module connection before delegating to
+     * Laravel's assertions; an explicitly passed connection always wins.
+     */
+    protected function assertDatabaseHas($table, array $data = [], $connection = null)
+    {
+        return parent::assertDatabaseHas($table, $data, $connection ?? $this->moduleConnectionFor($table));
+    }
+
+    protected function assertDatabaseMissing($table, array $data = [], $connection = null)
+    {
+        return parent::assertDatabaseMissing($table, $data, $connection ?? $this->moduleConnectionFor($table));
+    }
+
+    protected function assertDatabaseCount($table, ?int $count = null, $connection = null)
+    {
+        return parent::assertDatabaseCount($table, $count, $connection ?? $this->moduleConnectionFor($table));
+    }
+
+    protected function assertDatabaseEmpty($table, $connection = null)
+    {
+        return parent::assertDatabaseEmpty($table, $connection ?? $this->moduleConnectionFor($table));
+    }
+
+    protected function assertSoftDeleted($table, array $data = [], $connection = null, $deletedAtColumn = 'deleted_at')
+    {
+        return parent::assertSoftDeleted($table, $data, $connection ?? $this->moduleConnectionFor($table), $deletedAtColumn);
+    }
+
+    protected function assertNotSoftDeleted($table, array $data = [], $connection = null, $deletedAtColumn = 'deleted_at')
+    {
+        return parent::assertNotSoftDeleted($table, $data, $connection ?? $this->moduleConnectionFor($table), $deletedAtColumn);
+    }
+
+    /**
+     * Name of the connection that owns a table, for direct schema/query checks.
+     */
+    protected function connectionForTable(string $table): string
+    {
+        return DatabaseModules::connectionFor($table) ?? (string) config('database.default');
+    }
+
+    /**
+     * Query builder on the connection that owns the table.
+     */
+    protected function dbTable(string $table): Builder
+    {
+        return DB::connection($this->connectionForTable($table))->table($table);
+    }
+
+    /**
+     * Enable the query log on every connection the suite transacts. Models
+     * query their module connection, so DB::enableQueryLog() alone (which
+     * only covers the default connection) records nothing for them.
+     */
+    protected function enableQueryLog(): void
+    {
+        foreach ($this->connectionsToTransact as $name) {
+            DB::connection($name)->flushQueryLog();
+            DB::connection($name)->enableQueryLog();
+        }
+    }
+
+    protected function disableQueryLog(): void
+    {
+        foreach ($this->connectionsToTransact as $name) {
+            DB::connection($name)->disableQueryLog();
+        }
+    }
+
+    /**
+     * @return list<array{query: string, bindings: array<mixed>, time: float|null}>
+     */
+    protected function getQueryLog(): array
+    {
+        $log = [];
+
+        foreach ($this->connectionsToTransact as $name) {
+            $log = [...$log, ...DB::connection($name)->getQueryLog()];
+        }
+
+        return array_values($log);
+    }
+
+    private function moduleConnectionFor(mixed $table): ?string
+    {
+        return is_string($table) ? DatabaseModules::connectionFor($table) : null;
     }
 }

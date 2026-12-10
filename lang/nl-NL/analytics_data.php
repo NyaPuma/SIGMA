@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Reactie toegevoegd',
     'attachment_added' => 'Bijlage toegevoegd',
     'budget_request' => 'Offerteaanvraag',
-    'Estatísticas' => 'Statistieken',
+    'statistics' => 'Statistieken',
 ];

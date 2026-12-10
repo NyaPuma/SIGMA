@@ -19,7 +19,7 @@ abstract class Controller
         $user = Auth::guard('api')->user() ?? $request->user();
 
         if (! $user) {
-            abort(401, __('auth.Autenticação necessária. Envie o token de autenticação no cabeçalho.'));
+            abort(401, __('auth.authentication_required_send_the_authentication_token_in_the'));
         }
 
         return $user;

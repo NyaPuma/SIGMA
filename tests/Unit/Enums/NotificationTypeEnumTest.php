@@ -9,6 +9,11 @@ use Tests\TestCase;
 
 class NotificationTypeEnumTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+    }
+
     #[Test]
     public function it_has_correct_values(): void
     {
@@ -25,9 +30,9 @@ class NotificationTypeEnumTest extends TestCase
     #[Test]
     public function it_returns_labels_in_portuguese(): void
     {
-        $this->assertEquals('Pedido de Orçamento', NotificationTypeEnum::BudgetRequest->label());
-        $this->assertEquals('Ticket Encerrado', NotificationTypeEnum::TicketClosed->label());
-        $this->assertEquals('Alteração Manual de Prioridade', NotificationTypeEnum::PriorityOverride->label());
+        $this->assertEquals('Budget Request', NotificationTypeEnum::BudgetRequest->label());
+        $this->assertEquals('Ticket Closed', NotificationTypeEnum::TicketClosed->label());
+        $this->assertEquals('Manual Priority Change', NotificationTypeEnum::PriorityOverride->label());
     }
 
     #[Test]

@@ -8,5 +8,5 @@ return [
     'details' => 'Details bekijken',
     'edit' => 'Bewerken',
     'empty' => 'Geen onderdeel gevonden met de toegepaste filters',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Drempel vanaf welke een offerte goedkeuring vereist.',
+    'threshold_above_which_a_budget_needs_approval' => 'Drempel vanaf welke een offerte goedkeuring vereist.',
 ];

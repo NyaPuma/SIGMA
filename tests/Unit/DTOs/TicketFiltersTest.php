@@ -26,7 +26,7 @@ class TicketFiltersTest extends TestCase
     {
         $dto = TicketFilters::fromRequest([
             'q' => '  impressora  ',
-            'priority' => 'alta',
+            'priority' => 'high',
             'status' => TicketStatusEnum::Open->value,
             'date_from' => '2026-07-01',
             'date_to' => '2026-07-31',
@@ -62,11 +62,11 @@ class TicketFiltersTest extends TestCase
     #[Test]
     public function it_converts_to_array_with_enum_values(): void
     {
-        $dto = TicketFilters::fromRequest(['priority' => 'alta', 'q' => 'abc']);
+        $dto = TicketFilters::fromRequest(['priority' => 'high', 'q' => 'abc']);
 
         $this->assertEquals([
             'q' => 'abc',
-            'priority' => 'alta',
+            'priority' => 'high',
         ], $dto->toArray());
     }
 

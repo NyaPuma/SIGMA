@@ -6,7 +6,6 @@ use App\Enums\TicketStatusEnum;
 use Database\Seeders\BulkOperationalDataSeeder;
 use Database\Seeders\TicketLookupSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class ComplianceSeedersTest extends TestCase
@@ -20,13 +19,13 @@ class ComplianceSeedersTest extends TestCase
             BulkOperationalDataSeeder::class,
         ]);
 
-        $this->assertGreaterThanOrEqual(30, DB::table('users')->count());
-        $this->assertGreaterThanOrEqual(45, DB::table('rooms')->count());
-        $this->assertGreaterThanOrEqual(30, DB::table('equipment_categories')->count());
-        $this->assertGreaterThanOrEqual(40, DB::table('equipments')->count());
-        $this->assertGreaterThanOrEqual(60, DB::table('tickets')->count());
+        $this->assertGreaterThanOrEqual(30, $this->dbTable('users')->count());
+        $this->assertGreaterThanOrEqual(45, $this->dbTable('rooms')->count());
+        $this->assertGreaterThanOrEqual(30, $this->dbTable('equipment_categories')->count());
+        $this->assertGreaterThanOrEqual(40, $this->dbTable('equipments')->count());
+        $this->assertGreaterThanOrEqual(60, $this->dbTable('tickets')->count());
 
-        $syntheticUsers = DB::table('users')
+        $syntheticUsers = $this->dbTable('users')
             ->where('id', '>', 3)
             ->whereNotNull('email')
             ->pluck('email');
@@ -45,7 +44,7 @@ class ComplianceSeedersTest extends TestCase
             BulkOperationalDataSeeder::class,
         ]);
 
-        $present = DB::table('tickets')
+        $present = $this->dbTable('tickets')
             ->join('ticket_statuses', 'tickets.status_id', '=', 'ticket_statuses.id')
             ->distinct()
             ->pluck('ticket_statuses.name');
@@ -53,7 +52,7 @@ class ComplianceSeedersTest extends TestCase
         foreach (TicketStatusEnum::cases() as $status) {
             $this->assertTrue(
                 $present->contains($status->value),
-                "O estado {$status->value} deve estar representado nos tickets semeados.",
+                "The status {$status->value} must be represented in the seeded tickets.",
             );
         }
     }

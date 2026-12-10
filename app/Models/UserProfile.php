@@ -26,6 +26,8 @@ final class UserProfile extends Model
 
     protected $table = 'user_profiles';
 
+    protected $connection = 'core';
+
     protected $fillable = [
         'name',
         'description',

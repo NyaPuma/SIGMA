@@ -8,6 +8,7 @@ use App\Models\Audit;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -33,9 +34,9 @@ trait Auditable
      */
     public static function bootAuditable(): void
     {
-        // O esquema de `audits.event` aceita precisamente estes quatro valores
-        // (ver 0001_01_01_000006_create_audits_table.php); sem 'restored' aqui, um
-        // `$model->restore()` não deixava nenhum rasto na auditoria.
+        // The `audits.event` schema accepts exactly these four values
+        // (see 0001_01_01_000006_create_audits_table.php); without 'restored' here,
+        // `$model->restore()` left no trace in the audit.
         foreach (['created', 'updated', 'deleted', 'restored'] as $event) {
             call_user_func([static::class, $event], function (Model $model) use ($event): void {
                 try {
@@ -86,7 +87,7 @@ trait Auditable
             }
         }
 
-        Audit::create([
+        $payload = [
             'user_id' => $userId,
             'auditable_type' => get_class($model),
             'auditable_id' => $model->getKey(),
@@ -96,7 +97,23 @@ trait Auditable
             'url' => $request?->fullUrl(),
             'ip_address' => $request?->ip(),
             'user_agent' => $request?->userAgent(),
-        ]);
+        ];
+
+        // Audits live on `platform` while the audited model lives on its own
+        // module connection: defer the write so a rolled-back business
+        // transaction cannot leave an audit row behind. With no transaction
+        // open the callback runs immediately.
+        DB::connection('platform')->afterCommit(static function () use ($payload): void {
+            try {
+                Audit::create($payload);
+            } catch (Throwable $e) {
+                Log::warning('Audit trail failed', [
+                    'model' => $payload['auditable_type'],
+                    'event' => $payload['event'],
+                    'error' => $e->getMessage(),
+                ]);
+            }
+        });
     }
 
     /**

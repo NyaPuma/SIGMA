@@ -3,7 +3,7 @@
 return [
     'resolution' => 'Gemiddelde oplossingstijd',
     'waiting' => 'Gemiddelde wachttijd',
-    'open' => 'Open tickets',
+    'open' => 'Openstaande tickets',
     'resolved' => 'Opgeloste tickets',
     'mttr' => 'MTTR',
     'assignment' => 'Tijd tot toewijzing',

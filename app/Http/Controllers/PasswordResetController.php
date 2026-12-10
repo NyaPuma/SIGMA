@@ -33,7 +33,7 @@ final class PasswordResetController extends Controller
         }
 
         return response()->json([
-            'message' => __('messages.Email de recuperação enviado com sucesso.'),
+            'message' => __('messages.recovery_email_sent_successfully'),
             // A reset token is a credential: returning it everywhere the app is not the
             // developer's own machine lets anyone who can reach this endpoint take over
             // the account, so only `local` and `testing` may see it. Environments such as
@@ -54,14 +54,14 @@ final class PasswordResetController extends Controller
 
         if (! $user) {
             return response()->json([
-                'message' => __('validation.Token inválido ou expirado.'),
+                'message' => __('validation.invalid_or_expired_token'),
             ], 422);
         }
 
         $this->passwordResetService->resetPassword($user, $request->string('password')->toString());
 
         return response()->json([
-            'message' => __('messages.Password reposta com sucesso. Faça login.'),
+            'message' => __('messages.password_reset_successfully_log_in'),
         ]);
     }
 }

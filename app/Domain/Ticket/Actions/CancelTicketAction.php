@@ -23,7 +23,7 @@ final readonly class CancelTicketAction
     {
         $cancelledStatusId = $this->statusService->getByName(TicketStatusEnum::Cancelled);
 
-        return DB::transaction(function () use ($ticket, $cancelledStatusId): bool {
+        return DB::connection('maintenance')->transaction(function () use ($ticket, $cancelledStatusId): bool {
             $this->lockTicketRow($ticket);
 
             if ($ticket->status_id === $cancelledStatusId) {

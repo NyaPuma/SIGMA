@@ -24,7 +24,7 @@ final readonly class CloseTicketAction
     ): bool {
         $closedStatusId = $this->statusService->getByName(TicketStatusEnum::Closed);
 
-        return DB::transaction(function () use ($ticket, $closedStatusId, $cost, $report, $minutesSpent): bool {
+        return DB::connection('maintenance')->transaction(function () use ($ticket, $closedStatusId, $cost, $report, $minutesSpent): bool {
             // `closed_at` is only kept when the row really has one: the copy the caller
             // passed may predate a concurrent reopen that just cleared it.
             $this->lockTicketRow($ticket);

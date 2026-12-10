@@ -16,7 +16,7 @@ final readonly class CreateUserAction
 
     public function execute(StoreUserData $data): User
     {
-        return DB::transaction(function () use ($data) {
+        return DB::connection('core')->transaction(function () use ($data) {
             $user = User::create([
                 'name' => trim($data->name),
                 'email' => trim(strtolower($data->email)),

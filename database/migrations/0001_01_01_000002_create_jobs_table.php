@@ -14,7 +14,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('jobs', function (Blueprint $table) {
+        Schema::connection('infrastructure')->create('jobs', function (Blueprint $table) {
             $table->id();
 
             /*
@@ -68,7 +68,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('job_batches', function (Blueprint $table) {
+        Schema::connection('infrastructure')->create('job_batches', function (Blueprint $table) {
             $table->string('id', 255)
                 ->primary();
 
@@ -138,7 +138,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('failed_jobs', function (Blueprint $table) {
+        Schema::connection('infrastructure')->create('failed_jobs', function (Blueprint $table) {
             $table->id();
 
             /*
@@ -191,8 +191,8 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('failed_jobs');
-        Schema::dropIfExists('job_batches');
-        Schema::dropIfExists('jobs');
+        Schema::connection('infrastructure')->dropIfExists('failed_jobs');
+        Schema::connection('infrastructure')->dropIfExists('job_batches');
+        Schema::connection('infrastructure')->dropIfExists('jobs');
     }
 };

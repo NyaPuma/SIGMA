@@ -17,11 +17,11 @@ declare(strict_types=1);
 */
 
 return [
-    'default' => env('APP_LOCALE', 'pt-PT'),
+    'default' => env('APP_LOCALE', 'en-US'),
 
     'languages' => [
         'pt-PT' => [
-            'name' => 'Português',
+            'name' => 'Portuguese',
             'native' => 'Português',
             'flag' => 'pt',
             'rtl' => false,
@@ -32,7 +32,7 @@ return [
             'currencies' => ['EUR', 'BRL'],
         ],
         'pt-BR' => [
-            'name' => 'Português (Brasil)',
+            'name' => 'Portuguese (Brazil)',
             'native' => 'Português (Brasil)',
             'flag' => 'br',
             'rtl' => false,
@@ -65,7 +65,7 @@ return [
             'currencies' => ['USD', 'EUR', 'CAD', 'GBP'],
         ],
         'es-ES' => [
-            'name' => 'Espanhol',
+            'name' => 'Spanish',
             'native' => 'Español',
             'flag' => 'es',
             'rtl' => false,
@@ -76,7 +76,7 @@ return [
             'currencies' => ['EUR', 'USD', 'MXN', 'ARS'],
         ],
         'fr-FR' => [
-            'name' => 'Francês',
+            'name' => 'French',
             'native' => 'Français',
             'flag' => 'fr',
             'rtl' => false,
@@ -87,7 +87,7 @@ return [
             'currencies' => ['EUR', 'CAD', 'CHF'],
         ],
         'de-DE' => [
-            'name' => 'Alemão',
+            'name' => 'German',
             'native' => 'Deutsch',
             'flag' => 'de',
             'rtl' => false,
@@ -98,7 +98,7 @@ return [
             'currencies' => ['EUR', 'CHF'],
         ],
         'it-IT' => [
-            'name' => 'Italiano',
+            'name' => 'Italian',
             'native' => 'Italiano',
             'flag' => 'it',
             'rtl' => false,
@@ -109,7 +109,7 @@ return [
             'currencies' => ['EUR', 'CHF'],
         ],
         'nl-NL' => [
-            'name' => 'Neerlandês',
+            'name' => 'Dutch',
             'native' => 'Nederlands',
             'flag' => 'nl',
             'rtl' => false,
@@ -120,7 +120,7 @@ return [
             'currencies' => ['EUR'],
         ],
         'pl-PL' => [
-            'name' => 'Polaco',
+            'name' => 'Polish',
             'native' => 'Polski',
             'flag' => 'pl',
             'rtl' => false,
@@ -131,7 +131,7 @@ return [
             'currencies' => ['PLN', 'EUR'],
         ],
         'ro-RO' => [
-            'name' => 'Romeno',
+            'name' => 'Romanian',
             'native' => 'Română',
             'flag' => 'ro',
             'rtl' => false,
@@ -142,7 +142,7 @@ return [
             'currencies' => ['RON', 'EUR'],
         ],
         'el-GR' => [
-            'name' => 'Grego',
+            'name' => 'Greek',
             'native' => 'Ελληνικά',
             'flag' => 'gr',
             'rtl' => false,
@@ -153,7 +153,7 @@ return [
             'currencies' => ['EUR'],
         ],
         'cs-CZ' => [
-            'name' => 'Checo',
+            'name' => 'Czech',
             'native' => 'Čeština',
             'flag' => 'cz',
             'rtl' => false,
@@ -164,7 +164,7 @@ return [
             'currencies' => ['CZK', 'EUR'],
         ],
         'sv-SE' => [
-            'name' => 'Sueco',
+            'name' => 'Swedish',
             'native' => 'Svenska',
             'flag' => 'se',
             'rtl' => false,
@@ -175,7 +175,7 @@ return [
             'currencies' => ['SEK', 'EUR'],
         ],
         'da-DK' => [
-            'name' => 'Dinamarquês',
+            'name' => 'Danish',
             'native' => 'Dansk',
             'flag' => 'dk',
             'rtl' => false,
@@ -186,7 +186,7 @@ return [
             'currencies' => ['DKK', 'EUR'],
         ],
         'fi-FI' => [
-            'name' => 'Finlandês',
+            'name' => 'Finnish',
             'native' => 'Suomi',
             'flag' => 'fi',
             'rtl' => false,
@@ -197,7 +197,7 @@ return [
             'currencies' => ['EUR'],
         ],
         'hu-HU' => [
-            'name' => 'Húngaro',
+            'name' => 'Hungarian',
             'native' => 'Magyar',
             'flag' => 'hu',
             'rtl' => false,
@@ -208,7 +208,7 @@ return [
             'currencies' => ['HUF', 'EUR'],
         ],
         'tr-TR' => [
-            'name' => 'Turco',
+            'name' => 'Turkish',
             'native' => 'Türkçe',
             'flag' => 'tr',
             'rtl' => false,
@@ -219,7 +219,7 @@ return [
             'currencies' => ['TRY', 'EUR'],
         ],
         'ru-RU' => [
-            'name' => 'Russo',
+            'name' => 'Russian',
             'native' => 'Русский',
             'flag' => 'ru',
             'rtl' => false,
@@ -230,7 +230,7 @@ return [
             'currencies' => ['RUB', 'EUR'],
         ],
         'uk-UA' => [
-            'name' => 'Ucraniano',
+            'name' => 'Ukrainian',
             'native' => 'Українська',
             'flag' => 'ua',
             'rtl' => false,
@@ -241,7 +241,7 @@ return [
             'currencies' => ['UAH', 'EUR'],
         ],
         'bg-BG' => [
-            'name' => 'Búlgaro',
+            'name' => 'Bulgarian',
             'native' => 'Български',
             'flag' => 'bg',
             'rtl' => false,
@@ -252,7 +252,7 @@ return [
             'currencies' => ['BGN', 'EUR'],
         ],
         'hr-HR' => [
-            'name' => 'Croata',
+            'name' => 'Croatian',
             'native' => 'Hrvatski',
             'flag' => 'hr',
             'rtl' => false,
@@ -263,7 +263,7 @@ return [
             'currencies' => ['EUR'],
         ],
         'sr-RS' => [
-            'name' => 'Sérvio',
+            'name' => 'Serbian',
             'native' => 'Српски',
             'flag' => 'rs',
             'rtl' => false,
@@ -274,7 +274,7 @@ return [
             'currencies' => ['RSD', 'EUR'],
         ],
         'sk-SK' => [
-            'name' => 'Eslovaco',
+            'name' => 'Slovak',
             'native' => 'Slovenčina',
             'flag' => 'sk',
             'rtl' => false,
@@ -285,7 +285,7 @@ return [
             'currencies' => ['EUR'],
         ],
         'sl-SI' => [
-            'name' => 'Esloveno',
+            'name' => 'Slovenian',
             'native' => 'Slovenščina',
             'flag' => 'si',
             'rtl' => false,
@@ -296,7 +296,7 @@ return [
             'currencies' => ['EUR'],
         ],
         'et-EE' => [
-            'name' => 'Estónio',
+            'name' => 'Estonian',
             'native' => 'Eesti',
             'flag' => 'ee',
             'rtl' => false,
@@ -307,7 +307,7 @@ return [
             'currencies' => ['EUR'],
         ],
         'lv-LV' => [
-            'name' => 'Letão',
+            'name' => 'Latvian',
             'native' => 'Latviešu',
             'flag' => 'lv',
             'rtl' => false,
@@ -318,7 +318,7 @@ return [
             'currencies' => ['EUR'],
         ],
         'lt-LT' => [
-            'name' => 'Lituano',
+            'name' => 'Lithuanian',
             'native' => 'Lietuvių',
             'flag' => 'lt',
             'rtl' => false,
@@ -329,7 +329,7 @@ return [
             'currencies' => ['EUR'],
         ],
         'mk-MK' => [
-            'name' => 'Macedónio',
+            'name' => 'Macedonian',
             'native' => 'Македонски',
             'flag' => 'mk',
             'rtl' => false,
@@ -340,7 +340,7 @@ return [
             'currencies' => ['MKD', 'EUR'],
         ],
         'sq-AL' => [
-            'name' => 'Albanês',
+            'name' => 'Albanian',
             'native' => 'Shqip',
             'flag' => 'al',
             'rtl' => false,
@@ -351,7 +351,7 @@ return [
             'currencies' => ['EUR', 'ALL'],
         ],
         'ca-AD' => [
-            'name' => 'Catalão',
+            'name' => 'Catalan',
             'native' => 'Català',
             'flag' => 'ad',
             'rtl' => false,
@@ -362,7 +362,7 @@ return [
             'currencies' => ['EUR'],
         ],
         'is-IS' => [
-            'name' => 'Islandês',
+            'name' => 'Icelandic',
             'native' => 'Íslenska',
             'flag' => 'is',
             'rtl' => false,
@@ -373,7 +373,7 @@ return [
             'currencies' => ['ISK', 'EUR'],
         ],
         'nb-NO' => [
-            'name' => 'Norueguês',
+            'name' => 'Norwegian',
             'native' => 'Norsk bokmål',
             'flag' => 'no',
             'rtl' => false,
@@ -384,7 +384,7 @@ return [
             'currencies' => ['NOK', 'EUR'],
         ],
         'hy-AM' => [
-            'name' => 'Arménio',
+            'name' => 'Armenian',
             'native' => 'Հայերեն',
             'flag' => 'am',
             'rtl' => false,
@@ -395,7 +395,7 @@ return [
             'currencies' => ['AMD', 'EUR'],
         ],
         'ka-GE' => [
-            'name' => 'Georgiano',
+            'name' => 'Georgian',
             'native' => 'ქართული',
             'flag' => 'ge',
             'rtl' => false,
@@ -406,7 +406,7 @@ return [
             'currencies' => ['GEL', 'EUR'],
         ],
         'az-AZ' => [
-            'name' => 'Azerbaijano',
+            'name' => 'Azerbaijani',
             'native' => 'Azərbaycanca',
             'flag' => 'az',
             'rtl' => false,
@@ -417,7 +417,7 @@ return [
             'currencies' => ['AZN', 'EUR'],
         ],
         'be-BY' => [
-            'name' => 'Bielorrusso',
+            'name' => 'Belarusian',
             'native' => 'Беларуская',
             'flag' => 'by',
             'rtl' => false,
@@ -428,7 +428,7 @@ return [
             'currencies' => ['BYN', 'EUR'],
         ],
         'lb-LU' => [
-            'name' => 'Luxemburguês',
+            'name' => 'Luxembourgish',
             'native' => 'Lëtzebuergesch',
             'flag' => 'lu',
             'rtl' => false,
@@ -439,7 +439,7 @@ return [
             'currencies' => ['EUR'],
         ],
         'mt-MT' => [
-            'name' => 'Maltês',
+            'name' => 'Maltese',
             'native' => 'Malti',
             'flag' => 'mt',
             'rtl' => false,
@@ -450,7 +450,7 @@ return [
             'currencies' => ['EUR'],
         ],
         'bs-BA' => [
-            'name' => 'Bósnio',
+            'name' => 'Bosnian',
             'native' => 'Bosanski',
             'flag' => 'ba',
             'rtl' => false,
@@ -461,7 +461,7 @@ return [
             'currencies' => ['BAM', 'EUR'],
         ],
         'cnr-ME' => [
-            'name' => 'Montenegrino',
+            'name' => 'Montenegrin',
             'native' => 'Crnogorski',
             'flag' => 'me',
             'rtl' => false,
@@ -472,7 +472,7 @@ return [
             'currencies' => ['EUR'],
         ],
         'zh-CN' => [
-            'name' => 'Chinês',
+            'name' => 'Chinese',
             'native' => '中文',
             'flag' => 'cn',
             'rtl' => false,
@@ -483,7 +483,7 @@ return [
             'currencies' => ['CNY', 'EUR', 'USD'],
         ],
         'zh-TW' => [
-            'name' => 'Chinês Tradicional',
+            'name' => 'Traditional Chinese',
             'native' => '繁體中文',
             'flag' => 'tw',
             'rtl' => false,
@@ -494,7 +494,7 @@ return [
             'currencies' => ['TWD', 'EUR', 'USD'],
         ],
         'ja-JP' => [
-            'name' => 'Japonês',
+            'name' => 'Japanese',
             'native' => '日本語',
             'flag' => 'jp',
             'rtl' => false,
@@ -505,7 +505,7 @@ return [
             'currencies' => ['JPY', 'EUR', 'USD'],
         ],
         'ko-KR' => [
-            'name' => 'Coreano',
+            'name' => 'Korean',
             'native' => '한국어',
             'flag' => 'kr',
             'rtl' => false,
@@ -527,7 +527,7 @@ return [
             'currencies' => ['INR', 'EUR', 'USD'],
         ],
         'ar-AE' => [
-            'name' => 'Árabe',
+            'name' => 'Arabic',
             'native' => 'العربية',
             'flag' => 'ae',
             'rtl' => true,
@@ -538,7 +538,7 @@ return [
             'currencies' => ['AED', 'EUR', 'USD'],
         ],
         'th-TH' => [
-            'name' => 'Tailandês',
+            'name' => 'Thai',
             'native' => 'ไทย',
             'flag' => 'th',
             'rtl' => false,
@@ -549,7 +549,7 @@ return [
             'currencies' => ['THB', 'EUR', 'USD'],
         ],
         'vi-VN' => [
-            'name' => 'Vietnamita',
+            'name' => 'Vietnamese',
             'native' => 'Tiếng Việt',
             'flag' => 'vn',
             'rtl' => false,
@@ -560,7 +560,7 @@ return [
             'currencies' => ['VND', 'EUR', 'USD'],
         ],
         'id-ID' => [
-            'name' => 'Indonésio',
+            'name' => 'Indonesian',
             'native' => 'Bahasa Indonesia',
             'flag' => 'id',
             'rtl' => false,
@@ -571,7 +571,7 @@ return [
             'currencies' => ['IDR', 'EUR', 'USD'],
         ],
         'ms-MY' => [
-            'name' => 'Malayo',
+            'name' => 'Malay',
             'native' => 'Bahasa Melayu',
             'flag' => 'my',
             'rtl' => false,
@@ -582,7 +582,7 @@ return [
             'currencies' => ['MYR', 'EUR', 'USD'],
         ],
         'he-IL' => [
-            'name' => 'Hebraico',
+            'name' => 'Hebrew',
             'native' => 'עברית',
             'flag' => 'il',
             'rtl' => true,
@@ -593,7 +593,7 @@ return [
             'currencies' => ['ILS', 'EUR', 'USD'],
         ],
         'fa-IR' => [
-            'name' => 'Persa',
+            'name' => 'Persian',
             'native' => 'فارسی',
             'flag' => 'ir',
             'rtl' => true,

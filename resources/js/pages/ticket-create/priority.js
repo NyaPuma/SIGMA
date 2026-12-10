@@ -1,12 +1,10 @@
 import { getPriorityCards, getPriorityInput } from './dom.js';
 
 const priorityBorders = {
-    baixa: 'border-success',
-    média: 'border-warning',
-    media: 'border-warning',
-    alta: 'border-danger',
-    crítica: 'border-purple-600',
-    critica: 'border-purple-600',
+    low: 'border-success',
+    medium: 'border-warning',
+    high: 'border-danger',
+    critical: 'border-purple-600',
 };
 
 export function selectPriority(priority) {

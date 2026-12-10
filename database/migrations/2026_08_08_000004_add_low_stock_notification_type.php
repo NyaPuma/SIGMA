@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('notifications', function (Blueprint $table) {
+        Schema::connection('platform')->table('notifications', function (Blueprint $table) {
             $table->enum('type', [
                 'ticket_created',
                 'ticket_updated',

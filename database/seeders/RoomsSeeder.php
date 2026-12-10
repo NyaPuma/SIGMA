@@ -11,13 +11,13 @@ class RoomsSeeder extends Seeder
     public function run(): void
     {
         $rooms = [
-            ['name' => 'Linha de Montagem A', 'code' => 'LM-A', 'building' => 'Pavilhão Industrial 1', 'floor' => 'Piso 0', 'location' => 'Pavilhão Industrial 1'],
-            ['name' => 'Laboratório de I&D', 'code' => 'LAB-ID', 'building' => 'Edifício Central', 'floor' => 'Piso 2', 'location' => 'Edifício Central - Piso 2'],
-            ['name' => 'Armazém Logístico', 'code' => 'ARM-SUL', 'building' => 'Pavilhão Sul', 'floor' => 'Piso 0', 'location' => 'Pavilhão Sul'],
+            ['name' => 'Assembly Line A', 'code' => 'AL-A', 'building' => 'Industrial Pavilion 1', 'floor' => 'Floor 0', 'location' => 'Industrial Pavilion 1'],
+            ['name' => 'R&D Laboratory', 'code' => 'LAB-RD', 'building' => 'Central Building', 'floor' => 'Floor 2', 'location' => 'Central Building - Floor 2'],
+            ['name' => 'Logistics Warehouse', 'code' => 'WH-SOUTH', 'building' => 'South Pavilion', 'floor' => 'Floor 0', 'location' => 'South Pavilion'],
         ];
 
         foreach ($rooms as $room) {
-            DB::table('rooms')->updateOrInsert(
+            DB::connection('assets')->table('rooms')->updateOrInsert(
                 ['name' => $room['name']],
                 [
                     'name' => $room['name'],
@@ -33,18 +33,18 @@ class RoomsSeeder extends Seeder
             );
         }
 
-        $catalogCount = DB::table('rooms')->where('code', 'like', 'SALA-C%')->count();
+        $catalogCount = DB::connection('assets')->table('rooms')->where('code', 'like', 'ROOM-C%')->count();
 
         foreach (OperationalData::rooms() as $room) {
-            if (DB::table('rooms')->where('name', $room['name'])->exists()) {
+            if (DB::connection('assets')->table('rooms')->where('name', $room['name'])->exists()) {
                 continue;
             }
 
             $catalogCount++;
 
-            DB::table('rooms')->insert([
+            DB::connection('assets')->table('rooms')->insert([
                 'name' => $room['name'],
-                'code' => sprintf('SALA-C%02d', $catalogCount),
+                'code' => sprintf('ROOM-C%02d', $catalogCount),
                 'building' => $room['building'],
                 'floor' => $room['floor'],
                 'location' => $room['building'].' · '.$room['floor'],
@@ -56,25 +56,25 @@ class RoomsSeeder extends Seeder
         }
 
         $targetCount = 45;
-        $currentCount = DB::table('rooms')->count();
-        $buildings = ['Pavilhão Industrial 1', 'Pavilhão Industrial 2', 'Pavilhão Norte', 'Pavilhão Sul', 'Edifício Central'];
-        $zones = ['Zona Norte', 'Zona Sul', 'Zona Centro', 'Zona Este'];
+        $currentCount = DB::connection('assets')->table('rooms')->count();
+        $buildings = ['Industrial Pavilion 1', 'Industrial Pavilion 2', 'North Pavilion', 'South Pavilion', 'Central Building'];
+        $zones = ['North Zone', 'South Zone', 'Central Zone', 'East Zone'];
 
         for ($i = 1; $i <= $targetCount - $currentCount; $i++) {
             $index = $i + $currentCount;
             $building = $buildings[$index % count($buildings)];
             $zone = $zones[$index % count($zones)];
-            $name = sprintf('%s · Setor %03d', $zone, $index);
-            $code = sprintf('SALA-%03d', $index);
+            $name = sprintf('%s · Sector %03d', $zone, $index);
+            $code = sprintf('ROOM-%03d', $index);
 
-            DB::table('rooms')->updateOrInsert(
+            DB::connection('assets')->table('rooms')->updateOrInsert(
                 ['name' => $name],
                 [
                     'name' => $name,
                     'code' => $code,
                     'building' => $building,
-                    'floor' => 'Piso 0',
-                    'location' => $building.' · '.$zone.' · Setor '.$index,
+                    'floor' => 'Floor 0',
+                    'location' => $building.' · '.$zone.' · Sector '.$index,
                     'capacity' => 20,
                     'active' => true,
                     'created_at' => now(),
@@ -84,11 +84,11 @@ class RoomsSeeder extends Seeder
         }
 
         // Ensure realistic distribution: ~85% active, ~15% inactive
-        $totalRooms = DB::table('rooms')->count();
+        $totalRooms = DB::connection('assets')->table('rooms')->count();
         $inactiveCount = (int) floor($totalRooms * 0.15);
 
-        $activeRooms = DB::table('rooms')->where('active', true)->pluck('id')->shuffle()->take($inactiveCount);
+        $activeRooms = DB::connection('assets')->table('rooms')->where('active', true)->pluck('id')->shuffle()->take($inactiveCount);
 
-        DB::table('rooms')->whereIn('id', $activeRooms)->update(['active' => false]);
+        DB::connection('assets')->table('rooms')->whereIn('id', $activeRooms)->update(['active' => false]);
     }
 }

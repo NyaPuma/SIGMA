@@ -18,8 +18,8 @@
     'placeholder' => '••••••••',
     'required' => false,
     'toggle' => false,
-    'toggleLabel' => __('common.Mostrar'),
-    'hideLabel' => __('common.Ocultar'),
+    'toggleLabel' => __('common.show'),
+    'hideLabel' => __('common.hide'),
     'toggle_label' => null, // Backward compatibility with snake_case
 ])
 

@@ -9,9 +9,9 @@ use App\Enums\TicketStatusEnum;
 use Illuminate\Support\Carbon;
 
 /**
- * Gera o conjunto de tickets sintéticos com regras de coerência fixas:
- * pareto por equipamento, SLA derivado de opened_at/closed_at, custos
- * coerentes com a mão-de-obra e distribuição mensal dos últimos 6 meses.
+ * Generates the synthetic ticket set with fixed consistency rules:
+ * Pareto distribution per equipment, SLA derived from opened_at/closed_at,
+ * costs consistent with labor and a monthly distribution over the last 6 months.
  */
 final class TicketDataset
 {
@@ -64,7 +64,7 @@ final class TicketDataset
             $equipment = $equipmentRows[$this->weightedIndex($equipmentWeights)];
             $room = $rooms[$this->weightedIndex($roomWeights)]['id'];
 
-            $scenarioPool = $scenarios[$equipment['category']] ?? $scenarios['Infraestruturas'];
+            $scenarioPool = $scenarios[$equipment['category']] ?? $scenarios['Infrastructure'];
             $scenario = $scenarioPool[random_int(0, count($scenarioPool) - 1)];
 
             $urgent = ($priority === TicketPriorityEnum::High->value && random_int(1, 100) <= 55)
@@ -187,7 +187,7 @@ final class TicketDataset
     }
 
     /**
-     * Distribuição de minutos de resolução: ~80% dentro do SLA (<= 480).
+     * Resolution-time distribution: ~80% within SLA (<= 480).
      */
     private function closedDiffMinutes(): int
     {

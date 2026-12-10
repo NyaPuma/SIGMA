@@ -310,7 +310,7 @@ class AdminCrudFeatureTest extends TestCase
         $userProfile = UserProfile::where('name', UserRoleEnum::User->value)->first();
 
         $base = [
-            'name' => 'Novo Utilizador',
+            'name' => 'New User',
             'email' => 'user-novo@example.com',
             'password' => 'Password123!',
             'profile_id' => $userProfile->id,

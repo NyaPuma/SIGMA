@@ -8,5 +8,5 @@ return [
     'details' => 'Просмотреть детали',
     'edit' => 'Редактировать',
     'empty' => 'Детали с применёнными фильтрами не найдены',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Порог, начиная с которого бюджет требует одобрения.',
+    'threshold_above_which_a_budget_needs_approval' => 'Порог, начиная с которого бюджет требует одобрения.',
 ];

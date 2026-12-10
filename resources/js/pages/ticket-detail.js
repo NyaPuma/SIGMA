@@ -29,9 +29,9 @@ async function fetchTicket() {
     const ticket = data.ticket || data;
     const { statusClean } = renderTicketDetails(ticket) || {};
 
-    const isClosed = statusClean === 'fechada' || statusClean === 'fechado';
-    const isOpen = statusClean === 'aberta' || statusClean === 'aberto';
-    const isInProgress = statusClean === 'em curso';
+    const isClosed = statusClean === 'closed';
+    const isOpen = statusClean === 'open';
+    const isInProgress = statusClean === 'in_progress';
     const estimatedAmount = parseFloat(ticket.budget_amount || ticket.estimated_cost || ticket.estimatedBudget || 0);
     const threshold = parseFloat(ticket.threshold || 50.0);
     const budgetWasSubmitted = ticket.budget_requested === true || ticket.budget_requested === 1 || ticket.budget_requested === '1';

@@ -52,8 +52,8 @@ class TicketPhotoUploadTest extends TestCase
 
         $ticket = Ticket::create([
             'user_id' => $user->id,
-            'title' => 'Avaria teste',
-            'description' => 'Descrição da avaria',
+            'title' => 'Test fault',
+            'description' => 'Fault description',
             'status_id' => $openStatusId,
             'opened_at' => now(),
         ]);
@@ -81,8 +81,8 @@ class TicketPhotoUploadTest extends TestCase
 
         $ticket = Ticket::create([
             'user_id' => $user->id,
-            'title' => 'Avaria teste',
-            'description' => 'Descrição da avaria',
+            'title' => 'Test fault',
+            'description' => 'Fault description',
             'status_id' => $openStatusId,
             'opened_at' => now(),
         ]);
@@ -105,8 +105,8 @@ class TicketPhotoUploadTest extends TestCase
 
         $ticket = Ticket::create([
             'user_id' => $user->id,
-            'title' => 'Avaria teste',
-            'description' => 'Descrição da avaria',
+            'title' => 'Test fault',
+            'description' => 'Fault description',
             'status_id' => $openStatusId,
             'opened_at' => now(),
         ]);

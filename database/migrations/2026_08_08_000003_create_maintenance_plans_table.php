@@ -10,26 +10,26 @@ return new class extends Migration
     {
         /*
         |--------------------------------------------------------------------------
-        | Planos de Manutenção Preventiva
+        | Preventive Maintenance Plans
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('maintenance_plans', function (Blueprint $table) {
+        Schema::connection('maintenance')->create('maintenance_plans', function (Blueprint $table) {
             $table->id();
 
             /*
             |--------------------------------------------------------------------------
-            | Relações
+            | Relationships
             |--------------------------------------------------------------------------
             */
 
+            // Cross-module reference to assets.equipments: indexed, not constrained.
             $table->foreignId('equipment_id')
-                ->constrained('equipments')
-                ->cascadeOnDelete();
+                ->index();
 
             /*
             |--------------------------------------------------------------------------
-            | Plano
+            | Plan
             |--------------------------------------------------------------------------
             */
 
@@ -55,7 +55,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | Índices
+            | Indexes
             |--------------------------------------------------------------------------
             */
 
@@ -72,20 +72,20 @@ return new class extends Migration
 
         /*
         |--------------------------------------------------------------------------
-        | Pivot Plano ↔ Peça
+        | Plan ↔ Part Pivot
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('maintenance_plan_part', function (Blueprint $table) {
+        Schema::connection('maintenance')->create('maintenance_plan_part', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('maintenance_plan_id')
                 ->constrained('maintenance_plans')
                 ->cascadeOnDelete();
 
+            // Cross-module reference to inventory.parts: indexed, not constrained.
             $table->foreignId('part_id')
-                ->constrained('parts')
-                ->cascadeOnDelete();
+                ->index();
 
             $table->integer('expected_quantity')
                 ->default(1);
@@ -101,7 +101,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('maintenance_plan_part');
-        Schema::dropIfExists('maintenance_plans');
+        Schema::connection('maintenance')->dropIfExists('maintenance_plan_part');
+        Schema::connection('maintenance')->dropIfExists('maintenance_plans');
     }
 };

@@ -41,9 +41,9 @@ final class PublicTicketFeatureTest extends FeatureTestCase
         // Act
         $response = $this->post('/ticket/store', [
             'equipment_id' => $equipment->id,
-            'problem_type' => 'avaria',
-            'description' => 'A máquina não liga ao carregar no interruptor principal.',
-            'reporter_name' => 'João Silva',
+            'problem_type' => 'breakdown',
+            'description' => 'The machine does not power on when the main switch is pressed.',
+            'reporter_name' => 'John Smith',
             'reporter_contact' => '912345678',
             'photo' => $file,
         ]);
@@ -52,7 +52,7 @@ final class PublicTicketFeatureTest extends FeatureTestCase
         $response->assertRedirect();
         $this->assertDatabaseHas('tickets', [
             'equipment_id' => $equipment->id,
-            'reporter_name' => 'João Silva',
+            'reporter_name' => 'John Smith',
             'reporter_contact' => '912345678',
         ]);
 
@@ -86,8 +86,8 @@ final class PublicTicketFeatureTest extends FeatureTestCase
         $response = $this->from("/ticket/new?machine_id={$equipment->id}")
             ->post('/ticket/store', [
                 'equipment_id' => $equipment->id,
-                'problem_type' => 'avaria',
-                'description' => 'Perde pressão durante a operação.',
+                'problem_type' => 'breakdown',
+                'description' => 'Loses pressure during operation.',
                 'photo' => UploadedFile::fake()->image('avaria.png')->size(300),
             ]);
 
@@ -106,8 +106,8 @@ final class PublicTicketFeatureTest extends FeatureTestCase
 
         $response = $this->post('/ticket/store', [
             'equipment_id' => $equipment->id,
-            'problem_type' => 'avaria',
-            'description' => 'Vibracao anormal durante o arranque a frio.',
+            'problem_type' => 'breakdown',
+            'description' => 'Abnormal vibration during cold start.',
             'photo' => UploadedFile::fake()->image('avaria.bmp'),
         ]);
 
@@ -124,8 +124,8 @@ final class PublicTicketFeatureTest extends FeatureTestCase
 
         $response = $this->post('/ticket/store', [
             'equipment_id' => $equipment->id,
-            'problem_type' => 'avaria',
-            'description' => 'Fumo saindo do quadro elétrico.',
+            'problem_type' => 'breakdown',
+            'description' => 'Smoke coming from the electrical panel.',
             'photo' => UploadedFile::fake()->image('avaria.png', 5000, 5000),
         ]);
 
@@ -152,8 +152,8 @@ final class PublicTicketFeatureTest extends FeatureTestCase
         // Act
         $response = $this->post('/ticket/store', [
             'equipment_id' => $equipment->id,
-            'problem_type' => 'avaria',
-            'description' => 'Perde pressão durante a operação e desliga-se sozinha.',
+            'problem_type' => 'breakdown',
+            'description' => 'Loses pressure during operation and shuts down by itself.',
         ]);
 
         $ticket = Ticket::query()->latest('id')->firstOrFail();

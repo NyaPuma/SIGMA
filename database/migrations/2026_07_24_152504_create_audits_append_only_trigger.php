@@ -7,10 +7,10 @@ return new class extends Migration
 {
     public function up(): void
     {
-        $driver = DB::getDriverName();
+        $driver = DB::connection('platform')->getDriverName();
 
         if ($driver === 'sqlite') {
-            DB::unprepared(<<< 'SQL'
+            DB::connection('platform')->unprepared(<<< 'SQL'
                 CREATE TRIGGER IF NOT EXISTS audits_prevent_update
                 AFTER UPDATE ON audits
                 BEGIN
@@ -18,7 +18,7 @@ return new class extends Migration
                 END;
                 SQL);
 
-            DB::unprepared(<<< 'SQL'
+            DB::connection('platform')->unprepared(<<< 'SQL'
                 CREATE TRIGGER IF NOT EXISTS audits_prevent_delete
                 AFTER DELETE ON audits
                 BEGIN
@@ -28,7 +28,7 @@ return new class extends Migration
         } elseif ($driver === 'mysql') {
             // Single quotes: under sql_mode=ANSI_QUOTES a double-quoted "45000" is an identifier
             // and the CREATE TRIGGER fails to parse.
-            DB::unprepared(<<< 'SQL'
+            DB::connection('platform')->unprepared(<<< 'SQL'
                 CREATE TRIGGER audits_prevent_update
                 BEFORE UPDATE ON audits
                 FOR EACH ROW
@@ -38,7 +38,7 @@ return new class extends Migration
                 END;
                 SQL);
 
-            DB::unprepared(<<< 'SQL'
+            DB::connection('platform')->unprepared(<<< 'SQL'
                 CREATE TRIGGER audits_prevent_delete
                 BEFORE DELETE ON audits
                 FOR EACH ROW
@@ -50,7 +50,7 @@ return new class extends Migration
         } elseif ($driver === 'pgsql') {
             // Without this branch the audit trail stayed writable at the database level on the
             // PostgreSQL deployment; EXECUTE PROCEDURE is the spelling every supported version takes.
-            DB::unprepared(<<< 'SQL'
+            DB::connection('platform')->unprepared(<<< 'SQL'
                 CREATE OR REPLACE FUNCTION audits_prevent_mutation() RETURNS trigger AS $$
                 BEGIN
                     RAISE EXCEPTION 'audits table is append-only: % is not allowed', TG_OP;
@@ -58,13 +58,13 @@ return new class extends Migration
                 $$ LANGUAGE plpgsql;
                 SQL);
 
-            DB::unprepared(<<< 'SQL'
+            DB::connection('platform')->unprepared(<<< 'SQL'
                 CREATE TRIGGER audits_prevent_update
                 BEFORE UPDATE ON audits
                 FOR EACH ROW EXECUTE PROCEDURE audits_prevent_mutation();
                 SQL);
 
-            DB::unprepared(<<< 'SQL'
+            DB::connection('platform')->unprepared(<<< 'SQL'
                 CREATE TRIGGER audits_prevent_delete
                 BEFORE DELETE ON audits
                 FOR EACH ROW EXECUTE PROCEDURE audits_prevent_mutation();
@@ -74,15 +74,15 @@ return new class extends Migration
 
     public function down(): void
     {
-        $driver = DB::getDriverName();
+        $driver = DB::connection('platform')->getDriverName();
 
         if ($driver === 'sqlite' || $driver === 'mysql') {
-            DB::unprepared('DROP TRIGGER IF EXISTS audits_prevent_update');
-            DB::unprepared('DROP TRIGGER IF EXISTS audits_prevent_delete');
+            DB::connection('platform')->unprepared('DROP TRIGGER IF EXISTS audits_prevent_update');
+            DB::connection('platform')->unprepared('DROP TRIGGER IF EXISTS audits_prevent_delete');
         } elseif ($driver === 'pgsql') {
-            DB::unprepared('DROP TRIGGER IF EXISTS audits_prevent_update');
-            DB::unprepared('DROP TRIGGER IF EXISTS audits_prevent_delete');
-            DB::unprepared('DROP FUNCTION IF EXISTS audits_prevent_mutation()');
+            DB::connection('platform')->unprepared('DROP TRIGGER IF EXISTS audits_prevent_update');
+            DB::connection('platform')->unprepared('DROP TRIGGER IF EXISTS audits_prevent_delete');
+            DB::connection('platform')->unprepared('DROP FUNCTION IF EXISTS audits_prevent_mutation()');
         }
     }
 };

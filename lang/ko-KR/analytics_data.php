@@ -13,5 +13,5 @@ return [
     'comment_added' => '코멘트가 추가되었습니다',
     'attachment_added' => '첨부파일이 추가되었습니다',
     'budget_request' => '예산 요청',
-    'Estatísticas' => '통계',
+    'statistics' => '통계',
 ];

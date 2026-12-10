@@ -8,5 +8,5 @@ return [
     'details' => '상세 보기',
     'edit' => '편집',
     'empty' => '적용된 필터로 부품을 찾을 수 없음',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => '예산 승인이 필요한 임계값.',
+    'threshold_above_which_a_budget_needs_approval' => '예산 승인이 필요한 임계값.',
 ];

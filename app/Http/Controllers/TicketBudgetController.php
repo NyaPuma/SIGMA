@@ -68,7 +68,7 @@ final class TicketBudgetController extends Controller
         $thresholdRaw = config('services.custom.budget.threshold', 0);
         $threshold = is_numeric($thresholdRaw) ? (float) $thresholdRaw : 0.0;
 
-        return DB::transaction(function () use ($ticket, $data, $user, $threshold): JsonResponse {
+        return DB::connection('maintenance')->transaction(function () use ($ticket, $data, $user, $threshold): JsonResponse {
             // The route model was read before authorization and validation ran. Another request
             // may have claimed the ticket or ruled on the previous budget in the meantime, so the
             // rules are checked again against the committed row and all writes land as one unit.
@@ -96,13 +96,13 @@ final class TicketBudgetController extends Controller
             || $ticket->hasStatus(TicketStatusEnum::Cancelled)
             || $ticket->hasStatus(TicketStatusEnum::Rejected)) {
             return response()->json([
-                'message' => __('tickets.Não é possível submeter um orçamento para um ticket encerrado.'),
+                'message' => __('tickets.it_is_not_possible_to_submit_a_quote_for_a_closed_ticket'),
             ], 422);
         }
 
         if ($ticket->budget_status === BudgetStatusEnum::Pending->value) {
             return response()->json([
-                'message' => __('tickets.Já existe um pedido de orçamento pendente para este ticket.'),
+                'message' => __('tickets.there_is_already_a_pending_quote_request_for_this_ticket'),
             ], 422);
         }
 
@@ -152,7 +152,7 @@ final class TicketBudgetController extends Controller
 
         $this->notificationService->notifyBudgetSubmitted(
             $ticket,
-            __('tickets.O técnico submeteu um orçamento de :amount€ para o ticket #:id - :title. Aguarda aprovação.', [
+            __('tickets.the_technician_submitted_a_quote_of_amounteur_for_ticket_id_', [
                 'amount' => $amount,
                 'id' => $ticket->id,
                 'title' => $ticket->title,
@@ -160,7 +160,7 @@ final class TicketBudgetController extends Controller
         );
 
         return response()->json([
-            'message' => __('tickets.Custo estimado excede o limiar. Ticket pendente de aprovação orçamental.'),
+            'message' => __('tickets.estimated_cost_exceeds_threshold_ticket_pending_budget_appro'),
             'ticket' => new TicketResource($ticket),
         ]);
     }
@@ -182,7 +182,7 @@ final class TicketBudgetController extends Controller
 
         $this->notificationService->notifyBudgetAutoApproved(
             $ticket,
-            __('tickets.Orçamento de :amount€ para o ticket #:id foi auto-aprovado (dentro do limiar de :threshold€). Pode prosseguir.', [
+            __('tickets.budget_of_amounteur_for_ticket_id_was_self_approved_within_t', [
                 'amount' => $amount,
                 'id' => $ticket->id,
                 'threshold' => $threshold,
@@ -190,7 +190,7 @@ final class TicketBudgetController extends Controller
         );
 
         return response()->json([
-            'message' => __('common.Custo estimado dentro da autonomia. Pode prosseguir com a intervenção.'),
+            'message' => __('common.estimated_cost_within_autonomy_you_can_continue_with_the_int'),
             'ticket' => new TicketResource($ticket),
         ]);
     }

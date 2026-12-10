@@ -12,9 +12,9 @@ use App\Notifications\TicketStatusChanged;
 use Tests\Base\FeatureTestCase;
 
 /**
- * As notificações por e-mail do ticket não podem tentar escrever no canal `database`
- * do framework: a tabela `notifications` pertence ao painel interno e tem um esquema
- * incompatível (id auto-incremento, user_id/title obrigatórios).
+ * Ticket e-mail notifications must not try to write to the framework `database`
+ * channel: the `notifications` table belongs to the internal panel and has a schema
+ * incompatible (auto-increment id, required user_id/title).
  */
 final class TicketNotificationChannelTest extends FeatureTestCase
 {

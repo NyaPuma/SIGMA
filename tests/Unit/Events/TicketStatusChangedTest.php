@@ -15,7 +15,7 @@ class TicketStatusChangedTest extends DatabaseTestCase
     public function it_normalizes_the_statuses_and_keeps_the_ticket(): void
     {
         $ticket = Ticket::factory()->create();
-        $event = new TicketStatusChanged($ticket, 'Aberto', 'Em Curso');
+        $event = new TicketStatusChanged($ticket, 'Open', 'In Progress');
 
         $this->assertSame($ticket->id, $event->ticket->id);
         $this->assertSame(TicketStatusEnum::Open, $event->oldStatus);

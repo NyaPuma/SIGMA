@@ -16,7 +16,7 @@ Each file controls one area of the app. The value of every setting can usually b
 
 ### `app.php`
 - **What it controls:** The identity and core behaviour of the whole app — its name, environment (dev vs. production), debug mode, timezone, and which language is the default.
-- **How it works:** Nearly every screen and notification uses the app name, and the timezone/locale here (default `pt-PT`) decide how dates and numbers are shown. Turning on debug mode reveals detailed error messages while developing; turning it off in production hides them.
+- **How it works:** Nearly every screen and notification uses the app name, and the timezone/locale here (default `en-US`) decide how dates and numbers are shown. Turning on debug mode reveals detailed error messages while developing; turning it off in production hides them.
 
 ### `auth.php`
 - **What it controls:** How people sign in — what "guards" exist for web (browser sessions) vs. API (token) logins, plus password reset behaviour.
@@ -114,8 +114,8 @@ Below is the complete key map for every config file. All values read from `.env`
 | `debug` | `APP_DEBUG` | `false` |
 | `url` | `APP_URL` | `http://localhost` |
 | `timezone` | — | `UTC` |
-| `locale` | `APP_LOCALE` | `pt-PT` |
-| `fallback_locale` | `APP_FALLBACK_LOCALE` | `pt-PT` |
+| `locale` | `APP_LOCALE` | `en-US` |
+| `fallback_locale` | `APP_FALLBACK_LOCALE` | `en-US` |
 | `faker_locale` | `APP_FAKER_LOCALE` | `en_US` |
 | `cipher` | — | `AES-256-CBC` |
 | `key` | `APP_KEY` | — |

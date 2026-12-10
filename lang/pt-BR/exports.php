@@ -20,7 +20,7 @@ return [
     'csv_id' => 'ID',
     'csv_code' => 'Código',
     'csv_title' => 'Título',
-    'csv_status' => 'Status',
+    'csv_status' => 'Estado',
     'csv_priority' => 'Prioridade',
     'csv_urgent' => 'Urgente',
     'csv_opened' => 'Abertura',

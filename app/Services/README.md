@@ -434,7 +434,7 @@ Services are grouped by functional area. Where a method has no in-production cal
 - Maps a short code to the default formatting locale (e.g. `pt` → `pt-PT`) using the `default_locale` metadata (`:335-350`).
 
 #### `static default(): string`
-- Returns the system default locale (`pt-PT` unless `config('locales.default')` says otherwise) (`:355-366`).
+- Returns the system default locale (`en-US` unless `config('locales.default')` says otherwise) (`:355-366`).
 
 #### `static isSupported(string $locale): bool`
 - True if the exact code exists or its base language prefix exists (`:371-385`).

@@ -10,7 +10,6 @@ use App\Models\Ticket;
 use App\Models\User;
 use App\Services\TicketStatusService;
 use Illuminate\Console\Command;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -83,16 +82,23 @@ class SimulateTelemetry extends Command
             array_filter(TicketStatusEnum::cases(), fn (TicketStatusEnum $status) => $status->isActive()),
         );
 
-        // Load active equipment with eager-loaded unresolved tickets to avoid N+1
-        $hasOpenTicket = function (Builder $query) use ($activeStatusIds): void {
-            $query->whereIn('status_id', $activeStatusIds);
-        };
+        // Resolve unresolved-ticket equipment ids on the maintenance connection:
+        // a withExists subquery would run from assets against maintenance.tickets.
+        $equipmentIdsWithActiveTicket = Ticket::query()
+            ->whereIn('status_id', $activeStatusIds)
+            ->whereNotNull('equipment_id')
+            ->distinct()
+            ->pluck('equipment_id')
+            ->all();
 
         $equipments = Equipment::where('active', true)
-            ->withExists(['tickets as has_open_ticket' => $hasOpenTicket])
             ->inRandomOrder()
             ->limit($maxEquipments)
-            ->get();
+            ->get()
+            ->each(fn (Equipment $equipment) => $equipment->setAttribute(
+                'has_open_ticket',
+                in_array($equipment->id, $equipmentIdsWithActiveTicket)
+            ));
 
         if ($equipments->isEmpty()) {
             $this->warn('No active equipment found in the database.');
@@ -126,7 +132,7 @@ class SimulateTelemetry extends Command
                 continue;
             }
 
-            DB::transaction(function () use ($systemUser, $equipment, $anomaly, $openStatusId, &$ticketsCreated) {
+            DB::connection('maintenance')->transaction(function () use ($systemUser, $equipment, $anomaly, $openStatusId, &$ticketsCreated) {
                 $ticket = Ticket::create([
                     'user_id' => $systemUser->id,
                     'equipment_id' => $equipment->id,

@@ -8,14 +8,15 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
- * `lang/pt-PT` is the source of truth: Blade and JS call `__()` with the Portuguese
- * sentence as the key, so a key that exists only in pt-PT renders Portuguese text to
- * every other locale, and a key that exists only in another locale can never resolve.
- * Neither case was checked by anything until now, and both happened repeatedly.
+ * `lang/en-US` is the single source of truth. Every other locale must mirror its
+ * file/key structure exactly. Code may still use legacy Portuguese lookup keys,
+ * but the authoritative translation values/structure come from en-US.
  */
 final class TranslationKeyParityTest extends TestCase
 {
     private const LANG_ROOT = __DIR__.'/../../../lang';
+
+    private const REFERENCE = 'en-US';
 
     /**
      * @return array<string, array{0: string}>
@@ -27,7 +28,7 @@ final class TranslationKeyParityTest extends TestCase
         foreach (glob(self::LANG_ROOT.'/*', GLOB_ONLYDIR) ?: [] as $dir) {
             $locale = basename($dir);
 
-            if ($locale === 'pt-PT') {
+            if ($locale === self::REFERENCE) {
                 continue;
             }
 
@@ -38,43 +39,35 @@ final class TranslationKeyParityTest extends TestCase
     }
 
     #[DataProvider('localeProvider')]
-    public function test_no_translation_file_exists_without_a_portuguese_original(string $locale): void
+    public function test_no_translation_file_exists_without_an_english_original(string $locale): void
     {
-        $extra = array_diff(
-            self::files($locale),
-            self::files('pt-PT')
-        );
+        $extra = array_diff(self::files($locale), self::files(self::REFERENCE));
 
-        $this->assertSame(
-            [],
-            $extra,
-            "lang/{$locale} has file(s) with no lang/pt-PT original, so no key in them can ever be resolved: ".implode(', ', $extra)
-        );
+        $this->assertSame([], $extra, "lang/{$locale} has file(s) not present in lang/en-US: ".implode(', ', $extra));
     }
 
     #[DataProvider('localeProvider')]
-    public function test_every_translated_key_still_exists_in_the_portuguese_source(string $locale): void
+    public function test_every_locale_has_all_english_source_files(string $locale): void
     {
-        $source = self::keys('pt-PT');
-        $stale = array_diff(self::keys($locale), $source);
+        $missing = array_diff(self::files(self::REFERENCE), self::files($locale));
 
-        $this->assertSame(
-            [],
-            $stale,
-            "lang/{$locale} translates key(s) that lang/pt-PT no longer defines (dead translation): ".implode(', ', array_slice($stale, 0, 10))
-        );
+        $this->assertSame([], $missing, "lang/{$locale} is missing file(s) present in lang/en-US: ".implode(', ', $missing));
+    }
+
+    #[DataProvider('localeProvider')]
+    public function test_every_translated_key_exists_in_the_english_source(string $locale): void
+    {
+        $stale = array_diff(self::keys($locale), self::keys(self::REFERENCE));
+
+        $this->assertSame([], $stale, "lang/{$locale} has key(s) not present in lang/en-US: ".implode(', ', array_slice($stale, 0, 10)));
     }
 
     #[DataProvider('localeProvider')]
     public function test_every_locale_is_key_complete(string $locale): void
     {
-        $missing = array_diff(self::keys('pt-PT'), self::keys($locale));
+        $missing = array_diff(self::keys(self::REFERENCE), self::keys($locale));
 
-        $this->assertSame(
-            [],
-            $missing,
-            "lang/{$locale} is missing ".count($missing)." key(s) defined by lang/pt-PT; users of {$locale} would see Portuguese text: ".implode(', ', array_slice($missing, 0, 10))
-        );
+        $this->assertSame([], $missing, "lang/{$locale} is missing ".count($missing).' key(s) defined by lang/en-US: '.implode(', ', array_slice($missing, 0, 10)));
     }
 
     /**
@@ -82,15 +75,10 @@ final class TranslationKeyParityTest extends TestCase
      */
     private static function files(string $locale): array
     {
-        return array_values(array_map(
-            static fn (string $path): string => basename($path),
-            glob(self::LANG_ROOT.'/'.$locale.'/*.php') ?: []
-        ));
+        return array_values(array_map(static fn (string $path): string => basename($path), glob(self::LANG_ROOT.'/'.$locale.'/*.php') ?: []));
     }
 
     /**
-     * Every key path of the locale, across all of its files.
-     *
      * @return list<string>
      */
     private static function keys(string $locale): array

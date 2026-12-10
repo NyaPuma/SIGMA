@@ -54,7 +54,7 @@ final class TicketWorkflowService
      */
     public function close(Ticket $ticket, ?float $cost = null, ?string $report = null, ?int $minutesSpent = null): bool
     {
-        return DB::transaction(fn (): bool => $this->closeAction->execute($ticket, $cost, $report, $minutesSpent));
+        return DB::connection('maintenance')->transaction(fn (): bool => $this->closeAction->execute($ticket, $cost, $report, $minutesSpent));
     }
 
     /**

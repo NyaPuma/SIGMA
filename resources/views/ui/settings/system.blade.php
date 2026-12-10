@@ -33,29 +33,29 @@
 @section('content')
 <div class="system-settings">
     <x-ui.partials.page-header
-        :title="__('messages.Configurações do Sistema')"
-        :subtitle="__('messages.Altere o comportamento do sistema sem tocar nos ficheiros de configuração. As alterações são gravadas na base de dados e aplicadas a partir do próximo pedido.')"
-        badge="Administração"
+        :title="__('messages.system_settings')"
+        :subtitle="__('messages.change_system_behavior_without_touching_configuration_files_')"
+        badge="Administration"
     />
 
-    <dl class="system-settings__stats" aria-label="{{ __('common.Resumo') }}">
+    <dl class="system-settings__stats" aria-label="{{ __('common.summary') }}">
         <div class="system-settings__stat">
-            <dt>{{ __('common.Grupos') }}</dt>
+            <dt>{{ __('common.groups') }}</dt>
             <dd>{{ count($groups) }}</dd>
         </div>
         <div class="system-settings__stat">
-            <dt>{{ __('ui.Guardar automático') }}</dt>
+            <dt>{{ __('ui.automatic_save') }}</dt>
             <dd>{{ $autoSaveCount }}</dd>
         </div>
         <div class="system-settings__stat">
-            <dt>{{ __('common.Campos de texto') }}</dt>
+            <dt>{{ __('common.text_fields') }}</dt>
             <dd>{{ count($groups) - $autoSaveCount }}</dd>
         </div>
     </dl>
 
     <aside class="system-settings__intro" role="note">
         <span class="system-settings__intro-icon" aria-hidden="true">{!! $sysIcon['computer'] !!}</span>
-        <p>{{ __('ui.Listas, números e interruptores guardam de imediato. Grupos com campos de texto têm um botão Guardar; cada grupo pode ser reposto aos valores originais.') }}</p>
+        <p>{{ __('ui.lists_numbers_and_switches_save_immediately_groups_with_text') }}</p>
     </aside>
 
     <div class="system-settings__groups">
@@ -78,12 +78,12 @@
                         <span class="system-settings__group-meta">
                             <span class="theme-settings__badge @if($hasText) system-settings__mode--button @else system-settings__mode--autosave @endif">
                                 @if ($hasText)
-                                    {{ __('ui.Botão de guardar') }}
+                                    {{ __('ui.save_button') }}
                                 @else
-                                    {{ __('ui.Guardar automático') }}
+                                    {{ __('ui.automatic_save') }}
                                 @endif
                             </span>
-                            <span class="system-settings__field-count" aria-label="{{ __('common.Opções') }}">{{ $fieldCount }}</span>
+                            <span class="system-settings__field-count" aria-label="{{ __('common.options') }}">{{ $fieldCount }}</span>
                         </span>
                     </div>
 
@@ -120,7 +120,7 @@
                                             @checked((bool) $values[$key])
                                         >
                                         <span class="system-settings__switch-track" aria-hidden="true"></span>
-                                        <span class="system-settings__switch-label" data-switch-label>{{ $values[$key] ? __('equipment.Ativo') : __('equipment.Inativo') }}</span>
+                                        <span class="system-settings__switch-label" data-switch-label>{{ $values[$key] ? __('equipment.active') : __('equipment.inactive_2') }}</span>
                                     </label>
                                 @else
                                     <div class="system-settings__input-wrap">
@@ -155,11 +155,11 @@
                         <div class="system-settings__group-buttons">
                             @if ($hasText)
                                 <button type="submit" class="ui-button ui-button--primary">
-                                    {{ __('ui.Guardar') }}
+                                    {{ __('ui.save') }}
                                 </button>
                             @endif
-                            <button type="button" class="ui-button ui-button--outline" data-reset aria-label="{{ __('common.Repor os valores predefinidos deste grupo.') }}">
-                                {{ __('common.Repor') }}
+                            <button type="button" class="ui-button ui-button--outline" data-reset aria-label="{{ __('common.reset_this_group_to_its_default_values') }}">
+                                {{ __('common.reset') }}
                             </button>
                         </div>
                     </div>

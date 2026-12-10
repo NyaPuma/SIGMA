@@ -8,6 +8,11 @@ use Tests\TestCase;
 
 class FileTypeEnumTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+    }
+
     #[Test]
     public function it_has_correct_values(): void
     {
@@ -21,11 +26,11 @@ class FileTypeEnumTest extends TestCase
     #[Test]
     public function it_returns_labels_in_portuguese(): void
     {
-        $this->assertEquals('Imagem', FileTypeEnum::Image->label());
-        $this->assertEquals('Documento', FileTypeEnum::Document->label());
-        $this->assertEquals('Vídeo', FileTypeEnum::Video->label());
-        $this->assertEquals('Áudio', FileTypeEnum::Audio->label());
-        $this->assertEquals('Outro', FileTypeEnum::Other->label());
+        $this->assertEquals('Image', FileTypeEnum::Image->label());
+        $this->assertEquals('Document', FileTypeEnum::Document->label());
+        $this->assertEquals('Video', FileTypeEnum::Video->label());
+        $this->assertEquals('Audio', FileTypeEnum::Audio->label());
+        $this->assertEquals('Other', FileTypeEnum::Other->label());
     }
 
     #[Test]

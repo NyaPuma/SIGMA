@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('tickets', function (Blueprint $table) {
+        Schema::connection('maintenance')->table('tickets', function (Blueprint $table) {
             $table->unsignedBigInteger('recommended_technician_id')->nullable()->after('closed_by');
             $table->text('ai_recommendation_reason')->nullable()->after('recommended_technician_id');
             $table->timestamp('ai_processed_at')->nullable()->after('ai_recommendation_reason');
@@ -20,7 +20,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('tickets', function (Blueprint $table) {
+        Schema::connection('maintenance')->table('tickets', function (Blueprint $table) {
             $table->dropColumn(['recommended_technician_id', 'ai_recommendation_reason', 'ai_processed_at']);
         });
     }

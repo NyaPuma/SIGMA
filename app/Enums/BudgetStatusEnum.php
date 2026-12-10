@@ -23,9 +23,9 @@ enum BudgetStatusEnum: string
     public function label(): string
     {
         return match ($this) {
-            self::Pending => __('common.Pendente'),
-            self::Approved => __('common.Aprovado'),
-            self::Rejected => __('common.Rejeitado'),
+            self::Pending => __('common.pending'),
+            self::Approved => __('common.approved'),
+            self::Rejected => __('common.rejected'),
         };
     }
 

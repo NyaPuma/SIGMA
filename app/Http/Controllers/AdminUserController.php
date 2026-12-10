@@ -65,7 +65,7 @@ final class AdminUserController extends Controller
         $newUser->loadMissing('profile');
 
         return response()->json([
-            'message' => __('messages.Utilizador criado com sucesso.'),
+            'message' => __('messages.user_created_successfully'),
             'user' => new UserResource($newUser),
         ], 201);
     }
@@ -85,7 +85,7 @@ final class AdminUserController extends Controller
         $updatedUser->loadMissing('profile');
 
         return response()->json([
-            'message' => __('messages.Utilizador atualizado com sucesso.'),
+            'message' => __('messages.user_updated_successfully'),
             'user' => new UserResource($updatedUser),
         ]);
     }
@@ -101,7 +101,7 @@ final class AdminUserController extends Controller
         // 2. Business rule: prevents the administrator from deactivating themselves
         if ($this->authenticatedUser($request)->id === $targetUser->id) {
             return response()->json([
-                'message' => __('common.Não é possível inativar a sua própria conta.'),
+                'message' => __('common.it_is_not_possible_to_inactivate_your_own_account'),
             ], 422);
         }
 
@@ -111,7 +111,7 @@ final class AdminUserController extends Controller
         $targetUser->loadMissing('profile');
 
         return response()->json([
-            'message' => __('messages.Utilizador inativado com sucesso.'),
+            'message' => __('messages.user_successfully_inactivated'),
             'user' => new UserResource($targetUser),
         ]);
     }
@@ -127,7 +127,7 @@ final class AdminUserController extends Controller
         // 2. Business rule: prevents the administrator from deleting themselves
         if ($this->authenticatedUser($request)->id === $targetUser->id) {
             return response()->json([
-                'message' => __('common.Não é possível apagar a sua própria conta.'),
+                'message' => __('common.it_is_not_possible_to_delete_your_own_account'),
             ], 422);
         }
 
@@ -135,7 +135,7 @@ final class AdminUserController extends Controller
         $this->userRepository->delete($targetUser);
 
         return response()->json([
-            'message' => __('messages.Utilizador apagado com sucesso.'),
+            'message' => __('messages.user_deleted_successfully'),
         ]);
     }
 

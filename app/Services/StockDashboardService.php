@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Enums\StockMovementTypeEnum;
+use App\Models\Equipment;
 use App\Models\Part;
 use App\Models\StockMovement;
+use App\Models\Ticket;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -93,26 +95,34 @@ final class StockDashboardService
      */
     public function costByEquipment(?string $from = null, ?string $to = null, int $limit = 20): Collection
     {
-        $rows = $this->consumptionQuery($from, $to)
+        $rows = $this->consumptionMovements($from, $to)
             ->whereNotNull('stock_movements.equipment_id')
             ->select(
                 'stock_movements.equipment_id',
-                'equipments.name as equipment_name',
                 DB::raw('SUM(ABS(stock_movements.quantity)) as total_quantity'),
                 DB::raw('COALESCE(SUM(ABS(stock_movements.quantity) * stock_movements.unit_price_snapshot), 0) as total_value')
             )
-            ->groupBy('stock_movements.equipment_id', 'equipments.name')
+            ->groupBy('stock_movements.equipment_id')
             ->orderByDesc('total_value')
             ->limit($limit)
             ->get();
 
+        $names = Equipment::withTrashed()
+            ->whereIn('id', $rows->pluck('equipment_id')->filter()->all())
+            ->pluck('name', 'id');
+
         /** @var Collection<int, object> $rows */
-        return $rows->map(fn (object $row) => [
-            'equipment_id' => isset($row->equipment_id) && is_numeric($row->equipment_id) ? (int) $row->equipment_id : null,
-            'equipment_name' => isset($row->equipment_name) && is_string($row->equipment_name) ? $row->equipment_name : null,
-            'total_quantity' => is_numeric($row->total_quantity ?? null) ? (int) $row->total_quantity : 0,
-            'total_value' => round(is_numeric($row->total_value ?? null) ? (float) $row->total_value : 0.0, 2),
-        ]);
+        return $rows->map(function (object $row) use ($names): array {
+            $equipmentId = isset($row->equipment_id) && is_numeric($row->equipment_id) ? (int) $row->equipment_id : null;
+            $equipmentName = $equipmentId !== null ? ($names[$equipmentId] ?? null) : null;
+
+            return [
+                'equipment_id' => $equipmentId,
+                'equipment_name' => is_string($equipmentName) ? $equipmentName : null,
+                'total_quantity' => is_numeric($row->total_quantity ?? null) ? (int) $row->total_quantity : 0,
+                'total_value' => round(is_numeric($row->total_value ?? null) ? (float) $row->total_value : 0.0, 2),
+            ];
+        });
     }
 
     /**
@@ -122,26 +132,34 @@ final class StockDashboardService
      */
     public function costByTicket(?string $from = null, ?string $to = null, int $limit = 20): Collection
     {
-        $rows = $this->consumptionQuery($from, $to)
+        $rows = $this->consumptionMovements($from, $to)
             ->whereNotNull('stock_movements.ticket_id')
             ->select(
                 'stock_movements.ticket_id',
-                'tickets.reference as ticket_reference',
                 DB::raw('SUM(ABS(stock_movements.quantity)) as total_quantity'),
                 DB::raw('COALESCE(SUM(ABS(stock_movements.quantity) * stock_movements.unit_price_snapshot), 0) as total_value')
             )
-            ->groupBy('stock_movements.ticket_id', 'tickets.reference')
+            ->groupBy('stock_movements.ticket_id')
             ->orderByDesc('total_value')
             ->limit($limit)
             ->get();
 
+        $references = Ticket::withTrashed()
+            ->whereIn('id', $rows->pluck('ticket_id')->filter()->all())
+            ->pluck('reference', 'id');
+
         /** @var Collection<int, object> $rows */
-        return $rows->map(fn (object $row) => [
-            'ticket_id' => is_numeric($row->ticket_id ?? null) ? (int) $row->ticket_id : 0,
-            'ticket_reference' => is_string($row->ticket_reference ?? null) ? (string) $row->ticket_reference : '',
-            'total_quantity' => is_numeric($row->total_quantity ?? null) ? (int) $row->total_quantity : 0,
-            'total_value' => round(is_numeric($row->total_value ?? null) ? (float) $row->total_value : 0.0, 2),
-        ]);
+        return $rows->map(function (object $row) use ($references): array {
+            $ticketId = is_numeric($row->ticket_id ?? null) ? (int) $row->ticket_id : 0;
+            $reference = $ticketId > 0 ? ($references[$ticketId] ?? null) : null;
+
+            return [
+                'ticket_id' => $ticketId,
+                'ticket_reference' => is_string($reference) ? $reference : '',
+                'total_quantity' => is_numeric($row->total_quantity ?? null) ? (int) $row->total_quantity : 0,
+                'total_value' => round(is_numeric($row->total_value ?? null) ? (float) $row->total_value : 0.0, 2),
+            ];
+        });
     }
 
     /**
@@ -199,10 +217,30 @@ final class StockDashboardService
      */
     private function consumptionQuery(?string $from = null, ?string $to = null): Builder
     {
+        $query = $this->consumptionMovements($from, $to)
+            ->leftJoin('parts', 'parts.id', '=', 'stock_movements.part_id');
+
+        $query->select(
+            'stock_movements.part_id',
+            'parts.name as part_name',
+            'parts.sku as sku',
+            DB::raw('SUM(ABS(stock_movements.quantity)) as total_quantity'),
+            DB::raw('COALESCE(SUM(ABS(stock_movements.quantity) * stock_movements.unit_price_snapshot), 0) as total_value')
+        );
+
+        $query->groupBy('stock_movements.part_id', 'parts.name', 'parts.sku');
+
+        return $query;
+    }
+
+    /**
+     * Exit movements (and negative adjustments) in a period, before any module join.
+     *
+     * @return Builder<StockMovement>
+     */
+    private function consumptionMovements(?string $from = null, ?string $to = null): Builder
+    {
         $query = StockMovement::query()
-            ->leftJoin('parts', 'parts.id', '=', 'stock_movements.part_id')
-            ->leftJoin('equipments', 'equipments.id', '=', 'stock_movements.equipment_id')
-            ->leftJoin('tickets', 'tickets.id', '=', 'stock_movements.ticket_id')
             ->whereIn('stock_movements.movement_type', [
                 StockMovementTypeEnum::Out->value,
                 StockMovementTypeEnum::Adjust->value,
@@ -216,16 +254,6 @@ final class StockDashboardService
         if ($to !== null && $to !== '') {
             $query->where('stock_movements.created_at', '<=', $to.' 23:59:59');
         }
-
-        $query->select(
-            'stock_movements.part_id',
-            'parts.name as part_name',
-            'parts.sku as sku',
-            DB::raw('SUM(ABS(stock_movements.quantity)) as total_quantity'),
-            DB::raw('COALESCE(SUM(ABS(stock_movements.quantity) * stock_movements.unit_price_snapshot), 0) as total_value')
-        );
-
-        $query->groupBy('stock_movements.part_id', 'parts.name', 'parts.sku');
 
         return $query;
     }

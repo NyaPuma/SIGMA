@@ -31,7 +31,7 @@ final class TicketCommentController extends Controller
         $comment->loadMissing('user');
 
         return response()->json([
-            'message' => __('messages.Comentário adicionado com sucesso.'),
+            'message' => __('messages.comment_added_successfully'),
             'comment' => new TicketCommentResource($comment),
         ], 201);
     }

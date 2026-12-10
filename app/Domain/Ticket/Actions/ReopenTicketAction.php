@@ -20,7 +20,7 @@ final readonly class ReopenTicketAction
     {
         $openStatusId = $this->statusService->getByName(TicketStatusEnum::Open);
 
-        return DB::transaction(function () use ($ticket, $openStatusId): bool {
+        return DB::connection('maintenance')->transaction(function () use ($ticket, $openStatusId): bool {
             // Reopen is the one transition whose guard decides whether the request is valid
             // at all, so the guard has to read the row as it stands now, not as it looked
             // when the controller loaded it.

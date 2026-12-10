@@ -12,10 +12,10 @@
 
 @props([
     'endpoint' => '/api/activities',
-    'emptyMessage' => __('dashboard.Nenhuma atividade recente encontrada.'),
-    'loadingMessage' => __('ui.A carregar atividade...'),
-    'loadingDescription' => __('common.A obter os eventos mais recentes da plataforma.'),
-    'errorMessage' => __('ui.Não foi possível carregar as atividades.'),
+    'emptyMessage' => __('dashboard.no_recent_activity_found'),
+    'loadingMessage' => __('ui.loading_activity'),
+    'loadingDescription' => __('common.getting_the_latest_events_on_the_platform'),
+    'errorMessage' => __('ui.unable_to_load_activities'),
 ])
 
 <div
@@ -78,7 +78,7 @@
                 </div>
                 <div class="flex-1">
                     <h3 class="font-semibold text-danger" x-text="error"></h3>
-                    <p class="mt-2 text-sm text-[var(--text-soft)]">{{ __('common.Por favor, tente novamente mais tarde.') }}</p>
+                    <p class="mt-2 text-sm text-[var(--text-soft)]">{{ __('common.please_try_again_later') }}</p>
                 </div>
             </div>
         </template>

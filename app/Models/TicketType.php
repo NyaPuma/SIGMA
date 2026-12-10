@@ -28,6 +28,8 @@ final class TicketType extends Model
         });
     }
 
+    protected $connection = 'maintenance';
+
     protected $fillable = [
         'code',
         'name',

@@ -8,6 +8,11 @@ use Tests\TestCase;
 
 class AuditEventEnumTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+    }
+
     #[Test]
     public function it_has_correct_values(): void
     {
@@ -22,12 +27,12 @@ class AuditEventEnumTest extends TestCase
     #[Test]
     public function it_returns_labels_in_portuguese(): void
     {
-        $this->assertEquals('Registo Criado', AuditEventEnum::Created->label());
-        $this->assertEquals('Registo Atualizado', AuditEventEnum::Updated->label());
-        $this->assertEquals('Registo Eliminado', AuditEventEnum::Deleted->label());
-        $this->assertEquals('Início de Sessão', AuditEventEnum::Login->label());
-        $this->assertEquals('Fim de Sessão', AuditEventEnum::Logout->label());
-        $this->assertEquals('Palavra-passe Alterada', AuditEventEnum::PasswordChanged->label());
+        $this->assertEquals('Record Created', AuditEventEnum::Created->label());
+        $this->assertEquals('Updated Registration', AuditEventEnum::Updated->label());
+        $this->assertEquals('Deleted Record', AuditEventEnum::Deleted->label());
+        $this->assertEquals('Login', AuditEventEnum::Login->label());
+        $this->assertEquals('End of Session', AuditEventEnum::Logout->label());
+        $this->assertEquals('Password Changed', AuditEventEnum::PasswordChanged->label());
     }
 
     #[Test]

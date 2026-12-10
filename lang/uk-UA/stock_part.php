@@ -8,5 +8,5 @@ return [
     'details' => 'Переглянути деталі',
     'edit' => 'Редагувати',
     'empty' => 'Деталей із застосованими фільтрами не знайдено',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Поріг, вище якого бюджет потребує затвердження.',
+    'threshold_above_which_a_budget_needs_approval' => 'Поріг, вище якого бюджет потребує затвердження.',
 ];

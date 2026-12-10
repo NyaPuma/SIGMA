@@ -9,20 +9,20 @@ function renderStatusBadge(equipment) {
     // Literal class strings, not `bg-${color}/10`: the Tailwind scanner only sees
     // classes it can read whole, and the palette lives in components/ui/text/badge.
     const statusTones = {
-        'operacional': 'border-success/25 bg-success/10 text-success',
-        'manutenção': 'border-warning/25 bg-warning/10 text-warning',
-        'avariado': 'border-danger/25 bg-danger/10 text-danger',
-        'abatido': 'border-[var(--border)] bg-[var(--surface-2)] text-(--text-muted)',
+        'operational': 'border-success/25 bg-success/10 text-success',
+        'maintenance': 'border-warning/25 bg-warning/10 text-warning',
+        'faulty': 'border-danger/25 bg-danger/10 text-danger',
+        'retired': 'border-[var(--border)] bg-[var(--surface-2)] text-(--text-muted)',
     };
 
     const statusLabels = {
-        'operacional': translations().operational || 'Operacional',
-        'manutenção': translations().maintenance || 'Em Manutenção',
-        'avariado': translations().broken || 'Avariado',
-        'abatido': translations().withdrawn || 'Abatido'
+        'operational': translations().operational || 'Operational',
+        'maintenance': translations().maintenance || 'Under Maintenance',
+        'faulty': translations().broken || 'Faulty',
+        'retired': translations().withdrawn || 'Retired'
     };
 
-    const status = equipment.status || 'operacional';
+    const status = equipment.status || 'operational';
     const tone = statusTones[status] ?? 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-soft)]';
     const label = statusLabels[status] || status;
 

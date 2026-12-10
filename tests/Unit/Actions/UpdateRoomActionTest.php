@@ -26,10 +26,10 @@ class UpdateRoomActionTest extends FeatureTestCase
 
         $result = $this->action->execute(
             $room,
-            new UpdateRoomData(name: '  Laboratório Novo  ', location: '  Piso 3  ')
+            new UpdateRoomData(name: '  New Laboratory  ', location: '  Piso 3  ')
         );
 
-        $this->assertEquals('Laboratório Novo', $result->name);
+        $this->assertEquals('New Laboratory', $result->name);
         $this->assertEquals('Piso 3', $result->location);
     }
 

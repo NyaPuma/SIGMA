@@ -27,9 +27,9 @@ class RoomTest extends TestCase
         parent::setUp();
 
         // Seed lookup data
-        TicketType::firstOrCreate(['name' => 'avaria', 'description' => 'Avaria']);
-        $typeId = TicketType::where('name', 'avaria')->first()->id;
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Open->value, 'description' => 'Aberto', 'type_id' => $typeId]);
+        TicketType::firstOrCreate(['name' => 'breakdown', 'description' => 'Breakdown']);
+        $typeId = TicketType::where('name', 'breakdown')->first()->id;
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Open->value, 'description' => 'Open', 'type_id' => $typeId]);
         UserProfile::firstOrCreate(['name' => UserRoleEnum::User->value]);
     }
 
@@ -38,13 +38,13 @@ class RoomTest extends TestCase
     {
         $room = Room::create([
             'name' => 'Sala Principal',
-            'location' => 'Piso 2, Edifício A',
+            'location' => 'Floor 2, Building A',
             'active' => true,
         ]);
 
         $this->assertNotNull($room->id);
         $this->assertEquals('Sala Principal', $room->name);
-        $this->assertEquals('Piso 2, Edifício A', $room->location);
+        $this->assertEquals('Floor 2, Building A', $room->location);
         $this->assertTrue($room->active);
     }
 

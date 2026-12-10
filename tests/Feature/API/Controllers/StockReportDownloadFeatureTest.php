@@ -32,7 +32,7 @@ final class StockReportDownloadFeatureTest extends FeatureTestCase
     public function test_low_stock_csv_writes_the_category_name_not_the_column_label(): void
     {
         $admin = $this->createAdmin();
-        $category = PartCategory::factory()->create(['name' => 'Fixações']);
+        $category = PartCategory::factory()->create(['name' => 'Fastenings']);
         Part::factory()->lowStock()->create([
             'sku' => 'CAT-001',
             'part_category_id' => $category->id,
@@ -43,10 +43,10 @@ final class StockReportDownloadFeatureTest extends FeatureTestCase
             ->get('/api/stock/reports/low-stock.csv')
             ->streamedContent();
 
-        // SQLite converte um identificador inexistente num literal de texto, por isso
-        // um `select(['category_id'])` errado não rebenta aqui — escreve a própria
-        // palavra "category_id" na coluna da categoria. Em MySQL/PostgreSQL é um 500.
-        $this->assertStringContainsString('Fixações', $content);
+        // SQLite turns a nonexistent identifier into a text literal, so a wrong
+        // `select(['category_id'])` does not crash here — it writes the literal
+        // word "category_id" into the category column. On MySQL/PostgreSQL it is a 500.
+        $this->assertStringContainsString('Fastenings', $content);
         $this->assertStringNotContainsString('category_id', $content);
     }
 

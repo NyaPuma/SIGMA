@@ -40,7 +40,7 @@ class UserPreferencesTest extends TestCase
 
         $prefs = PreferencesService::forUser($this->user);
 
-        $this->assertEquals('pt-PT', $prefs['language']);
+        $this->assertEquals('en-US', $prefs['language']);
         $this->assertEquals('EUR', $prefs['currency']);
         $this->assertEquals('d/m/Y', $prefs['date_format']);
     }
@@ -144,7 +144,7 @@ class UserPreferencesTest extends TestCase
             'date_format' => 'd/m/Y',
         ]);
 
-        $this->assertEquals('pt-PT', $prefs['language']); // Should be default
+        $this->assertEquals('en-US', $prefs['language']); // Should be default
         $this->assertEquals('EUR', $prefs['currency']);
         $this->assertEquals('d/m/Y', $prefs['date_format']);
     }
@@ -224,7 +224,7 @@ class UserPreferencesTest extends TestCase
 
         $prefs = PreferencesService::forUser($this->user);
 
-        $this->assertEquals('pt-PT', $prefs['language']);
+        $this->assertEquals('en-US', $prefs['language']);
         $this->assertEquals('EUR', $prefs['currency']);
         $this->assertEquals('d/m/Y', $prefs['date_format']);
     }

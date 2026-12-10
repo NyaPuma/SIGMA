@@ -1,4 +1,7 @@
 import json, sys, os
+
+# Historical audit (2026-08 key-parity era, includes the archived JSON set).
+# Current, reliable per-locale audit: docs/i18n/scripts/audit_locales.php
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from php_lang_audit import load_php_file, flatten
 

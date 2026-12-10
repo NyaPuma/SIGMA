@@ -103,6 +103,6 @@ class TicketSearchTest extends TestCase
             ->getJson('/api/tickets/search?priority=invalid-priority');
 
         $response->assertStatus(422);
-        $response->assertJson(['message' => 'Prioridade inválida. Valores válidos: baixa, média, alta, crítica.']);
+        $response->assertJson(['message' => 'Invalid priority. Valid values: low, medium, high, critical.']);
     }
 }

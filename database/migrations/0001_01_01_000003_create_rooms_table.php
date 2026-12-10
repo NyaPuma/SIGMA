@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('rooms', function (Blueprint $table) {
+        Schema::connection('assets')->create('rooms', function (Blueprint $table) {
             $table->id();
 
             /*
@@ -89,6 +89,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('rooms');
+        Schema::connection('assets')->dropIfExists('rooms');
     }
 };

@@ -26,7 +26,7 @@ class TicketStatusUpdatedTest extends DatabaseTestCase
     public function it_normalizes_raw_status_strings(): void
     {
         $ticket = Ticket::factory()->create();
-        $event = new TicketStatusUpdated($ticket, 'Aberto', 'Em Curso');
+        $event = new TicketStatusUpdated($ticket, 'Open', 'In Progress');
 
         $this->assertSame(TicketStatusEnum::Open, $event->oldStatus);
         $this->assertSame(TicketStatusEnum::InProgress, $event->newStatus);
@@ -36,7 +36,7 @@ class TicketStatusUpdatedTest extends DatabaseTestCase
     public function it_falls_back_to_open_for_an_unrecognized_status(): void
     {
         $ticket = Ticket::factory()->create();
-        $event = new TicketStatusUpdated($ticket, 'não existe', 'Em Curso');
+        $event = new TicketStatusUpdated($ticket, 'does not exist', 'In Progress');
 
         $this->assertSame(TicketStatusEnum::Open, $event->oldStatus);
     }

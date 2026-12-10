@@ -4,7 +4,7 @@ return [
     'urgent' => 'Skubus',
     'normal' => 'Nermalus',
     'web' => 'Web',
-    'qr' => 'QR Code',
+    'qr' => 'QR kodas',
     'api' => 'API',
     'mobile' => 'Mobile',
     'phone' => 'Telefonas',
@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Komentaras pridėtas',
     'attachment_added' => 'Priedas pridėtas',
     'budget_request' => 'Biudžeto prašymas',
-    'Estatísticas' => 'Statistika',
+    'statistics' => 'Statistika',
 ];

@@ -2,7 +2,10 @@
 
 namespace App\Domain\Ticket\Queries;
 
+use App\Models\Equipment;
+use App\Models\Room;
 use App\Models\Ticket;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -21,22 +24,19 @@ final readonly class TopEntitiesQuery
      */
     public function getTopEquipments(): Collection
     {
-        /** @var Collection<int, array{name: string, total: int, subtitle: string}> $rows */
         $rows = (clone $this->baseQuery)
-            ->join('equipments', 'tickets.equipment_id', '=', 'equipments.id')
-            ->select('equipments.id', 'equipments.name', DB::raw('COUNT(*) as total'))
             ->whereNotNull('tickets.equipment_id')
-            ->groupBy('equipments.id', 'equipments.name')
+            ->select('tickets.equipment_id', DB::raw('COUNT(*) as total'))
+            ->groupBy('tickets.equipment_id')
             ->orderByDesc('total')
             ->limit(5)
-            ->get()
-            ->map(fn (mixed $row): array => [
-                'name' => is_string(data_get($row, 'name')) ? (string) data_get($row, 'name') : '',
-                'total' => is_numeric(data_get($row, 'total')) ? (int) data_get($row, 'total') : 0,
-                'subtitle' => 'interventions',
-            ]);
+            ->get();
 
-        return $rows;
+        $names = Equipment::withTrashed()
+            ->whereIn('id', $rows->pluck('equipment_id')->filter()->all())
+            ->pluck('name', 'id');
+
+        return $this->mapRows($rows, $names, 'equipment_id', 'interventions');
     }
 
     /**
@@ -44,22 +44,19 @@ final readonly class TopEntitiesQuery
      */
     public function getTopRooms(): Collection
     {
-        /** @var Collection<int, array{name: string, total: int, subtitle: string}> $rows */
         $rows = (clone $this->baseQuery)
-            ->join('rooms', 'tickets.room_id', '=', 'rooms.id')
-            ->select('rooms.id', 'rooms.name', DB::raw('COUNT(*) as total'))
             ->whereNotNull('tickets.room_id')
-            ->groupBy('rooms.id', 'rooms.name')
+            ->select('tickets.room_id', DB::raw('COUNT(*) as total'))
+            ->groupBy('tickets.room_id')
             ->orderByDesc('total')
             ->limit(5)
-            ->get()
-            ->map(fn (mixed $row): array => [
-                'name' => is_string(data_get($row, 'name')) ? (string) data_get($row, 'name') : '',
-                'total' => is_numeric(data_get($row, 'total')) ? (int) data_get($row, 'total') : 0,
-                'subtitle' => 'tickets',
-            ]);
+            ->get();
 
-        return $rows;
+        $names = Room::withTrashed()
+            ->whereIn('id', $rows->pluck('room_id')->filter()->all())
+            ->pluck('name', 'id');
+
+        return $this->mapRows($rows, $names, 'room_id', 'tickets');
     }
 
     /**
@@ -67,21 +64,42 @@ final readonly class TopEntitiesQuery
      */
     public function getTopTechnicians(): Collection
     {
-        /** @var Collection<int, array{name: string, total: int, subtitle: string}> $rows */
         $rows = (clone $this->baseQuery)
-            ->join('users', 'tickets.assigned_to', '=', 'users.id')
-            ->select('users.id', 'users.name', DB::raw('COUNT(*) as total'))
             ->whereNotNull('tickets.assigned_to')
-            ->groupBy('users.id', 'users.name')
+            ->select('tickets.assigned_to', DB::raw('COUNT(*) as total'))
+            ->groupBy('tickets.assigned_to')
             ->orderByDesc('total')
             ->limit(5)
-            ->get()
-            ->map(fn (mixed $row): array => [
-                'name' => is_string(data_get($row, 'name')) ? (string) data_get($row, 'name') : '',
-                'total' => is_numeric(data_get($row, 'total')) ? (int) data_get($row, 'total') : 0,
-                'subtitle' => 'actions',
-            ]);
+            ->get();
 
-        return $rows;
+        $names = User::withTrashed()
+            ->whereIn('id', $rows->pluck('assigned_to')->filter()->all())
+            ->pluck('name', 'id');
+
+        return $this->mapRows($rows, $names, 'assigned_to', 'actions');
+    }
+
+    /**
+     * @param  iterable<array-key, mixed>  $rows
+     * @param  iterable<array-key, mixed>  $names
+     * @return Collection<int, array{name: string, total: int, subtitle: string}>
+     */
+    private function mapRows(iterable $rows, iterable $names, string $idKey, string $subtitle): Collection
+    {
+        $names = collect($names);
+
+        /** @var Collection<int, array{name: string, total: int, subtitle: string}> $result */
+        $result = collect($rows)->map(function (mixed $row) use ($names, $idKey, $subtitle): array {
+            $id = data_get($row, $idKey);
+            $name = is_numeric($id) ? ($names[(int) $id] ?? null) : null;
+
+            return [
+                'name' => is_string($name) ? $name : '',
+                'total' => is_numeric(data_get($row, 'total')) ? (int) data_get($row, 'total') : 0,
+                'subtitle' => $subtitle,
+            ];
+        });
+
+        return $result;
     }
 }

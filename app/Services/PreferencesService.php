@@ -34,7 +34,7 @@ final class PreferencesService
      * Default values.
      */
     private const DEFAULTS = [
-        'language' => 'pt-PT',
+        'language' => 'en-US',
         'currency' => 'EUR',
         'date_format' => 'd/m/Y',
         'time_format' => 'H:i',

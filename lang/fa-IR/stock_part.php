@@ -8,5 +8,5 @@ return [
     'details' => 'مشاهده جزئیات',
     'edit' => 'ویرایش',
     'empty' => 'هیچ قطعه‌ای با فیلترهای اعمال شده یافت نشد',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'آستانه‌ای که بودجه نیازمند تأیید است.',
+    'threshold_above_which_a_budget_needs_approval' => 'آستانه‌ای که بودجه نیازمند تأیید است.',
 ];

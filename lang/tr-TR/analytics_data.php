@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Yorum eklendi',
     'attachment_added' => 'Ek eklendi',
     'budget_request' => 'Bütçe talebi',
-    'Estatísticas' => 'İstatistikler',
+    'statistics' => 'İstatistikler',
 ];

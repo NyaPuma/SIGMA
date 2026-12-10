@@ -20,6 +20,8 @@ final class Audit extends Model
 {
     // (no factory)
 
+    protected $connection = 'platform';
+
     protected $fillable = [
         'user_id',
         'auditable_type',

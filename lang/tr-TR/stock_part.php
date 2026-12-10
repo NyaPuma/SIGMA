@@ -8,5 +8,5 @@ return [
     'details' => 'Ayrıntıları görüntüle',
     'edit' => 'Düzenle',
     'empty' => 'Uygulanan filtrelerle parça bulunamadı',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Bir bütçenin onay gerektirdiği eşik.',
+    'threshold_above_which_a_budget_needs_approval' => 'Bir bütçenin onay gerektirdiği eşik.',
 ];

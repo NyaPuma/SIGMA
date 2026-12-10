@@ -28,7 +28,7 @@ class GenerateAiRecommendationJobTest extends FeatureTestCase
     public function it_persists_the_ai_recommendation_on_the_ticket(): void
     {
         $technician = $this->createTechnician();
-        $ticket = $this->createTicket(['description' => 'Máquina de corte parada']);
+        $ticket = $this->createTicket(['description' => 'Cutting machine stopped']);
 
         OpenAI::fake([
             CreateResponse::fake([
@@ -38,7 +38,7 @@ class GenerateAiRecommendationJobTest extends FeatureTestCase
                         'role' => 'assistant',
                         'content' => json_encode([
                             'technician_id' => $technician->id,
-                            'justification' => 'Perfil mais adequado ao tipo de avaria.',
+                            'justification' => 'Profile best suited to the fault type.',
                         ]),
                     ],
                     'finish_reason' => 'stop',
@@ -51,7 +51,7 @@ class GenerateAiRecommendationJobTest extends FeatureTestCase
         $this->assertDatabaseHas('tickets', [
             'id' => $ticket->id,
             'recommended_technician_id' => $technician->id,
-            'ai_recommendation_reason' => 'Perfil mais adequado ao tipo de avaria.',
+            'ai_recommendation_reason' => 'Profile best suited to the fault type.',
         ]);
 
         $this->assertNotNull($ticket->fresh()->ai_processed_at);
@@ -60,7 +60,7 @@ class GenerateAiRecommendationJobTest extends FeatureTestCase
     #[Test]
     public function it_does_not_call_the_ai_when_there_are_no_technicians_and_marks_the_ticket(): void
     {
-        $ticket = $this->createTicket(['description' => 'Sem equipa disponível']);
+        $ticket = $this->createTicket(['description' => 'No team available']);
 
         OpenAI::fake();
 
@@ -80,13 +80,13 @@ class GenerateAiRecommendationJobTest extends FeatureTestCase
     public function it_persists_the_fallback_reason_when_the_ai_is_unavailable(): void
     {
         $this->createTechnician();
-        $ticket = $this->createTicket(['description' => 'IA indisponível']);
+        $ticket = $this->createTicket(['description' => 'AI unavailable']);
 
         OpenAI::fake([
             CreateResponse::fake([
                 'choices' => [[
                     'index' => 0,
-                    'message' => ['role' => 'assistant', 'content' => 'resposta não JSON'],
+                    'message' => ['role' => 'assistant', 'content' => 'non-JSON response'],
                     'finish_reason' => 'stop',
                 ]],
             ]),
@@ -107,7 +107,7 @@ class GenerateAiRecommendationJobTest extends FeatureTestCase
     {
         $this->createTechnician();
         $outside = $this->createInactiveUser(UserRoleEnum::Technician->value);
-        $ticket = $this->createTicket(['description' => 'Compressor com ruído anormal']);
+        $ticket = $this->createTicket(['description' => 'Compressor with abnormal noise']);
 
         OpenAI::fake([
             CreateResponse::fake([
@@ -117,7 +117,7 @@ class GenerateAiRecommendationJobTest extends FeatureTestCase
                         'role' => 'assistant',
                         'content' => json_encode([
                             'technician_id' => $outside->id,
-                            'justification' => 'Perfil mais adequado ao tipo de avaria.',
+                            'justification' => 'Profile best suited to the fault type.',
                         ]),
                     ],
                     'finish_reason' => 'stop',

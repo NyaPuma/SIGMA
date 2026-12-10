@@ -8,6 +8,11 @@ use Tests\TestCase;
 
 class StockMovementTypeEnumTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+    }
+
     #[Test]
     public function it_has_correct_values(): void
     {
@@ -38,10 +43,10 @@ class StockMovementTypeEnumTest extends TestCase
     #[Test]
     public function it_returns_correct_labels(): void
     {
-        $this->assertEquals('Entrada', StockMovementTypeEnum::In->label());
-        $this->assertEquals('Saída', StockMovementTypeEnum::Out->label());
-        $this->assertEquals('Ajuste', StockMovementTypeEnum::Adjust->label());
-        $this->assertEquals('Devolução', StockMovementTypeEnum::Return->label());
+        $this->assertEquals('Prohibited', StockMovementTypeEnum::In->label());
+        $this->assertEquals('Exit', StockMovementTypeEnum::Out->label());
+        $this->assertEquals('Adjustment', StockMovementTypeEnum::Adjust->label());
+        $this->assertEquals('Return', StockMovementTypeEnum::Return->label());
     }
 
     #[Test]

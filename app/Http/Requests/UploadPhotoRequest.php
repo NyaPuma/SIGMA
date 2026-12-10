@@ -35,7 +35,7 @@ final class UploadPhotoRequest extends FormRequest
     }
 
     /**
-     * Nomes amigáveis dos atributos para as mensagens de erro do Laravel.
+     * Friendly attribute names for Laravel validation messages.
      */
     public function attributes(): array
     {

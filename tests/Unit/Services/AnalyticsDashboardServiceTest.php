@@ -4,6 +4,8 @@ namespace Tests\Unit\Services;
 
 use App\Enums\TicketPriorityEnum;
 use App\Enums\TicketStatusEnum;
+use App\Models\Equipment;
+use App\Models\Room;
 use App\Services\AnalyticsDashboardService;
 use App\Services\TicketStatusService;
 use Illuminate\Support\Facades\Cache;
@@ -61,9 +63,9 @@ class AnalyticsDashboardServiceTest extends FeatureTestCase
         $this->assertArrayHasKey('users_by_role', $payload);
         $this->assertEquals(3, count($payload['by_priority']['data']));
         $this->assertEquals(4, count($payload['ticket_status_breakdown']['data']));
-        $this->assertSame(['Urgentes', 'Normais'], $payload['by_urgency']['labels']->all());
+        $this->assertSame(['Urgent', 'Normal'], $payload['by_urgency']['labels']->all());
         $this->assertSame(
-            ['Pendente', 'Aprovado', 'Rejeitado'],
+            ['Pending', 'Approved', 'Rejected'],
             $payload['by_budget_status']['labels']->all()
         );
         $this->assertCount(6, $payload['monthly_sla']['labels']);
@@ -130,6 +132,25 @@ class AnalyticsDashboardServiceTest extends FeatureTestCase
 
         $this->assertSame(3, $payload['closed_tickets']);
         $this->assertEquals(66.7, $payload['sla_success']);
+    }
+
+    #[Test]
+    public function it_resolves_room_and_equipment_labels_from_their_own_connections(): void
+    {
+        $room = Room::factory()->create(['name' => 'Sala Norte']);
+        $equipment = Equipment::factory()->create(['room_id' => $room->id, 'name' => 'Compressor X']);
+
+        $this->createTicket(['room_id' => $room->id]);
+        $this->createTicket(['room_id' => $room->id]);
+        $this->createTicket(['room_id' => $room->id, 'equipment_id' => $equipment->id, 'actual_cost' => 42.5]);
+        $this->createTicket(['equipment_id' => $equipment->id, 'actual_cost' => 7.5]);
+
+        $payload = $this->service->getDashboardPayload();
+
+        $this->assertSame(['Sala Norte'], $payload['by_room']['labels']->all());
+        $this->assertSame([3], $payload['by_room']['data']->all());
+        $this->assertSame(['Compressor X'], $payload['cost_by_equipment']['labels']->all());
+        $this->assertSame([50.0], $payload['cost_by_equipment']['data']->all());
     }
 
     private function closeWithin(int $closedStatusId, int $resolutionMinutes): void

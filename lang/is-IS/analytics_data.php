@@ -4,7 +4,7 @@ return [
     'urgent' => 'Ýkt',
     'normal' => 'Venjulegt',
     'web' => 'Web',
-    'qr' => 'QR Code',
+    'qr' => 'QR-kóði',
     'api' => 'API',
     'mobile' => 'Mobile',
     'phone' => 'Sími',
@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Atklstugasemd bætt við',
     'attachment_added' => 'Viðklstengi bætt við',
     'budget_request' => 'Fjárklstagsáætlun beiðni',
-    'Estatísticas' => 'Tölfræði',
+    'statistics' => 'Tölfræði',
 ];

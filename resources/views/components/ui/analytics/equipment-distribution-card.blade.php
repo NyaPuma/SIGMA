@@ -11,9 +11,9 @@
 --}}
 
 @props([
-    'eyebrow' => __('common.Prioridades'),
-    'title' => __('tickets.Prioridade dos Tickets'),
-    'description' => __('tickets.Distribuição dos tickets por prioridade de resposta e intervenção.'),
+    'eyebrow' => __('common.priorities'),
+    'title' => __('tickets.ticket_priority'),
+    'description' => __('tickets.distribution_of_tickets_by_response_and_intervention_priorit'),
     'canvasId' => 'equipmentChart',
     'totalId' => 'equipmentTotal',
     'legendId' => 'equipmentLegend',

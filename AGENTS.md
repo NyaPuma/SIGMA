@@ -83,7 +83,7 @@ vendor/bin/pint --test
 
 - `DB_CONNECTION=sqlite`, `DB_DATABASE=database/database.sqlite` (local development default).
 - `APP_KEY` is required.
-- `APP_ENV=testing`, SQLite in-memory, and `pt-PT` locale are configured in `phpunit.xml`.
+- `APP_ENV=testing`, SQLite in-memory, and `en-US` locale are configured in `phpunit.xml`.
 
 ## Conventions
 
@@ -93,7 +93,7 @@ vendor/bin/pint --test
 - Eloquent models use explicit `$fillable`, `$casts()`, relationships, and scopes.
 - Enforce authorization in Policies and route middleware; never rely on hidden UI controls.
 - Responses: JSON/API Resources for API routes, Blade views for web routes.
-- i18n: use existing translation keys and helpers (including `__('messages....')` and `__('common....')`); the default locale is `pt-PT`.
+- i18n: lookup keys are English semantic keys (e.g. `__('common.language_not_supported')`); the default and fallback locale is `en-US`, `lang/en-US` is the single translation source of truth, and `lang/` is the only active translation directory. `pt-PT` exists only as values in `lang/pt-PT`.
 - Tests use PHPUnit 13 and SQLite in-memory. CI currently runs eight suites.
 
 ## Testing

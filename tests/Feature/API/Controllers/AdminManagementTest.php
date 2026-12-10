@@ -195,8 +195,8 @@ class AdminManagementTest extends TestCase
 
         $response = $this->withHeader('X-Auth-Token', $admin->api_token)
             ->postJson('/api/admin/preventive', [
-                'title' => 'Manutenção preventiva de ar-condicionado',
-                'description' => 'Verificar filtros e gás.',
+                'title' => 'Preventive maintenance of the air conditioner',
+                'description' => 'Check filters and gas.',
                 'scheduled_at' => now()->addWeek()->toDateTimeString(),
                 'technician_id' => $technician->id,
             ]);
@@ -222,8 +222,8 @@ class AdminManagementTest extends TestCase
 
         $response = $this->withHeader('X-Auth-Token', $admin->api_token)
             ->postJson('/api/admin/preventive', [
-                'title' => 'Preventiva sem técnico atribuído',
-                'description' => 'Deve criar o ticket sem técnico.',
+                'title' => 'Preventive without assigned technician',
+                'description' => 'Should create the ticket without a technician.',
                 'scheduled_at' => now()->addDays(3)->toDateTimeString(),
             ]);
 
@@ -248,7 +248,7 @@ class AdminManagementTest extends TestCase
 
         // Date in the past
         $send([
-            'title' => 'Preventiva passada',
+            'title' => 'Past preventive',
             'scheduled_at' => now()->subDay()->toDateTimeString(),
         ])->assertStatus(422)->assertJsonValidationErrors(['scheduled_at']);
 

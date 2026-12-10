@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ __('common.Notificação de Incidente') }}</title>
+    <title>{{ __('common.incident_notification') }}</title>
     <style>
         body {
             margin: 0;
@@ -47,44 +47,44 @@
     <table role="presentation" class="container">
         <tr>
             <td>
-                <div class="header-badge">{{ __('common.Notificação de Incidente') }}</div>
-                <h1 class="title">{{ __('common.Nova Avaria Registada #:id', ['id' => $ticket->id]) }}</h1>
+                <div class="header-badge">{{ __('common.incident_notification') }}</div>
+                <h1 class="title">{{ __('common.new_recorded_fault_id', ['id' => $ticket->id]) }}</h1>
 
-                <p class="greeting">{{ __('common.Olá,') }}</p>
-                <p class="greeting greeting--last">{{ __('messages.Foi submetido um novo registo de avaria no sistema com os seguintes parâmetros operacionais:') }}</p>
+                <p class="greeting">{{ __('common.hello') }}</p>
+                <p class="greeting greeting--last">{{ __('messages.a_new_fault_record_was_submitted_to_the_system_with_the_foll') }}</p>
 
                 <table role="presentation" class="details-table">
                     <tr class="data-row">
-                        <td class="label">{{ __('common.Título') }}</td>
+                        <td class="label">{{ __('common.title') }}</td>
                         <td class="value value--title">{{ $ticket->title }}</td>
                     </tr>
                     <tr class="data-row">
-                        <td class="label">{{ __('equipment.Equipamento') }}</td>
-                        <td class="value">{{ $ticket->equipment?->name ?? __('common.Não especificado') }}</td>
+                        <td class="label">{{ __('equipment.equipment') }}</td>
+                        <td class="value">{{ $ticket->equipment?->name ?? __('common.not_specified_2') }}</td>
                     </tr>
                     <tr class="data-row">
-                        <td class="label">{{ __('room.Sala / Espaço') }}</td>
-                        <td class="value">{{ $ticket->room?->name ?? __('common.Não especificada') }}</td>
+                        <td class="label">{{ __('room.room_space') }}</td>
+                        <td class="value">{{ $ticket->room?->name ?? __('common.not_specified') }}</td>
                     </tr>
                     <tr class="data-row">
-                        <td class="label">{{ __('common.Prioridade') }}</td>
-                        <td class="value value--mono {{ match(strtolower($ticket->priority)) { 'alta', 'critica', 'crítica' => 'value--priority-high', 'media', 'média' => 'value--priority-medium', default => 'value--priority-default' } }}">
+                        <td class="label">{{ __('common.priority') }}</td>
+                        <td class="value value--mono {{ match(strtolower((string) $ticket->priority)) { 'high', 'critical' => 'value--priority-high', 'medium' => 'value--priority-medium', default => 'value--priority-default' } }}">
                             [{{ strtoupper($ticket->priority) }}]
                         </td>
                     </tr>
                     <tr class="data-row">
-                        <td class="label">{{ __('common.Registado Por') }}</td>
+                        <td class="label">{{ __('common.registered_by') }}</td>
                         <td class="value">{{ $ticket->user?->name ?? 'Utilizador do Sistema' }}</td>
                     </tr>
                     <tr class="data-row">
-                        <td class="label">{{ __('common.Data de Entrada') }}</td>
+                        <td class="label">{{ __('common.entry_date') }}</td>
                         <td class="value value--mono">
                             ($ticket->created_at ?? now())
                         </td>
                     </tr>
                     <tr>
                         <td colspan="2" class="description-cell">
-                            <div class="label label--sub">{{ __('common.Descrição do Sintoma') }}</div>
+                            <div class="label label--sub">{{ __('common.symptom_description') }}</div>
                             <div class="description-box">
                                 {{ $ticket->description }}
                             </div>
@@ -94,14 +94,14 @@
 
                 <div class="btn-container">
                     <a href="{{ url('/tickets/' . $ticket->id) }}" class="btn-action">
-                        {{ __('tickets.Ver Detalhes do Ticket') }}
+                        {{ __('tickets.view_ticket_details') }}
                     </a>
                 </div>
 
-                <p class="notice">{{ __('tickets.O ciclo de vida, atribuição de técnicos e auditoria deste ticket podem ser geridos diretamente através do painel de controlo principal.') }}</p>
+                <p class="notice">{{ __('tickets.the_lifecycle_technician_assignment_and_auditing_of_this_tic') }}</p>
 
                 <div class="footer">
-                    <p class="footer-text">{{ __('messages.Mensagem automática de sistema • Não responda a este endereço') }}</p>
+                    <p class="footer-text">{{ __('messages.automatic_system_message_o_do_not_reply_to_this_address') }}</p>
                 </div>
             </td>
         </tr>

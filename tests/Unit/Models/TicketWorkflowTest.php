@@ -31,16 +31,16 @@ class TicketWorkflowTest extends TestCase
 
     private function seedLookupData(): void
     {
-        TicketType::firstOrCreate(['name' => 'avaria', 'description' => 'Avaria'], ['code' => 'AVARIA']);
-        TicketType::firstOrCreate(['name' => 'preventiva', 'description' => 'Manutenção Preventiva'], ['code' => 'PREVENTIVA']);
+        TicketType::firstOrCreate(['name' => 'breakdown', 'description' => 'Breakdown'], ['code' => 'AVARIA']);
+        TicketType::firstOrCreate(['name' => 'preventiva', 'description' => 'Preventive maintenance'], ['code' => 'PREVENTIVA']);
 
-        $typeId = TicketType::where('name', 'avaria')->first()->id;
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Open->value], ['code' => 'ABERTA', 'description' => 'Aberto', 'type_id' => $typeId]);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::InProgress->value], ['code' => 'EM_CURSO', 'description' => 'Em Curso', 'type_id' => $typeId]);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Closed->value], ['code' => 'FECHADA', 'description' => 'Fechado', 'type_id' => $typeId]);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Cancelled->value], ['code' => 'CANCELADA', 'description' => 'Cancelado', 'type_id' => $typeId]);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::PendingBudget->value], ['code' => 'PENDENTE_ORCAMENTO', 'description' => 'Pendente Orçamento', 'type_id' => $typeId]);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Rejected->value], ['code' => 'RECUSADA', 'description' => 'Recusada', 'type_id' => $typeId]);
+        $typeId = TicketType::where('name', 'breakdown')->first()->id;
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Open->value], ['code' => 'OPEN', 'description' => 'Open', 'type_id' => $typeId]);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::InProgress->value], ['code' => 'IN_PROGRESS', 'description' => 'Ongoing', 'type_id' => $typeId]);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Closed->value], ['code' => 'CLOSED', 'description' => 'Closed', 'type_id' => $typeId]);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Cancelled->value], ['code' => 'CANCELLED', 'description' => 'Canceled', 'type_id' => $typeId]);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::PendingBudget->value], ['code' => 'PENDING_BUDGET', 'description' => 'Pending Budget', 'type_id' => $typeId]);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Rejected->value], ['code' => 'REJECTED', 'description' => 'Refused', 'type_id' => $typeId]);
 
         UserProfile::firstOrCreate(['name' => UserRoleEnum::User->value]);
         UserProfile::firstOrCreate(['name' => UserRoleEnum::Technician->value]);
@@ -217,14 +217,14 @@ class TicketWorkflowTest extends TestCase
             'budget_requested_at' => now(),
         ]);
 
-        $data = new BudgetDecisionData(decision: BudgetDecisionEnum::Reject, feedback: 'Orçamento demasiado alto');
+        $data = new BudgetDecisionData(decision: BudgetDecisionEnum::Reject, feedback: 'Budget too high');
         $result = app(ApproveBudgetAction::class)->execute($ticket, $admin, $data);
 
         $this->assertInstanceOf(Ticket::class, $result);
         $this->assertEquals(BudgetStatusEnum::Rejected->value, $ticket->budget_status);
         $this->assertEquals($admin->id, $ticket->budget_approved_by);
         $this->assertTrue($ticket->hasStatus(TicketStatusEnum::Rejected));
-        $this->assertEquals('Orçamento demasiado alto', $ticket->budget_feedback);
+        $this->assertEquals('Budget too high', $ticket->budget_feedback);
     }
 
     #[Test]

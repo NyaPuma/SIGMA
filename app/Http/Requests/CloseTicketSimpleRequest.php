@@ -39,9 +39,9 @@ final class CloseTicketSimpleRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'minutes_spent' => __('common.minutos despendidos'),
-            'cost' => __('common.custo'),
-            'technical_report' => __('common.relatório técnico'),
+            'minutes_spent' => __('common.minutes_spent'),
+            'cost' => __('common.cost_2'),
+            'technical_report' => __('common.technical_report_2'),
         ];
     }
 
@@ -53,11 +53,11 @@ final class CloseTicketSimpleRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'minutes_spent.integer' => __('validation.O tempo despendido deve ser um número inteiro de minutos.'),
-            'minutes_spent.min' => __('equipment.O tempo despendido não pode ser um valor negativo.'),
-            'cost.numeric' => __('validation.O custo deve ser um valor numérico.'),
-            'cost.min' => __('equipment.O custo não pode ser um valor negativo.'),
-            'technical_report.max' => __('common.O relatório técnico não pode exceder 5000 caracteres.'),
+            'minutes_spent.integer' => __('validation.the_time_spent_must_be_a_whole_number_of_minutes'),
+            'minutes_spent.min' => __('equipment.the_time_spent_cannot_be_a_negative_value'),
+            'cost.numeric' => __('validation.the_cost_must_be_a_numerical_value'),
+            'cost.min' => __('equipment.the_cost_cannot_be_a_negative_value'),
+            'technical_report.max' => __('common.the_technical_report_cannot_exceed_5000_characters'),
         ];
     }
 }

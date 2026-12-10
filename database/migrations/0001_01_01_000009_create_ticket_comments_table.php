@@ -8,12 +8,12 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('ticket_comments', function (Blueprint $table) {
+        Schema::connection('maintenance')->create('ticket_comments', function (Blueprint $table) {
             $table->id();
 
             /*
             |--------------------------------------------------------------------------
-            | Relações
+            | Relationships
             |--------------------------------------------------------------------------
             */
 
@@ -21,9 +21,9 @@ return new class extends Migration
                 ->constrained('tickets')
                 ->cascadeOnDelete();
 
+            // Cross-module reference to core.users: indexed, not constrained.
             $table->foreignId('user_id')
-                ->constrained('users')
-                ->cascadeOnDelete();
+                ->index();
 
             $table->foreignId('parent_id')
                 ->nullable()
@@ -32,7 +32,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | Comentário
+            | Comment
             |--------------------------------------------------------------------------
             */
 
@@ -56,7 +56,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | Índices
+            | Indexes
             |--------------------------------------------------------------------------
             */
 
@@ -94,6 +94,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('ticket_comments');
+        Schema::connection('maintenance')->dropIfExists('ticket_comments');
     }
 };

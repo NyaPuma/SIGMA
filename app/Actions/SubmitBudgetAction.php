@@ -20,7 +20,7 @@ final readonly class SubmitBudgetAction
             throw new InvalidArgumentException('The budget amount must be greater than 0.');
         }
 
-        return DB::transaction(function () use ($ticket, $data) {
+        return DB::connection('maintenance')->transaction(function () use ($ticket, $data) {
             $this->lockTicketRow($ticket);
 
             if ($ticket->hasStatus(TicketStatusEnum::Closed)) {

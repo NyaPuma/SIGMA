@@ -24,10 +24,10 @@ class MailablesTest extends FeatureTestCase
     #[Test]
     public function test_mail_has_subject_and_renders_the_recipient_name(): void
     {
-        $mail = new TestMail('Utilizador Teste');
+        $mail = new TestMail('Test User');
 
-        $this->assertSame('Teste de Envio de E-mail', $mail->envelope()->subject);
-        $this->assertStringContainsString('Utilizador Teste', $mail->render());
+        $this->assertSame('Test Email Sending', $mail->envelope()->subject);
+        $this->assertStringContainsString('Test User', $mail->render());
     }
 
     #[Test]
@@ -35,7 +35,7 @@ class MailablesTest extends FeatureTestCase
     {
         $mail = new PasswordResetMail('token-abc');
 
-        $this->assertSame('Recuperação de Credenciais', $mail->envelope()->subject);
+        $this->assertSame('Credential Recovery', $mail->envelope()->subject);
 
         $rendered = $mail->render();
 
@@ -48,11 +48,11 @@ class MailablesTest extends FeatureTestCase
     #[Test]
     public function ticket_created_mail_has_subject_and_renders_the_ticket_title(): void
     {
-        $ticket = $this->createTicket(['title' => 'Máquina avariada']);
+        $ticket = $this->createTicket(['title' => 'Broken machine']);
 
         $mail = new TicketCreated($ticket);
 
-        $this->assertSame("Nova avaria registada [#{$ticket->id}]", $mail->envelope()->subject);
-        $this->assertStringContainsString('Máquina avariada', $mail->render());
+        $this->assertSame("New fault registered [#{$ticket->id}]", $mail->envelope()->subject);
+        $this->assertStringContainsString('Broken machine', $mail->render());
     }
 }

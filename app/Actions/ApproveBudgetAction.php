@@ -29,7 +29,7 @@ final readonly class ApproveBudgetAction
         $targetTicketStatus = $isApproved ? TicketStatusEnum::InProgress : TicketStatusEnum::Rejected;
         $statusId = $this->statusService->getByName($targetTicketStatus);
 
-        $ticket = DB::transaction(function () use ($ticket, $admin, $data, $isApproved, $statusId) {
+        $ticket = DB::connection('maintenance')->transaction(function () use ($ticket, $admin, $data, $isApproved, $statusId) {
             $this->lockTicketRow($ticket);
 
             if (! $ticket->budget_requested || $ticket->budget_status !== BudgetStatusEnum::Pending->value) {

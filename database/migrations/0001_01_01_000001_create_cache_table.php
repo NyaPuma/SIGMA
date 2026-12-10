@@ -14,7 +14,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('cache', function (Blueprint $table) {
+        Schema::connection('infrastructure')->create('cache', function (Blueprint $table) {
             /*
             |--------------------------------------------------------------------------
             | Identification
@@ -55,7 +55,7 @@ return new class extends Migration
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('cache_locks', function (Blueprint $table) {
+        Schema::connection('infrastructure')->create('cache_locks', function (Blueprint $table) {
             /*
             |--------------------------------------------------------------------------
             | Identification
@@ -96,7 +96,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('cache_locks');
-        Schema::dropIfExists('cache');
+        Schema::connection('infrastructure')->dropIfExists('cache_locks');
+        Schema::connection('infrastructure')->dropIfExists('cache');
     }
 };

@@ -123,7 +123,7 @@ final class SupplierController extends Controller
         $supplier = $this->createSupplierAction->execute($data);
 
         return response()->json([
-            'message' => __('messages.Fornecedor criado com sucesso.'),
+            'message' => __('messages.supplier_created_successfully_2'),
             'supplier' => new SupplierResource($supplier),
         ], 201);
     }
@@ -166,7 +166,7 @@ final class SupplierController extends Controller
         $supplier = $this->updateSupplierAction->execute($supplier, $data);
 
         return response()->json([
-            'message' => __('messages.Fornecedor atualizado com sucesso.'),
+            'message' => __('messages.supplier_updated_successfully_2'),
             'supplier' => new SupplierResource($supplier),
         ]);
     }
@@ -194,7 +194,7 @@ final class SupplierController extends Controller
         $supplier->delete();
 
         return response()->json([
-            'message' => __('messages.Fornecedor eliminado com sucesso.'),
+            'message' => __('messages.supplier_successfully_deleted_2'),
         ]);
     }
 }

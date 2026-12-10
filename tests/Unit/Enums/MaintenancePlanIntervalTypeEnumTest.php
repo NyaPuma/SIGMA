@@ -8,6 +8,11 @@ use Tests\TestCase;
 
 class MaintenancePlanIntervalTypeEnumTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+    }
+
     #[Test]
     public function it_has_correct_values(): void
     {
@@ -31,9 +36,9 @@ class MaintenancePlanIntervalTypeEnumTest extends TestCase
     #[Test]
     public function it_returns_correct_labels(): void
     {
-        $this->assertEquals('Dias', MaintenancePlanIntervalTypeEnum::Days->label());
-        $this->assertEquals('Horas de uso', MaintenancePlanIntervalTypeEnum::UsageHours->label());
-        $this->assertEquals('Ciclos', MaintenancePlanIntervalTypeEnum::Cycles->label());
+        $this->assertEquals('Days', MaintenancePlanIntervalTypeEnum::Days->label());
+        $this->assertEquals('Usage hours', MaintenancePlanIntervalTypeEnum::UsageHours->label());
+        $this->assertEquals('Cycles', MaintenancePlanIntervalTypeEnum::Cycles->label());
     }
 
     #[Test]

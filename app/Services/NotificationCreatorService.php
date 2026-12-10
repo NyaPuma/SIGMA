@@ -7,6 +7,8 @@ namespace App\Services;
 use App\Enums\UserRoleEnum;
 use App\Models\Notification;
 use App\Models\User;
+use Closure;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
@@ -17,20 +19,24 @@ final class NotificationCreatorService
      */
     public function createForUser(int $userId, string $title, string $message, string $type, string $link): void
     {
-        try {
-            Notification::create([
-                'user_id' => $userId,
-                'title' => $title,
-                'message' => $message,
-                'type' => $type,
-                'link' => $link,
-            ]);
-        } catch (Throwable $e) {
-            Log::warning('Failed to create notification', [
-                'user_id' => $userId,
-                'error' => $e->getMessage(),
-            ]);
-        }
+        $payload = [
+            'user_id' => $userId,
+            'title' => $title,
+            'message' => $message,
+            'type' => $type,
+            'link' => $link,
+        ];
+
+        $this->afterCommit(function () use ($payload, $userId): void {
+            try {
+                Notification::create($payload);
+            } catch (Throwable $e) {
+                Log::warning('Failed to create notification', [
+                    'user_id' => $userId,
+                    'error' => $e->getMessage(),
+                ]);
+            }
+        });
     }
 
     /**
@@ -91,16 +97,31 @@ final class NotificationCreatorService
                 ];
             }
 
-            try {
-                Notification::insert($rows);
-                $created += count($rows);
-            } catch (Throwable $e) {
-                Log::warning('Failed to bulk create notifications', [
-                    'error' => $e->getMessage(),
-                ]);
-            }
+            $this->afterCommit(function () use ($rows, &$created): void {
+                try {
+                    Notification::insert($rows);
+                    $created += count($rows);
+                } catch (Throwable $e) {
+                    Log::warning('Failed to bulk create notifications', [
+                        'error' => $e->getMessage(),
+                    ]);
+                }
+            });
         }
 
         return $created;
+    }
+
+    /**
+     * Run the write once the surrounding transaction commits.
+     *
+     * Notifications live on `platform` while the business rows they describe
+     * live on other module connections; deferring keeps them from surviving a
+     * rolled-back transaction. With no transaction open the callback runs
+     * immediately.
+     */
+    private function afterCommit(Closure $write): void
+    {
+        DB::connection((new Notification)->getConnectionName())->afterCommit($write);
     }
 }

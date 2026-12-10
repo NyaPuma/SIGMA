@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'in_stock' => 'in stock',
+    'in_stock' => 'noliktavā',
     'month' => 'montst',
     'months' => 'montsts',
     'consumption' => 'patēriņš',

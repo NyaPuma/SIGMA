@@ -8,6 +8,7 @@ use App\Enums\TicketStatusEnum;
 use App\Models\Equipment;
 use App\Models\Room;
 use App\Services\TicketStatusService;
+use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Base\FeatureTestCase;
 use Tests\Concerns\CreatesTickets;
@@ -65,6 +66,28 @@ final class SimulateTelemetryTest extends FeatureTestCase
             ->assertSuccessful();
 
         $this->assertSame(0, $equipment->tickets()->count());
+    }
+
+    #[Test]
+    public function it_never_queries_the_tickets_table_from_the_assets_connection(): void
+    {
+        $this->createEquipment();
+
+        $assets = DB::connection('assets');
+        $assets->flushQueryLog();
+        $assets->enableQueryLog();
+
+        $this->artisan('telemetry:simulate', ['--equipments' => 5, '--probability' => 0])
+            ->assertSuccessful();
+
+        $assets->disableQueryLog();
+        $queries = array_column($assets->getQueryLog(), 'query');
+
+        $this->assertNotEmpty($queries, 'The command must still select equipment on assets.');
+
+        foreach ($queries as $query) {
+            $this->assertStringNotContainsString('tickets', $query, "Cross-connection subquery on assets: {$query}");
+        }
     }
 
     private function createEquipment(): Equipment

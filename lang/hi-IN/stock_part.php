@@ -8,5 +8,5 @@ return [
     'details' => 'विवरण देखें',
     'edit' => 'संपादित करें',
     'empty' => 'लागू फ़िल्टर के साथ कोई पार्ट नहीं मिली',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'जिससे ऊपर बजट को स्वीकृति की आवश्यकता होती है।',
+    'threshold_above_which_a_budget_needs_approval' => 'जिससे ऊपर बजट को स्वीकृति की आवश्यकता होती है।',
 ];

@@ -22,15 +22,15 @@ final class LocalizeSwaggerDocument
         'description',
     ];
 
-    /** @var array<string, string> Source strings from the OpenAPI spec → domain */
-    private const SOURCE_DOMAINS = [
-        'Gestão de Avarias API' => 'common',
-        'Documentação OpenAPI da aplicação de gestão de tickets, equipamentos, auditoria e relatórios.' => 'tickets',
-        'Servidor Principal da API' => 'common',
-        'Token de autenticação personalizado baseado em cabeçalho' => 'auth',
-        'Autenticação baseada em Token JWT' => 'auth',
-        'Catálogo de peças, fornecedores, movimentos de stock, dashboard e relatórios' => 'stock',
-        'Gestão administrativa de peças, fornecedores, taxas de IVA, categorias e planos de manutenção' => 'stock',
+    /** @var array<string, string> Human-readable OpenAPI spec strings → translation key */
+    private const SOURCE_KEYS = [
+        'Fault Management API' => 'common.api_fault_management',
+        'OpenAPI documentation for the ticket, equipment, audit, and reporting management application.' => 'tickets.openapi_documentation_of_the_ticket_equipment_audit_and_repo',
+        'Main API Server' => 'common.api_main_server',
+        'Custom header-based authentication token' => 'auth.custom_header_based_authentication_token',
+        'JWT token based authentication' => 'auth.jwt_token_based_authentication',
+        'Parts catalogue, suppliers, stock movements, dashboard and reports' => 'stock.parts_catalog_suppliers_stock_movements_dashboard_and_report',
+        'Administrative management of parts, suppliers, VAT rates, categories and maintenance plans' => 'stock.administrative_management_of_parts_suppliers_vat_rates_categ',
     ];
 
     /**
@@ -71,8 +71,8 @@ final class LocalizeSwaggerDocument
             }
 
             if (is_string($value) && in_array((string) $key, self::TRANSLATABLE_FIELDS, true)) {
-                $domain = self::SOURCE_DOMAINS[$value] ?? null;
-                $value = $domain !== null ? __($domain.'.'.$value) : $value;
+                $translationKey = self::SOURCE_KEYS[$value] ?? null;
+                $value = $translationKey !== null ? __($translationKey) : $value;
             }
         }
     }

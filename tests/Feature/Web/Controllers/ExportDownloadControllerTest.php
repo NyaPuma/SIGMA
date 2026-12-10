@@ -103,7 +103,7 @@ class ExportDownloadControllerTest extends FeatureTestCase
         $other = $this->createUserWithPassword('user', 'outro@example.com', 'Password123!');
         $relative = $this->artifactFor($owner->id);
 
-        // Mesmo nome, dono diferente: o ficheiro existe, mas não pertence a quem pede.
+        // Same name, different owner: the file exists but does not belong to the requester.
         $this->withHeader('X-Auth-Token', $other->api_token)
             ->getJson(ExportArtifact::link($relative))
             ->assertForbidden();

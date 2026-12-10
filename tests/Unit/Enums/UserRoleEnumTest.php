@@ -8,6 +8,11 @@ use Tests\TestCase;
 
 class UserRoleEnumTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+    }
+
     #[Test]
     public function it_has_correct_values(): void
     {
@@ -19,9 +24,9 @@ class UserRoleEnumTest extends TestCase
     #[Test]
     public function it_returns_correct_labels(): void
     {
-        $this->assertEquals('Utilizador', UserRoleEnum::User->label());
-        $this->assertEquals('Técnico', UserRoleEnum::Technician->label());
-        $this->assertEquals('Administrador', UserRoleEnum::Admin->label());
+        $this->assertEquals('User', UserRoleEnum::User->label());
+        $this->assertEquals('Technical', UserRoleEnum::Technician->label());
+        $this->assertEquals('Administrator', UserRoleEnum::Admin->label());
     }
 
     #[Test]
@@ -112,15 +117,10 @@ class UserRoleEnumTest extends TestCase
     }
 
     #[Test]
-    public function it_normalizes_portuguese_synonyms(): void
+    public function it_normalizes_english_values(): void
     {
-        $this->assertSame(UserRoleEnum::Admin, UserRoleEnum::normalize('administrador'));
         $this->assertSame(UserRoleEnum::Admin, UserRoleEnum::normalize('ADMIN'));
-        $this->assertSame(UserRoleEnum::Technician, UserRoleEnum::normalize('técnico'));
-        $this->assertSame(UserRoleEnum::Technician, UserRoleEnum::normalize('tecnico'));
-        $this->assertSame(UserRoleEnum::User, UserRoleEnum::normalize('utilizador'));
-        $this->assertSame(UserRoleEnum::User, UserRoleEnum::normalize('usuário'));
-        $this->assertSame(UserRoleEnum::User, UserRoleEnum::normalize('usuario'));
+        $this->assertSame(UserRoleEnum::Technician, UserRoleEnum::normalize('technician'));
         $this->assertSame(UserRoleEnum::User, UserRoleEnum::normalize('user'));
     }
 

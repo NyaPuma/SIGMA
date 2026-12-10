@@ -1,5 +1,5 @@
 @extends('errors.minimal')
 
 @section('code', '404')
-@section('title', __('common.Página Não Encontrada'))
-@section('message', __('common.O recurso ou a página que está a tentar aceder não existe, foi removida ou mudou de endereço permanentemente.'))
+@section('title', __('common.page_not_found'))
+@section('message', __('common.the_resource_or_page_you_are_trying_to_access_does_not_exist'))

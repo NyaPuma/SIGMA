@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('currency_rates', function (Blueprint $table) {
+        Schema::connection('platform')->create('currency_rates', function (Blueprint $table) {
             $table->id();
 
             // Base currency of the stored conversion (source), ISO 4217.
@@ -33,6 +33,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('currency_rates');
+        Schema::connection('platform')->dropIfExists('currency_rates');
     }
 };

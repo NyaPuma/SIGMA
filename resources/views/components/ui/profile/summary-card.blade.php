@@ -17,7 +17,7 @@ User Profile Card Component (Optimized)
             {{ strtoupper(substr($user->name ?? 'U', 0, 1)) }}
         </div>
         <div>
-            <h2 id="displayUserName" class="text-lg font-semibold text-[var(--text)]">{{ $user->name ?? __('common.utilizador') }}</h2>
+            <h2 id="displayUserName" class="text-lg font-semibold text-[var(--text)]">{{ $user->name ?? __('common.user_2') }}</h2>
             <p class="text-sm text-[var(--text-soft)]">{{ $user->email ?? 'sem-email@empresa.pt' }}</p>
             <x-ui.text.pill tone="primary" size="xs" class="mt-2">
                 {{ $translatedProfile }}
@@ -27,15 +27,15 @@ User Profile Card Component (Optimized)
 
     <div class="mt-8 space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 text-sm text-[var(--text-soft)]">
         <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
-            <span>{{ __('common.Estado') }}</span>
-            <span class="font-semibold text-[var(--text)]">{{ $user->active ? __('equipment.Ativo') : __('equipment.Inativo') }}</span>
+            <span>{{ __('common.state') }}</span>
+            <span class="font-semibold text-[var(--text)]">{{ $user->active ? __('equipment.active') : __('equipment.inactive_2') }}</span>
         </div>
         <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
-            <span>{{ __('common.Última atualização') }}</span>
+            <span>{{ __('common.last_update') }}</span>
             <span class="font-semibold text-[var(--text)]">{{ app(\App\Services\LocalizationService::class)->formatDateTime($user->updated_at) ?: '—' }}</span>
         </div>
         <div class="flex items-center justify-between">
-            <span>{{ __('common.Membro desde') }}</span>
+            <span>{{ __('common.member_since') }}</span>
             <span class="font-semibold text-[var(--text)]">{{ app(\App\Services\LocalizationService::class)->formatDate($user->created_at) ?: '—' }}</span>
         </div>
     </div>

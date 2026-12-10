@@ -28,7 +28,7 @@ class NotificationCreatorServiceTest extends FeatureTestCase
         $this->service->createForUser(
             userId: $user->id,
             title: 'Ticket Fechado',
-            message: 'O seu ticket foi encerrado.',
+            message: 'Your ticket was closed.',
             type: 'ticket_closed',
             link: '/ui/tickets/1',
         );
@@ -36,7 +36,7 @@ class NotificationCreatorServiceTest extends FeatureTestCase
         $this->assertDatabaseHas('notifications', [
             'user_id' => $user->id,
             'title' => 'Ticket Fechado',
-            'message' => 'O seu ticket foi encerrado.',
+            'message' => 'Your ticket was closed.',
             'type' => 'ticket_closed',
             'link' => '/ui/tickets/1',
         ]);
@@ -52,7 +52,7 @@ class NotificationCreatorServiceTest extends FeatureTestCase
 
         $this->service->createForAdmins(
             title: 'Novo Ticket',
-            message: 'Foi criado um novo ticket.',
+            message: 'A new ticket was created.',
             type: 'ticket_created',
             link: '/ui/tickets/5',
         );
@@ -73,9 +73,10 @@ class NotificationCreatorServiceTest extends FeatureTestCase
 
         $this->service->createForUser(
             userId: $nonexistentUserId,
-            title: 'Falha forçada',
+            title: 'Forced failure',
             message: 'Teste',
-            type: 'ticket_closed',
+            // The type column only accepts known enum values, so this write fails.
+            type: 'not_a_valid_type',
             link: '/ui/tickets/1',
         );
 
@@ -88,8 +89,8 @@ class NotificationCreatorServiceTest extends FeatureTestCase
         $this->createUserWithToken(UserRoleEnum::User->value);
 
         $this->service->createForAdmins(
-            title: 'Sem destinatários',
-            message: 'Ninguém deve receber.',
+            title: 'No recipients',
+            message: 'Nobody should receive.',
             type: 'ticket_created',
             link: '/ui/tickets/1',
         );

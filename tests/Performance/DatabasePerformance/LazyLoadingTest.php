@@ -9,7 +9,6 @@ use App\Models\Ticket;
 use App\Models\User;
 use App\Models\UserProfile;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -32,13 +31,13 @@ class LazyLoadingTest extends TestCase
         $user = User::factory()->create();
         $ticket = Ticket::factory()->create(['user_id' => $user->id]);
 
-        DB::enableQueryLog();
+        $this->enableQueryLog();
 
         $ticket = Ticket::first();
         $userName = $ticket->user->name; // Lazy loading
 
-        $queryCount = count(DB::getQueryLog());
-        DB::disableQueryLog();
+        $queryCount = count($this->getQueryLog());
+        $this->disableQueryLog();
 
         $this->assertEquals(2, $queryCount, "Lazy loading detected: {$queryCount} queries");
     }
@@ -49,13 +48,13 @@ class LazyLoadingTest extends TestCase
         $user = User::factory()->create();
         $ticket = Ticket::factory()->create(['user_id' => $user->id]);
 
-        DB::enableQueryLog();
+        $this->enableQueryLog();
 
         $ticket = Ticket::with('user')->first();
         $userName = $ticket->user->name; // No additional query
 
-        $queryCount = count(DB::getQueryLog());
-        DB::disableQueryLog();
+        $queryCount = count($this->getQueryLog());
+        $this->disableQueryLog();
 
         $this->assertLessThanOrEqual(2, $queryCount, "Expected <= 2 queries, got {$queryCount}");
     }
@@ -67,13 +66,13 @@ class LazyLoadingTest extends TestCase
         $equipment = Equipment::factory()->create(['room_id' => $room->id]);
         $ticket = Ticket::factory()->create(['equipment_id' => $equipment->id]);
 
-        DB::enableQueryLog();
+        $this->enableQueryLog();
 
         $ticket = Ticket::first();
         $equipmentName = $ticket->equipment->name; // Lazy loading
 
-        $queryCount = count(DB::getQueryLog());
-        DB::disableQueryLog();
+        $queryCount = count($this->getQueryLog());
+        $this->disableQueryLog();
 
         $this->assertEquals(2, $queryCount, "Lazy loading detected: {$queryCount} queries");
     }
@@ -84,13 +83,13 @@ class LazyLoadingTest extends TestCase
         $room = Room::factory()->create();
         $equipment = Equipment::factory()->create(['room_id' => $room->id]);
 
-        DB::enableQueryLog();
+        $this->enableQueryLog();
 
         $equipment = Equipment::first();
         $roomName = $equipment->room->name; // Lazy loading
 
-        $queryCount = count(DB::getQueryLog());
-        DB::disableQueryLog();
+        $queryCount = count($this->getQueryLog());
+        $this->disableQueryLog();
 
         $this->assertEquals(2, $queryCount, "Lazy loading detected: {$queryCount} queries");
     }
@@ -102,13 +101,13 @@ class LazyLoadingTest extends TestCase
         $equipment = Equipment::factory()->create(['room_id' => $room->id]);
         $ticket = Ticket::factory()->create(['equipment_id' => $equipment->id]);
 
-        DB::enableQueryLog();
+        $this->enableQueryLog();
 
         $ticket = Ticket::with('equipment.room')->first();
         $roomName = $ticket->equipment->room->name; // No additional query
 
-        $queryCount = count(DB::getQueryLog());
-        DB::disableQueryLog();
+        $queryCount = count($this->getQueryLog());
+        $this->disableQueryLog();
 
         $this->assertLessThanOrEqual(3, $queryCount, "Expected <= 3 queries, got {$queryCount}");
     }
@@ -124,7 +123,7 @@ class LazyLoadingTest extends TestCase
         }
 
         // Test with lazy loading
-        DB::enableQueryLog();
+        $this->enableQueryLog();
         $startTime = microtime(true);
 
         $tickets = Ticket::all();
@@ -133,11 +132,11 @@ class LazyLoadingTest extends TestCase
         }
 
         $lazyTime = microtime(true) - $startTime;
-        $lazyQueries = count(DB::getQueryLog());
-        DB::disableQueryLog();
+        $lazyQueries = count($this->getQueryLog());
+        $this->disableQueryLog();
 
         // Test with eager loading
-        DB::enableQueryLog();
+        $this->enableQueryLog();
         $startTime = microtime(true);
 
         $tickets = Ticket::with('user')->get();
@@ -146,8 +145,8 @@ class LazyLoadingTest extends TestCase
         }
 
         $eagerTime = microtime(true) - $startTime;
-        $eagerQueries = count(DB::getQueryLog());
-        DB::disableQueryLog();
+        $eagerQueries = count($this->getQueryLog());
+        $this->disableQueryLog();
 
         $this->assertLessThan($lazyTime, $eagerTime, 'Eager loading should be faster');
     }

@@ -25,12 +25,12 @@ class StoreUserDataTest extends TestCase
     public function it_creates_dto_from_request_and_normalizes_email(): void
     {
         $dto = StoreUserData::fromRequest([
-            'name' => '  João  ',
+            'name' => '  John  ',
             'email' => '  JOAO@Example.com  ',
             'password' => 'secret',
         ]);
 
-        $this->assertEquals('João', $dto->name);
+        $this->assertEquals('John', $dto->name);
         $this->assertEquals('joao@example.com', $dto->email);
     }
 

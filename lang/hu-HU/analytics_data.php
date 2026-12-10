@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Hozzászólás hozzáadva',
     'attachment_added' => 'Melléklet hozzáadva',
     'budget_request' => 'Költségvetési kérelem',
-    'Estatísticas' => 'Statisztikák',
+    'statistics' => 'Statisztikák',
 ];

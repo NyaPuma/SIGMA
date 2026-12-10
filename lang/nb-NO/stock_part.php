@@ -8,5 +8,5 @@ return [
     'details' => 'Se detaljer',
     'edit' => 'Rediger',
     'empty' => 'Ingen del funnet med de brukte filtrene',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Grense der et budsjett krever godkjenning.',
+    'threshold_above_which_a_budget_needs_approval' => 'Grense der et budsjett krever godkjenning.',
 ];

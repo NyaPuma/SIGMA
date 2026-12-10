@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Commentaire ajouté',
     'attachment_added' => 'Pièce jointe ajoutée',
     'budget_request' => 'Demande de devis',
-    'Estatísticas' => 'Statistiques',
+    'statistics' => 'Statistiques',
 ];

@@ -34,7 +34,7 @@ export function bindRepairStartActions(fetchTicket) {
             }
 
             if (response.status === 409 && data.warning) {
-                showPriorityWarning(data.urgent_tickets_count || 0, data.current_priority || 'média', state.ticketId, 'start', data.my_urgent_tickets_count || 0);
+                showPriorityWarning(data.urgent_tickets_count || 0, data.current_priority || 'medium', state.ticketId, 'start', data.my_urgent_tickets_count || 0);
 
                 if (forceButton) {
                     forceButton.classList.remove('hidden');

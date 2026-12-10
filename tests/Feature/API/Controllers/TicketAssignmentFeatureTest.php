@@ -45,7 +45,7 @@ class TicketAssignmentFeatureTest extends TestCase
     {
         return Ticket::create([
             'user_id' => $user->id,
-            'title' => 'Atribuição teste',
+            'title' => 'Assignment test',
             'description' => 'Equipamento avariado',
             'priority' => TicketPriorityEnum::High->value,
             'status_id' => TicketStatus::where('name', TicketStatusEnum::Open->value)->value('id'),

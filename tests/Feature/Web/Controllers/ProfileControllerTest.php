@@ -31,7 +31,7 @@ class ProfileControllerTest extends FeatureTestCase
             ]);
 
         $response->assertOk()
-            ->assertJson(['message' => __('messages.Password alterada com sucesso.')]);
+            ->assertJson(['message' => __('messages.password_changed_successfully')]);
 
         $this->assertTrue(Hash::check('Nova-password-1', $user->fresh()->password));
     }
@@ -73,7 +73,7 @@ class ProfileControllerTest extends FeatureTestCase
 
         $response->assertOk()
             ->assertJson([
-                'message' => __('messages.Perfil atualizado com sucesso.'),
+                'message' => __('messages.profile_updated_successfully'),
                 're_authentication_required' => false,
             ])
             ->assertJsonStructure(['user' => ['id', 'name', 'email']]);

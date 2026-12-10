@@ -32,8 +32,8 @@ final class ScheduleMaintenanceActionTest extends DatabaseTestCase
         $equipment = Equipment::factory()->create();
 
         $dto = new ScheduleMaintenanceData(
-            title: 'Revisão Trimestral AC',
-            description: 'Substituição de filtros e verificação de gás',
+            title: 'Quarterly AC Review',
+            description: 'Filter replacement and gas check',
             scheduledAt: now()->addDays(5)->toDateTimeString(),
             equipmentId: $equipment->id,
             assignedTo: $tech->id,
@@ -44,13 +44,13 @@ final class ScheduleMaintenanceActionTest extends DatabaseTestCase
 
         // Assert
         $this->assertInstanceOf(Ticket::class, $ticket);
-        $this->assertSame('Revisão Trimestral AC', $ticket->title);
+        $this->assertSame('Quarterly AC Review', $ticket->title);
         $this->assertTrue($ticket->scheduled);
         $this->assertSame($tech->id, $ticket->assigned_to);
         $this->assertSame($equipment->id, $ticket->equipment_id);
         $this->assertDatabaseHas('tickets', [
             'id' => $ticket->id,
-            'title' => 'Revisão Trimestral AC',
+            'title' => 'Quarterly AC Review',
             'scheduled' => true,
         ]);
     }

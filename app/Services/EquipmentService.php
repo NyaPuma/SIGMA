@@ -24,7 +24,7 @@ final class EquipmentService
         }
 
         if ($status !== null && $status !== '') {
-            // Status filter: operacional, manutenção, avariado, abatido
+            // Status filter: operational, maintenance, faulty, retired
             $query->where('status', $status);
         }
 

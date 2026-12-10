@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('tickets', function (Blueprint $table) {
+        Schema::connection('maintenance')->table('tickets', function (Blueprint $table) {
             $table->foreignId('user_id')
                 ->nullable()
                 ->change();
@@ -27,7 +27,7 @@ return new class extends Migration
                 ->after('reporter_contact');
         });
 
-        Schema::table('ticket_attachments', function (Blueprint $table) {
+        Schema::connection('maintenance')->table('ticket_attachments', function (Blueprint $table) {
             $table->foreignId('user_id')
                 ->nullable()
                 ->change();
@@ -43,7 +43,7 @@ return new class extends Migration
         $this->restoreOwningUser('tickets');
         $this->restoreOwningUser('ticket_attachments');
 
-        Schema::table('tickets', function (Blueprint $table) {
+        Schema::connection('maintenance')->table('tickets', function (Blueprint $table) {
             $table->dropColumn(['reporter_name', 'reporter_contact', 'source']);
         });
     }
@@ -56,11 +56,11 @@ return new class extends Migration
      */
     private function restoreOwningUser(string $table): void
     {
-        if (! Schema::hasColumn($table, 'user_id')) {
+        if (! Schema::connection('maintenance')->hasColumn($table, 'user_id')) {
             return;
         }
 
-        $ownerless = DB::table($table)->whereNull('user_id')->count();
+        $ownerless = DB::connection('maintenance')->table($table)->whereNull('user_id')->count();
 
         if ($ownerless > 0) {
             throw new RuntimeException(
@@ -70,7 +70,7 @@ return new class extends Migration
             );
         }
 
-        Schema::table($table, function (Blueprint $blueprint) {
+        Schema::connection('maintenance')->table($table, function (Blueprint $blueprint) {
             $blueprint->foreignId('user_id')
                 ->nullable(false)
                 ->change();

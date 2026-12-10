@@ -8,5 +8,5 @@ return [
     'details' => 'Részletek megtekintése',
     'edit' => 'Szerkesztés',
     'empty' => 'Nem található alkatrész az alkalmazott szűrőkkel',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Az a küszöb, amely felett a költségvetés jóváhagyást igényel.',
+    'threshold_above_which_a_budget_needs_approval' => 'Az a küszöb, amely felett a költségvetés jóváhagyást igényel.',
 ];

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'in_stock' => 'in stock',
+    'in_stock' => 'laos',
     'month' => 'montt',
     'months' => 'montts',
     'consumption' => 'consumption',

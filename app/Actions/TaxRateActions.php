@@ -11,7 +11,7 @@ final readonly class TaxRateActions
 {
     public function create(string $name, float $percent, bool $isDefault = false, bool $active = true): TaxRate
     {
-        return DB::transaction(function () use ($name, $percent, $isDefault, $active) {
+        return DB::connection('inventory')->transaction(function () use ($name, $percent, $isDefault, $active) {
             if ($isDefault) {
                 TaxRate::query()->where('is_default', true)->update(['is_default' => false]);
             }
@@ -29,7 +29,7 @@ final readonly class TaxRateActions
 
     public function update(TaxRate $taxRate, string $name, float $percent, bool $isDefault = false, bool $active = true): TaxRate
     {
-        return DB::transaction(function () use ($taxRate, $name, $percent, $isDefault, $active) {
+        return DB::connection('inventory')->transaction(function () use ($taxRate, $name, $percent, $isDefault, $active) {
             if ($isDefault) {
                 TaxRate::query()
                     ->where('is_default', true)

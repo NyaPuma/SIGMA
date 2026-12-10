@@ -10,16 +10,16 @@ return new class extends Migration
     {
         /*
         |--------------------------------------------------------------------------
-        | Movimentos de Stock
+        | Movements de Stock
         |--------------------------------------------------------------------------
         */
 
-        Schema::create('stock_movements', function (Blueprint $table) {
+        Schema::connection('inventory')->create('stock_movements', function (Blueprint $table) {
             $table->id();
 
             /*
             |--------------------------------------------------------------------------
-            | Relações
+            | Relationships
             |--------------------------------------------------------------------------
             */
 
@@ -27,24 +27,20 @@ return new class extends Migration
                 ->constrained('parts')
                 ->cascadeOnDelete();
 
+            // Cross-module references (maintenance, assets, core): indexed, not constrained.
             $table->foreignId('ticket_id')
-                ->nullable()
-                ->constrained('tickets')
-                ->nullOnDelete();
+                ->nullable();
 
             $table->foreignId('equipment_id')
-                ->nullable()
-                ->constrained('equipments')
-                ->nullOnDelete();
+                ->nullable();
 
             $table->foreignId('user_id')
                 ->nullable()
-                ->constrained('users')
-                ->nullOnDelete();
+                ->index();
 
             /*
             |--------------------------------------------------------------------------
-            | Movimento
+            | Movement
             |--------------------------------------------------------------------------
             */
 
@@ -69,7 +65,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | Índices
+            | Indexes
             |--------------------------------------------------------------------------
             */
 
@@ -91,6 +87,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('stock_movements');
+        Schema::connection('inventory')->dropIfExists('stock_movements');
     }
 };

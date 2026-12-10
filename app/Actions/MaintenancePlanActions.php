@@ -24,7 +24,7 @@ final readonly class MaintenancePlanActions
         bool $active = true,
         array $parts = [],
     ): MaintenancePlan {
-        return DB::transaction(function () use ($equipment, $name, $intervalType, $intervalValue, $description, $active, $parts) {
+        return DB::connection('maintenance')->transaction(function () use ($equipment, $name, $intervalType, $intervalValue, $description, $active, $parts) {
             $plan = MaintenancePlan::create([
                 'equipment_id' => $equipment->id,
                 'name' => trim($name),
@@ -36,7 +36,7 @@ final readonly class MaintenancePlanActions
 
             $this->syncParts($plan, $parts);
 
-            return $plan->load(['equipment', 'parts']);
+            return $plan->load('equipment')->loadParts();
         });
     }
 
@@ -52,7 +52,7 @@ final readonly class MaintenancePlanActions
         bool $active = true,
         array $parts = [],
     ): MaintenancePlan {
-        return DB::transaction(function () use ($plan, $name, $intervalType, $intervalValue, $description, $active, $parts) {
+        return DB::connection('maintenance')->transaction(function () use ($plan, $name, $intervalType, $intervalValue, $description, $active, $parts) {
             $plan->update([
                 'name' => trim($name),
                 'interval_type' => $intervalType->value,
@@ -63,7 +63,7 @@ final readonly class MaintenancePlanActions
 
             $this->syncParts($plan, $parts);
 
-            return $plan->load(['equipment', 'parts']);
+            return $plan->load('equipment')->loadParts();
         });
     }
 
@@ -89,6 +89,32 @@ final readonly class MaintenancePlanActions
             $payload[$partId] = ['expected_quantity' => $quantity];
         }
 
-        $plan->parts()->sync($payload);
+        // The pivot lives on the plan's connection while parts live on
+        // inventory, so it is written directly instead of through a
+        // cross-connection belongsToMany.
+        $connection = $plan->getConnection();
+
+        $connection->table('maintenance_plan_part')
+            ->where('maintenance_plan_id', $plan->getKey())
+            ->delete();
+
+        if ($payload === []) {
+            return;
+        }
+
+        $now = now();
+        $rows = [];
+
+        foreach ($payload as $partId => $attributes) {
+            $rows[] = [
+                'maintenance_plan_id' => $plan->getKey(),
+                'part_id' => $partId,
+                'expected_quantity' => $attributes['expected_quantity'],
+                'created_at' => $now,
+                'updated_at' => $now,
+            ];
+        }
+
+        $connection->table('maintenance_plan_part')->insert($rows);
     }
 }

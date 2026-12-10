@@ -18,7 +18,7 @@ final readonly class CreatePartAction
 
     public function execute(StorePartData $data): Part
     {
-        return DB::transaction(function () use ($data) {
+        return DB::connection('inventory')->transaction(function () use ($data) {
             $part = Part::create([
                 'sku' => $data->sku,
                 'name' => $data->name,
@@ -44,7 +44,7 @@ final readonly class CreatePartAction
                     part: $part,
                     movementType: StockMovementTypeEnum::In,
                     quantity: $data->currentStock,
-                    reason: __('stock.Stock inicial de catalogação'),
+                    reason: __('stock.initial_cataloging_stock'),
                 );
             }
 

@@ -29,6 +29,8 @@ final class Part extends Model
 
     use SoftDeletes;
 
+    protected $connection = 'inventory';
+
     protected $fillable = [
         'sku',
         'name',
@@ -85,14 +87,6 @@ final class Part extends Model
     public function movements(): HasMany
     {
         return $this->hasMany(StockMovement::class);
-    }
-
-    /** @return BelongsToMany<MaintenancePlan, $this, Pivot> */
-    public function maintenancePlans(): BelongsToMany
-    {
-        return $this->belongsToMany(MaintenancePlan::class, 'maintenance_plan_part')
-            ->withPivot(['expected_quantity'])
-            ->withTimestamps();
     }
 
     /** @param Builder<Part> $query

@@ -59,13 +59,13 @@ class TicketLifecycleActionsTest extends DatabaseTestCase
         $ticket = $this->createTicket();
         $action = app(CloseTicketAction::class);
 
-        $result = $action->execute($ticket, cost: 125.50, report: 'Fonte substituída', minutesSpent: 90);
+        $result = $action->execute($ticket, cost: 125.50, report: 'Power supply replaced', minutesSpent: 90);
 
         $this->assertTrue($result);
         $fresh = $ticket->fresh();
         $this->assertTrue($fresh->hasStatus(TicketStatusEnum::Closed));
         $this->assertEquals(125.50, (float) $fresh->actual_cost);
-        $this->assertEquals('Fonte substituída', $fresh->technical_report);
+        $this->assertEquals('Power supply replaced', $fresh->technical_report);
         $this->assertEquals(90, $fresh->minutes_spent);
         $this->assertNotNull($fresh->closed_at);
     }
@@ -226,13 +226,13 @@ class TicketLifecycleActionsTest extends DatabaseTestCase
         $ticket = $this->createTicket();
         $stale = Ticket::findOrFail($ticket->getKey());
 
-        Ticket::whereKey($ticket->getKey())->update(['technical_report' => 'Relatório de outro pedido']);
+        Ticket::whereKey($ticket->getKey())->update(['technical_report' => 'Report from another request']);
 
         $this->assertTrue(app(CloseTicketAction::class)->execute($stale, cost: 50));
 
         // The controller broadcasts and serializes this same object afterwards, so it must
         // not keep holding the pre-transition snapshot.
-        $this->assertSame('Relatório de outro pedido', $stale->technical_report);
+        $this->assertSame('Report from another request', $stale->technical_report);
         $this->assertTrue($stale->hasStatus(TicketStatusEnum::Closed));
         $this->assertEquals(50.0, (float) $stale->actual_cost);
     }

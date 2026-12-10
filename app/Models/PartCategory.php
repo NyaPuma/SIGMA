@@ -18,6 +18,8 @@ final class PartCategory extends Model
 
     use SoftDeletes;
 
+    protected $connection = 'inventory';
+
     protected $fillable = [
         'name',
         'active',

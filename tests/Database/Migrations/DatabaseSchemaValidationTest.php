@@ -19,27 +19,29 @@ class DatabaseSchemaValidationTest extends TestCase
 
     private function getTableColumns(string $table): array
     {
-        $driver = DB::connection()->getDriverName();
+        $connection = DB::connection($this->connectionForTable($table));
+        $driver = $connection->getDriverName();
 
         if ($driver === 'sqlite') {
-            $results = DB::select("PRAGMA table_info({$table})");
+            $results = $connection->select("PRAGMA table_info({$table})");
 
             return array_map(fn ($col) => $col->name, $results);
         }
 
-        return Schema::getColumnListing($table);
+        return Schema::connection($this->connectionForTable($table))->getColumnListing($table);
     }
 
     private function getTableIndexes(string $table): array
     {
-        $driver = DB::connection()->getDriverName();
+        $connection = DB::connection($this->connectionForTable($table));
+        $driver = $connection->getDriverName();
 
         if ($driver === 'sqlite') {
-            $results = DB::select("PRAGMA index_list({$table})");
+            $results = $connection->select("PRAGMA index_list({$table})");
             $indexes = [];
 
             foreach ($results as $row) {
-                $indexInfo = DB::select("PRAGMA index_info({$row->name})");
+                $indexInfo = $connection->select("PRAGMA index_info({$row->name})");
                 $columns = array_map(fn ($col) => $col->name, $indexInfo);
                 $indexes[$row->name] = [
                     'unique' => (bool) $row->unique,
@@ -51,7 +53,7 @@ class DatabaseSchemaValidationTest extends TestCase
         }
 
         $indexes = [];
-        $results = DB::select("SHOW INDEX FROM {$table}");
+        $results = $connection->select("SHOW INDEX FROM {$table}");
         foreach ($results as $row) {
             $name = $row->Key_name;
             if (! isset($indexes[$name])) {
@@ -71,11 +73,11 @@ class DatabaseSchemaValidationTest extends TestCase
             'rooms', 'equipments', 'equipment_categories', 'audits', 'notifications',
         ];
 
-        $existingTables = DB::select("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'");
-        $tableNames = array_map(fn ($t) => $t->name, $existingTables);
-
         foreach ($expectedTables as $table) {
-            $this->assertContains($table, $tableNames, "Table '$table' is missing from the database");
+            $this->assertTrue(
+                Schema::connection($this->connectionForTable($table))->hasTable($table),
+                "Table '$table' is missing from the database"
+            );
         }
     }
 
