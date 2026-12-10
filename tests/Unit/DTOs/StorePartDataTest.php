@@ -45,7 +45,7 @@ class StorePartDataTest extends TestCase
         $dto = StorePartData::fromRequest([
             'sku' => '  sku-2  ',
             'name' => '  Rolamento  ',
-            'description' => '  Para motor  ',
+            'description' => '  For engine  ',
             'brand' => '  SKF  ',
             'manufacturer_ref' => '  REF-01  ',
             'part_category_id' => '3',
@@ -64,7 +64,7 @@ class StorePartDataTest extends TestCase
 
         $this->assertEquals('SKU-2', $dto->sku);
         $this->assertEquals('Rolamento', $dto->name);
-        $this->assertEquals('Para motor', $dto->description);
+        $this->assertEquals('For engine', $dto->description);
         $this->assertEquals('SKF', $dto->brand);
         $this->assertEquals('REF-01', $dto->manufacturerRef);
         $this->assertEquals(3, $dto->partCategoryId);

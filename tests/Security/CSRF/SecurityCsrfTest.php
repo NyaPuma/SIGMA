@@ -55,7 +55,7 @@ class SecurityCsrfTest extends TestCase
             ->postJson('/tickets', [
                 'title' => 'CSRF bypass test',
                 'description' => 'Testing API without CSRF token',
-                'priority' => 'baixa',
+                'priority' => 'low',
             ]);
 
         $this->assertNotEquals(419, $response->status(), 'CSRF middleware should not block API requests');

@@ -39,9 +39,9 @@ final class ThemePresetServiceTest extends DatabaseTestCase
     public function test_find_returns_theme_with_id_or_null(): void
     {
         // Act & Assert
-        $theme = $this->service->find('claro-azul');
+        $theme = $this->service->find('light-blue');
         $this->assertNotNull($theme);
-        $this->assertSame('claro-azul', $theme['id']);
+        $this->assertSame('light-blue', $theme['id']);
         $this->assertSame('light', $theme['mode']);
 
         $this->assertNull($this->service->find('nonexistent-theme'));
@@ -50,19 +50,19 @@ final class ThemePresetServiceTest extends DatabaseTestCase
     public function test_paired_returns_opposite_mode_in_same_family(): void
     {
         // Act
-        $paired = $this->service->paired('claro-laranja');
+        $paired = $this->service->paired('light-orange');
 
         // Assert
         $this->assertNotNull($paired);
-        $this->assertSame('escuro-laranja', $paired['id']);
+        $this->assertSame('dark-orange', $paired['id']);
         $this->assertSame('dark', $paired['mode']);
-        $this->assertSame('laranja', $paired['family']);
+        $this->assertSame('orange', $paired['family']);
     }
 
     public function test_effective_theme_id_falls_back_to_default_for_null_or_invalid(): void
     {
         // Act & Assert
-        $this->assertSame('claro-verde', $this->service->effectiveThemeId('claro-verde'));
+        $this->assertSame('light-green', $this->service->effectiveThemeId('light-green'));
         $this->assertSame(ThemePresetService::DEFAULT_THEME, $this->service->effectiveThemeId(null));
         $this->assertSame(ThemePresetService::DEFAULT_THEME, $this->service->effectiveThemeId('invalid-theme'));
     }
@@ -70,7 +70,7 @@ final class ThemePresetServiceTest extends DatabaseTestCase
     public function test_values_for_maps_preset_to_css_tokens(): void
     {
         // Act
-        $values = $this->service->valuesFor('claro-laranja');
+        $values = $this->service->valuesFor('light-orange');
 
         // Assert
         $this->assertNotEmpty($values);
@@ -85,10 +85,10 @@ final class ThemePresetServiceTest extends DatabaseTestCase
         $user = User::factory()->create();
 
         // Act
-        $applied = $this->service->applyForUser($user, 'escuro-azul');
+        $applied = $this->service->applyForUser($user, 'dark-blue');
 
         // Assert
-        $this->assertSame('escuro-azul', $applied['id']);
-        $this->assertSame('escuro-azul', $user->fresh()->theme);
+        $this->assertSame('dark-blue', $applied['id']);
+        $this->assertSame('dark-blue', $user->fresh()->theme);
     }
 }

@@ -16,8 +16,8 @@ class NotificationModelTest extends TestCase
         $user = User::factory()->create();
         $notification = Notification::create([
             'user_id' => $user->id,
-            'title' => 'Nova Avaria',
-            'message' => 'Um novo ticket foi atribuído.',
+            'title' => 'New Fault',
+            'message' => 'A new ticket was assigned.',
             'type' => 'ticket_created',
             'is_read' => false,
         ]);

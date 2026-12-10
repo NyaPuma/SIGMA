@@ -72,13 +72,13 @@ class EquipmentAndRoomCrudFeatureTest extends TestCase
         $response = $this->actingAs($admin)
             ->withHeader('X-Auth-Token', $admin->api_token)
             ->postJson('/api/admin/equipment', [
-                'name' => 'Torno Mecânico X1',
+                'name' => 'Mechanical Lathe X1',
                 'serial' => 'SN-99887766',
                 'room_id' => $room->id,
             ]);
 
         $response->assertStatus(201)
-            ->assertJsonPath('equipment.name', 'Torno Mecânico X1')
+            ->assertJsonPath('equipment.name', 'Mechanical Lathe X1')
             ->assertJsonPath('equipment.room_id', $room->id);
 
         $equipId = $response->json('equipment.id');

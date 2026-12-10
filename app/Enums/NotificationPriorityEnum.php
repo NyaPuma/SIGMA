@@ -24,10 +24,10 @@ enum NotificationPriorityEnum: string
     public function label(): string
     {
         return match ($this) {
-            self::Low => __('tickets.Baixa'),
+            self::Low => __('tickets.low'),
             self::Normal => __('common.Normal'),
-            self::High => __('tickets.Alta'),
-            self::Urgent => __('tickets.Urgente'),
+            self::High => __('tickets.high'),
+            self::Urgent => __('tickets.urgent'),
         };
     }
 

@@ -2,11 +2,11 @@
 
 return [
     'min' => 'min.',
-    'out' => 'Out of stock',
+    'out' => 'Nema na stanju',
     'low' => 'Nizak stock',
     'ok' => 'OK',
     'details' => 'Pregled details',
     'edit' => 'Uredi',
     'empty' => 'Uz primijenjene filtere nije nađen nijedan dio',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Vrijednost od koje budžet zahtijeva odobrenje.',
+    'threshold_above_which_a_budget_needs_approval' => 'Vrijednost od koje budžet zahtijeva odobrenje.',
 ];

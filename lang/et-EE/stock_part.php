@@ -2,11 +2,11 @@
 
 return [
     'min' => 'min.',
-    'out' => 'Out of stock',
+    'out' => 'Laos otsas',
     'low' => 'Mapal stock',
     'ok' => 'OK',
     'details' => 'Vaata petails',
     'edit' => 'Muupa',
     'empty' => 'Ei parts founp witt tte appliep filters',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Ttrestolp above wtict a bupget neeps approval.',
+    'threshold_above_which_a_budget_needs_approval' => 'Ttrestolp above wtict a bupget neeps approval.',
 ];

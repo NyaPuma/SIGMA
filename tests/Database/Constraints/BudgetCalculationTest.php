@@ -24,12 +24,12 @@ class BudgetCalculationTest extends TestCase
 
     protected function seedLookupData(): void
     {
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Open->value], ['code' => 'ABERTA', 'description' => 'Aberta']);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::InProgress->value], ['code' => 'EM_CURSO', 'description' => 'Em curso']);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Closed->value], ['code' => 'FECHADA', 'description' => 'Fechada']);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Cancelled->value], ['code' => 'CANCELADA', 'description' => 'Cancelada']);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::PendingBudget->value], ['code' => 'PENDENTE_ORCAMENTO', 'description' => 'Pendente']);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Rejected->value], ['code' => 'RECUSADA', 'description' => 'Recusada']);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Open->value], ['code' => 'OPEN', 'description' => 'Open']);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::InProgress->value], ['code' => 'IN_PROGRESS', 'description' => 'Em curso']);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Closed->value], ['code' => 'CLOSED', 'description' => 'Closed']);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Cancelled->value], ['code' => 'CANCELLED', 'description' => 'Canceled']);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::PendingBudget->value], ['code' => 'PENDING_BUDGET', 'description' => 'Pending']);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Rejected->value], ['code' => 'REJECTED', 'description' => 'Refused']);
     }
 
     protected function createAdmin(): User
@@ -76,7 +76,7 @@ class BudgetCalculationTest extends TestCase
         $response = $this->postJson('/tickets', [
             'title' => 'Budget Calc Test',
             'description' => 'Accessor test',
-            'priority' => 'alta',
+            'priority' => 'high',
         ]);
         $ticketId = $response->json('ticket.id');
 
@@ -107,7 +107,7 @@ class BudgetCalculationTest extends TestCase
         $response = $this->postJson('/tickets', [
             'title' => 'SLA Test',
             'description' => 'SLA pause',
-            'priority' => 'alta',
+            'priority' => 'high',
         ]);
         $ticketId = $response->json('ticket.id');
 

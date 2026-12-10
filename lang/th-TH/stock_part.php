@@ -8,5 +8,5 @@ return [
     'details' => 'ดูรายละเอียด',
     'edit' => 'แก้ไข',
     'empty' => 'ไม่พบอะไหล่ด้วยตัวกรองที่ใช้',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'ขีดจำกัดที่ใบเสนอราคาต้องได้รับอนุมัติ',
+    'threshold_above_which_a_budget_needs_approval' => 'ขีดจำกัดที่ใบเสนอราคาต้องได้รับอนุมัติ',
 ];

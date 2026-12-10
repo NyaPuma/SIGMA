@@ -13,5 +13,5 @@ return [
     'comment_added' => 'نظر اضافه شد',
     'attachment_added' => 'پیوست اضافه شد',
     'budget_request' => 'درخواست بودجه',
-    'Estatísticas' => 'آمار',
+    'statistics' => 'آمار',
 ];

@@ -32,12 +32,12 @@ class AIServiceTest extends TestCase
             statusService: app(TicketStatusService::class),
         );
 
-        TicketType::firstOrCreate(['name' => 'avaria', 'description' => 'Avaria']);
-        $typeId = TicketType::where('name', 'avaria')->first()->id;
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Open->value, 'description' => 'Aberto', 'type_id' => $typeId]);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::InProgress->value, 'description' => 'Em Curso', 'type_id' => $typeId]);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Closed->value, 'description' => 'Fechado', 'type_id' => $typeId]);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Cancelled->value, 'description' => 'Cancelado', 'type_id' => $typeId]);
+        TicketType::firstOrCreate(['name' => 'breakdown', 'description' => 'Breakdown']);
+        $typeId = TicketType::where('name', 'breakdown')->first()->id;
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Open->value, 'description' => 'Open', 'type_id' => $typeId]);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::InProgress->value, 'description' => 'Ongoing', 'type_id' => $typeId]);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Closed->value, 'description' => 'Closed', 'type_id' => $typeId]);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Cancelled->value, 'description' => 'Canceled', 'type_id' => $typeId]);
         UserProfile::firstOrCreate(['name' => UserRoleEnum::User->value]);
         UserProfile::firstOrCreate(['name' => UserRoleEnum::Technician->value]);
         UserProfile::firstOrCreate(['name' => UserRoleEnum::Admin->value]);

@@ -28,7 +28,7 @@ class RelationshipIntegrityTest extends FeatureTestCase
             $this->postJson('/api/tickets', [
                 'title' => "Multi Ticket {$i}",
                 'description' => 'Test',
-                'priority' => 'baixa',
+                'priority' => 'low',
             ]);
         }
 
@@ -45,7 +45,7 @@ class RelationshipIntegrityTest extends FeatureTestCase
         $response = $this->postJson('/api/tickets', [
             'title' => 'Comment Rel Test',
             'description' => 'Test',
-            'priority' => 'baixa',
+            'priority' => 'low',
         ]);
         $ticketId = $response->json('ticket.id');
 
@@ -66,7 +66,7 @@ class RelationshipIntegrityTest extends FeatureTestCase
         $response = $this->postJson('/api/tickets', [
             'title' => 'Status Rel Test',
             'description' => 'Test',
-            'priority' => 'média',
+            'priority' => 'medium',
         ]);
         $ticketId = $response->json('ticket.id');
 
@@ -97,7 +97,7 @@ class RelationshipIntegrityTest extends FeatureTestCase
         $response = $this->postJson('/api/tickets', [
             'title' => 'Equipment Rel Test',
             'description' => 'Test',
-            'priority' => 'alta',
+            'priority' => 'high',
             'equipment_id' => $equipment->id,
             'room_id' => $room->id,
         ]);
@@ -202,7 +202,7 @@ class RelationshipIntegrityTest extends FeatureTestCase
             Ticket::create([
                 'title' => "Room Ticket {$i}",
                 'description' => 'Test',
-                'priority' => 'baixa',
+                'priority' => 'low',
                 'user_id' => $user->id,
                 'room_id' => $room->id,
                 'status_id' => $openStatus->id,
@@ -222,7 +222,7 @@ class RelationshipIntegrityTest extends FeatureTestCase
         $response = $this->postJson('/api/tickets', [
             'title' => 'Attachment Test Ticket',
             'description' => 'Test',
-            'priority' => 'baixa',
+            'priority' => 'low',
         ]);
         $ticketId = $response->json('ticket.id');
         $user = $this->createRegularUser();

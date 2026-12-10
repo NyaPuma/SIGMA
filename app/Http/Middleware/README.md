@@ -102,7 +102,7 @@ Both environments set `frame-ancestors 'none'` as an additional clickjacking def
 ### SetLocaleMiddleware
 
 **File:** `app/Http/Middleware/SetLocaleMiddleware.php`
-**What it does:** The **Language Picker** — decides which language the site should display in for this request (default is `pt-PT`).
+**What it does:** The **Language Picker** — decides which language the site should display in for this request (default is `en-US`).
 **When it runs:** Added to **both** the `web` and `api` middleware groups in `bootstrap/app.php`:
 - `$middleware->web(append: [SetLocaleMiddleware::class, ...])` (line 37)
 - `$middleware->api(append: [SetLocaleMiddleware::class, ...])` (line 43)
@@ -124,13 +124,13 @@ Resolves the locale by checking sources in this **priority order** (first match 
 2. **Authenticated user's DB preference:** `Auth::user()` or `Auth::guard('api')->user()`, or if both are null, `AuthUserResolver::fromRequest($request)`. Reads the `locale` column on the `User` model. Validates via `LocaleService::isSupported()` — if the stored locale is not in the supported list, it's ignored. If valid, **also saves it to the session** (`$request->session()->put('locale', $fromUser)`) so it persists for future requests.
 3. **Cookie:** `$request->cookie('locale')` — checked via `cookieLocale()` (private static).
 4. **Browser header:** `LocaleService::resolveFromRequest($request)` — reads `Accept-Language` from the browser.
-5. **Default:** Falls back to whatever `LocaleService::resolveFromRequest()` returns (ultimately `pt-PT`).
+5. **Default:** Falls back to whatever `LocaleService::resolveFromRequest()` returns (ultimately `en-US`).
 
 #### `resolveFromRequest(Request $request): string` (static, public)
 
 A **static helper** used outside the middleware chain — specifically in `bootstrap/app.php:77` to set the locale on **error pages** where the `web` group middleware no longer runs. It checks session → cookie → browser header (skipping the user DB lookup since the user may not be authenticated during error handling).
 
-**Constants:** `DEFAULT_LOCALE = 'pt-PT'` — the fallback locale, matching the database-level default for the application.
+**Constants:** `DEFAULT_LOCALE = 'en-US'` — the fallback locale for the application.
 
 **Order:** First custom middleware in both `web` and `api` groups. Runs after Laravel's built-in `StartSession` middleware (so the session is available) but before `SetUserPreferencesMiddleware` and `SecurityHeaders`.
 
@@ -439,6 +439,6 @@ Middleware order is defined in two places: `bootstrap/app.php` (global and per-g
 
 - `__()` translation keys are part of the i18n domain — not normalized in this refactor
 - `LocalizeSwaggerDocument::SOURCE_DOMAINS` maps source strings to translation domains — i18n domain
-- `SetLocaleMiddleware::DEFAULT_LOCALE` is `'pt-PT'` — DB-level default, reported separately
+- `SetLocaleMiddleware::DEFAULT_LOCALE` is `'en-US'` — application default, reported separately
 - `CustomAuthMiddleware` sets the user on the `api` guard only — this is why `SetLocaleMiddleware` also checks `Auth::guard('api')->user()` and falls back to `AuthUserResolver::fromRequest()` for the user's locale
 - All middleware classes are `final` — they cannot be extended or overridden

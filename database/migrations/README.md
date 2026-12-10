@@ -42,6 +42,7 @@ There are also several **alteration** migrations that adjust existing tables ove
 | `2026_08_03_000001_add_ai_recommendation_columns_to_tickets_table.php` | Adds AI-recommendation columns to `tickets`: `recommended_technician_id`, `ai_recommendation_reason`, `ai_processed_at`. |
 | `2026_08_07_000001_add_reporter_fields_to_tickets_table.php` | Adds `reporter_name`, `reporter_contact`, `source` to `tickets`; makes `tickets.user_id` and `ticket_attachments.user_id` nullable. The rollback restores both NOT NULL constraints — and refuses to run while any row has no `user_id`, because rebuilding those tables as NOT NULL would delete the anonymous QR tickets it is meant to keep. |
 | `2026_08_10_000001_add_locale_to_users_table.php` | Adds `locale` (default `pt-PT`) to `users`. |
+| `2026_12_09_000001_change_users_locale_default_to_en_us.php` | Changes the `users.locale` default to `en-US` (the application default); existing rows keep their saved preference. |
 | `2026_08_29_000001_add_theme_to_users_table.php` | Adds `theme` (nullable) to `users`. |
 | `2026_08_12_000002_populate_user_preferences.php` | Back-fills default `user_preferences` rows for existing users. `down()` is intentionally empty: the `pt`/`EUR`/`d/m/Y` rows it created are indistinguishable from preferences a user saved by hand, so deleting on rollback would destroy real user data. |
 | `2026_08_12_000003_add_number_format_to_user_preferences.php` | Adds `number_format` JSON column (default `{"decimal":".","thousand":","}`) to `user_preferences`. |

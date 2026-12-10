@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Komentář přidán',
     'attachment_added' => 'Příloha přidána',
     'budget_request' => 'Žádost o rozpočet',
-    'Estatísticas' => 'Statistiky',
+    'statistics' => 'Statistiky',
 ];

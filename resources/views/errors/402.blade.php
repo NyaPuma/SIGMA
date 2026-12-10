@@ -1,5 +1,5 @@
 @extends('errors.minimal')
 
 @section('code', '402')
-@section('title', __('common.Acesso Condicionado'))
-@section('message', __('common.Esta área requer uma subscrição ativa ou liquidação de credenciais operacionais para permitir o acesso.'))
+@section('title', __('common.conditioned_access'))
+@section('message', __('common.this_area_requires_an_active_subscription_or_settlement_of_o'))

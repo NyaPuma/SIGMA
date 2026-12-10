@@ -96,13 +96,13 @@ class ServicesTest extends FeatureTestCase
     public function test_equipment_list_filters_by_search_and_status(): void
     {
         $category = EquipmentCategory::factory()->create();
-        Equipment::factory()->create(['category_id' => $category->id, 'name' => 'Portátil A', 'serial' => 'SN-XYZ', 'status' => 'operacional']);
-        Equipment::factory()->create(['category_id' => $category->id, 'name' => 'Impressora B', 'serial' => 'SN-ABC', 'status' => 'manutenção']);
+        Equipment::factory()->create(['category_id' => $category->id, 'name' => 'Laptop A', 'serial' => 'SN-XYZ', 'status' => 'operational']);
+        Equipment::factory()->create(['category_id' => $category->id, 'name' => 'Impressora B', 'serial' => 'SN-ABC', 'status' => 'maintenance']);
 
         $this->assertSame(2, $this->equipmentService->listPaginated()->total());
         $this->assertSame(1, $this->equipmentService->listPaginated('SN-XYZ')->total());
-        $this->assertSame(1, $this->equipmentService->listPaginated(null, 'manutenção')->total());
-        $this->assertSame(1, $this->equipmentService->listPaginated(null, 'operacional')->total());
+        $this->assertSame(1, $this->equipmentService->listPaginated(null, 'maintenance')->total());
+        $this->assertSame(1, $this->equipmentService->listPaginated(null, 'operational')->total());
         $this->assertSame(1, $this->equipmentService->listPaginated('SN-ABC')->total());
     }
 
@@ -224,7 +224,7 @@ class ServicesTest extends FeatureTestCase
 
         $payload = $this->dashboard->getDashboardPayload();
 
-        $this->assertSame(['Baixa', 'Média', 'Alta'], $payload['by_priority']['labels']->all());
+        $this->assertSame(['Low', 'Medium', 'High'], $payload['by_priority']['labels']->all());
         $this->assertSame([1, 0, 1], $payload['by_priority']['data']->all());
     }
 

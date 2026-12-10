@@ -38,8 +38,8 @@ final class BudgetDecisionRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'decision' => __('common.decisão'),
-            'feedback' => __('ui.feedback/justificação'),
+            'decision' => __('common.decision'),
+            'feedback' => __('ui.feedback_justification'),
         ];
     }
 
@@ -51,10 +51,10 @@ final class BudgetDecisionRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'decision.required' => __('common.A decisão sobre o orçamento é obrigatória.'),
-            'decision.in' => __('validation.A decisão deve ser aprovar (approve) ou rejeitar (reject).'),
-            'feedback.required_if' => __('ui.É obrigatório fornecer um feedback/justificação ao rejeitar o orçamento.'),
-            'feedback.max' => __('ui.O feedback não pode exceder 5000 caracteres.'),
+            'decision.required' => __('common.the_budget_decision_is_mandatory'),
+            'decision.in' => __('validation.the_decision_must_be_approve_or_reject'),
+            'feedback.required_if' => __('ui.it_is_mandatory_to_provide_feedback_justification_when_rejec'),
+            'feedback.max' => __('ui.feedback_cannot_exceed_5000_characters'),
         ];
     }
 }

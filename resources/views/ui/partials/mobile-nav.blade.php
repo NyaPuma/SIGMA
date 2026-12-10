@@ -7,13 +7,13 @@
 <aside id="mobileNav" class="ui-mobile-nav" aria-hidden="true">
     {{-- Mobile Branding --}}
     <div class="ui-mobile-nav__header">
-        <x-ui.buttons.icon-button type="button" data-action="toggle-mobile-nav" variant="primary" size="md" class="font-black shadow-md shadow-primary/20 shrink-0" aria-label="{{ __('ui.Fechar menu') }}" aria-expanded="false">
+        <x-ui.buttons.icon-button type="button" data-action="toggle-mobile-nav" variant="primary" size="md" class="font-black shadow-md shadow-primary/20 shrink-0" aria-label="{{ __('ui.close_menu') }}" aria-expanded="false">
             ☰
         </x-ui.buttons.icon-button>
     </div>
 
     {{-- Mobile Links --}}
-    <nav class="ui-mobile-nav__menu" aria-label="{{ __('common.Navegação principal mobile') }}">
+    <nav class="ui-mobile-nav__menu" aria-label="{{ __('common.mobile_main_navigation') }}">
         @foreach ($navItems as $item)
             @php
                 $isActive = request()->is($item['active']);

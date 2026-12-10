@@ -8,5 +8,5 @@ return [
     'details' => 'Näytä tiedot',
     'edit' => 'Muokkaa',
     'empty' => 'Varaosaa ei löytynyt käytetyillä suodattimilla',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Kynnys, josta alkaen budjetti tarvitsee hyväksynnän.',
+    'threshold_above_which_a_budget_needs_approval' => 'Kynnys, josta alkaen budjetti tarvitsee hyväksynnän.',
 ];

@@ -42,7 +42,7 @@ final class TicketScheduleController extends Controller
 
         // 4. Standardized JSON response via API Resource
         return response()->json([
-            'message' => __('messages.Intervenção agendada com sucesso.'),
+            'message' => __('messages.intervention_scheduled_successfully'),
             'ticket' => new TicketResource($ticket),
         ]);
     }

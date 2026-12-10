@@ -8,5 +8,5 @@ return [
     'details' => 'Zobrazit detaily',
     'edit' => 'Upravit',
     'empty' => 'S použitými filtry nebyl nalezen žádný díl',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Hranice, od které rozpočet potřebuje schválení.',
+    'threshold_above_which_a_budget_needs_approval' => 'Hranice, od které rozpočet potřebuje schválení.',
 ];

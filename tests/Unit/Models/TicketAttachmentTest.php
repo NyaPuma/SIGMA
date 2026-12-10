@@ -23,9 +23,9 @@ class TicketAttachmentTest extends TestCase
     {
         parent::setUp();
 
-        TicketType::firstOrCreate(['name' => 'avaria', 'description' => 'Avaria']);
-        $typeId = TicketType::where('name', 'avaria')->first()->id;
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Open->value, 'description' => 'Aberto', 'type_id' => $typeId]);
+        TicketType::firstOrCreate(['name' => 'breakdown', 'description' => 'Breakdown']);
+        $typeId = TicketType::where('name', 'breakdown')->first()->id;
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Open->value, 'description' => 'Open', 'type_id' => $typeId]);
         UserProfile::firstOrCreate(['name' => UserRoleEnum::User->value]);
     }
 

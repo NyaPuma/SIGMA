@@ -93,7 +93,7 @@ class ModelAccessorsTest extends FeatureTestCase
         $notification = Notification::create([
             'user_id' => $user->id,
             'title' => 'Aviso',
-            'message' => 'Conteúdo',
+            'message' => 'Content',
             'type' => 'system',
             'is_read' => false,
         ]);
@@ -136,7 +136,7 @@ class ModelAccessorsTest extends FeatureTestCase
         ]);
 
         $this->assertSame(
-            'aberta ➔ em curso',
+            'open ➔ in_progress',
             strtolower($history->transition_label),
         );
         $this->assertNotEmpty($history->time_ago);

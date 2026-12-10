@@ -8,5 +8,5 @@ return [
     'details' => 'Zobacz szczegóły',
     'edit' => 'Edytuj',
     'empty' => 'Nie znaleziono części przy zastosowanych filtrach',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Próg, od którego kosztorys wymaga zatwierdzenia.',
+    'threshold_above_which_a_budget_needs_approval' => 'Próg, od którego kosztorys wymaga zatwierdzenia.',
 ];

@@ -36,8 +36,8 @@ class NotificationFlowTest extends TestCase
 
         $notification = Notification::create([
             'user_id' => $user->id,
-            'title' => 'Avaria atualizada',
-            'message' => 'O ticket foi atualizado.',
+            'title' => 'Fault updated',
+            'message' => 'The ticket was updated.',
             'type' => 'ticket_updated',
             'is_read' => false,
             'link' => '/ui/tickets/1',
@@ -131,7 +131,7 @@ class NotificationFlowTest extends TestCase
         for ($i = 0; $i < 10; $i++) {
             Notification::create([
                 'user_id' => $user->id,
-                'title' => "Notificação {$i}",
+                'title' => "Notification {$i}",
                 'message' => 'Mensagem',
                 'type' => 'system',
                 'is_read' => false,

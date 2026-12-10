@@ -8,5 +8,5 @@ return [
     'details' => 'Ver detalhes',
     'edit' => 'Editar',
     'empty' => 'Nenhuma peça encontrada com os filtros aplicados',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Limiar a partir do qual um orçamento precisa de aprovação.',
+    'threshold_above_which_a_budget_needs_approval' => 'Limiar a partir do qual um orçamento precisa de aprovação.',
 ];

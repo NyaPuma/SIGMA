@@ -2,7 +2,7 @@
 <html lang="pt">
 <head>
     <meta charset="utf-8">
-    <title>{{ __('equipment.QR Codes de Equipamentos') }}</title>
+    <title>{{ __('equipment.equipment_qr_codes') }}</title>
     <style>
         @page { size: A4; margin: 32px 28px 48px; }
         * { box-sizing: border-box; }
@@ -75,21 +75,21 @@
     <table class="report-header">
         <tr>
             <td>
-                <div class="report-eyebrow">{{ __('equipment.Etiquetas de Equipamento') }}</div>
-                <h1 class="report-title">{{ __('equipment.QR Codes de Equipamentos') }}</h1>
+                <div class="report-eyebrow">{{ __('equipment.equipment_tags') }}</div>
+                <h1 class="report-title">{{ __('equipment.equipment_qr_codes') }}</h1>
                 <div class="report-subtitle">
-                    {{ __('equipment.Códigos para reportar avarias — afixar junto de cada equipamento.') }}
+                    {{ __('equipment.codes_for_reporting_faults_post_next_to_each_piece_of_equipm') }}
                 </div>
             </td>
             <td class="report-meta">
-                <div><strong>{{ __('common.Emitido em:') }}</strong> {{ app(\App\Services\LocalizationService::class)->formatDateTime(now()) }}</div>
-                <div><strong>{{ __('common.Equipamentos:') }}</strong> {{ $items->count() }}</div>
+                <div><strong>{{ __('common.issued_on') }}</strong> {{ app(\App\Services\LocalizationService::class)->formatDateTime(now()) }}</div>
+                <div><strong>{{ __('common.equipment') }}</strong> {{ $items->count() }}</div>
             </td>
         </tr>
     </table>
 
     @if($items->isEmpty())
-        <div class="empty-state">{{ __('equipment.Nenhum equipamento ativo encontrado.') }}</div>
+        <div class="empty-state">{{ __('equipment.no_active_equipment_found') }}</div>
     @else
         <table class="qr-grid">
             @foreach($items->chunk(4) as $chunk)
@@ -101,7 +101,7 @@
                                 <div class="qr-name">{{ $item['equipment']->name }}</div>
                                 <div class="qr-meta">{{ $item['equipment']->asset_tag ?? '#' . $item['equipment']->id }}</div>
                                 <div class="qr-meta">{{ $item['equipment']->room?->name ?? '—' }}</div>
-                                <div class="qr-tag">{{ __('common.Afixar') }}</div>
+                                <div class="qr-tag">{{ __('common.post') }}</div>
                             </div>
                         </td>
                     @endforeach
@@ -114,7 +114,7 @@
         <table>
             <tr>
                 <td class="brand">{{ config('app.name') }}</td>
-                <td class="page-num-cell">{{ __('common.Página') }} <span class="page-num"></span></td>
+                <td class="page-num-cell">{{ __('common.page') }} <span class="page-num"></span></td>
             </tr>
         </table>
     </div>

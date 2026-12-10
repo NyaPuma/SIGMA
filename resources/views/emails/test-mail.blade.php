@@ -104,21 +104,21 @@
         <tr>
             <td>
                 {{-- Context Identifier --}}
-                <div class="header-badge">{{ __('messages.Verificação de Serviço') }}</div>
-                <h1 class="title">{{ __('messages.Ligação Estabelecida com Sucesso') }}</h1>
+                <div class="header-badge">{{ __('messages.service_verification') }}</div>
+                <h1 class="title">{{ __('messages.connection_established_successfully') }}</h1>
 
                 <p class="text-body">{{ __('notifications.greeting', ['name' => $recipientName]) }}</p>
-                <p class="text-body text-body--no-margin">{{ __('messages.Este é um disparo de validação estrutural enviado para confirmar a correta integração, credenciação e entrega de mensagens na plataforma.') }}</p>
+                <p class="text-body text-body--no-margin">{{ __('messages.this_is_a_structural_validation_dispatch_sent_to_confirm_cor') }}</p>
 
                 {{-- System Diagnostics Metadata --}}
                 <div class="telemetry-box">
-                    <span class="telemetry-label">{{ __('messages.Canal de envio:') }}</span> {{ $mailerName }}<br>
-                    <span class="telemetry-label">{{ __('common.Emitido em:') }}</span> {{ now()->format('Y-m-d H:i:s') }} UTC
+                    <span class="telemetry-label">{{ __('messages.sending_channel') }}</span> {{ $mailerName }}<br>
+                    <span class="telemetry-label">{{ __('common.issued_on') }}</span> {{ now()->format('Y-m-d H:i:s') }} UTC
                 </div>
 
                 {{-- System Footer --}}
                 <div class="footer">
-                    <p class="footer-text">{{ __('messages.Mensagem automática de sistema • Não responda a este endereço') }}</p>
+                    <p class="footer-text">{{ __('messages.automatic_system_message_o_do_not_reply_to_this_address') }}</p>
                 </div>
             </td>
         </tr>

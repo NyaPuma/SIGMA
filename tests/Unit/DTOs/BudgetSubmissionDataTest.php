@@ -31,12 +31,12 @@ class BudgetSubmissionDataTest extends TestCase
     {
         $dto = BudgetSubmissionData::fromDetailedRequest([
             'budget_amount' => 200,
-            'budget_details' => ['peças' => 150, 'mão de obra' => 50],
+            'budget_details' => ['parts' => 150, 'labor' => 50],
         ]);
 
         $this->assertEquals(200.0, $dto->estimatedBudget);
         $this->assertTrue($dto->isDetailedRequest);
-        $this->assertEquals(['peças' => 150, 'mão de obra' => 50], $dto->budgetDetails);
+        $this->assertEquals(['parts' => 150, 'labor' => 50], $dto->budgetDetails);
     }
 
     #[Test]
@@ -70,7 +70,7 @@ class BudgetSubmissionDataTest extends TestCase
     #[Test]
     public function it_falls_back_to_zero_for_garbage_amount(): void
     {
-        $dto = BudgetSubmissionData::fromSubmitEstimate(['estimated_budget' => 'não é um número']);
+        $dto = BudgetSubmissionData::fromSubmitEstimate(['estimated_budget' => 'not a number']);
 
         $this->assertEquals(0.0, $dto->estimatedBudget);
     }

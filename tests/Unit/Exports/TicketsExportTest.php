@@ -26,11 +26,11 @@ class TicketsExportTest extends TestCase
     {
         parent::setUp();
 
-        TicketType::firstOrCreate(['name' => 'avaria', 'description' => 'Avaria']);
-        $typeId = TicketType::where('name', 'avaria')->first()->id;
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Open->value, 'description' => 'Aberto', 'type_id' => $typeId]);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::InProgress->value, 'description' => 'Em Curso', 'type_id' => $typeId]);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Closed->value, 'description' => 'Fechado', 'type_id' => $typeId]);
+        TicketType::firstOrCreate(['name' => 'breakdown', 'description' => 'Breakdown']);
+        $typeId = TicketType::where('name', 'breakdown')->first()->id;
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Open->value, 'description' => 'Open', 'type_id' => $typeId]);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::InProgress->value, 'description' => 'Ongoing', 'type_id' => $typeId]);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Closed->value, 'description' => 'Closed', 'type_id' => $typeId]);
         UserProfile::firstOrCreate(['name' => UserRoleEnum::User->value]);
     }
 
@@ -90,14 +90,13 @@ class TicketsExportTest extends TestCase
 
         $export = new TicketsExport;
         $mapped = $export->map($ticket);
-
         $this->assertCount(13, $mapped);
         $this->assertEquals($ticket->id, $mapped[0]);
         $this->assertEquals($ticket->reference, $mapped[1]);
         $this->assertEquals('Export Test Ticket', $mapped[2]);
         $this->assertEquals($status->name, $mapped[3]);
         $this->assertEquals(TicketPriorityEnum::High->label(), $mapped[4]);
-        $this->assertEquals('Não', $mapped[5]); // urgent
+        $this->assertEquals('No', $mapped[5]); // urgent
         $this->assertEquals(120, $mapped[9]);
         $this->assertEquals(350.50, $mapped[10]);
         $this->assertEquals(BudgetStatusEnum::Approved->value, $mapped[11]);
@@ -147,7 +146,7 @@ class TicketsExportTest extends TestCase
         $export = new TicketsExport;
         $mapped = $export->map($ticket);
 
-        $this->assertEquals('Sim', $mapped[5]);
+        $this->assertEquals('Yes', $mapped[5]);
         $this->assertEquals(TicketPriorityEnum::Critical->label(), $mapped[4]);
     }
 

@@ -74,7 +74,7 @@ final class PartCategoryController extends Controller
         );
 
         return response()->json([
-            'message' => __('messages.Categoria criada com sucesso.'),
+            'message' => __('messages.category_created_successfully_2'),
             'category' => new PartCategoryResource($category),
         ], 201);
     }
@@ -116,7 +116,7 @@ final class PartCategoryController extends Controller
         );
 
         return response()->json([
-            'message' => __('messages.Categoria atualizada com sucesso.'),
+            'message' => __('messages.category_updated_successfully_2'),
             'category' => new PartCategoryResource($category),
         ]);
     }
@@ -144,7 +144,7 @@ final class PartCategoryController extends Controller
         $category->update(['active' => false]);
 
         return response()->json([
-            'message' => __('messages.Categoria desativada com sucesso.'),
+            'message' => __('messages.category_deactivated_successfully'),
         ]);
     }
 }

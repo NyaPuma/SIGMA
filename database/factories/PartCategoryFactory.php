@@ -18,16 +18,16 @@ class PartCategoryFactory extends Factory
     {
         return [
             'name' => $this->faker->unique()->randomElement([
-                'Rolamentos',
-                'Correias e Polias',
-                'Componentes Elétricos',
-                'Componentes Hidráulicos',
-                'Componentes Pneumáticos',
-                'Fixadores',
-                'Vedações',
-                'Lubrificantes',
-                'Filtros',
-                'Sensores',
+                'Bearings',
+                'Belts and Pulleys',
+                'Electrical Components',
+                'Hydraulic Components',
+                'Pneumatic Components',
+                'Fasteners',
+                'Seals',
+                'Lubricants',
+                'Filters',
+                'Sensors',
             ]),
             'active' => true,
         ];

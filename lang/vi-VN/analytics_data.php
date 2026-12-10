@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Đã thêm bình luận',
     'attachment_added' => 'Đã thêm tệp đính kèm',
     'budget_request' => 'Yêu cầu ngân sách',
-    'Estatísticas' => 'Thống kê',
+    'statistics' => 'Thống kê',
 ];

@@ -34,7 +34,7 @@ final class TicketStartController extends Controller
         // 2. Eligible state validation for starting
         if (! $ticket->hasStatus(TicketStatusEnum::Open)) {
             return response()->json([
-                'message' => __('tickets.Apenas tickets no estado "Aberto" podem ser iniciados.'),
+                'message' => __('tickets.only_tickets_in_the_open_state_can_be_started_2'),
             ], 422);
         }
 
@@ -44,17 +44,17 @@ final class TicketStartController extends Controller
 
         // 3. Check for higher priority pending tickets
         if ($higherPriority['has_higher'] && ! $force) {
-            $msg = __('tickets.Existem :total ticket(s) de prioridade mais alta por atender.', [
+            $msg = __('tickets.there_are_total_higher_priority_ticket_s_to_be_answered', [
                 'total' => $higherPriority['total'],
             ]);
 
             if ($higherPriority['assigned_to_user'] > 0) {
-                $msg .= ' '.__('common.Destes, :assigned estão atribuídos a si.', [
+                $msg .= ' '.__('common.of_these_assigned_are_assigned_to_you', [
                     'assigned' => $higherPriority['assigned_to_user'],
                 ]);
             }
 
-            $msg .= ' '.__('common.Recomenda-se resolver os mais urgentes primeiro.');
+            $msg .= ' '.__('common.it_is_recommended_to_resolve_the_most_urgent_ones_first');
 
             return response()->json([
                 'warning' => true,
@@ -84,7 +84,7 @@ final class TicketStartController extends Controller
         $ticket->loadMissing(['equipment', 'room', 'technician', 'status']);
 
         return response()->json([
-            'message' => __('messages.Intervenção iniciada com sucesso.'),
+            'message' => __('messages.intervention_started_successfully'),
             'overridden' => $force && $higherPriority['has_higher'],
             'ticket' => new TicketResource($ticket),
         ]);

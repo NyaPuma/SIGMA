@@ -145,7 +145,7 @@ final class MaintenancePlanController extends Controller
         );
 
         return response()->json([
-            'message' => __('messages.Plano de manutenção criado com sucesso.'),
+            'message' => __('messages.maintenance_plan_created_successfully'),
             'plan' => new MaintenancePlanResource($plan),
         ], 201);
     }
@@ -212,7 +212,7 @@ final class MaintenancePlanController extends Controller
         );
 
         return response()->json([
-            'message' => __('messages.Plano de manutenção atualizado com sucesso.'),
+            'message' => __('messages.successfully_updated_maintenance_plan'),
             'plan' => new MaintenancePlanResource($plan),
         ]);
     }
@@ -240,7 +240,7 @@ final class MaintenancePlanController extends Controller
         $plan->delete();
 
         return response()->json([
-            'message' => __('messages.Plano de manutenção eliminado com sucesso.'),
+            'message' => __('messages.maintenance_plan_successfully_deleted'),
         ]);
     }
 

@@ -27,7 +27,7 @@ class PageControllerTest extends TestCase
     {
         $this->get('/lang/xx')
             ->assertRedirect(route('ui.login'))
-            ->assertCookie('locale', 'pt-PT');
+            ->assertCookie('locale', 'en-US');
     }
 
     public function test_switch_lang_sanitizes_legacy_short_codes(): void
@@ -52,10 +52,10 @@ class PageControllerTest extends TestCase
     {
         Mail::fake();
 
-        $this->withCookie('locale', 'pt-PT')
+        $this->withCookie('locale', 'en-US')
             ->get('/test-email')
             ->assertOk()
-            ->assertSee('E-mail enviado com sucesso!');
+            ->assertSee('Email sent successfully!');
     }
 
     public function test_password_reset_form_renders_with_token(): void

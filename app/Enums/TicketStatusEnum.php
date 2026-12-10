@@ -4,12 +4,12 @@ namespace App\Enums;
 
 enum TicketStatusEnum: string
 {
-    case Open = 'aberta';
-    case InProgress = 'em curso';
-    case Closed = 'fechada';
-    case Cancelled = 'cancelada';
-    case PendingBudget = 'pendente orçamento';
-    case Rejected = 'recusada';
+    case Open = 'open';
+    case InProgress = 'in_progress';
+    case Closed = 'closed';
+    case Cancelled = 'cancelled';
+    case PendingBudget = 'pending_budget';
+    case Rejected = 'rejected';
 
     /**
      * Return all raw enum values in a simple array.
@@ -21,15 +21,12 @@ enum TicketStatusEnum: string
     }
 
     /**
-     * Return all accepted values including unaccented variations.
+     * Return all accepted input values.
      */
     /** @return array<int, string> */
     public static function acceptedValues(): array
     {
-        return [
-            ...self::values(),
-            'pendente orcamento',
-        ];
+        return self::values();
     }
 
     /**
@@ -38,12 +35,12 @@ enum TicketStatusEnum: string
     public function label(): string
     {
         return match ($this) {
-            self::Open => __('common.Aberta'),
-            self::InProgress => __('common.Em Curso'),
-            self::Closed => __('common.Fechada'),
-            self::Cancelled => __('ui.Cancelada'),
-            self::PendingBudget => __('common.Pendente Orçamento'),
-            self::Rejected => __('common.Recusada'),
+            self::Open => __('common.open'),
+            self::InProgress => __('common.ongoing'),
+            self::Closed => __('common.closed'),
+            self::Cancelled => __('ui.canceled'),
+            self::PendingBudget => __('common.pending_budget'),
+            self::Rejected => __('common.refused'),
         };
     }
 
@@ -108,15 +105,10 @@ enum TicketStatusEnum: string
             return null;
         }
 
-        $sanitized = mb_strtolower(trim($value));
+        $sanitized = str_replace([' ', '-'], '_', mb_strtolower(trim($value)));
 
         return match ($sanitized) {
-            'open', 'aberta', 'aberto' => self::Open,
-            'in_progress', 'em curso', 'em_curso' => self::InProgress,
-            'closed', 'fechada', 'fechado' => self::Closed,
-            'cancelled', 'canceled', 'cancelada', 'cancelado' => self::Cancelled,
-            'pending_budget', 'pendente orçamento', 'pendente orcamento' => self::PendingBudget,
-            'rejected', 'recusada', 'recusado' => self::Rejected,
+            'canceled' => self::Cancelled,
             default => self::tryFrom($sanitized),
         };
     }

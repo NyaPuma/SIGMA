@@ -126,7 +126,7 @@ class MemoryPerformanceTest extends PerformanceTestCase
             $this->postJson('/api/tickets', [
                 'title' => 'Bulk Test Ticket '.$i,
                 'description' => 'Creating ticket number '.$i.' for memory testing',
-                'priority' => 'média',
+                'priority' => 'medium',
             ]);
         }
 

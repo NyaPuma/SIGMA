@@ -347,7 +347,7 @@ Files are never written to the `public` disk: `Dockerfile` runs `storage:link`, 
 
 ## `Concerns/SetsRequesterContext.php`
 
-**What it is:** A trait used by the five export jobs. A queue worker runs with no HTTP request, session or authenticated user, so `SetLocaleMiddleware` never runs and `__()` would use the process default — an English-speaking user would get a Portuguese notification and a pt-PT-formatted PDF. The same absence made `LocalizationService::preferences()` fall back to hardcoded `pt-PT`/`EUR`/`d/m/Y`, so a user who asked for US/EUR formatting got the defaults.
+**What it is:** A trait used by the five export jobs. A queue worker runs with no HTTP request, session or authenticated user, so `SetLocaleMiddleware` never runs and `__()` would use the process default — an English-speaking user would get a Portuguese notification and a pt-PT-formatted PDF. The same absence made `LocalizationService::preferences()` fall back to hardcoded business defaults, so a user who asked for US/EUR formatting got the defaults; its language fallback now follows the configured application locale (`en-US`).
 
 **`applyRequesterContext(int $userId)`:**
 1. Reads the requester's row through `PreferencesService::forUserId($userId)`, which prefers the `users.locale` column for the language and takes currency, date/time format and number separators from `user_preferences`.
@@ -361,7 +361,7 @@ Files are never written to the `public` disk: `Dockerfile` runs `storage:link`, 
 ## Notes for developers / AI
 
 - All export jobs create an `App\Models\Notification` record for the user upon completion/failure. These are **not** Laravel Notification-channel notifications — they are direct `Notification::create()` calls to the custom `notifications` table used by the in-app notification panel.
-- User-facing notification strings go through `__('exports.*')`, and the export jobs set the locale of the user who asked for the file first, so an `en-GB` user receives "Excel export completed" rather than the pt-PT default.
+- User-facing notification strings go through `__('exports.*')`, and the export jobs set the locale of the user who asked for the file first, so an `en-GB` user receives "Excel export completed" rather than the en-US default.
 - `GenerateAiRecommendationJob` implements `ShouldBeUnique` with a 2-minute uniqueness window (`uniqueFor() = 120`) and uses `->afterCommit()` to avoid dispatching before the database transaction is committed.
 - `CheckLowStockJob` uses `Queueable` only (no `Dispatchable`) as it is scheduler-dispatched via `new CheckLowStockJob` in `bootstrap/app.php`.
 - All jobs that generate files write under `exports/{userId}` on the private (`local`) disk through `App\Support\ExportArtifact`, which also guarantees unique names (`makeDirectory` is called before writing). `php artisan exports:prune` (daily, `filesystems.exports.retention_days`) keeps that tree bounded.

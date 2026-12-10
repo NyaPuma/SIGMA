@@ -30,12 +30,12 @@ class RoomControllerTest extends FeatureTestCase
 
         $response = $this->withHeader('X-Auth-Token', $admin->api_token)
             ->postJson('/api/admin/rooms', [
-                'name' => 'Laboratório de Física',
+                'name' => 'Physics Laboratory',
                 'location' => 'Bloco A',
             ]);
 
         $response->assertStatus(201)
-            ->assertJsonPath('room.name', 'Laboratório de Física')
+            ->assertJsonPath('room.name', 'Physics Laboratory')
             ->assertJsonPath('room.location', 'Bloco A');
 
         $code = $response->json('room.code');
@@ -47,12 +47,12 @@ class RoomControllerTest extends FeatureTestCase
     #[Test]
     public function admin_cannot_create_room_with_duplicate_name(): void
     {
-        Room::factory()->create(['name' => 'Sala Única']);
+        Room::factory()->create(['name' => 'Single Room']);
         $admin = $this->createAdmin();
 
         $response = $this->withHeader('X-Auth-Token', $admin->api_token)
             ->postJson('/api/admin/rooms', [
-                'name' => 'Sala Única',
+                'name' => 'Single Room',
             ]);
 
         $response->assertStatus(422)
@@ -99,7 +99,7 @@ class RoomControllerTest extends FeatureTestCase
             ->assertOk();
 
         $this->withHeader('X-Auth-Token', $technician->api_token)
-            ->postJson('/api/rooms', ['name' => 'Sala Técnico'])
+            ->postJson('/api/rooms', ['name' => 'Technician Room'])
             ->assertForbidden();
     }
 
@@ -117,6 +117,6 @@ class RoomControllerTest extends FeatureTestCase
     public function guest_cannot_access_room_endpoints(): void
     {
         $this->getJson('/api/admin/rooms')->assertUnauthorized();
-        $this->postJson('/api/admin/rooms', ['name' => 'Sala'])->assertUnauthorized();
+        $this->postJson('/api/admin/rooms', ['name' => 'Room'])->assertUnauthorized();
     }
 }

@@ -23,7 +23,7 @@ class MassAssignmentProtectionTest extends FeatureTestCase
         $response = $this->postJson('/tickets', [
             'title' => 'Mass Assign Test',
             'description' => 'Testing mass assignment',
-            'priority' => 'baixa',
+            'priority' => 'low',
         ]);
         $ticketId = $response->json('ticket.id');
 

@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Kommentar derbäigesat',
     'attachment_added' => 'Unhank derbäigesat',
     'budget_request' => 'Budgetufro',
-    'Estatísticas' => 'Statistiken',
+    'statistics' => 'Statistiken',
 ];

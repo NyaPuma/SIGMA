@@ -73,7 +73,7 @@ class PreferenciasServiceTest extends FeatureTestCase
             'date_format' => 'd/m/Y',
         ]);
 
-        $this->assertEquals('pt-PT', $prefs['language']);
+        $this->assertEquals('en-US', $prefs['language']);
     }
 
     #[Test]
@@ -142,7 +142,7 @@ class PreferenciasServiceTest extends FeatureTestCase
             'date_format' => null,
         ]);
 
-        $this->assertEquals('pt-PT', $prefs['language']);
+        $this->assertEquals('en-US', $prefs['language']);
         $this->assertEquals('EUR', $prefs['currency']);
         $this->assertEquals('d/m/Y', $prefs['date_format']);
     }
@@ -152,7 +152,7 @@ class PreferenciasServiceTest extends FeatureTestCase
     {
         $prefs = PreferencesService::validatePreferences([]);
 
-        $this->assertEquals('pt-PT', $prefs['language']);
+        $this->assertEquals('en-US', $prefs['language']);
         $this->assertEquals('EUR', $prefs['currency']);
         $this->assertEquals('d/m/Y', $prefs['date_format']);
     }

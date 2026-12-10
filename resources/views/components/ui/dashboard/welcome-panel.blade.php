@@ -12,7 +12,7 @@
 --}}
 
 @props([
-    'userName' => __('common.utilizador'),
+    'userName' => __('common.user_2'),
     'profileLabel' => null,
 ])
 
@@ -20,25 +20,25 @@
     <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
             <x-ui.text.eyebrow as="p" size="xs" tracking="widest" class="font-bold">
-                {{ __('auth.Sessão ativa') }}
+                {{ __('auth.active_session') }}
             </x-ui.text.eyebrow>
 
             @if($userName)
                 <h1 class="mt-2 text-lg font-semibold text-[var(--text)]">
-                    {{ __('common.Olá, :name.', ['name' => $userName]) }}
+                    {{ __('common.hello_name', ['name' => $userName]) }}
                 </h1>
             @endif
 
             @if($profileLabel)
                 <p class="mt-2 text-sm text-[var(--text-soft)]">
-                    {{ __('ticket_media.Perfil atual: :profile. Aceda aos módulos conforme as permissões do seu papel.', ['profile' => $profileLabel]) }}
+                    {{ __('ticket_media.current_profile_profile_access_modules_according_to_your_rol', ['profile' => $profileLabel]) }}
                 </p>
             @endif
         </div>
 
         @if($profileLabel)
             <x-ui.text.pill tone="primary" size="sm" class="font-bold">
-                {{ $profileLabel }} • {{ __('common.Acesso seguro') }}
+                {{ $profileLabel }} • {{ __('common.secure_access') }}
             </x-ui.text.pill>
         @endif
     </div>

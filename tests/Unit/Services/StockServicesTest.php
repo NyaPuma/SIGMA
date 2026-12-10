@@ -66,7 +66,7 @@ class StockServicesTest extends FeatureTestCase
             part: $part,
             movementType: StockMovementTypeEnum::Out,
             quantity: 8,
-            reason: 'Reparação',
+            reason: 'Repair',
             user: $admin,
         );
 
@@ -121,7 +121,7 @@ class StockServicesTest extends FeatureTestCase
             part: $part,
             movementType: StockMovementTypeEnum::Adjust,
             quantity: -4,
-            reason: 'Correção de contagem',
+            reason: 'Count correction',
         );
 
         $part->refresh();

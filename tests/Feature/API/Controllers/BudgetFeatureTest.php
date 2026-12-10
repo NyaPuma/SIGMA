@@ -155,7 +155,7 @@ class BudgetFeatureTest extends TestCase
             ]);
 
         $response->assertOk();
-        $response->assertJsonPath('message', 'Orçamento aprovado. Ticket desbloqueado para intervenção.');
+        $response->assertJsonPath('message', 'Budget approved. Ticket unlocked for intervention.');
         $ticket->refresh();
         $this->assertEquals(BudgetStatusEnum::Approved->value, $ticket->budget_status);
         $this->assertTrue($ticket->hasStatus(TicketStatusEnum::InProgress));
@@ -191,7 +191,7 @@ class BudgetFeatureTest extends TestCase
             ]);
 
         $response->assertOk();
-        $response->assertJsonPath('message', 'Orçamento recusado. Reparação abortada.');
+        $response->assertJsonPath('message', 'Budget rejected. Repair aborted.');
         $ticket->refresh();
         $this->assertEquals(BudgetStatusEnum::Rejected->value, $ticket->budget_status);
         $this->assertTrue($ticket->hasStatus(TicketStatusEnum::Rejected));
@@ -513,8 +513,8 @@ class BudgetFeatureTest extends TestCase
         $send([
             'budget_amount' => 100.00,
             'budget_details' => [
-                ['description' => 'Peça A', 'quantity' => 2, 'unit_price' => 10.00],
-                ['description' => 'Peça B', 'quantity' => 1, 'unit_price' => 20.00],
+                ['description' => 'Part A', 'quantity' => 2, 'unit_price' => 10.00],
+                ['description' => 'Part B', 'quantity' => 1, 'unit_price' => 20.00],
             ],
         ])->assertStatus(422)->assertJsonValidationErrors(['budget_amount']);
 
@@ -530,7 +530,7 @@ class BudgetFeatureTest extends TestCase
         $send([
             'budget_amount' => 40.00,
             'budget_details' => [
-                ['description' => 'Peça A', 'quantity' => 0, 'unit_price' => 20.00],
+                ['description' => 'Part A', 'quantity' => 0, 'unit_price' => 20.00],
             ],
         ])->assertStatus(422)->assertJsonValidationErrors(['budget_details.0.quantity']);
 
@@ -538,7 +538,7 @@ class BudgetFeatureTest extends TestCase
         $send([
             'budget_amount' => 40.00,
             'budget_details' => [
-                ['description' => 'Peça A', 'quantity' => 2, 'unit_price' => -10.00],
+                ['description' => 'Part A', 'quantity' => 2, 'unit_price' => -10.00],
             ],
         ])->assertStatus(422)->assertJsonValidationErrors(['budget_details.0.unit_price']);
 
@@ -546,7 +546,7 @@ class BudgetFeatureTest extends TestCase
         $send([
             'budget_amount' => 40.00,
             'budget_details' => [
-                ['description' => 'Peça A', 'quantity' => 2, 'unit_price' => 20.00],
+                ['description' => 'Part A', 'quantity' => 2, 'unit_price' => 20.00],
             ],
         ])->assertOk();
     }
@@ -574,7 +574,7 @@ class BudgetFeatureTest extends TestCase
         $send([
             'estimated_budget' => 40.00,
             'budget_details' => [
-                ['description' => 'Peça A', 'type' => 'material', 'unit_price' => 20.00],
+                ['description' => 'Part A', 'type' => 'material', 'unit_price' => 20.00],
             ],
         ])->assertStatus(422)->assertJsonValidationErrors(['budget_details.0.quantity']);
 
@@ -582,7 +582,7 @@ class BudgetFeatureTest extends TestCase
         $send([
             'estimated_budget' => 40.00,
             'budget_details' => [
-                ['description' => 'Mão de obra', 'type' => 'labor', 'hourly_rate' => 20.00],
+                ['description' => 'Labor', 'type' => 'labor', 'hourly_rate' => 20.00],
             ],
         ])->assertStatus(422)->assertJsonValidationErrors(['budget_details.0.hours']);
 
@@ -590,7 +590,7 @@ class BudgetFeatureTest extends TestCase
         $send([
             'estimated_budget' => 40.00,
             'budget_details' => [
-                ['description' => 'Peça A', 'type' => 'fuel', 'quantity' => 2, 'unit_price' => 20.00],
+                ['description' => 'Part A', 'type' => 'fuel', 'quantity' => 2, 'unit_price' => 20.00],
             ],
         ])->assertStatus(422)->assertJsonValidationErrors(['budget_details.0.type']);
 
@@ -598,8 +598,8 @@ class BudgetFeatureTest extends TestCase
         $send([
             'estimated_budget' => 100.00,
             'budget_details' => [
-                ['description' => 'Peça A', 'type' => 'material', 'quantity' => 2, 'unit_price' => 10.00],
-                ['description' => 'Mão de obra', 'type' => 'labor', 'hours' => 2, 'hourly_rate' => 25.00],
+                ['description' => 'Part A', 'type' => 'material', 'quantity' => 2, 'unit_price' => 10.00],
+                ['description' => 'Labor', 'type' => 'labor', 'hours' => 2, 'hourly_rate' => 25.00],
             ],
         ])->assertStatus(422)->assertJsonValidationErrors(['estimated_budget']);
 
@@ -607,8 +607,8 @@ class BudgetFeatureTest extends TestCase
         $send([
             'estimated_budget' => 70.00,
             'budget_details' => [
-                ['description' => 'Peça A', 'type' => 'material', 'quantity' => 2, 'unit_price' => 10.00],
-                ['description' => 'Mão de obra', 'type' => 'labor', 'hours' => 2, 'hourly_rate' => 25.00],
+                ['description' => 'Part A', 'type' => 'material', 'quantity' => 2, 'unit_price' => 10.00],
+                ['description' => 'Labor', 'type' => 'labor', 'hours' => 2, 'hourly_rate' => 25.00],
             ],
         ])->assertOk();
     }
@@ -674,8 +674,8 @@ class BudgetFeatureTest extends TestCase
             ->postJson('/tickets/'.$ticket->id.'/budget', [
                 'estimated_budget' => 70.00,
                 'budget_details' => [
-                    ['description' => 'Peça A', 'type' => 'material', 'quantity' => 2, 'unit_price' => 10.00],
-                    ['description' => 'Mão de obra', 'type' => 'labor', 'hours' => 2, 'hourly_rate' => 25.00],
+                    ['description' => 'Part A', 'type' => 'material', 'quantity' => 2, 'unit_price' => 10.00],
+                    ['description' => 'Labor', 'type' => 'labor', 'hours' => 2, 'hourly_rate' => 25.00],
                 ],
             ])->assertOk();
 

@@ -13,11 +13,11 @@ class SetLocaleMiddlewareTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_defaults_to_pt_pt_when_no_preference_set(): void
+    public function test_defaults_to_en_us_when_no_preference_set(): void
     {
         $response = $this->withHeaders(['Accept-Language' => ''])->get('/ui/login');
         $response->assertStatus(200);
-        $this->assertEquals('pt-PT', app()->getLocale());
+        $this->assertEquals('en-US', app()->getLocale());
     }
 
     public function test_respects_session_locale(): void

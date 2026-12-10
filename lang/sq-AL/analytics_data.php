@@ -4,7 +4,7 @@ return [
     'urgent' => 'Urgjente',
     'normal' => 'Normale',
     'web' => 'Web',
-    'qr' => 'QR Code',
+    'qr' => 'Kodi QR',
     'api' => 'API',
     'mobile' => 'Mobile',
     'phone' => 'Telefoni',
@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Komenti u shtua',
     'attachment_added' => 'Bashkëngjitur u shtua',
     'budget_request' => 'Kërkese buxhetore',
-    'Estatísticas' => 'Statistikat',
+    'statistics' => 'Statistikat',
 ];

@@ -27,7 +27,7 @@ class DatabaseOptimizationTest extends TestCase
 
     public function test_ticket_status_cache_returns_correct_id(): void
     {
-        $status = TicketStatus::create(['name' => TicketStatusEnum::Open->value, 'description' => 'Aberta']);
+        $status = TicketStatus::create(['name' => TicketStatusEnum::Open->value, 'description' => 'Open']);
 
         $result = app(TicketStatusService::class)->getByName(TicketStatusEnum::Open);
         $this->assertEquals($status->id, $result);
@@ -43,7 +43,7 @@ class DatabaseOptimizationTest extends TestCase
 
     public function test_ticket_status_cache_returns_consistent_results(): void
     {
-        TicketStatus::create(['name' => TicketStatusEnum::Open->value, 'description' => 'Aberta']);
+        TicketStatus::create(['name' => TicketStatusEnum::Open->value, 'description' => 'Open']);
 
         $first = app(TicketStatusService::class)->getByName(TicketStatusEnum::Open);
         $second = app(TicketStatusService::class)->getByName(TicketStatusEnum::Open);
@@ -54,7 +54,7 @@ class DatabaseOptimizationTest extends TestCase
 
     public function test_flush_status_cache_clears_cached_values(): void
     {
-        TicketStatus::create(['name' => TicketStatusEnum::Open->value, 'description' => 'Aberta']);
+        TicketStatus::create(['name' => TicketStatusEnum::Open->value, 'description' => 'Open']);
 
         app(TicketStatusService::class)->getByName(TicketStatusEnum::Open);
         app(TicketStatusService::class)->flush();
@@ -171,12 +171,12 @@ class DatabaseOptimizationTest extends TestCase
 
     protected function seedLookupData(): void
     {
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Open->value], ['code' => 'ABERTA', 'description' => 'Aberta']);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::InProgress->value], ['code' => 'EM_CURSO', 'description' => 'Em curso']);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Closed->value], ['code' => 'FECHADA', 'description' => 'Fechada']);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Cancelled->value], ['code' => 'CANCELADA', 'description' => 'Cancelada']);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::PendingBudget->value], ['code' => 'PENDENTE_ORCAMENTO', 'description' => 'Pendente']);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Rejected->value], ['code' => 'RECUSADA', 'description' => 'Recusada']);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Open->value], ['code' => 'OPEN', 'description' => 'Open']);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::InProgress->value], ['code' => 'IN_PROGRESS', 'description' => 'Em curso']);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Closed->value], ['code' => 'CLOSED', 'description' => 'Closed']);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Cancelled->value], ['code' => 'CANCELLED', 'description' => 'Canceled']);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::PendingBudget->value], ['code' => 'PENDING_BUDGET', 'description' => 'Pending']);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Rejected->value], ['code' => 'REJECTED', 'description' => 'Refused']);
     }
 
     protected function createAdminUser(): User

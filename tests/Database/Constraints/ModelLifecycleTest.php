@@ -27,12 +27,12 @@ class ModelLifecycleTest extends TestCase
 
     protected function seedLookupData(): void
     {
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Open->value], ['code' => 'ABERTA', 'description' => 'Aberta']);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::InProgress->value], ['code' => 'EM_CURSO', 'description' => 'Em curso']);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Closed->value], ['code' => 'FECHADA', 'description' => 'Fechada']);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Cancelled->value], ['code' => 'CANCELADA', 'description' => 'Cancelada']);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::PendingBudget->value], ['code' => 'PENDENTE_ORCAMENTO', 'description' => 'Pendente']);
-        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Rejected->value], ['code' => 'RECUSADA', 'description' => 'Recusada']);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Open->value], ['code' => 'OPEN', 'description' => 'Open']);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::InProgress->value], ['code' => 'IN_PROGRESS', 'description' => 'Em curso']);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Closed->value], ['code' => 'CLOSED', 'description' => 'Closed']);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Cancelled->value], ['code' => 'CANCELLED', 'description' => 'Canceled']);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::PendingBudget->value], ['code' => 'PENDING_BUDGET', 'description' => 'Pending']);
+        TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Rejected->value], ['code' => 'REJECTED', 'description' => 'Refused']);
     }
 
     protected function createAdmin(): User
@@ -177,7 +177,7 @@ class ModelLifecycleTest extends TestCase
         $response = $this->postJson('/tickets', [
             'title' => 'Persistence Test Ticket',
             'description' => 'Full lifecycle test',
-            'priority' => 'média',
+            'priority' => 'medium',
         ]);
         $response->assertStatus(201);
         $ticketId = $response->json('ticket.id');
@@ -199,7 +199,7 @@ class ModelLifecycleTest extends TestCase
         $response = $this->postJson('/tickets', [
             'title' => 'Soft Delete Test',
             'description' => 'Should be soft deleted',
-            'priority' => 'baixa',
+            'priority' => 'low',
         ]);
         $ticketId = $response->json('ticket.id');
 
@@ -251,7 +251,7 @@ class ModelLifecycleTest extends TestCase
         $response = $this->postJson('/tickets', [
             'title' => 'Mass Assign Test',
             'description' => 'Testing mass assignment',
-            'priority' => 'baixa',
+            'priority' => 'low',
         ]);
         $ticketId = $response->json('ticket.id');
 
@@ -339,7 +339,7 @@ class ModelLifecycleTest extends TestCase
         $response = $this->postJson('/tickets', [
             'title' => 'Null Fields Test',
             'description' => 'Minimal data',
-            'priority' => 'baixa',
+            'priority' => 'low',
         ]);
         $response->assertStatus(201);
         $ticketId = $response->json('ticket.id');

@@ -8,37 +8,42 @@ use Tests\TestCase;
 
 class TicketStatusEnumTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+    }
+
     #[Test]
     public function it_has_correct_values(): void
     {
-        $this->assertEquals('aberta', TicketStatusEnum::Open->value);
-        $this->assertEquals('em curso', TicketStatusEnum::InProgress->value);
-        $this->assertEquals('fechada', TicketStatusEnum::Closed->value);
-        $this->assertEquals('cancelada', TicketStatusEnum::Cancelled->value);
-        $this->assertEquals('pendente orçamento', TicketStatusEnum::PendingBudget->value);
-        $this->assertEquals('recusada', TicketStatusEnum::Rejected->value);
+        $this->assertEquals('open', TicketStatusEnum::Open->value);
+        $this->assertEquals('in_progress', TicketStatusEnum::InProgress->value);
+        $this->assertEquals('closed', TicketStatusEnum::Closed->value);
+        $this->assertEquals('cancelled', TicketStatusEnum::Cancelled->value);
+        $this->assertEquals('pending_budget', TicketStatusEnum::PendingBudget->value);
+        $this->assertEquals('rejected', TicketStatusEnum::Rejected->value);
     }
 
     #[Test]
     public function it_returns_correct_labels(): void
     {
-        $this->assertEquals('Aberta', TicketStatusEnum::Open->label());
-        $this->assertEquals('Em Curso', TicketStatusEnum::InProgress->label());
-        $this->assertEquals('Fechada', TicketStatusEnum::Closed->label());
-        $this->assertEquals('Cancelada', TicketStatusEnum::Cancelled->label());
-        $this->assertEquals('Pendente Orçamento', TicketStatusEnum::PendingBudget->label());
-        $this->assertEquals('Recusada', TicketStatusEnum::Rejected->label());
+        $this->assertEquals('Open', TicketStatusEnum::Open->label());
+        $this->assertEquals('Ongoing', TicketStatusEnum::InProgress->label());
+        $this->assertEquals('Closed', TicketStatusEnum::Closed->label());
+        $this->assertEquals('Canceled', TicketStatusEnum::Cancelled->label());
+        $this->assertEquals('Pending Budget', TicketStatusEnum::PendingBudget->label());
+        $this->assertEquals('Refused', TicketStatusEnum::Rejected->label());
     }
 
     #[Test]
     public function it_returns_enum_from_value(): void
     {
-        $this->assertEquals(TicketStatusEnum::Open, TicketStatusEnum::from('aberta'));
-        $this->assertEquals(TicketStatusEnum::InProgress, TicketStatusEnum::from('em curso'));
-        $this->assertEquals(TicketStatusEnum::Closed, TicketStatusEnum::from('fechada'));
-        $this->assertEquals(TicketStatusEnum::Cancelled, TicketStatusEnum::from('cancelada'));
-        $this->assertEquals(TicketStatusEnum::PendingBudget, TicketStatusEnum::from('pendente orçamento'));
-        $this->assertEquals(TicketStatusEnum::Rejected, TicketStatusEnum::from('recusada'));
+        $this->assertEquals(TicketStatusEnum::Open, TicketStatusEnum::from('open'));
+        $this->assertEquals(TicketStatusEnum::InProgress, TicketStatusEnum::from('in_progress'));
+        $this->assertEquals(TicketStatusEnum::Closed, TicketStatusEnum::from('closed'));
+        $this->assertEquals(TicketStatusEnum::Cancelled, TicketStatusEnum::from('cancelled'));
+        $this->assertEquals(TicketStatusEnum::PendingBudget, TicketStatusEnum::from('pending_budget'));
+        $this->assertEquals(TicketStatusEnum::Rejected, TicketStatusEnum::from('rejected'));
     }
 
     #[Test]
@@ -55,12 +60,12 @@ class TicketStatusEnumTest extends TestCase
 
         $this->assertIsArray($values);
         $this->assertCount(6, $values);
-        $this->assertContains('aberta', $values);
-        $this->assertContains('em curso', $values);
-        $this->assertContains('fechada', $values);
-        $this->assertContains('cancelada', $values);
-        $this->assertContains('pendente orçamento', $values);
-        $this->assertContains('recusada', $values);
+        $this->assertContains('open', $values);
+        $this->assertContains('in_progress', $values);
+        $this->assertContains('closed', $values);
+        $this->assertContains('cancelled', $values);
+        $this->assertContains('pending_budget', $values);
+        $this->assertContains('rejected', $values);
     }
 
     #[Test]
@@ -82,9 +87,9 @@ class TicketStatusEnumTest extends TestCase
     {
         $accepted = TicketStatusEnum::acceptedValues();
 
-        $this->assertCount(7, $accepted);
-        $this->assertContains('pendente orcamento', $accepted);
-        $this->assertContains('pendente orçamento', $accepted);
+        $this->assertCount(6, $accepted);
+        $this->assertNotContains('pendente orcamento', $accepted);
+        $this->assertContains('pending_budget', $accepted);
     }
 
     #[Test]
@@ -133,14 +138,15 @@ class TicketStatusEnumTest extends TestCase
     public function it_normalizes_english_and_portuguese_variants(): void
     {
         $this->assertSame(TicketStatusEnum::Open, TicketStatusEnum::normalize('open'));
-        $this->assertSame(TicketStatusEnum::Open, TicketStatusEnum::normalize('aberto'));
+        $this->assertSame(TicketStatusEnum::Open, TicketStatusEnum::normalize('OPEN'));
         $this->assertSame(TicketStatusEnum::InProgress, TicketStatusEnum::normalize('in_progress'));
-        $this->assertSame(TicketStatusEnum::InProgress, TicketStatusEnum::normalize('EM CURSO'));
-        $this->assertSame(TicketStatusEnum::Closed, TicketStatusEnum::normalize('fechado'));
-        $this->assertSame(TicketStatusEnum::Cancelled, TicketStatusEnum::normalize('cancelado'));
+        $this->assertSame(TicketStatusEnum::Closed, TicketStatusEnum::normalize('closed'));
+        $this->assertSame(TicketStatusEnum::Cancelled, TicketStatusEnum::normalize('cancelled'));
+        $this->assertSame(TicketStatusEnum::Cancelled, TicketStatusEnum::normalize('canceled'));
         $this->assertSame(TicketStatusEnum::PendingBudget, TicketStatusEnum::normalize('pending_budget'));
-        $this->assertSame(TicketStatusEnum::PendingBudget, TicketStatusEnum::normalize('pendente orcamento'));
-        $this->assertSame(TicketStatusEnum::Rejected, TicketStatusEnum::normalize('recusado'));
+        $this->assertSame(TicketStatusEnum::Rejected, TicketStatusEnum::normalize('rejected'));
+        $this->assertNull(TicketStatusEnum::normalize('EM CURSO'));
+        $this->assertNull(TicketStatusEnum::normalize('pendente orcamento'));
         $this->assertSame(TicketStatusEnum::Open, TicketStatusEnum::normalize(TicketStatusEnum::Open));
     }
 

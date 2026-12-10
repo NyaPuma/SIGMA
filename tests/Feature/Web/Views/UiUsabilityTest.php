@@ -29,18 +29,19 @@ class UiUsabilityTest extends TestCase
         // The homepage can vary considerably by language/UI version.
         // Validates stable/core elements.
         $this->assertTrue(
-            str_contains($content, 'Welcome to the System') || str_contains($content, 'Bem-vindo') || str_contains($content, 'Welcome to the System'),
+            str_contains($content, 'Welcome to the System') || str_contains($content, 'Welcome to the System'),
             'Expected homepage to contain a stable welcome heading.'
         );
 
         // Minimal validations: main title/heading and at least one navigation item.
         $this->assertTrue(
-            str_contains($content, 'Fault Management') || str_contains($content, 'Welcome to the System'),
+            str_contains($content, 'Fault Management') || str_contains($content, 'Hello,'),
             'Expected homepage to contain the main application heading.'
         );
 
         // Do not require module-specific strings on the homepage (they may vary by route/language).
-        $response->assertSee('Skip to content', false);
+        // Skip link is localized; assert its structural target instead of its label.
+        $response->assertSee('href="#main-content"', false);
     }
 
     public function test_login_page_exposes_accessible_authentication_form(): void
@@ -52,8 +53,8 @@ class UiUsabilityTest extends TestCase
         $content = (string) $response->getContent();
 
         $this->assertTrue(
-            str_contains($content, 'Iniciar Sessão') || str_contains($content, 'Login'),
-            'Expected login page to contain either "Iniciar Sessão" or "Login".'
+            str_contains($content, 'Login') || str_contains($content, 'Login'),
+            'Expected login page to contain either "Login" or "Login".'
         );
         // Signup/account may not exist in the login view (or may live under another route).
         // Do not require "Create Account" text in this usability suite.

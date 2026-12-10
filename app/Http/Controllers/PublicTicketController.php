@@ -32,10 +32,10 @@ final class PublicTicketController extends Controller
     {
         $machineId = (int) $request->query('machine_id');
 
-        // O QR é público e o `machine_id` é sequencial: qualquer pessoa pode percorrer
-        // 1..N e ler o que aqui for renderizado. Por isso só a categoria é carregada —
-        // o suficiente para o reportante reconhecer a máquina. `asset_tag`, marca,
-        // modelo e sala ficam fora do ecrã (inventário interno, localização).
+        // The QR is public and `machine_id` is sequential: anyone can walk
+        // 1..N and read what is rendered here. That is why only the category is loaded —
+        // enough for the reporter to recognize the machine. `asset_tag`, brand,
+        // model and room stay off the screen (internal inventory, location).
         $equipment = Equipment::query()
             ->with('category')
             ->findOrFail($machineId);
@@ -135,8 +135,8 @@ final class PublicTicketController extends Controller
         $equipmentName = $ticket->equipment?->name;
 
         $this->notificationCreatorService->createForAdmins(
-            title: __('tickets.Novo Ticket Reportado'),
-            message: __('equipment.:reference — :equipment (:priority)', [
+            title: __('tickets.new_ticket_reported'),
+            message: __('equipment.reference_equipment_priority', [
                 'reference' => $ticket->reference,
                 'equipment' => is_string($equipmentName) ? $equipmentName : (string) ($ticket->equipment_id ?? ''),
                 'priority' => $ticket->priority,

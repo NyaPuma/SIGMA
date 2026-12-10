@@ -29,16 +29,16 @@ final class ThemeFeatureTest extends FeatureTestCase
         $response = $this->withHeader('X-Auth-Token', $user->api_token)
             ->actingAs($user)
             ->postJson('/theme/switch', [
-                'theme' => 'escuro-azul',
+                'theme' => 'dark-blue',
             ]);
 
         // Assert
         $response->assertStatus(200)
             ->assertJsonPath('ok', true)
-            ->assertJsonPath('theme', 'escuro-azul')
+            ->assertJsonPath('theme', 'dark-blue')
             ->assertJsonPath('mode', 'dark');
 
-        $this->assertSame('escuro-azul', $user->fresh()->theme);
+        $this->assertSame('dark-blue', $user->fresh()->theme);
     }
 
     public function test_switch_theme_rejects_invalid_theme_name(): void

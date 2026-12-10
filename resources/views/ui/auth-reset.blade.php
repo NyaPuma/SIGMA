@@ -2,16 +2,16 @@
 
 <x-ui.auth.shell
     data-page="auth-reset"
-    :title="__('auth.Recuperação de Password')"
-    :description="__('auth.Introduza o seu email e a nova palavra-passe. O token de recuperação foi enviado para o seu email.')"
+    :title="__('auth.password_recovery')"
+    :description="__('auth.enter_your_email_and_new_password_the_recovery_token_has_bee')"
     :highlights="[
-        ['title' => __('common.Token seguro'), 'description' => __('common.O token expira em 60 minutos por segurança.')],
+        ['title' => __('common.secure_token'), 'description' => __('common.the_token_expires_in_60_minutes_for_security')],
     ]"
 >
     <x-ui.auth.form-header
-        :eyebrow="__('auth.Nova password')"
-        :title="__('auth.Repor palavra-passe')"
-        :description="__('auth.Escolha uma password forte com pelo menos 8 caracteres.')"
+        :eyebrow="__('auth.new_password_3')"
+        :title="__('auth.reset_password_2')"
+        :description="__('auth.choose_a_strong_password_with_at_least_8_characters')"
     />
 
     <x-ui.auth.message id="msg" class="mb-6" />
@@ -22,7 +22,7 @@
         <x-ui.auth.text-field
             id="resetEmail"
             name="email"
-            :label="__('common.Email')"
+            :label="__('common.e_mail')"
             type="email"
             autocomplete="email"
             :required="true"
@@ -32,7 +32,7 @@
         <x-ui.auth.password-field
             id="resetPassword"
             name="password"
-            :label="__('auth.Nova Password')"
+            :label="__('auth.new_password')"
             autocomplete="new-password"
             :required="true"
         />
@@ -40,15 +40,15 @@
         <x-ui.auth.password-field
             id="resetPasswordConfirmation"
             name="password_confirmation"
-            :label="__('auth.Confirmar Password')"
+            :label="__('auth.confirm_password')"
             autocomplete="new-password"
             :required="true"
         />
 
-        <x-ui.auth.submit-button :label="__('auth.Repor password')" />
+        <x-ui.auth.submit-button :label="__('auth.reset_password_3')" />
 
         <a href="{{ route('ui.login') }}" class="block text-center text-sm font-semibold text-primary transition hover:opacity-70">
-            {{ __('auth.Voltar ao login') }}
+            {{ __('auth.back_to_login') }}
         </a>
     </form>
 </x-ui.auth.shell>

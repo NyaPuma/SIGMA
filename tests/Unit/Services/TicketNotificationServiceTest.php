@@ -33,12 +33,12 @@ class TicketNotificationServiceTest extends FeatureTestCase
     {
         $ticket = $this->createTicket();
 
-        $this->service->notifyTicketClosed($ticket, 'O ticket foi encerrado com sucesso.');
+        $this->service->notifyTicketClosed($ticket, 'The ticket was closed successfully.');
 
         $this->assertDatabaseHas('notifications', [
             'user_id' => $ticket->user_id,
             'type' => NotificationTypeEnum::TicketClosed->value,
-            'message' => 'O ticket foi encerrado com sucesso.',
+            'message' => 'The ticket was closed successfully.',
             'link' => "/ui/tickets/{$ticket->id}",
         ]);
     }
@@ -48,7 +48,7 @@ class TicketNotificationServiceTest extends FeatureTestCase
     {
         $ticket = new Ticket(['user_id' => null, 'id' => 1]);
 
-        $this->service->notifyTicketClosed($ticket, 'Sem destinatário.');
+        $this->service->notifyTicketClosed($ticket, 'No recipient.');
 
         $this->assertEquals(
             0,
@@ -68,7 +68,7 @@ class TicketNotificationServiceTest extends FeatureTestCase
             'priority' => TicketPriorityEnum::Low->value,
         ]);
 
-        $this->service->notifyPriorityOverride($ticket, 'José Técnico', 3);
+        $this->service->notifyPriorityOverride($ticket, 'Joe Technician', 3);
 
         $this->assertDatabaseHas('notifications', [
             'user_id' => $adminOne->id,
@@ -94,12 +94,12 @@ class TicketNotificationServiceTest extends FeatureTestCase
             'priority' => TicketPriorityEnum::Medium->value,
         ]);
 
-        $this->service->notifyPriorityOverride($ticket, 'Ana Técnica', 2);
+        $this->service->notifyPriorityOverride($ticket, 'Ana Technician', 2);
 
         $notification = Notification::where('type', NotificationTypeEnum::PriorityOverride->value)->first();
 
         $this->assertNotNull($notification);
-        $this->assertStringContainsString('Ana Técnica', $notification->message);
+        $this->assertStringContainsString('Ana Technician', $notification->message);
         $this->assertStringContainsString('2 more urgent pending ticket(s)', $notification->message);
     }
 }

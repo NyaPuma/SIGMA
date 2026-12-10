@@ -13,20 +13,20 @@ class CategoryTest extends TestCase
 
     public function test_category_fillable_attributes(): void
     {
-        $category = EquipmentCategory::create(['name' => 'Eletrónica', 'active' => true]);
-        $this->assertEquals('Eletrónica', $category->name);
+        $category = EquipmentCategory::create(['name' => 'Electronics', 'active' => true]);
+        $this->assertEquals('Electronics', $category->name);
         $this->assertTrue($category->active);
     }
 
     public function test_category_default_active_is_true(): void
     {
-        $category = EquipmentCategory::create(['name' => 'Mecânica', 'active' => true]);
+        $category = EquipmentCategory::create(['name' => 'Mechanical', 'active' => true]);
         $this->assertTrue($category->active);
     }
 
     public function test_category_has_equipments_relationship(): void
     {
-        $category = EquipmentCategory::create(['name' => 'Informática', 'active' => true]);
+        $category = EquipmentCategory::create(['name' => 'IT', 'active' => true]);
         $this->assertInstanceOf(HasMany::class, $category->equipments());
     }
 }

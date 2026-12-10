@@ -26,7 +26,7 @@ final class LocaleController extends Controller
         $requestedLocale = is_string($requestedLocaleRaw) ? $requestedLocaleRaw : '';
 
         if (! LocaleService::isSupported($requestedLocale)) {
-            return back()->withErrors(['locale' => __('common.Idioma não suportado.')]);
+            return back()->withErrors(['locale' => __('common.language_not_supported')]);
         }
 
         $locale = LocaleService::sanitize($requestedLocale);

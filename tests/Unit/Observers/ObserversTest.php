@@ -117,7 +117,7 @@ class ObserversTest extends FeatureTestCase
         Event::fake([TicketStatusChanged::class]);
 
         $ticket = $this->createTicket();
-        $ticket->update(['description' => 'Descrição atualizada']);
+        $ticket->update(['description' => 'Description updated']);
 
         Event::assertNotDispatched(TicketStatusChanged::class);
     }

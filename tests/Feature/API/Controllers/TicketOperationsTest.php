@@ -204,9 +204,9 @@ class TicketOperationsTest extends TestCase
         // Test 1: Create ticket with all valid fields
         $response = $this->withHeader('X-Auth-Token', $user->api_token)
             ->postJson('/api/tickets', [
-                'title' => 'Máquina com ruído anómalo',
-                'description' => 'O motor principal do torno está a fazer um ruído metálico ao rodar.',
-                'priority' => 'alta',
+                'title' => 'Machine with abnormal noise',
+                'description' => 'The lathe\'s main motor is making a metallic noise while turning.',
+                'priority' => 'high',
                 'equipment_id' => $equipment->id,
             ]);
 
@@ -216,8 +216,8 @@ class TicketOperationsTest extends TestCase
             ]]);
 
         $ticketData = $response->json('ticket');
-        $this->assertEquals('Máquina com ruído anómalo', $ticketData['title']);
-        $this->assertEquals('alta', $ticketData['priority']);
+        $this->assertEquals('Machine with abnormal noise', $ticketData['title']);
+        $this->assertEquals('high', $ticketData['priority']);
         $this->assertEquals($user->id, $ticketData['user_id']);
         $this->assertEquals($equipment->id, $ticketData['equipment_id']);
 
@@ -227,24 +227,23 @@ class TicketOperationsTest extends TestCase
         // Test 2: Create ticket without equipment_id (optional)
         $response2 = $this->withHeader('X-Auth-Token', $user->api_token)
             ->postJson('/api/tickets', [
-                'title' => 'Problema elétrico na sala de servidores',
-                'description' => 'Tomada sem energia no rack 3.',
-                'priority' => 'média',
+                'title' => 'Electrical problem in the server room',
+                'description' => 'Outlet without power in rack 3.',
+                'priority' => 'medium',
             ]);
 
         $response2->assertStatus(201);
         $this->assertNull($response2->json('ticket.equipment_id'));
 
-        // Test 3: Validate that 'media' is normalized to 'média'
+        // Test 3: the legacy Portuguese alias 'media' is no longer accepted
         $response3 = $this->withHeader('X-Auth-Token', $user->api_token)
             ->postJson('/api/tickets', [
                 'title' => 'Teste prioridade media',
-                'description' => 'Descrição de teste.',
+                'description' => 'Test description.',
                 'priority' => 'media',
             ]);
 
-        $response3->assertStatus(201);
-        $this->assertEquals('média', $response3->json('ticket.priority'));
+        $response3->assertStatus(422);
     }
 
     public function test_ticket_creation_validation_errors(): void
@@ -267,7 +266,7 @@ class TicketOperationsTest extends TestCase
         $response2 = $this->withHeader('X-Auth-Token', $user->api_token)
             ->postJson('/api/tickets', [
                 'title' => 'Teste',
-                'description' => 'Descrição',
+                'description' => 'Description',
                 'priority' => 'urgentissima',
             ]);
 
@@ -278,8 +277,8 @@ class TicketOperationsTest extends TestCase
         $response3 = $this->withHeader('X-Auth-Token', $user->api_token)
             ->postJson('/api/tickets', [
                 'title' => 'Teste',
-                'description' => 'Descrição',
-                'priority' => 'baixa',
+                'description' => 'Description',
+                'priority' => 'low',
                 'equipment_id' => 99999,
             ]);
 
@@ -292,8 +291,8 @@ class TicketOperationsTest extends TestCase
         // Without authentication token
         $response = $this->postJson('/api/tickets', [
             'title' => 'Teste',
-            'description' => 'Descrição',
-            'priority' => 'baixa',
+            'description' => 'Description',
+            'priority' => 'low',
         ]);
 
         $response->assertStatus(401);
@@ -312,8 +311,8 @@ class TicketOperationsTest extends TestCase
         $response = $this->withHeader('X-Auth-Token', $user->api_token)
             ->postJson('/api/tickets', [
                 'title' => 'Teste',
-                'description' => 'Descrição',
-                'priority' => 'baixa',
+                'description' => 'Description',
+                'priority' => 'low',
                 'room_id' => 99999,
             ]);
 
@@ -324,8 +323,8 @@ class TicketOperationsTest extends TestCase
         $response2 = $this->withHeader('X-Auth-Token', $user->api_token)
             ->postJson('/api/tickets', [
                 'title' => 'Teste',
-                'description' => 'Descrição',
-                'priority' => 'baixa',
+                'description' => 'Description',
+                'priority' => 'low',
                 'equipment_id' => 'abc',
                 'room_id' => 'xyz',
             ]);
@@ -337,8 +336,8 @@ class TicketOperationsTest extends TestCase
         $response3 = $this->withHeader('X-Auth-Token', $user->api_token)
             ->postJson('/api/tickets', [
                 'title' => str_repeat('a', 256),
-                'description' => 'Descrição',
-                'priority' => 'baixa',
+                'description' => 'Description',
+                'priority' => 'low',
             ]);
 
         $response3->assertStatus(422)
@@ -349,7 +348,7 @@ class TicketOperationsTest extends TestCase
             ->postJson('/api/tickets', [
                 'title' => 'Teste',
                 'description' => str_repeat('a', 5001),
-                'priority' => 'baixa',
+                'priority' => 'low',
             ]);
 
         $response4->assertStatus(422)
@@ -359,8 +358,8 @@ class TicketOperationsTest extends TestCase
         $response5 = $this->withHeader('X-Auth-Token', $user->api_token)
             ->postJson('/api/tickets', [
                 'title' => '   ',
-                'description' => 'Descrição',
-                'priority' => 'baixa',
+                'description' => 'Description',
+                'priority' => 'low',
             ]);
 
         $response5->assertStatus(422)

@@ -9,13 +9,18 @@ use Tests\TestCase;
 
 class PublicTicketProblemTypeEnumTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+    }
+
     #[Test]
     public function it_has_correct_values(): void
     {
-        $this->assertEquals('avaria', PublicTicketProblemTypeEnum::Breakdown->value);
-        $this->assertEquals('manutencao_preventiva', PublicTicketProblemTypeEnum::Preventive->value);
-        $this->assertEquals('falta_consumiveis', PublicTicketProblemTypeEnum::Consumables->value);
-        $this->assertEquals('outro', PublicTicketProblemTypeEnum::Other->value);
+        $this->assertEquals('breakdown', PublicTicketProblemTypeEnum::Breakdown->value);
+        $this->assertEquals('preventive_maintenance', PublicTicketProblemTypeEnum::Preventive->value);
+        $this->assertEquals('missing_consumables', PublicTicketProblemTypeEnum::Consumables->value);
+        $this->assertEquals('other', PublicTicketProblemTypeEnum::Other->value);
     }
 
     #[Test]
@@ -25,17 +30,17 @@ class PublicTicketProblemTypeEnumTest extends TestCase
 
         $values = PublicTicketProblemTypeEnum::values();
         $this->assertCount(4, $values);
-        $this->assertContains('avaria', $values);
-        $this->assertContains('outro', $values);
+        $this->assertContains('breakdown', $values);
+        $this->assertContains('other', $values);
     }
 
     #[Test]
     public function it_returns_correct_labels(): void
     {
-        $this->assertEquals('Avaria', PublicTicketProblemTypeEnum::Breakdown->label());
-        $this->assertEquals('Manutenção Preventiva', PublicTicketProblemTypeEnum::Preventive->label());
-        $this->assertEquals('Falta de Consumíveis', PublicTicketProblemTypeEnum::Consumables->label());
-        $this->assertEquals('Outro', PublicTicketProblemTypeEnum::Other->label());
+        $this->assertEquals('Breakdown', PublicTicketProblemTypeEnum::Breakdown->label());
+        $this->assertEquals('Preventive maintenance', PublicTicketProblemTypeEnum::Preventive->label());
+        $this->assertEquals('Lack of Consumables', PublicTicketProblemTypeEnum::Consumables->label());
+        $this->assertEquals('Other', PublicTicketProblemTypeEnum::Other->label());
     }
 
     #[Test]
@@ -60,12 +65,12 @@ class PublicTicketProblemTypeEnumTest extends TestCase
     public function it_normalizes_aliases(): void
     {
         $this->assertSame(PublicTicketProblemTypeEnum::Breakdown, PublicTicketProblemTypeEnum::normalize('breakdown'));
-        $this->assertSame(PublicTicketProblemTypeEnum::Breakdown, PublicTicketProblemTypeEnum::normalize('AVARIA'));
-        $this->assertSame(PublicTicketProblemTypeEnum::Preventive, PublicTicketProblemTypeEnum::normalize('manutenção preventiva'));
-        $this->assertSame(PublicTicketProblemTypeEnum::Preventive, PublicTicketProblemTypeEnum::normalize('manutencao preventiva'));
-        $this->assertSame(PublicTicketProblemTypeEnum::Consumables, PublicTicketProblemTypeEnum::normalize('falta de consumíveis'));
-        $this->assertSame(PublicTicketProblemTypeEnum::Consumables, PublicTicketProblemTypeEnum::normalize('falta_consumiveis'));
-        $this->assertSame(PublicTicketProblemTypeEnum::Other, PublicTicketProblemTypeEnum::normalize('outro'));
+        $this->assertSame(PublicTicketProblemTypeEnum::Breakdown, PublicTicketProblemTypeEnum::normalize('BREAKDOWN'));
+        $this->assertNull(PublicTicketProblemTypeEnum::normalize('AVARIA'));
+        $this->assertNull(PublicTicketProblemTypeEnum::normalize('preventive maintenance'));
+        $this->assertSame(PublicTicketProblemTypeEnum::Preventive, PublicTicketProblemTypeEnum::normalize('preventive'));
+        $this->assertSame(PublicTicketProblemTypeEnum::Consumables, PublicTicketProblemTypeEnum::normalize('missing_consumables'));
+        $this->assertSame(PublicTicketProblemTypeEnum::Other, PublicTicketProblemTypeEnum::normalize('other'));
         $this->assertSame(PublicTicketProblemTypeEnum::Other, PublicTicketProblemTypeEnum::normalize(PublicTicketProblemTypeEnum::Other));
     }
 

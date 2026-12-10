@@ -80,7 +80,7 @@ class CustomAuthMiddlewareTest extends TestCase
 
         $response->assertStatus(401);
         $response->assertJson([
-            'message' => 'Token inválido ou utilizador inativo.',
+            'message' => 'Invalid token or inactive user.',
             'error_code' => 401,
         ]);
     }
@@ -101,7 +101,7 @@ class CustomAuthMiddlewareTest extends TestCase
 
         $response->assertStatus(401);
         $response->assertJson([
-            'message' => 'Token inválido ou utilizador inativo.',
+            'message' => 'Invalid token or inactive user.',
             'error_code' => 401,
         ]);
     }
@@ -131,7 +131,7 @@ class CustomAuthMiddlewareTest extends TestCase
 
         $response->assertStatus(401);
         $response->assertJson([
-            'message' => 'Token inválido ou utilizador inativo.',
+            'message' => 'Invalid token or inactive user.',
             'error_code' => 401,
             'errors' => [
                 'api_token' => ['Invalid or user is inactive.'],
@@ -163,7 +163,7 @@ class CustomAuthMiddlewareTest extends TestCase
 
         $response->assertStatus(403);
         $response->assertJson([
-            'message' => 'Perfil inválido.',
+            'message' => 'Invalid profile.',
             'error_code' => 403,
             'errors' => [
                 'profile_id' => ['User must have a valid profile assigned.'],
@@ -195,7 +195,7 @@ class CustomAuthMiddlewareTest extends TestCase
 
         $response->assertStatus(403);
         $response->assertJson([
-            'message' => 'Perfil inválido.',
+            'message' => 'Invalid profile.',
             'error_code' => 403,
             'errors' => [
                 'profile_id' => ['User must have a valid profile assigned.'],
@@ -361,7 +361,7 @@ class CustomAuthMiddlewareTest extends TestCase
         // In some test contexts, the middleware may fail due to a missing session store;
         // in this scenario we only want to validate that the invalid token is rejected.
         if ($response->getStatusCode() === 500) {
-            $this->markTestIncomplete('Falha por ausência de session store no request de teste.');
+            $this->markTestIncomplete('Failure due to missing session store in the test request.');
 
             return;
         }
@@ -416,7 +416,7 @@ class CustomAuthMiddlewareTest extends TestCase
 
         $response->assertStatus(401);
         $response->assertJson([
-            'message' => 'Token expirado. Faça login novamente.',
+            'message' => 'Expired token. Log in again.',
             'error_code' => 401,
         ]);
 

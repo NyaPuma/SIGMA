@@ -7,19 +7,19 @@ class TicketPriorityDataset
     public static function priorities(): array
     {
         return [
-            'low priority' => ['baixa'],
-            'medium priority' => ['média'],
-            'high priority' => ['alta'],
+            'low priority' => ['low'],
+            'medium priority' => ['medium'],
+            'high priority' => ['high'],
         ];
     }
 
     public static function prioritiesWithNormalization(): array
     {
         return [
-            'low (normalized)' => ['baixa'],
-            'medium (normalized)' => ['média'],
-            'high (normalized)' => ['alta'],
-            'low (alternative)' => ['media'], // Will be normalized to média
+            'low (normalized)' => ['low'],
+            'medium (normalized)' => ['medium'],
+            'high (normalized)' => ['high'],
+            'low (alternative)' => ['medium'], // normalized to the medium priority
         ];
     }
 

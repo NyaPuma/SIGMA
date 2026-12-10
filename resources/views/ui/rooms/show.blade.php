@@ -5,17 +5,17 @@
 @php
     // --- Presentation helpers (styling only, no business rules) ---
     $equipmentStatusLabels = [
-        'operacional' => __('common.Operacional'),
-        'manutenção' => __('room.maintenance'),
-        'avariado' => __('room.faulty'),
-        'abatido' => __('room.retired'),
+        'operational' => __('common.operational'),
+        'maintenance' => __('room.maintenance'),
+        'faulty' => __('room.faulty'),
+        'retired' => __('room.retired'),
     ];
 
     // Normalised floor label — the stored value may already begin with "Piso",
     // so only prefix it again when it starts with a number.
     $floorRaw = $room->floor;
     $floorLabel = $floorRaw
-        ? (preg_match('/^\d/', trim($floorRaw)) ? __('common.Piso :floor', ['floor' => $floorRaw]) : trim($floorRaw))
+        ? (preg_match('/^\d/', trim($floorRaw)) ? __('common.floor_floor', ['floor' => $floorRaw]) : trim($floorRaw))
         : null;
 
     $locationParts = array_values(array_unique(array_filter([
@@ -50,17 +50,17 @@
 @section('content')
 <x-ui.partials.page-header
     :title="$room->name"
-    :subtitle="count($locationParts) ? implode(' · ', $locationParts) : __('common.Sem localização registada.')"
+    :subtitle="count($locationParts) ? implode(' · ', $locationParts) : __('common.no_registered_location')"
     :badge="$room->code"
 >
     <x-slot:actions>
         <x-ui.page-actions.group>
-            <x-ui.page-actions.back-button href="/ui/rooms" :label="__('ui.Voltar às Salas')" />
+            <x-ui.page-actions.back-button href="/ui/rooms" :label="__('ui.return_to_rooms')" />
 
             @if(isset($user) && $user && $user->isAdmin())
                 <x-ui.page-actions.create-link
                     :href="route('ui.rooms.edit', $room)"
-                    :label="__('ui.Editar Sala')"
+                    :label="__('ui.edit_room')"
                     :icon="$icon['pencil']"
                 />
             @endif
@@ -75,13 +75,13 @@
             <div class="flex items-center gap-4 bg-[var(--surface)] px-5 py-4">
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl {{ $room->active ? 'bg-success/10 text-success' : 'bg-[var(--surface-2)] text-[var(--text-soft)]' }}" aria-hidden="true">{!! $icon['check5'] !!}</span>
                 <div class="min-w-0">
-                    <p class="truncate text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Estado') }}</p>
+                    <p class="truncate text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.state') }}</p>
                     <p class="mt-1 flex items-center gap-1.5 text-sm font-bold text-[var(--text)]">
                         <span class="relative flex h-2 w-2" aria-hidden="true">
                             <span class="absolute inline-flex h-full w-full animate-ping rounded-full opacity-50 {{ $room->active ? 'bg-success' : 'bg-[var(--border)]' }}"></span>
                             <span class="relative inline-flex h-2 w-2 rounded-full {{ $room->active ? 'bg-success' : 'bg-[var(--border)]' }}"></span>
                         </span>
-                        {{ $room->active ? __('room.Sala Ativa') : __('room.Sala Inativa') }}
+                        {{ $room->active ? __('room.active_room') : __('room.inactive_room') }}
                     </p>
                 </div>
             </div>
@@ -89,10 +89,10 @@
             <div class="flex items-center gap-4 bg-[var(--surface)] px-5 py-4">
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">{!! $icon['users5'] !!}</span>
                 <div class="min-w-0">
-                    <p class="truncate text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Capacidade') }}</p>
+                    <p class="truncate text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.capacity') }}</p>
                     <p class="mt-1 text-sm font-bold text-[var(--text)]">
                         {{ $room->capacity ?? '—' }}
-                        @if($room->capacity)<span class="text-xs font-medium text-[var(--text-soft)]">{{ __('common.lugares') }}</span>@endif
+                        @if($room->capacity)<span class="text-xs font-medium text-[var(--text-soft)]">{{ __('common.places') }}</span>@endif
                     </p>
                 </div>
             </div>
@@ -100,7 +100,7 @@
             <div class="flex items-center gap-4 bg-[var(--surface)] px-5 py-4">
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">{!! $icon['monitor5'] !!}</span>
                 <div class="min-w-0">
-                    <p class="truncate text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('equipment.Equipamentos') }}</p>
+                    <p class="truncate text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('equipment.equipment_2') }}</p>
                     <p class="mt-1 text-sm font-bold text-[var(--text)]">{{ $equipments->count() }}</p>
                 </div>
             </div>
@@ -120,40 +120,40 @@
     {{-- =================================================================== --}}
     <div class="mb-8 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
         <x-ui.stats.stat-card
-            :label="__('common.Capacidade')"
+            :label="__('common.capacity')"
             :icon="$icon['users5']"
             icon-class="text-[var(--text-soft)]"
-            :sublabel="__('common.lugares')"
+            :sublabel="__('common.places')"
         >{{ $room->capacity ?? '—' }}</x-ui.stats.stat-card>
 
         <x-ui.stats.stat-card
-            :label="__('equipment.Equipamentos')"
+            :label="__('equipment.equipment_2')"
             :icon="$icon['monitor5']"
             icon-class="text-[var(--text-soft)]"
-            :sublabel="$equipments->where('status', 'operacional')->count() . ' ' . __('common.operacionais')"
+            :sublabel="$equipments->where('status', 'operational')->count() . ' ' . __('common.operational_2')"
         >{{ $equipments->count() }}</x-ui.stats.stat-card>
 
         <x-ui.stats.stat-card
-            :label="__('dashboard.Tickets Abertos')"
+            :label="__('dashboard.open_tickets')"
             :icon="$icon['inbox']"
             icon-class="text-[var(--text-soft)]"
-            :sublabel="__('common.por resolver')"
+            :sublabel="__('common.unresolved')"
             :tone="$openTicketsCount > 0 ? 'warning' : null"
         >{{ $openTicketsCount }}</x-ui.stats.stat-card>
 
         <x-ui.stats.stat-card
-            :label="__('common.Em Curso')"
+            :label="__('common.ongoing')"
             :icon="$icon['wrench']"
             icon-class="text-[var(--text-soft)]"
-            :sublabel="__('common.intervenções')"
+            :sublabel="__('common.interventions')"
             :tone="$inProgressTicketsCount > 0 ? 'info' : null"
         >{{ $inProgressTicketsCount }}</x-ui.stats.stat-card>
 
         <x-ui.stats.stat-card
-            :label="__('tickets.Total Tickets')"
+            :label="__('tickets.total_tickets')"
             :icon="$icon['ticket5']"
             icon-class="text-[var(--text-soft)]"
-            :sublabel="__('common.histórico')"
+            :sublabel="__('common.history_2')"
         >{{ $tickets->count() }}</x-ui.stats.stat-card>
     </div>
 
@@ -167,47 +167,47 @@
             {{-- Room Information --}}
             <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm">
                 <div class="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-3">
-                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('room.Informação da Sala') }}</h2>
+                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('room.room_information') }}</h2>
                     <span class="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ $room->code }}</span>
                 </div>
 
                 <dl class="grid gap-x-6 gap-y-4 sm:grid-cols-2">
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('room.Edifício') }}</dt>
-                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $room->building ?? __('common.Não definido') }}</dd>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('room.building') }}</dt>
+                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $room->building ?? __('common.not_defined_2') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Piso') }}</dt>
-                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $room->floor ?? __('common.Não definido') }}</dd>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.floor') }}</dt>
+                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $room->floor ?? __('common.not_defined_2') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Localização') }}</dt>
-                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $room->location ?? __('common.Não definido') }}</dd>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.location') }}</dt>
+                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $room->location ?? __('common.not_defined_2') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Capacidade') }}</dt>
-                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $room->capacity ? $room->capacity . ' ' . __('common.lugares') : __('common.Não definida') }}</dd>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.capacity') }}</dt>
+                        <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ $room->capacity ? $room->capacity . ' ' . __('common.places') : __('common.not_defined') }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Registada em') }}</dt>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.registered_in') }}</dt>
                         <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ app(\App\Services\LocalizationService::class)->formatDateTime($room->created_at) ?: '—' }}</dd>
                     </div>
                     <div>
-                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Última atualização') }}</dt>
+                        <dt class="text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.last_update') }}</dt>
                         <dd class="mt-1 text-xs font-semibold text-[var(--text)]">{{ app(\App\Services\LocalizationService::class)->formatDateTime($room->updated_at) ?: '—' }}</dd>
                     </div>
                 </dl>
 
                 @if($room->description)
                     <div class="mt-6 border-t border-[var(--border)] pt-4">
-                        <h3 class="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Descrição') }}</h3>
+                        <h3 class="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.description') }}</h3>
                         <p class="text-xs leading-6 text-[var(--text)]">{{ $room->description }}</p>
                     </div>
                 @endif
 
                 @if($room->notes)
                     <div class="mt-6 border-t border-[var(--border)] pt-4">
-                        <h3 class="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.Notas Internas') }}</h3>
+                        <h3 class="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.internal_notes') }}</h3>
                         <p class="rounded-xl border border-warning/20 bg-warning/5 p-3 text-xs leading-6 text-[var(--text)]">{{ $room->notes }}</p>
                     </div>
                 @endif
@@ -217,7 +217,7 @@
             @if($room->capacity)
                 <div class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
                     <div class="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
-                        <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('common.Ocupação') }}</h2>
+                        <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('common.occupation') }}</h2>
                         <span class="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-xs font-bold text-[var(--text-soft)]">{{ $capacityPercent }}%</span>
                     </div>
                     <div class="px-6 py-5">
@@ -225,8 +225,8 @@
                             <div class="room-capacity-fill h-full rounded-full bg-gradient-to-r from-primary to-warning transition-all" style="--capacity: {{ $capacityPercent }}%"></div>
                         </div>
                         <div class="mt-3 flex items-center justify-between text-xs text-[var(--text-soft)]">
-                            <span>{{ $equipments->count() }} {{ __('common.itens alocados') }}</span>
-                            <span>{{ $room->capacity }} {{ __('common.lugares') }}</span>
+                            <span>{{ $equipments->count() }} {{ __('common.allocated_items') }}</span>
+                            <span>{{ $room->capacity }} {{ __('common.places') }}</span>
                         </div>
                     </div>
                 </div>
@@ -235,27 +235,27 @@
             {{-- Equipment --}}
             <div class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
                 <div class="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
-                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('equipment.Equipamentos da Sala') }}</h2>
+                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('equipment.room_equipment') }}</h2>
                     <span class="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-xs font-bold text-[var(--text-soft)]">{{ $equipments->count() }}</span>
                 </div>
 
                 @if($equipments->isEmpty())
                     <div class="px-6 py-10 text-center">
                         <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-2)] text-[var(--text-soft)]" aria-hidden="true">{!! $icon['monitor6'] !!}</div>
-                        <p class="text-xs font-semibold text-[var(--text)]">{{ __('equipment.Sem equipamentos registados nesta sala.') }}</p>
-                        <p class="mt-1 text-xs text-[var(--text-soft)]">{{ __('equipment.Aloque equipamentos através da gestão de equipamentos.') }}</p>
+                        <p class="text-xs font-semibold text-[var(--text)]">{{ __('equipment.no_devices_registered_in_this_room') }}</p>
+                        <p class="mt-1 text-xs text-[var(--text-soft)]">{{ __('equipment.allocate_equipment_through_equipment_management') }}</p>
                     </div>
                 @else
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-sm">
                             <thead class="bg-[var(--surface-2)] text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">
                                 <tr>
-                                    <th class="px-6 py-3">{{ __('equipment.Equipamento') }}</th>
-                                    <th class="px-4 py-3">{{ __('common.Categoria') }}</th>
-                                    <th class="px-4 py-3">{{ __('common.Marca · Modelo') }}</th>
-                                    <th class="px-4 py-3">{{ __('common.Nº Série') }}</th>
-                                    <th class="px-4 py-3">{{ __('common.Estado') }}</th>
-                                    <th class="px-6 py-3 text-right">{{ __('common.Garantia') }}</th>
+                                    <th class="px-6 py-3">{{ __('equipment.equipment') }}</th>
+                                    <th class="px-4 py-3">{{ __('common.category') }}</th>
+                                    <th class="px-4 py-3">{{ __('common.brand_model') }}</th>
+                                    <th class="px-4 py-3">{{ __('common.series_no') }}</th>
+                                    <th class="px-4 py-3">{{ __('common.state') }}</th>
+                                    <th class="px-6 py-3 text-right">{{ __('common.guarantee') }}</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-[var(--border)]">
@@ -270,9 +270,9 @@
                                                 <p class="mt-0.5 font-mono text-xs text-[var(--text-soft)]">{{ $equipment->asset_tag }}</p>
                                             @endif
                                         </td>
-                                        <td class="px-4 py-3.5 text-[var(--text-soft)]">{{ $equipment->category?->name ?? __('common.Sem categoria') }}</td>
+                                        <td class="px-4 py-3.5 text-[var(--text-soft)]">{{ $equipment->category?->name ?? __('common.uncategorized') }}</td>
                                         <td class="px-4 py-3.5 text-[var(--text-soft)]">
-                                            {{ trim(($equipment->brand ?? '') . ' ' . ($equipment->model ?? '')) ?: __('common.—') }}
+                                            {{ trim(($equipment->brand ?? '') . ' ' . ($equipment->model ?? '')) ?: __('common.entry') }}
                                         </td>
                                         <td class="px-4 py-3.5 font-mono text-[var(--text-soft)]">{{ $equipment->serial ?? '—' }}</td>
                                         <td class="px-4 py-3.5">
@@ -305,17 +305,17 @@
             {{-- Recent Tickets --}}
             <div class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
                 <div class="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
-                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('tickets.Tickets Recentes') }}</h2>
+                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('tickets.recent_tickets') }}</h2>
                     <a href="/ui/tickets" class="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-xs font-bold text-primary transition hover:bg-[var(--border)]">
-                        {{ __('common.Ver todos') }}
+                        {{ __('common.see_all_2') }}
                     </a>
                 </div>
 
                 @if($tickets->isEmpty())
                     <div class="px-6 py-10 text-center">
                         <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-2)] text-[var(--text-soft)]" aria-hidden="true">{!! $icon['ticketLg'] !!}</div>
-                        <p class="text-xs font-semibold text-[var(--text)]">{{ __('tickets.Sem tickets associados a esta sala.') }}</p>
-                        <p class="mt-1 text-xs text-[var(--text-soft)]">{{ __('tickets.Os tickets criados para esta sala aparecerão aqui.') }}</p>
+                        <p class="text-xs font-semibold text-[var(--text)]">{{ __('tickets.no_tickets_associated_with_this_room') }}</p>
+                        <p class="mt-1 text-xs text-[var(--text-soft)]">{{ __('tickets.tickets_created_for_this_room_will_appear_here') }}</p>
                     </div>
                 @else
                     <ul class="divide-y divide-[var(--border)]">
@@ -331,10 +331,10 @@
                                     <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--text-soft)]">
                                         <span class="font-mono font-semibold">{{ $ticket->reference }}</span>
                                         <x-ui.text.badge kind="ticketStatus" :value="$ticket->status?->name" size="badge">
-                                            {{ \App\Enums\TicketStatusEnum::normalize((string) ($ticket->status?->name ?? ''))?->label() ?? __('common.Sem estado') }}
+                                            {{ \App\Enums\TicketStatusEnum::normalize((string) ($ticket->status?->name ?? ''))?->label() ?? __('common.stateless') }}
                                         </x-ui.text.badge>
                                         <span>
-                                            {{ $ticket->technician ? __('common.Técnico: :name', ['name' => $ticket->technician->name]) : __('common.Por atribuir') }}
+                                            {{ $ticket->technician ? __('common.technician_name', ['name' => $ticket->technician->name]) : __('common.to_be_assigned') }}
                                         </span>
                                         <span class="ml-auto">{{ app(\App\Services\LocalizationService::class)->formatDate($ticket->opened_at) ?: app(\App\Services\LocalizationService::class)->formatDate($ticket->created_at) }}</span>
                                     </div>
@@ -348,15 +348,15 @@
             {{-- Audit --}}
             <div class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
                 <div class="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
-                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('auth.Registo de Auditoria') }}</h2>
+                    <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('auth.audit_log') }}</h2>
                     <span class="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-xs font-bold text-[var(--text-soft)]">{{ $audits->count() }}</span>
                 </div>
 
                 @if($audits->isEmpty())
                     <div class="px-6 py-10 text-center">
                         <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-2)] text-[var(--text-soft)]" aria-hidden="true">{!! $icon['doc'] !!}</div>
-                        <p class="text-xs font-semibold text-[var(--text)]">{{ __('common.Sem alterações registadas.') }}</p>
-                        <p class="mt-1 text-xs text-[var(--text-soft)]">{{ __('room.As ações efetuadas nesta sala serão registadas automaticamente.') }}</p>
+                        <p class="text-xs font-semibold text-[var(--text)]">{{ __('common.no_changes_recorded') }}</p>
+                        <p class="mt-1 text-xs text-[var(--text-soft)]">{{ __('room.actions_carried_out_in_this_room_will_be_automatically_recor') }}</p>
                     </div>
                 @else
                     <ul class="divide-y divide-[var(--border)]">
@@ -367,9 +367,9 @@
                                     <span class="text-xs text-[var(--text-soft)]">{{ app(\App\Services\LocalizationService::class)->formatDateTime($audit->created_at) ?: '—' }}</span>
                                 </div>
                                 <p class="mt-1.5 text-xs text-[var(--text-soft)]">
-                                    {{ $audit->user?->name ?? __('messages.Sistema') }}
+                                    {{ $audit->user?->name ?? __('messages.system') }}
                                     @if($audit->event === 'updated' && ! empty($audit->new_values))
-                                        · <span class="text-[var(--text)]">{{ __('common.:count campo(s) alterado(s)', ['count' => count($audit->new_values)]) }}</span>
+                                        · <span class="text-[var(--text)]">{{ __('common.count_field_s_changed', ['count' => count($audit->new_values)]) }}</span>
                                     @endif
                                 </p>
                             </li>

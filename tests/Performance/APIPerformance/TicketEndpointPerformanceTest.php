@@ -96,7 +96,7 @@ class TicketEndpointPerformanceTest extends PerformanceTestCase
             $this->postJson('/api/tickets', [
                 'title' => 'Performance Test Ticket',
                 'description' => 'This is a performance test ticket for benchmarking',
-                'priority' => 'média',
+                'priority' => 'medium',
             ])->assertStatus(201);
         });
 
@@ -116,7 +116,7 @@ class TicketEndpointPerformanceTest extends PerformanceTestCase
         $this->startQueryLog();
 
         $time = $this->measureTime(function () {
-            $this->getJson('/tickets/search?q=Performance&priority=alta')->assertOk();
+            $this->getJson('/tickets/search?q=Performance&priority=high')->assertOk();
         });
 
         $queries = $this->stopQueryLog();

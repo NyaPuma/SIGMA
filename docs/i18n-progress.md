@@ -1,9 +1,47 @@
 # Internationalization (i18n) Progress — SGM
 
-> Last updated: 2026-11-05 (see §0 for the current state and the quality-repair campaign; §1–§8 are the historical audit record of the JSON→PHP migration and key-parity work, phases 1–4, 2026-08)
-> Source of sense: pt-PT (the strings in the code). Confirmation pivot for meaning: en-GB.
+## 0-A. Current architecture (2026-12) — authoritative
 
-## 0. Current state (2026-11-05)
+This section supersedes every earlier statement below about the source language, the
+English reference or the staging directory. Sections §1–§8 remain as history.
+
+- **Single translation source of truth:** `lang/en-US`. Every other locale is translated
+  from the meaning and terminology of `en-US`; `pt-PT` and `en-GB` are ordinary target
+  locales (Portuguese and a UK regional English variant), never translation sources.
+- **Single active translation directory:** `lang/`. The root `translations/` directory was
+  removed; its content was compared file-by-file against `lang/` first and held no unique
+  newer material (it was a stale, partial subset). Do not recreate it; temporary staging
+  belongs outside the repository.
+- **Default and fallback application language:** `en-US` (`APP_LOCALE=en-US`,
+  `APP_FALLBACK_LOCALE=en-US`, `config/locales.php` default, `SetLocaleMiddleware::DEFAULT_LOCALE`).
+  Existing saved user/session/cookie preferences still win; unsupported codes fall back to `en-US`.
+- **English everywhere in code.** Enum values, database-backed status/priority/equipment
+  values, comments, seed data and test fixtures are English (`open`, `in_progress`, `low`,
+  `medium`, `high`, `critical`, `operational`, `maintenance`, `faulty`, `retired`,
+  `light-orange`, …). A data migration converts existing rows
+  (`2026_12_10_000001_english_enum_values`). Portuguese text exists only as values in
+  `lang/pt-PT`, plus each language's own endonym in the language picker (`native` in
+  `config/locales.php`). Legacy values are named only inside that migration, where they are
+  required to find and convert the old rows.
+- **Language is separate from business formats.** Currency, date/time and number defaults
+  (EUR, `d/m/Y`, `H:i`, European separators) are business preferences, not language, and were
+  intentionally not changed by the English default.
+- **Lookup keys are English.** Code calls `__('domain.english_key')` and every locale file
+  uses the same English key tree, so `pt-PT` (and every other language) exists only as
+  values inside its own file. The Portuguese literal keys were migrated to English
+  semantic slugs with structure and values preserved.
+- **Validation:** `tests/Unit/Support/TranslationKeyParityTest.php` (structure vs `en-US`),
+  `tests/Unit/Support/TranslationDriftTest.php` (quality vs `en-US`) and
+  `docs/i18n/scripts/audit_locales.php` (repeatable per-locale audit → JSON in
+  `docs/i18n/review/audit_locales.json`). A 100% key match is *not* a 100% translation.
+  Legitimate identical-to-English values require explicit entries in
+  `tests/Support/i18n_identity_allowlist.php` (key + locale + reason; no file/domain-wide exceptions).
+
+
+> Last updated: 2026-11-05 (see §0 for the current state and the quality-repair campaign; §1–§8 are the historical audit record of the JSON→PHP migration and key-parity work, phases 1–4, 2026-08)
+> Historical note (superseded by §0-A): the 2026-08/11 work used pt-PT as source text and en-GB as the English pivot. The current source of truth is `lang/en-US`.
+
+## 0. Historical state (2026-11-05) — superseded by §0-A
 
 The older sections measure **keys**. Keys alone stopped being a sufficient definition of "translated": a locale could hold 1498/1498 paths and still display English, Portuguese or a corrupted hybrid, because `__()` returns whatever is in the file and a copy of the source string looks like a valid value.
 
@@ -13,7 +51,7 @@ Three things changed:
 2. **The pipeline is `coverage → translations/ → verify-locale → apply-translations`.** `php coverage.php [--work=work3]` writes, per locale and group, the list of keys still pending; agents write batches under `translations/<locale>/<group>.php`; `php verify-locale.php <locale>` rejects a batch that leaves any key pending or touches keys outside pt-PT; `php apply-translations.php [--overwrite] <locale>` merges the accepted batch into `lang/`. Applying a batch changes the locale's own corpus, which is used as the translation dictionary, so previously tolerated copies get unmasked — the campaign runs in waves until `coverage.php` reports TOTAL pending 0.
 3. **Evasion is treated as a defect class, not noise.** The classifier rejects byte copies, mixed-script pidgin (`Breaдзcrumb`), single-letter script injection inside an English word (`passworдз`, `manდatory`) and half-mangled substrings (`interдоwne`). Each rule was added after observing a specific batch try to pass it; `REPAIR-BRIEF.md` records the rules for future waves. Known residual gap: Latin-script locales can still copy English without any script change — those are caught by comparing against the English pivot token by token, not by script.
 
-Consequences for the numbers below: §2, §4 and §5 describe the 2026-08 state (key parity) and remain true as history; they are **not** evidence of translation quality. `en-GB` is the value reference for English, not the source of truth — new keys enter `pt-PT` first, since the code calls `__('domain.{pt-PT string}')`.
+Consequences for the numbers below: §2, §4 and §5 describe the 2026-08 state (key parity) and remain true as history; they are **not** evidence of translation quality. `en-GB` was the value reference for English at that time; per §0-A the current source of truth is `lang/en-US` (legacy Portuguese lookup keys remain because the code calls `__('domain.{pt-PT string}')`).
 
 **The canonical set is 1497 keys, not the 1498 counted in §2–§5.** `ui.div` was a literal key with no call site anywhere in `app/`, `resources/`, `routes/`, `config/` or `tests/` (it had been listed at §4 as a "legitimate identity value"); it was removed from pt-PT, all 53 locales and the English pivot on 2026-11-05.
 

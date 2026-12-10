@@ -4,7 +4,7 @@ return [
     'urgent' => 'Hitno',
     'normal' => 'Nermalno',
     'web' => 'Web',
-    'qr' => 'QR Code',
+    'qr' => 'QR kod',
     'api' => 'API',
     'mobile' => 'Mobile',
     'phone' => 'Telefon',
@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Komentar dodan',
     'attachment_added' => 'Prilog dodan',
     'budget_request' => 'Proračunski zahtjev',
-    'Estatísticas' => 'Statistika',
+    'statistics' => 'Statistika',
 ];

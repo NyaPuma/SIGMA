@@ -37,16 +37,16 @@ final class AssignTechnicianToTicketRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'technician_id' => __('common.técnico'),
+            'technician_id' => __('common.technical_3'),
         ];
     }
 
     public function messages(): array
     {
         return [
-            'technician_id.required' => __('validation.O campo técnico é obrigatório.'),
-            'technician_id.integer' => __('validation.O identificador do técnico deve ser um número inteiro.'),
-            'technician_id.exists' => __('validation.O técnico selecionado é inválido.'),
+            'technician_id.required' => __('validation.the_technical_field_is_mandatory'),
+            'technician_id.integer' => __('validation.the_technician_identifier_must_be_an_integer'),
+            'technician_id.exists' => __('validation.the_selected_technician_is_invalid'),
         ];
     }
 }

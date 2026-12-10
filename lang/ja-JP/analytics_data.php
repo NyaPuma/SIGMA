@@ -13,5 +13,5 @@ return [
     'comment_added' => 'コメントが追加されました',
     'attachment_added' => '添付ファイルが追加されました',
     'budget_request' => '予算リクエスト',
-    'Estatísticas' => '統計',
+    'statistics' => '統計',
 ];

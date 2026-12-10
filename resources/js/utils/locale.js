@@ -3,11 +3,11 @@
  *
  * The `window.SGM_LOCALE` object is injected by the partial
  * `ui.partials.locale-config` (locale, currency and unit system
- * resolved on the server). Without the partial, defaults to pt-PT/EUR.
+ * resolved on the server). Without the partial, defaults to en-US/EUR.
  */
 
 const cfg = window.SGM_LOCALE || {
-    locale: 'pt-PT',
+    locale: 'en-US',
     currency: 'EUR',
     unit_system: 'metric',
     rtl: false,

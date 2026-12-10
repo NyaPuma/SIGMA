@@ -1,5 +1,5 @@
 @extends('errors.minimal')
 
 @section('code', '500')
-@section('title', __('messages.Erro Interno do Servidor'))
-@section('message', __('messages.Ocorreu uma falha inesperada nos nossos serviços centrais. A equipa técnica já foi alertada para mitigar a ocorrência.'))
+@section('title', __('messages.internal_server_error'))
+@section('message', __('messages.an_unexpected_failure_occurred_in_our_core_services_the_tech'))

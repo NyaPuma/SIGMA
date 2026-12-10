@@ -12,25 +12,25 @@ class CommentDataTest extends TestCase
     #[Test]
     public function it_creates_dto_from_constructor(): void
     {
-        $dto = new CommentData(content: 'Comentário de teste');
+        $dto = new CommentData(content: 'Test comment');
 
-        $this->assertEquals('Comentário de teste', $dto->content);
+        $this->assertEquals('Test comment', $dto->content);
     }
 
     #[Test]
     public function it_creates_dto_from_request_and_trims_content(): void
     {
-        $dto = CommentData::fromRequest(['content' => '  texto com espaços  ']);
+        $dto = CommentData::fromRequest(['content' => '  text with spaces  ']);
 
-        $this->assertEquals('texto com espaços', $dto->content);
+        $this->assertEquals('text with spaces', $dto->content);
     }
 
     #[Test]
     public function it_converts_to_array(): void
     {
-        $dto = CommentData::fromRequest(['content' => 'conteúdo']);
+        $dto = CommentData::fromRequest(['content' => 'content']);
 
-        $this->assertEquals(['content' => 'conteúdo'], $dto->toArray());
+        $this->assertEquals(['content' => 'content'], $dto->toArray());
     }
 
     #[Test]

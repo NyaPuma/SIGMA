@@ -161,7 +161,7 @@ class PasswordResetFlowTest extends FeatureTestCase
 
         $response = $this->postJson('/api/password/reset', [
             'email' => 'reset@example.com',
-            'token' => 'token-inválido',
+            'token' => 'invalid-token',
             'password' => 'Nova-password-1',
             'password_confirmation' => 'Nova-password-1',
         ]);

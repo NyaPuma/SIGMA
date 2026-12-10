@@ -24,9 +24,10 @@ React, Vue, or another frontend framework for a local change.
 
 ## Localization and safe DOM updates
 
-- The default locale is `pt-PT`; use the established translation files and key naming
-  patterns. Inspect the corresponding English and other locale entries before adding
-  keys.
+- The default and fallback locale is `en-US`; `lang/en-US` is the single translation
+  source of truth (only `lang/` is active). Lookup keys are English semantic keys in every
+  locale file; translate other locales from the `en-US` meaning, never from `pt-PT` or
+  `en-GB`. Portuguese text lives only as values in `lang/pt-PT`.
 - User-facing JavaScript strings must come from the page's existing localization bridge
   (for example `window.SGM_UI_I18N` or `window.SGM_AUTH_I18N`) with an intentional
   fallback, not from new hard-coded labels.

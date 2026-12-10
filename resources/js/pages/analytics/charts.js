@@ -60,13 +60,10 @@ export function renderStatusChart(canvas, data, existingChart) {
     const statusLabels = breakdown.labels.map((label) => {
         const key = String(label).toLowerCase().trim();
         const aliases = {
-            abertos: statusTranslations.aberto,
-            aberto: statusTranslations.aberto,
-            'em curso': statusTranslations['em curso'],
-            'pendente de orçamento': statusTranslations['pendente de orçamento'],
-            'pendente orçamento': statusTranslations['pendente orçamento'],
-            fechados: statusTranslations.fechado,
-            fechado: statusTranslations.fechado,
+            open: statusTranslations.open,
+            'in_progress': statusTranslations['in_progress'],
+            'pending_budget': statusTranslations['pending_budget'],
+            closed: statusTranslations.closed,
         };
 
         return aliases[key] || label;
@@ -141,7 +138,7 @@ export function renderTrendChart(canvas, data, existingChart) {
                     borderRadius: 6
                 },
                 {
-                    label: statusTranslations['em curso'] || 'In progress',
+                    label: statusTranslations['in_progress'] || 'In progress',
                     data: trend.in_progress,
                     backgroundColor: 'rgba(245, 158, 11, 0.85)',
                     borderRadius: 6

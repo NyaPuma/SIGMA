@@ -37,7 +37,7 @@ class TicketStatusUpdatedEventTest extends TestCase
             'assigned_to' => $technician->id,
         ]);
 
-        event(new TicketStatusUpdated($ticket, 'Aberto', 'Em Curso'));
+        event(new TicketStatusUpdated($ticket, 'Open', 'Ongoing'));
 
         Notification::assertSentTo($owner, TicketStatusChanged::class);
         Notification::assertSentTo($technician, NewTicketNotification::class);

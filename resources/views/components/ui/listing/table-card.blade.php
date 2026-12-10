@@ -8,8 +8,8 @@
 @props([
     'table_id' => null,
     'body_id' => null,
-    'aria_label' => __('common.Tabela de dados'),
-    'loading_message' => __('auth.A carregar registos...'),
+    'aria_label' => __('common.data_table'),
+    'loading_message' => __('auth.loading_records'),
     'columns' => 1,
 ])
 

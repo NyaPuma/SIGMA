@@ -37,11 +37,11 @@ class AnalyticsExportServiceTest extends FeatureTestCase
         $lines = array_map(fn ($line) => str_getcsv($line, ';'), file($path));
 
         $this->assertEquals('ID', trim($lines[0][0], "\xEF\xBB\xBF"));
-        $this->assertEquals('Código', $lines[0][1]);
-        $this->assertEquals('Título', $lines[0][2]);
+        $this->assertEquals('Code', $lines[0][1]);
+        $this->assertEquals('Title', $lines[0][2]);
         $this->assertContains('Ticket Exportado', $lines[1]);
         $this->assertEquals('45', $lines[1][9]);
-        $this->assertEquals('99,50', $lines[1][10]);
+        $this->assertEquals('99.50', $lines[1][10]);
 
         unlink($path);
     }
@@ -86,7 +86,7 @@ class AnalyticsExportServiceTest extends FeatureTestCase
         $output = ob_get_clean();
 
         $this->assertStringContainsString('Ticket Stdout', $output);
-        $this->assertStringContainsString('ID;Código;Título', $output);
+        $this->assertStringContainsString('ID;Code;Title', $output);
     }
 
     #[Test]
@@ -112,7 +112,7 @@ class AnalyticsExportServiceTest extends FeatureTestCase
 
         $this->createTicket(['title' => 'Ticket um']);
         $this->createTicket(['title' => 'Ticket dois']);
-        $this->createTicket(['title' => 'Ticket três']);
+        $this->createTicket(['title' => 'Ticket three']);
 
         $captured = new \ArrayObject;
         $this->app->instance('dompdf.wrapper', new class($captured)
@@ -145,7 +145,7 @@ class AnalyticsExportServiceTest extends FeatureTestCase
     public function it_marks_the_pdf_report_as_complete_below_the_limit(): void
     {
         config(['services.analytics.pdf_export_limit' => 5]);
-        $this->createTicket(['title' => 'Ticket único']);
+        $this->createTicket(['title' => 'Single ticket']);
 
         $captured = new \ArrayObject;
         $this->app->instance('dompdf.wrapper', new class($captured)

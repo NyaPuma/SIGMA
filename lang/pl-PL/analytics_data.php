@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Dodano komentarz',
     'attachment_added' => 'Dodano załącznik',
     'budget_request' => 'Zlecenie kosztorysu',
-    'Estatísticas' => 'Statystyki',
+    'statistics' => 'Statystyki',
 ];

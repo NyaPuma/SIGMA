@@ -8,6 +8,11 @@ use Tests\TestCase;
 
 class BudgetStatusEnumTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+    }
+
     #[Test]
     public function it_has_correct_values(): void
     {
@@ -19,9 +24,9 @@ class BudgetStatusEnumTest extends TestCase
     #[Test]
     public function it_returns_correct_labels(): void
     {
-        $this->assertEquals('Pendente', BudgetStatusEnum::Pending->label());
-        $this->assertEquals('Aprovado', BudgetStatusEnum::Approved->label());
-        $this->assertEquals('Rejeitado', BudgetStatusEnum::Rejected->label());
+        $this->assertEquals('Pending', BudgetStatusEnum::Pending->label());
+        $this->assertEquals('Approved', BudgetStatusEnum::Approved->label());
+        $this->assertEquals('Rejected', BudgetStatusEnum::Rejected->label());
     }
 
     #[Test]

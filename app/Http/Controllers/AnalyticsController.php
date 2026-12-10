@@ -63,7 +63,7 @@ final class AnalyticsController extends Controller
         ExportCsvJob::dispatch($user->id);
 
         return response()->json([
-            'message' => __('common.Exportação CSV em processamento. Receberá uma notificação quando estiver pronta.'),
+            'message' => __('common.csv_export_in_processing_you_will_receive_a_notification_whe'),
         ]);
     }
 
@@ -90,7 +90,7 @@ final class AnalyticsController extends Controller
         ExportPdfJob::dispatch($user->id);
 
         return response()->json([
-            'message' => __('common.Exportação PDF em processamento. Receberá uma notificação quando estiver pronta.'),
+            'message' => __('common.pdf_export_in_processing_you_will_receive_a_notification_whe'),
         ]);
     }
 
@@ -117,7 +117,7 @@ final class AnalyticsController extends Controller
         ExportExcelJob::dispatch($user->id);
 
         return response()->json([
-            'message' => __('common.Exportação Excel em processamento. Receberá uma notificação quando estiver pronta.'),
+            'message' => __('common.excel_export_in_processing_you_will_receive_a_notification_w'),
         ]);
     }
 }

@@ -8,5 +8,5 @@ return [
     'details' => 'Паглядзець падрабязнасці',
     'edit' => 'Рэдагаваць',
     'empty' => 'Няма дэталяў, знойдзеных з прымененымі фільтрамі',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Парог, паводле якога бюджэт патрабуе зацвярджэння.',
+    'threshold_above_which_a_budget_needs_approval' => 'Парог, паводле якога бюджэт патрабуе зацвярджэння.',
 ];

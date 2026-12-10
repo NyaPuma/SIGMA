@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'in_stock' => 'in stock',
+    'in_stock' => 'na zalihi',
     'month' => 'mjesec',
     'months' => 'mjeseci',
     'consumption' => 'potrošnja',

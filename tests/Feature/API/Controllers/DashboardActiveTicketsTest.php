@@ -48,8 +48,8 @@ class DashboardActiveTicketsTest extends TestCase
 
         return Ticket::create(array_merge([
             'title' => 'Ticket '.uniqid('t-', true),
-            'description' => 'Descrição.',
-            'priority' => 'média',
+            'description' => 'Description.',
+            'priority' => 'medium',
             'user_id' => $this->admin()->id,
             'status_id' => $statusId,
             'opened_at' => now(),

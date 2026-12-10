@@ -13,5 +13,5 @@ return [
     'comment_added' => 'კომენტარი დაემატა',
     'attachment_added' => 'დანართი დაემატა',
     'budget_request' => 'ბიუჯეტის მოთხოვნა',
-    'Estatísticas' => 'სტატისტიკა',
+    'statistics' => 'სტატისტიკა',
 ];

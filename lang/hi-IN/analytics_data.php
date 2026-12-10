@@ -13,5 +13,5 @@ return [
     'comment_added' => 'टिप्पणी जोड़ी गई',
     'attachment_added' => 'संलग्नक जोड़ा गया',
     'budget_request' => 'बजट अनुरोध',
-    'Estatísticas' => 'आँकड़े',
+    'statistics' => 'आँकड़े',
 ];

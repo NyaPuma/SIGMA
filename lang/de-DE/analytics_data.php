@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Kommentar hinzugefügt',
     'attachment_added' => 'Anhang hinzugefügt',
     'budget_request' => 'Angebotsanfrage',
-    'Estatísticas' => 'Statistiken',
+    'statistics' => 'Statistiken',
 ];

@@ -57,7 +57,7 @@ class CalendarServiceTest extends FeatureTestCase
     public function it_uses_equipment_name_as_event_title(): void
     {
         $admin = $this->createAdmin();
-        $equipment = Equipment::factory()->create(['name' => 'Bomba Hidráulica']);
+        $equipment = Equipment::factory()->create(['name' => 'Hydraulic Pump']);
 
         Ticket::factory()->create([
             'user_id' => $admin->id,
@@ -69,7 +69,7 @@ class CalendarServiceTest extends FeatureTestCase
 
         $events = $this->service->getScheduledEventsForUser($admin);
 
-        $this->assertEquals('Bomba Hidráulica', $events->first()['title']);
+        $this->assertEquals('Hydraulic Pump', $events->first()['title']);
     }
 
     #[Test]

@@ -8,5 +8,5 @@ return [
     'details' => 'Details anzeigen',
     'edit' => 'Bearbeiten',
     'empty' => 'Kein Ersatzteil mit den angewendeten Filtern gefunden',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Schwelle, ab der ein Angebot einer Genehmigung bedarf.',
+    'threshold_above_which_a_budget_needs_approval' => 'Schwelle, ab der ein Angebot einer Genehmigung bedarf.',
 ];

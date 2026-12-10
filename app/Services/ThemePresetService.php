@@ -17,7 +17,7 @@ final class ThemePresetService
     /**
      * Default theme applied to guests and to users without a saved preference.
      */
-    public const DEFAULT_THEME = 'claro-laranja';
+    public const DEFAULT_THEME = 'light-orange';
 
     /**
      * Field name -> CSS token mapping.
@@ -41,10 +41,10 @@ final class ThemePresetService
     public function all(): array
     {
         return [
-            'claro-laranja' => [
-                'label' => __('common.Laranja Industrial'),
+            'light-orange' => [
+                'label' => __('common.industrial_orange'),
                 'mode' => 'light',
-                'family' => 'laranja',
+                'family' => 'orange',
                 'primary' => '#ea580c',
                 'text' => '#0f172a',
                 'text_soft' => '#475569',
@@ -56,10 +56,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#059669',
                 'ticket_urgent' => '#dc2626',
             ],
-            'escuro-laranja' => [
-                'label' => __('common.Laranja Noturno'),
+            'dark-orange' => [
+                'label' => __('common.night_orange'),
                 'mode' => 'dark',
-                'family' => 'laranja',
+                'family' => 'orange',
                 'primary' => '#f97316',
                 'text' => '#f8fafc',
                 'text_soft' => '#94a3b8',
@@ -71,10 +71,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#34d399',
                 'ticket_urgent' => '#f87171',
             ],
-            'claro-azul' => [
-                'label' => __('common.Azul Profissional'),
+            'light-blue' => [
+                'label' => __('common.professional_blue'),
                 'mode' => 'light',
-                'family' => 'azul',
+                'family' => 'blue',
                 'primary' => '#1d4ed8',
                 'text' => '#0f172a',
                 'text_soft' => '#475569',
@@ -86,10 +86,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#059669',
                 'ticket_urgent' => '#dc2626',
             ],
-            'escuro-azul' => [
-                'label' => __('common.Azul Noturno'),
+            'dark-blue' => [
+                'label' => __('common.night_blue'),
                 'mode' => 'dark',
-                'family' => 'azul',
+                'family' => 'blue',
                 'primary' => '#60a5fa',
                 'text' => '#f8fafc',
                 'text_soft' => '#94a3b8',
@@ -101,10 +101,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#34d399',
                 'ticket_urgent' => '#f87171',
             ],
-            'claro-verde' => [
-                'label' => __('common.Verde Saúde'),
+            'light-green' => [
+                'label' => __('common.green_health'),
                 'mode' => 'light',
-                'family' => 'verde',
+                'family' => 'green',
                 'primary' => '#047857',
                 'text' => '#0f172a',
                 'text_soft' => '#475569',
@@ -116,10 +116,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#059669',
                 'ticket_urgent' => '#dc2626',
             ],
-            'escuro-verde' => [
-                'label' => __('common.Verde Noturno'),
+            'dark-green' => [
+                'label' => __('common.night_green'),
                 'mode' => 'dark',
-                'family' => 'verde',
+                'family' => 'green',
                 'primary' => '#34d399',
                 'text' => '#f8fafc',
                 'text_soft' => '#94a3b8',
@@ -131,10 +131,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#34d399',
                 'ticket_urgent' => '#f87171',
             ],
-            'claro-vinho' => [
-                'label' => __('common.Vinho Formal'),
+            'light-wine' => [
+                'label' => __('common.formal_wine'),
                 'mode' => 'light',
-                'family' => 'vinho',
+                'family' => 'wine',
                 'primary' => '#991b1b',
                 'text' => '#0f172a',
                 'text_soft' => '#475569',
@@ -146,10 +146,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#059669',
                 'ticket_urgent' => '#dc2626',
             ],
-            'escuro-vinho' => [
-                'label' => __('common.Vinho Noturno'),
+            'dark-wine' => [
+                'label' => __('common.night_wine'),
                 'mode' => 'dark',
-                'family' => 'vinho',
+                'family' => 'wine',
                 'primary' => '#f87171',
                 'text' => '#f8fafc',
                 'text_soft' => '#94a3b8',
@@ -161,10 +161,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#34d399',
                 'ticket_urgent' => '#f87171',
             ],
-            'claro-roxo' => [
-                'label' => __('equipment.Roxo Criativo'),
+            'light-purple' => [
+                'label' => __('equipment.creative_purple'),
                 'mode' => 'light',
-                'family' => 'roxo',
+                'family' => 'purple',
                 'primary' => '#6d28d9',
                 'text' => '#0f172a',
                 'text_soft' => '#475569',
@@ -176,10 +176,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#059669',
                 'ticket_urgent' => '#dc2626',
             ],
-            'escuro-roxo' => [
-                'label' => __('common.Roxo Noturno'),
+            'dark-purple' => [
+                'label' => __('common.night_purple'),
                 'mode' => 'dark',
-                'family' => 'roxo',
+                'family' => 'purple',
                 'primary' => '#a78bfa',
                 'text' => '#f8fafc',
                 'text_soft' => '#94a3b8',
@@ -191,8 +191,8 @@ final class ThemePresetService
                 'ticket_resolved' => '#34d399',
                 'ticket_urgent' => '#f87171',
             ],
-            'claro-teal' => [
-                'label' => __('common.Turquesa Técnica'),
+            'light-teal' => [
+                'label' => __('common.technical_turquoise'),
                 'mode' => 'light',
                 'family' => 'teal',
                 'primary' => '#0f766e',
@@ -206,8 +206,8 @@ final class ThemePresetService
                 'ticket_resolved' => '#059669',
                 'ticket_urgent' => '#dc2626',
             ],
-            'escuro-teal' => [
-                'label' => __('common.Turquesa Noturno'),
+            'dark-teal' => [
+                'label' => __('common.night_turquoise'),
                 'mode' => 'dark',
                 'family' => 'teal',
                 'primary' => '#2dd4bf',
@@ -221,10 +221,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#34d399',
                 'ticket_urgent' => '#f87171',
             ],
-            'claro-dourado' => [
-                'label' => __('common.Dourado Clássico'),
+            'light-gold' => [
+                'label' => __('common.classic_gold'),
                 'mode' => 'light',
-                'family' => 'dourado',
+                'family' => 'gold',
                 'primary' => '#92400e',
                 'text' => '#0f172a',
                 'text_soft' => '#475569',
@@ -236,10 +236,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#059669',
                 'ticket_urgent' => '#dc2626',
             ],
-            'escuro-dourado' => [
-                'label' => __('common.Dourado Noturno'),
+            'dark-gold' => [
+                'label' => __('common.night_gold'),
                 'mode' => 'dark',
-                'family' => 'dourado',
+                'family' => 'gold',
                 'primary' => '#fbbf24',
                 'text' => '#f8fafc',
                 'text_soft' => '#94a3b8',
@@ -251,10 +251,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#34d399',
                 'ticket_urgent' => '#f87171',
             ],
-            'claro-grafite' => [
-                'label' => __('common.Grafite Urbano'),
+            'light-graphite' => [
+                'label' => __('common.urban_graffiti'),
                 'mode' => 'light',
-                'family' => 'grafite',
+                'family' => 'graphite',
                 'primary' => '#334155',
                 'text' => '#0f172a',
                 'text_soft' => '#475569',
@@ -266,10 +266,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#059669',
                 'ticket_urgent' => '#dc2626',
             ],
-            'escuro-grafite' => [
-                'label' => __('common.Grafite Noturno'),
+            'dark-graphite' => [
+                'label' => __('common.night_graffiti'),
                 'mode' => 'dark',
-                'family' => 'grafite',
+                'family' => 'graphite',
                 'primary' => '#94a3b8',
                 'text' => '#f8fafc',
                 'text_soft' => '#94a3b8',
@@ -281,10 +281,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#34d399',
                 'ticket_urgent' => '#f87171',
             ],
-            'claro-rosa' => [
-                'label' => __('common.Rosa Contemporâneo'),
+            'light-pink' => [
+                'label' => __('common.contemporary_pink'),
                 'mode' => 'light',
-                'family' => 'rosa',
+                'family' => 'pink',
                 'primary' => '#be185d',
                 'text' => '#0f172a',
                 'text_soft' => '#475569',
@@ -296,10 +296,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#059669',
                 'ticket_urgent' => '#dc2626',
             ],
-            'escuro-rosa' => [
-                'label' => __('common.Rosa Noturno'),
+            'dark-pink' => [
+                'label' => __('common.night_rose'),
                 'mode' => 'dark',
-                'family' => 'rosa',
+                'family' => 'pink',
                 'primary' => '#f472b6',
                 'text' => '#f8fafc',
                 'text_soft' => '#94a3b8',
@@ -311,10 +311,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#34d399',
                 'ticket_urgent' => '#f87171',
             ],
-            'claro-limao' => [
-                'label' => __('common.Limão Energia'),
+            'light-lemon' => [
+                'label' => __('common.lemon_energy'),
                 'mode' => 'light',
-                'family' => 'limao',
+                'family' => 'lemon',
                 'primary' => '#a16207',
                 'text' => '#0f172a',
                 'text_soft' => '#475569',
@@ -326,10 +326,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#059669',
                 'ticket_urgent' => '#dc2626',
             ],
-            'escuro-limao' => [
-                'label' => __('common.Limão Noturno'),
+            'dark-lemon' => [
+                'label' => __('common.night_lemon'),
                 'mode' => 'dark',
-                'family' => 'limao',
+                'family' => 'lemon',
                 'primary' => '#facc15',
                 'text' => '#f8fafc',
                 'text_soft' => '#94a3b8',
@@ -341,8 +341,8 @@ final class ThemePresetService
                 'ticket_resolved' => '#34d399',
                 'ticket_urgent' => '#f87171',
             ],
-            'claro-indigo' => [
-                'label' => __('common.Índigo Foco'),
+            'light-indigo' => [
+                'label' => __('common.indigo_focus'),
                 'mode' => 'light',
                 'family' => 'indigo',
                 'primary' => '#4338ca',
@@ -356,8 +356,8 @@ final class ThemePresetService
                 'ticket_resolved' => '#059669',
                 'ticket_urgent' => '#dc2626',
             ],
-            'escuro-indigo' => [
-                'label' => __('common.Índigo Noturno'),
+            'dark-indigo' => [
+                'label' => __('common.night_indigo'),
                 'mode' => 'dark',
                 'family' => 'indigo',
                 'primary' => '#818cf8',
@@ -371,10 +371,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#34d399',
                 'ticket_urgent' => '#f87171',
             ],
-            'claro-ciano' => [
-                'label' => __('common.Ciano Técnico'),
+            'light-cyan' => [
+                'label' => __('common.technical_cyan'),
                 'mode' => 'light',
-                'family' => 'ciano',
+                'family' => 'cyan',
                 'primary' => '#0e7490',
                 'text' => '#0f172a',
                 'text_soft' => '#475569',
@@ -386,10 +386,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#059669',
                 'ticket_urgent' => '#dc2626',
             ],
-            'escuro-ciano' => [
-                'label' => __('common.Ciano Noturno'),
+            'dark-cyan' => [
+                'label' => __('common.night_cyan'),
                 'mode' => 'dark',
-                'family' => 'ciano',
+                'family' => 'cyan',
                 'primary' => '#22d3ee',
                 'text' => '#f8fafc',
                 'text_soft' => '#94a3b8',
@@ -401,8 +401,8 @@ final class ThemePresetService
                 'ticket_resolved' => '#34d399',
                 'ticket_urgent' => '#f87171',
             ],
-            'claro-fuchsia' => [
-                'label' => __('common.Fúcsia Vibrante'),
+            'light-fuchsia' => [
+                'label' => __('common.vibrant_fuchsia'),
                 'mode' => 'light',
                 'family' => 'fuchsia',
                 'primary' => '#a21caf',
@@ -416,8 +416,8 @@ final class ThemePresetService
                 'ticket_resolved' => '#059669',
                 'ticket_urgent' => '#dc2626',
             ],
-            'escuro-fuchsia' => [
-                'label' => __('common.Fúcsia Noturno'),
+            'dark-fuchsia' => [
+                'label' => __('common.night_fuchsia'),
                 'mode' => 'dark',
                 'family' => 'fuchsia',
                 'primary' => '#e879f9',
@@ -431,10 +431,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#34d399',
                 'ticket_urgent' => '#f87171',
             ],
-            'claro-castanho' => [
-                'label' => __('common.Castanho Clássico'),
+            'light-brown' => [
+                'label' => __('common.classic_brown'),
                 'mode' => 'light',
-                'family' => 'castanho',
+                'family' => 'brown',
                 'primary' => '#7c2d12',
                 'text' => '#0f172a',
                 'text_soft' => '#475569',
@@ -446,10 +446,10 @@ final class ThemePresetService
                 'ticket_resolved' => '#059669',
                 'ticket_urgent' => '#dc2626',
             ],
-            'escuro-castanho' => [
-                'label' => __('common.Castanho Noturno'),
+            'dark-brown' => [
+                'label' => __('common.night_brown'),
                 'mode' => 'dark',
-                'family' => 'castanho',
+                'family' => 'brown',
                 'primary' => '#d6a35a',
                 'text' => '#f8fafc',
                 'text_soft' => '#94a3b8',

@@ -8,5 +8,5 @@ return [
     'details' => '詳細を表示',
     'edit' => '編集',
     'empty' => '適用されたフィルターで部品が見つかりません',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => '予算が承認が必要になるしきい値。',
+    'threshold_above_which_a_budget_needs_approval' => '予算が承認が必要になるしきい値。',
 ];

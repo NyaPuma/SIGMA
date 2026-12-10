@@ -29,7 +29,7 @@ class XSSProtectionTest extends FeatureTestCase
             ->postJson('/api/tickets', [
                 'title' => $xssPayload,
                 'description' => 'Test description',
-                'priority' => 'baixa',
+                'priority' => 'low',
             ]);
 
         $response->assertCreated();
@@ -51,7 +51,7 @@ class XSSProtectionTest extends FeatureTestCase
             ->postJson('/api/tickets', [
                 'title' => 'Test Ticket',
                 'description' => $xssPayload,
-                'priority' => 'baixa',
+                'priority' => 'low',
             ]);
 
         $response->assertCreated();
@@ -119,7 +119,7 @@ class XSSProtectionTest extends FeatureTestCase
             ->postJson('/api/tickets', [
                 'title' => 'Test Ticket',
                 'description' => $jsPayload,
-                'priority' => 'baixa',
+                'priority' => 'low',
             ]);
 
         $response->assertCreated();

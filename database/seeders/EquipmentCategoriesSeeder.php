@@ -10,10 +10,10 @@ class EquipmentCategoriesSeeder extends Seeder
     public function run(): void
     {
         $categories = [
-            ['name' => 'Robótica'],
-            ['name' => 'Automação'],
-            ['name' => 'Infraestruturas'],
-            ['name' => 'Logística'],
+            ['name' => 'Robotics'],
+            ['name' => 'Automation'],
+            ['name' => 'Infrastructure'],
+            ['name' => 'Logistics'],
         ];
 
         foreach ($categories as $category) {
@@ -28,7 +28,7 @@ class EquipmentCategoriesSeeder extends Seeder
 
         for ($i = 1; $i <= $targetCount - $currentCount; $i++) {
             $index = $i + $currentCount;
-            $name = sprintf('Categoria %03d', $index);
+            $name = sprintf('Category %03d', $index);
 
             DB::table('equipment_categories')->updateOrInsert(
                 ['name' => $name],

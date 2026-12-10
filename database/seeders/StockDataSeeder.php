@@ -21,19 +21,19 @@ class StockDataSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->command?->info('A semear dados de stock...');
+        $this->command?->info('Seeding stock data...');
 
         /*
         |--------------------------------------------------------------------------
-        | Taxas de IVA
+        | VAT rates
         |--------------------------------------------------------------------------
         */
 
         $taxRates = [
-            ['name' => 'Isento', 'percent' => 0, 'is_default' => false],
-            ['name' => 'Taxa Reduzida', 'percent' => 6, 'is_default' => false],
-            ['name' => 'Taxa Intermédia', 'percent' => 13, 'is_default' => false],
-            ['name' => 'Taxa Normal', 'percent' => 23, 'is_default' => true],
+            ['name' => 'Exempt', 'percent' => 0, 'is_default' => false],
+            ['name' => 'Reduced rate', 'percent' => 6, 'is_default' => false],
+            ['name' => 'Intermediate rate', 'percent' => 13, 'is_default' => false],
+            ['name' => 'Standard rate', 'percent' => 23, 'is_default' => true],
         ];
 
         $taxRateModels = collect($taxRates)->map(function (array $taxRate): TaxRate {
@@ -45,21 +45,21 @@ class StockDataSeeder extends Seeder
 
         /*
         |--------------------------------------------------------------------------
-        | Categorias de peças
+        | Part categories
         |--------------------------------------------------------------------------
         */
 
         $categoryNames = [
-            'Rolamentos',
-            'Correias e Polias',
-            'Componentes Elétricos',
-            'Componentes Hidráulicos',
-            'Componentes Pneumáticos',
-            'Fixadores',
-            'Vedações',
-            'Lubrificantes',
-            'Filtros',
-            'Sensores',
+            'Bearings',
+            'Belts and Pulleys',
+            'Electrical Components',
+            'Hydraulic Components',
+            'Pneumatic Components',
+            'Fasteners',
+            'Seals',
+            'Lubricants',
+            'Filters',
+            'Sensors',
         ];
 
         $categories = collect($categoryNames)->map(function (string $name): PartCategory {
@@ -71,7 +71,7 @@ class StockDataSeeder extends Seeder
 
         /*
         |--------------------------------------------------------------------------
-        | Fornecedores
+        | Suppliers
         |--------------------------------------------------------------------------
         */
 
@@ -79,7 +79,7 @@ class StockDataSeeder extends Seeder
 
         /*
         |--------------------------------------------------------------------------
-        | Peças
+        | Parts
         |--------------------------------------------------------------------------
         */
 
@@ -92,8 +92,8 @@ class StockDataSeeder extends Seeder
 
             for ($i = 0; $i < 4; $i++) {
                 $item = $catalogItems[$i] ?? [
-                    'name' => 'Peça de reserva '.($i + 1),
-                    'brand' => 'Genérico',
+                    'name' => 'Spare part '.($i + 1),
+                    'brand' => 'Generic',
                     'manufacturer_ref' => 'GEN-'.($i + 1),
                     'cost_min' => 5,
                     'cost_max' => 40,
@@ -115,7 +115,7 @@ class StockDataSeeder extends Seeder
 
         /*
         |--------------------------------------------------------------------------
-        | Relação Fornecedor ↔ Peça (pivot)
+        | Supplier ↔ Part relationship (pivot)
         |--------------------------------------------------------------------------
         */
 
@@ -132,7 +132,7 @@ class StockDataSeeder extends Seeder
 
         /*
         |--------------------------------------------------------------------------
-        | Movimentos de stock (histórico)
+        | Stock movements (history)
         |--------------------------------------------------------------------------
         */
 
@@ -155,7 +155,7 @@ class StockDataSeeder extends Seeder
                     'user_id' => $technicians->isNotEmpty() ? $technicians->random()->id : null,
                     'movement_type' => StockMovementTypeEnum::In->value,
                     'quantity' => $initial,
-                    'reason' => 'Stock inicial de catalogação',
+                    'reason' => 'Initial cataloging stock',
                     'unit_price_snapshot' => (float) $part->cost_price,
                     'stock_after' => $initial,
                     'created_at' => $createdAt,
@@ -190,10 +190,10 @@ class StockDataSeeder extends Seeder
                     'movement_type' => $type->value,
                     'quantity' => $quantity,
                     'reason' => match ($type) {
-                        StockMovementTypeEnum::Out => 'Consumo em intervenção',
-                        StockMovementTypeEnum::Adjust => 'Ajuste de inventário',
-                        StockMovementTypeEnum::Return => 'Devolução de sobrante',
-                        default => 'Entrada',
+                        StockMovementTypeEnum::Out => 'Consumption during intervention',
+                        StockMovementTypeEnum::Adjust => 'Inventory adjustment',
+                        StockMovementTypeEnum::Return => 'Return of surplus',
+                        default => 'Incoming',
                     },
                     'unit_price_snapshot' => (float) $part->cost_price,
                     'stock_after' => $stockAfter,
@@ -229,7 +229,7 @@ class StockDataSeeder extends Seeder
                 'user_id' => $technicians->isNotEmpty() ? $technicians->random()->id : null,
                 'movement_type' => StockMovementTypeEnum::Adjust->value,
                 'quantity' => $delta,
-                'reason' => 'Ajuste de inventário — stock mínimo',
+                'reason' => 'Inventory adjustment — minimum stock',
                 'unit_price_snapshot' => (float) $part->cost_price,
                 'stock_after' => $lowStock,
                 'created_at' => $createdAt,
@@ -239,7 +239,7 @@ class StockDataSeeder extends Seeder
 
         /*
         |--------------------------------------------------------------------------
-        | Planos de manutenção preventiva
+        | Preventive maintenance plans
         |--------------------------------------------------------------------------
         */
 
@@ -255,7 +255,7 @@ class StockDataSeeder extends Seeder
                 );
             });
 
-        $this->command?->info('Dados de stock semeados com sucesso.');
+        $this->command?->info('Stock data seeded successfully.');
     }
 
     private function randomDateWithin(Carbon $start, Carbon $end): Carbon

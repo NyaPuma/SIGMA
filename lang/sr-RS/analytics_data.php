@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Komentar dodat',
     'attachment_added' => 'Prilog dodat',
     'budget_request' => 'Budžtski zahtev',
-    'Estatísticas' => 'Statistika',
+    'statistics' => 'Statistika',
 ];

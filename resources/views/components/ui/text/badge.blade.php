@@ -18,24 +18,24 @@
 @php
     $toneMaps = [
         'equipmentStatus' => [
-            'operacional' => 'border border-success/25 bg-success/10 text-success',
-            'manutenção' => 'border border-warning/25 bg-warning/10 text-warning',
-            'avariado' => 'border border-danger/25 bg-danger/10 text-danger',
-            'abatido' => 'border border-[var(--border)] bg-[var(--surface-2)] text-(--text-muted)',
+            'operational' => 'border border-success/25 bg-success/10 text-success',
+            'maintenance' => 'border border-warning/25 bg-warning/10 text-warning',
+            'faulty' => 'border border-danger/25 bg-danger/10 text-danger',
+            'retired' => 'border border-[var(--border)] bg-[var(--surface-2)] text-(--text-muted)',
         ],
         'ticketStatus' => [
-            'aberta' => 'border border-info/25 bg-info/10 text-info',
-            'em curso' => 'border border-warning/25 bg-warning/10 text-warning',
-            'pendente orçamento' => 'border border-warning/25 bg-warning/10 text-warning',
-            'fechada' => 'border border-success/25 bg-success/10 text-success',
-            'cancelada' => 'border border-danger/25 bg-danger/10 text-danger',
-            'recusada' => 'border border-danger/25 bg-danger/10 text-danger',
+            'open' => 'border border-info/25 bg-info/10 text-info',
+            'in_progress' => 'border border-warning/25 bg-warning/10 text-warning',
+            'pending_budget' => 'border border-warning/25 bg-warning/10 text-warning',
+            'closed' => 'border border-success/25 bg-success/10 text-success',
+            'cancelled' => 'border border-danger/25 bg-danger/10 text-danger',
+            'rejected' => 'border border-danger/25 bg-danger/10 text-danger',
         ],
         'priority' => [
-            'baixa' => 'border border-success/25 bg-success/10 text-success',
-            'média' => 'border border-warning/25 bg-warning/10 text-warning',
-            'alta' => 'border border-warning/25 bg-warning/10 text-warning',
-            'crítica' => 'border border-purple-500/30 bg-purple-500/10 text-purple-500',
+            'low' => 'border border-success/25 bg-success/10 text-success',
+            'medium' => 'border border-warning/25 bg-warning/10 text-warning',
+            'high' => 'border border-warning/25 bg-warning/10 text-warning',
+            'critical' => 'border border-purple-500/30 bg-purple-500/10 text-purple-500',
         ],
         'audit' => [
             'created' => 'border border-success/25 bg-success/10 text-success',
@@ -46,9 +46,9 @@
 
     $labelMaps = [
         'audit' => [
-            'created' => __('common.Criação'),
-            'updated' => __('common.Alteração'),
-            'deleted' => __('common.Eliminação'),
+            'created' => __('common.creation'),
+            'updated' => __('common.change'),
+            'deleted' => __('common.deletion'),
         ],
     ];
 

@@ -30,7 +30,7 @@ class ExportReportPdfJobsTest extends FeatureTestCase
 
         $this->assertDatabaseHas('notifications', [
             'user_id' => $admin->id,
-            'title' => 'Exportação PDF concluída',
+            'title' => 'PDF export completed',
             'type' => 'system',
         ]);
 
@@ -48,7 +48,7 @@ class ExportReportPdfJobsTest extends FeatureTestCase
 
         $this->assertDatabaseHas('notifications', [
             'user_id' => $admin->id,
-            'title' => 'Exportação PDF concluída',
+            'title' => 'PDF export completed',
         ]);
     }
 
@@ -56,13 +56,13 @@ class ExportReportPdfJobsTest extends FeatureTestCase
     public function export_equipment_qr_pdf_job_creates_a_notification_and_file(): void
     {
         $admin = $this->createAdmin();
-        $this->createEquipment(['name' => 'Prensa Hidráulica']);
+        $this->createEquipment(['name' => 'Hydraulic Press']);
 
         (new ExportEquipmentQrPdfJob($admin->id))->handle(app(QrCodeService::class));
 
         $this->assertDatabaseHas('notifications', [
             'user_id' => $admin->id,
-            'title' => 'Exportação PDF concluída',
+            'title' => 'PDF export completed',
             'type' => 'system',
         ]);
 
@@ -80,7 +80,7 @@ class ExportReportPdfJobsTest extends FeatureTestCase
 
         $this->assertDatabaseHas('notifications', [
             'user_id' => $admin->id,
-            'title' => 'Exportação PDF concluída',
+            'title' => 'PDF export completed',
         ]);
     }
 
@@ -89,11 +89,11 @@ class ExportReportPdfJobsTest extends FeatureTestCase
     {
         $admin = $this->createAdmin();
 
-        (new ExportStockCostsPdfJob($admin->id))->failed(new \RuntimeException('DomPDF indisponível'));
+        (new ExportStockCostsPdfJob($admin->id))->failed(new \RuntimeException('DomPDF unavailable'));
 
         $this->assertDatabaseHas('notifications', [
             'user_id' => $admin->id,
-            'title' => 'Falha na exportação PDF',
+            'title' => 'PDF export failed',
             'type' => 'system',
         ]);
     }

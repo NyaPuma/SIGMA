@@ -62,7 +62,7 @@ class StockManagementFeatureTest extends FeatureTestCase
             ->actingAs($technician)
             ->postJson('/api/admin/parts', [
                 'sku' => 'TST-001',
-                'name' => 'Peça teste',
+                'name' => 'Test part',
                 'unit_of_measure' => PartUnitOfMeasureEnum::Unit->value,
                 'cost_price' => 10,
                 'current_stock' => 0,
@@ -89,7 +89,7 @@ class StockManagementFeatureTest extends FeatureTestCase
                 'current_stock' => 10,
                 'min_stock' => 5,
                 'max_stock' => 50,
-                'location' => 'Armazém A · Prateleira 1',
+                'location' => 'Warehouse A · Shelf 1',
             ]);
 
         $response->assertStatus(201)
@@ -119,7 +119,7 @@ class StockManagementFeatureTest extends FeatureTestCase
                 'part_id' => $part->id,
                 'movement_type' => StockMovementTypeEnum::Out->value,
                 'quantity' => 6,
-                'reason' => 'Intervenção técnica',
+                'reason' => 'Technical intervention',
             ]);
 
         $response->assertStatus(201)
@@ -135,7 +135,7 @@ class StockManagementFeatureTest extends FeatureTestCase
             'movement_type' => StockMovementTypeEnum::Out->value,
             'quantity' => 6,
             'stock_after' => 14,
-            'reason' => 'Intervenção técnica',
+            'reason' => 'Technical intervention',
         ]);
     }
 
@@ -207,14 +207,14 @@ class StockManagementFeatureTest extends FeatureTestCase
         $this->withHeader('X-Auth-Token', $admin->api_token)
             ->actingAs($admin)
             ->postJson('/api/admin/tax-rates', [
-                'name' => 'Taxa Intermédia',
+                'name' => 'Intermediate rate',
                 'percent' => 13,
             ])
             ->assertStatus(201)
             ->assertJsonPath('tax_rate.percent', '13.00');
 
         $this->assertDatabaseHas('tax_rates', [
-            'name' => 'Taxa Intermédia',
+            'name' => 'Intermediate rate',
             'percent' => 13,
         ]);
     }
@@ -230,10 +230,10 @@ class StockManagementFeatureTest extends FeatureTestCase
             ->actingAs($admin)
             ->postJson('/api/admin/maintenance-plans', [
                 'equipment_id' => $equipment->id,
-                'name' => 'Revisão anual',
+                'name' => 'Annual review',
                 'interval_type' => MaintenancePlanIntervalTypeEnum::Days->value,
                 'interval_value' => 365,
-                'description' => 'Inspeção anual preventiva',
+                'description' => 'Annual preventive inspection',
                 'active' => true,
                 'parts' => [
                     ['part_id' => $partOne->id, 'expected_quantity' => 2],
@@ -242,7 +242,7 @@ class StockManagementFeatureTest extends FeatureTestCase
             ]);
 
         $response->assertStatus(201)
-            ->assertJsonPath('plan.name', 'Revisão anual');
+            ->assertJsonPath('plan.name', 'Annual review');
 
         $this->assertDatabaseHas('maintenance_plan_part', [
             'part_id' => $partOne->id,
@@ -264,7 +264,7 @@ class StockManagementFeatureTest extends FeatureTestCase
             ->actingAs($admin)
             ->postJson('/api/admin/maintenance-plans', [
                 'equipment_id' => $equipment->id,
-                'name' => 'Plano inválido',
+                'name' => 'Invalid plan',
                 'interval_type' => MaintenancePlanIntervalTypeEnum::Days->value,
                 'interval_value' => 30,
                 'parts' => [

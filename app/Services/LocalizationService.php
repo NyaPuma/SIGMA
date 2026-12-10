@@ -226,7 +226,7 @@ final class LocalizationService
         }
 
         return [
-            'language' => 'pt-PT',
+            'language' => app()->getLocale(),
             'currency' => 'EUR',
             'date_format' => 'd/m/Y',
             'time_format' => 'H:i',

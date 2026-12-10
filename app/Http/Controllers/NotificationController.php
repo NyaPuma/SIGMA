@@ -65,7 +65,7 @@ final class NotificationController extends Controller
 
         if (! $notification) {
             return response()->json([
-                'message' => __('common.Notificação não encontrada.'),
+                'message' => __('common.notification_not_found_2'),
             ], 404);
         }
 
@@ -73,7 +73,7 @@ final class NotificationController extends Controller
         $notification->save();
 
         return response()->json([
-            'message' => __('messages.Notificação marcada como lida com sucesso.'),
+            'message' => __('messages.notification_marked_as_read_successfully'),
             'notification' => new NotificationResource($notification),
         ]);
     }
@@ -102,7 +102,7 @@ final class NotificationController extends Controller
         ]);
 
         return response()->json([
-            'message' => __('common.Email de teste em processamento via fila.'),
+            'message' => __('common.test_email_being_processed_via_queue'),
         ]);
     }
 }

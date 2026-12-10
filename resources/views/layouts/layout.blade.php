@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ __('common.Gestão de Avarias') }}</title>
+    <title>{{ __('common.fault_management') }}</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800" rel="stylesheet">
@@ -45,7 +45,7 @@
         @include('ui.partials.locale-trigger')
     </div>
     <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--on-primary)]">
-        {{ __('common.Ir para o conteúdo') }}
+        {{ __('common.go_to_content') }}
     </a>
 
     <main id="main-content" role="main" tabindex="-1" class="min-h-screen">

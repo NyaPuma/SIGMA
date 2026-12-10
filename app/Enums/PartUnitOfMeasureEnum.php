@@ -24,14 +24,14 @@ enum PartUnitOfMeasureEnum: string
     public function label(): string
     {
         return match ($this) {
-            self::Unit => __('common.Unidade'),
-            self::Meter => __('common.Metro'),
-            self::Liter => __('common.Litro'),
-            self::Kg => __('common.Quilograma (kg)'),
-            self::Pair => __('common.Par'),
-            self::Set => __('common.Kit / Conjunto'),
-            self::Roll => __('common.Rolo'),
-            self::Other => __('common.Outro'),
+            self::Unit => __('common.unit'),
+            self::Meter => __('common.subway'),
+            self::Liter => __('common.liter'),
+            self::Kg => __('common.kilogram_kg'),
+            self::Pair => __('common.pair'),
+            self::Set => __('common.kit_set'),
+            self::Roll => __('common.roll'),
+            self::Other => __('common.other'),
         };
     }
 

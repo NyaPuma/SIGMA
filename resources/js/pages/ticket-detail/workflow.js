@@ -24,7 +24,7 @@ export function showPriorityWarning(urgentCount, currentPriority, ticketId, acti
 
             const assigned = document.createElement('span');
             assigned.className = 'font-bold text-warning';
-            assigned.textContent = (t.ofThemAssignedToYou || ':count delas estão atribuídas a si.')
+            assigned.textContent = (t.ofThemAssignedToYou || ':count of them are assigned to you.')
                 .replace(':count', myUrgentCount);
 
             countElement.append(assigned);
@@ -37,8 +37,8 @@ export function showPriorityWarning(urgentCount, currentPriority, ticketId, acti
     }
     if (actionElement) {
         actionElement.textContent = actionType === 'close'
-            ? (translations().aboutToCloseIgnoring || 'Está prestes a encerrar este ticket ignorando os mais urgentes.')
-            : (translations().aboutToStartIgnoring || 'Está prestes a iniciar este ticket ignorando os mais urgentes.');
+            ? (translations().aboutToCloseIgnoring || 'You are about to close this ticket ignoring the more urgent ones.')
+            : (translations().aboutToStartIgnoring || 'You are about to start this ticket ignoring the more urgent ones.');
     }
 
     setPendingAction({ ticketId, actionType });

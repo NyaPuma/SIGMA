@@ -11,20 +11,20 @@ class TicketLookupSeeder extends Seeder
 {
     public function run(): void
     {
-        $hardware = $this->ensureType('HARDWARE', 'Hardware', 'Problemas físicos em computadores, impressoras, periféricos ou componentes.');
-        $software = $this->ensureType('SOFTWARE', 'Software', 'Problemas com o Sistema Operativo, aplicações, licenças ou lentidão de software.');
-        $rede = $this->ensureType('REDE', 'Rede / Internet', 'Falhas de ligação, cablagem, Wi-Fi, routers ou acesso a servidores locais.');
+        $hardware = $this->ensureType('HARDWARE', 'Hardware', 'Physical problems in computers, printers, peripherals or components.');
+        $software = $this->ensureType('SOFTWARE', 'Software', 'Problems with the operating system, applications, licenses or slow software.');
+        $network = $this->ensureType('NETWORK', 'Network / Internet', 'Connection failures, cabling, Wi-Fi, routers or local server access.');
 
-        $this->ensureStatus('ABERTA', TicketStatusEnum::Open->value, 'Ticket registado com sucesso e a aguardar triagem ou atribuição de técnico.', null);
-        $this->ensureStatus('EM_CURSO', TicketStatusEnum::InProgress->value, 'A avaria está a ser analisada ou reparada por um técnico responsável.', null);
-        $this->ensureStatus('FECHADA', TicketStatusEnum::Closed->value, 'A intervenção foi concluída e o problema foi dado como resolvido.', null);
-        $this->ensureStatus('AGUARDA_PECAS', 'aguarda peças', 'A reparação física está suspensa até que os componentes necessários cheguem.', $hardware->id);
-        $this->ensureStatus('CANCELADA', TicketStatusEnum::Cancelled->value, 'O ticket foi cancelado pelo utilizador antes da intervenção começar.', null);
-        $this->ensureStatus('PENDENTE_ORCAMENTO', TicketStatusEnum::PendingBudget->value, 'A reparação aguardou aprovação orçamental por parte da direção.', null);
-        $this->ensureStatus('RECUSADA', TicketStatusEnum::Rejected->value, 'O pedido de orçamento foi rejeitado e o processo não prosseguiu.', null);
+        $this->ensureStatus('OPEN', TicketStatusEnum::Open->value, 'Ticket registered successfully and awaiting triage or technician assignment.', null);
+        $this->ensureStatus('IN_PROGRESS', TicketStatusEnum::InProgress->value, 'The fault is being analyzed or repaired by the responsible technician.', null);
+        $this->ensureStatus('CLOSED', TicketStatusEnum::Closed->value, 'The intervention is complete and the problem is considered resolved.', null);
+        $this->ensureStatus('WAITING_PARTS', 'waiting_parts', 'The physical repair is on hold until the required components arrive.', $hardware->id);
+        $this->ensureStatus('CANCELLED', TicketStatusEnum::Cancelled->value, 'The user cancelled the ticket before the intervention started.', null);
+        $this->ensureStatus('PENDING_BUDGET', TicketStatusEnum::PendingBudget->value, 'The repair is awaiting budget approval from management.', null);
+        $this->ensureStatus('REJECTED', TicketStatusEnum::Rejected->value, 'The budget request was rejected and the process did not continue.', null);
 
-        $this->ensureStatus('EM_REVISAO', 'em revisão', 'Estado de validação complementar para tickets com informação incompleta.', $software->id);
-        $this->ensureStatus('SEM_REDE', 'sem rede', 'Estado usado para reportar falhas de conectividade temporárias.', $rede->id);
+        $this->ensureStatus('UNDER_REVIEW', 'under_review', 'Supplementary validation state for tickets with incomplete information.', $software->id);
+        $this->ensureStatus('NO_NETWORK', 'no_network', 'State used to report temporary connectivity failures.', $network->id);
     }
 
     private function ensureType(string $code, string $name, string $description): TicketType

@@ -90,7 +90,7 @@ class BudgetCalculatorServiceTest extends TestCase
     {
         $ticket = new Ticket(['budget_details' => [
             ['type' => 'material', 'description' => 'Cabo', 'quantity' => 2, 'unit_price' => 50],
-            ['type' => 'labor', 'description' => 'Instalação', 'hours' => 3, 'hourly_rate' => 20],
+            ['type' => 'labor', 'description' => 'Installation', 'hours' => 3, 'hourly_rate' => 20],
         ]]);
 
         $breakdown = $this->service->getBreakdown($ticket);

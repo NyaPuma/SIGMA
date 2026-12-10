@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Kommentar lagt til',
     'attachment_added' => 'Vedlegg lagt til',
     'budget_request' => 'Budsjettforespørsel',
-    'Estatísticas' => 'Statistikk',
+    'statistics' => 'Statistikk',
 ];

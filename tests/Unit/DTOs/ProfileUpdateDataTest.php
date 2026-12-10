@@ -22,11 +22,11 @@ class ProfileUpdateDataTest extends TestCase
     public function it_creates_dto_from_request_and_normalizes_email(): void
     {
         $dto = ProfileUpdateData::fromRequest([
-            'name' => '  João  ',
+            'name' => '  John  ',
             'email' => '  JOAO@Example.com  ',
         ]);
 
-        $this->assertEquals('João', $dto->name);
+        $this->assertEquals('John', $dto->name);
         $this->assertEquals('joao@example.com', $dto->email);
     }
 
@@ -42,15 +42,15 @@ class ProfileUpdateDataTest extends TestCase
     #[Test]
     public function it_filters_null_fields_in_to_array(): void
     {
-        $dto = new ProfileUpdateData(name: 'João');
+        $dto = new ProfileUpdateData(name: 'John');
 
-        $this->assertEquals(['name' => 'João'], $dto->toArray());
+        $this->assertEquals(['name' => 'John'], $dto->toArray());
     }
 
     #[Test]
     public function it_detects_whether_changes_exist(): void
     {
-        $this->assertTrue((new ProfileUpdateData(name: 'João'))->hasChanges());
+        $this->assertTrue((new ProfileUpdateData(name: 'John'))->hasChanges());
         $this->assertFalse((new ProfileUpdateData)->hasChanges());
     }
 

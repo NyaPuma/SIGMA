@@ -4,14 +4,14 @@
     {{-- Desktop Branding --}}
     <div id="desktopBranding" class="ui-sidebar__branding">
         <div class="flex items-center gap-4">
-            <x-ui.buttons.icon-button type="button" data-action="toggle-sidebar" variant="primary" size="md" class="font-black shadow-md shadow-primary/20 shrink-0" aria-label="{{ __('common.Recolher menu') }}">
+            <x-ui.buttons.icon-button type="button" data-action="toggle-sidebar" variant="primary" size="md" class="font-black shadow-md shadow-primary/20 shrink-0" aria-label="{{ __('common.collapse_menu') }}">
                 ☰
             </x-ui.buttons.icon-button>
         </div>
     </div>
 
     {{-- Desktop Navigation Links --}}
-    <nav class="ui-sidebar__nav" aria-label="{{ __('common.Navegação principal') }}">
+    <nav class="ui-sidebar__nav" aria-label="{{ __('common.main_navigation') }}">
         @foreach ($navItems as $item)
             @php
                 $isActive = request()->is($item['active']);

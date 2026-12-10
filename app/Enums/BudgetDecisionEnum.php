@@ -12,8 +12,8 @@ enum BudgetDecisionEnum: string
     public function label(): string
     {
         return match ($this) {
-            self::Approve => __('common.Aprovar'),
-            self::Reject => __('common.Rejeitar'),
+            self::Approve => __('common.approve'),
+            self::Reject => __('common.reject'),
         };
     }
 

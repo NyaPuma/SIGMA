@@ -55,19 +55,19 @@ class SecurityVulnerabilitiesTest extends TestCase
 
         $authenticatedOperator = $operator instanceof User ? $operator : User::findOrFail($operator->id);
 
-        $xssPayload = "<script>alert('XSS')</script>Avaria no motor";
+        $xssPayload = "<script>alert('XSS')</script>Engine fault";
 
         $response = $this->actingAs($authenticatedOperator)
             ->withHeader('X-Auth-Token', $operator->api_token)
             ->postJson('/api/tickets', [
-                'title' => 'Avaria XSS Test',
+                'title' => 'XSS Test Fault',
                 'description' => $xssPayload,
-                'priority' => 'média',
+                'priority' => 'medium',
             ]);
 
         $response->assertStatus(201);
         $this->assertDatabaseHas('tickets', [
-            'title' => 'Avaria XSS Test',
+            'title' => 'XSS Test Fault',
         ]);
     }
 

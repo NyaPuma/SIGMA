@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Kommentaar lisatup',
     'attachment_added' => 'Manusk lisatup',
     'budget_request' => 'Eelarve taotlus',
-    'Estatísticas' => 'Statistika',
+    'statistics' => 'Statistika',
 ];

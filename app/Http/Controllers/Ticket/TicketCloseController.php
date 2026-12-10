@@ -35,7 +35,7 @@ final class TicketCloseController extends Controller
         // 2. Initial state validation
         if (! $ticket->hasStatus(TicketStatusEnum::InProgress)) {
             return response()->json([
-                'message' => __('tickets.Apenas tickets com o estado "Em Curso" podem ser fechados rapidamente.'),
+                'message' => __('tickets.only_tickets_in_the_in_progress_state_can_be_closed_quickly_2'),
             ], 422);
         }
 
@@ -43,11 +43,11 @@ final class TicketCloseController extends Controller
 
         $reportRaw = $request->input('technical_report');
 
-        // `float()`/`integer()` devolvem 0 quando a chave não vem no pedido, e zero é um
-        // valor legítimo ("custo 0 €"), por isso a distinção presença/ausência tem de ser
-        // feita aqui: ausente = null = "não tocar na coluna", tal como já acontece com o
-        // relatório. Sem isto, fechar sem preencher custo/minutos apagava os valores que
-        // o técnico tinha registado mais cedo.
+        // `float()`/`integer()` return 0 when the key is absent from the request, and
+        // zero is a legitimate value ("€0 cost"), so presence/absence must be
+        // distinguished here: absent = null = "leave the column alone", as already
+        // happens with the report. Without this, closing without filling cost/minutes
+        // erased the values the technician had recorded earlier.
         $cost = $request->filled('cost') ? $request->float('cost') : null;
         $minutesSpent = $request->filled('minutes_spent') ? $request->integer('minutes_spent') : null;
 
@@ -65,7 +65,7 @@ final class TicketCloseController extends Controller
         $ticket->loadMissing(['equipment', 'room', 'technician', 'status']);
 
         return response()->json([
-            'message' => __('messages.Ticket fechado com sucesso.'),
+            'message' => __('messages.ticket_closed_successfully'),
             'ticket' => new TicketResource($ticket),
         ]);
     }
@@ -88,7 +88,7 @@ final class TicketCloseController extends Controller
             if ($higherPriority['has_higher']) {
                 return response()->json([
                     'warning' => true,
-                    'message' => __('tickets.Existem :total ticket(s) de prioridade mais alta por atender.', [
+                    'message' => __('tickets.there_are_total_higher_priority_ticket_s_to_be_answered', [
                         'total' => $higherPriority['total'],
                     ]),
                     'urgent_tickets_count' => $higherPriority['total'],
@@ -126,7 +126,7 @@ final class TicketCloseController extends Controller
         $formattedCost = $this->localization->formatDecimal($cost);
         $this->notificationService->notifyTicketClosed(
             $ticket,
-            __('tickets.O ticket #:id - :title foi concluído e fechado com custo final de :cost €.', [
+            __('tickets.ticket_id_title_was_completed_and_closed_with_a_final_cost_o', [
                 'id' => $ticket->id,
                 'title' => $ticket->title,
                 'cost' => $formattedCost,
@@ -136,7 +136,7 @@ final class TicketCloseController extends Controller
         $ticket->loadMissing(['equipment', 'room', 'technician', 'status']);
 
         return response()->json([
-            'message' => __('messages.Intervenção concluída e ticket fechado com sucesso.'),
+            'message' => __('messages.intervention_completed_and_ticket_closed_successfully'),
             'ticket' => new TicketResource($ticket),
         ]);
     }

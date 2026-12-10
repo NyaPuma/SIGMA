@@ -11,11 +11,11 @@
 --}}
 
 @props([
-    'badge' => __('dashboard.Dashboard Analítico'),
-    'title' => __('common.Centro de Monitorização da Plataforma'),
-    'description' => __('tickets.Visualize em tempo real o desempenho operacional, acompanhe indicadores de manutenção, distribuição dos equipamentos, produtividade da equipa técnica e evolução das ocorrências registadas.'),
-    'statusTitle' => __('common.Operacional'),
-    'statusDescription' => __('common.Todos os serviços encontram-se disponíveis.'),
+    'badge' => __('dashboard.analytical_dashboard'),
+    'title' => __('common.platform_monitoring_center'),
+    'description' => __('tickets.view_operational_performance_in_real_time_monitor_maintenanc'),
+    'statusTitle' => __('common.operational'),
+    'statusDescription' => __('common.all_services_are_available'),
     'statusLabel' => __('common.Online'),
 ])
 
@@ -47,7 +47,7 @@
             {{-- Operational Status Card --}}
             <div class="flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-[var(--surface-2)] p-7">
                 <div>
-                    <x-ui.text.eyebrow as="p">{{ __('common.Estado') }}</x-ui.text.eyebrow>
+                    <x-ui.text.eyebrow as="p">{{ __('common.state') }}</x-ui.text.eyebrow>
                     <h2 class="mt-4 text-3xl font-black text-[var(--text)]">{{ $statusTitle }}</h2>
                     <p class="mt-2 text-sm text-[var(--text-soft)]">{{ $statusDescription }}</p>
                 </div>

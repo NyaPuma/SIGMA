@@ -13,7 +13,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | Relações
+            | Relationships
             |--------------------------------------------------------------------------
             */
 
@@ -27,7 +27,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | Informação do Ficheiro
+            | File Information
             |--------------------------------------------------------------------------
             */
 
@@ -65,11 +65,11 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | Índices
+            | Indexes
             |--------------------------------------------------------------------------
             */
 
-            // Listagem de anexos por ticket (mais frequente)
+            // Attachment listing per ticket (most frequent)
             $table->index(
                 ['ticket_id', 'created_at'],
                 'attachments_ticket_created_idx'

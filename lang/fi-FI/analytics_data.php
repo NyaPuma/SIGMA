@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Kommentti lisätty',
     'attachment_added' => 'Liite lisätty',
     'budget_request' => 'Budjettipyyntö',
-    'Estatísticas' => 'Tilastot',
+    'statistics' => 'Tilastot',
 ];

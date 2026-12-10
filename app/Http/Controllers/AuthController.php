@@ -40,7 +40,7 @@ final class AuthController extends Controller
 
         if ($attempts >= $maxAttempts) {
             return response()->json([
-                'message' => __('common.Conta temporariamente bloqueada. Tente novamente mais tarde.'),
+                'message' => __('common.account_temporarily_blocked_please_try_again_later'),
             ], 429)->header('Retry-After', (string) ($lockoutMinutes * 60));
         }
 
@@ -60,7 +60,7 @@ final class AuthController extends Controller
             }
 
             return response()->json([
-                'message' => __('common.Credenciais inválidas.'),
+                'message' => __('common.invalid_credentials'),
             ], 401);
         }
 

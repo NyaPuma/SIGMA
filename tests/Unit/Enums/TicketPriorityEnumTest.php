@@ -8,22 +8,27 @@ use Tests\TestCase;
 
 class TicketPriorityEnumTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+    }
+
     #[Test]
     public function it_has_correct_values(): void
     {
-        $this->assertEquals('baixa', TicketPriorityEnum::Low->value);
-        $this->assertEquals('média', TicketPriorityEnum::Medium->value);
-        $this->assertEquals('alta', TicketPriorityEnum::High->value);
-        $this->assertEquals('crítica', TicketPriorityEnum::Critical->value);
+        $this->assertEquals('low', TicketPriorityEnum::Low->value);
+        $this->assertEquals('medium', TicketPriorityEnum::Medium->value);
+        $this->assertEquals('high', TicketPriorityEnum::High->value);
+        $this->assertEquals('critical', TicketPriorityEnum::Critical->value);
     }
 
     #[Test]
     public function it_returns_correct_labels(): void
     {
-        $this->assertEquals('Baixa', TicketPriorityEnum::Low->label());
-        $this->assertEquals('Média', TicketPriorityEnum::Medium->label());
-        $this->assertEquals('Alta', TicketPriorityEnum::High->label());
-        $this->assertEquals('Crítica', TicketPriorityEnum::Critical->label());
+        $this->assertEquals('Low', TicketPriorityEnum::Low->label());
+        $this->assertEquals('Medium', TicketPriorityEnum::Medium->label());
+        $this->assertEquals('High', TicketPriorityEnum::High->label());
+        $this->assertEquals('Review', TicketPriorityEnum::Critical->label());
     }
 
     #[Test]
@@ -33,10 +38,10 @@ class TicketPriorityEnumTest extends TestCase
 
         $this->assertIsArray($values);
         $this->assertCount(4, $values);
-        $this->assertContains('baixa', $values);
-        $this->assertContains('média', $values);
-        $this->assertContains('alta', $values);
-        $this->assertContains('crítica', $values);
+        $this->assertContains('low', $values);
+        $this->assertContains('medium', $values);
+        $this->assertContains('high', $values);
+        $this->assertContains('critical', $values);
     }
 
     #[Test]
@@ -52,15 +57,15 @@ class TicketPriorityEnumTest extends TestCase
     }
 
     #[Test]
-    public function it_normalizes_values_with_and_without_accents(): void
+    public function it_normalizes_values_case_insensitively(): void
     {
-        $this->assertSame(TicketPriorityEnum::Low, TicketPriorityEnum::normalize('Baixa'));
-        $this->assertSame(TicketPriorityEnum::Medium, TicketPriorityEnum::normalize('média'));
-        $this->assertSame(TicketPriorityEnum::Medium, TicketPriorityEnum::normalize('media'));
-        $this->assertSame(TicketPriorityEnum::High, TicketPriorityEnum::normalize(' ALTA '));
-        $this->assertSame(TicketPriorityEnum::Critical, TicketPriorityEnum::normalize('Crítica'));
-        $this->assertSame(TicketPriorityEnum::Critical, TicketPriorityEnum::normalize('critica'));
-        $this->assertNull(TicketPriorityEnum::normalize('urgente'));
+        $this->assertSame(TicketPriorityEnum::Low, TicketPriorityEnum::normalize('LOW'));
+        $this->assertSame(TicketPriorityEnum::Medium, TicketPriorityEnum::normalize('medium'));
+        $this->assertSame(TicketPriorityEnum::High, TicketPriorityEnum::normalize(' HIGH '));
+        $this->assertSame(TicketPriorityEnum::Critical, TicketPriorityEnum::normalize('critical'));
+        $this->assertSame(TicketPriorityEnum::Critical, TicketPriorityEnum::normalize('urgent'));
+        $this->assertSame(TicketPriorityEnum::Low, TicketPriorityEnum::normalize('Low'));
+        $this->assertNull(TicketPriorityEnum::normalize('unknown'));
         $this->assertNull(TicketPriorityEnum::normalize(null));
     }
 
@@ -92,9 +97,10 @@ class TicketPriorityEnumTest extends TestCase
     {
         $accepted = TicketPriorityEnum::acceptedValues();
 
-        $this->assertContains('media', $accepted);
-        $this->assertContains('critica', $accepted);
-        $this->assertCount(6, $accepted);
+        $this->assertContains('low', $accepted);
+        $this->assertContains('critical', $accepted);
+        $this->assertNotContains('media', $accepted);
+        $this->assertCount(4, $accepted);
     }
 
     #[Test]

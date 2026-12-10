@@ -40,9 +40,9 @@ final class CloseTicketRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'actual_cost' => __('common.custo real'),
-            'report' => __('common.relatório técnico'),
-            'force' => __('common.forçar encerramento'),
+            'actual_cost' => __('common.real_cost'),
+            'report' => __('common.technical_report_2'),
+            'force' => __('common.force_quit'),
         ];
     }
 
@@ -54,11 +54,11 @@ final class CloseTicketRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'actual_cost.required' => __('validation.O custo real é obrigatório.'),
-            'actual_cost.numeric' => __('validation.O custo real deve ser um valor numérico.'),
-            'actual_cost.min' => __('equipment.O custo real não pode ser um valor negativo.'),
-            'report.max' => __('common.O relatório técnico não pode exceder 5000 caracteres.'),
-            'force.boolean' => __('validation.O campo forçar encerramento deve ser verdadeiro ou falso.'),
+            'actual_cost.required' => __('validation.actual_cost_is_required'),
+            'actual_cost.numeric' => __('validation.the_actual_cost_must_be_a_numerical_value'),
+            'actual_cost.min' => __('equipment.the_actual_cost_cannot_be_a_negative_value'),
+            'report.max' => __('common.the_technical_report_cannot_exceed_5000_characters'),
+            'force.boolean' => __('validation.the_force_quit_field_must_be_true_or_false'),
         ];
     }
 }

@@ -26,11 +26,11 @@ class DesignSystemComponentsTest extends TestCase
     #[Test]
     public function button_component_renders_default_and_anchor_variants(): void
     {
-        $html = $this->renderBlade('<x-button.button>Guardar</x-button.button>');
+        $html = $this->renderBlade('<x-button.button>Save</x-button.button>');
 
         $this->assertStringContainsString('<button', $html);
         $this->assertStringContainsString('ui-button--primary', $html);
-        $this->assertStringContainsString('Guardar', $html);
+        $this->assertStringContainsString('Save', $html);
 
         $link = $this->renderBlade('<x-button.button href="/ui/tickets" variant="secondary">Voltar</x-button.button>');
 
@@ -52,66 +52,66 @@ class DesignSystemComponentsTest extends TestCase
     #[Test]
     public function card_component_renders_content_and_link_state(): void
     {
-        $html = $this->renderBlade('<x-card.card>Conteúdo do cartão</x-card.card>');
+        $html = $this->renderBlade('<x-card.card>Card content</x-card.card>');
 
         $this->assertStringContainsString('ui-card', $html);
-        $this->assertStringContainsString('Conteúdo do cartão', $html);
+        $this->assertStringContainsString('Card content', $html);
 
-        $link = $this->renderBlade('<x-card.card href="/ui/rooms/1">Sala 1</x-card.card>');
+        $link = $this->renderBlade('<x-card.card href="/ui/rooms/1">Room 1</x-card.card>');
 
         $this->assertStringContainsString('href="/ui/rooms/1"', $link);
-        $this->assertStringContainsString('Sala 1', $link);
+        $this->assertStringContainsString('Room 1', $link);
     }
 
     #[Test]
     public function card_component_renders_loading_skeleton_state(): void
     {
-        $html = $this->renderBlade('<x-card.card loading>A carregar...</x-card.card>');
+        $html = $this->renderBlade('<x-card.card loading>Loading...</x-card.card>');
 
         $this->assertStringContainsString('ui-card--loading', $html);
         $this->assertStringContainsString('aria-busy="true"', $html);
         $this->assertStringContainsString('ui-card-skeleton', $html);
-        $this->assertStringContainsString('A carregar...', $html);
+        $this->assertStringContainsString('Loading...', $html);
     }
 
     #[Test]
     public function badge_component_renders_label_dot_and_pill_variants(): void
     {
-        $html = $this->renderBlade('<x-card.badge variant="success" dot pill>Ativo</x-card.badge>');
+        $html = $this->renderBlade('<x-card.badge variant="success" dot pill>Active</x-card.badge>');
 
         $this->assertStringContainsString('ui-card-badge--success', $html);
         $this->assertStringContainsString('ui-card-badge--pill', $html);
         $this->assertStringContainsString('ui-card-badge--has-dot', $html);
-        $this->assertStringContainsString('Ativo', $html);
+        $this->assertStringContainsString('Active', $html);
     }
 
     #[Test]
     public function alert_component_renders_title_and_slot_content(): void
     {
         $html = $this->renderBlade(
-            '<x-card.alert variant="danger" title="Erro">Verifique os dados.</x-card.alert>'
+            '<x-card.alert variant="danger" title="Error">Check the data.</x-card.alert>'
         );
 
         $this->assertStringContainsString('ui-card-alert--danger', $html);
-        $this->assertStringContainsString('Erro', $html);
-        $this->assertStringContainsString('Verifique os dados.', $html);
+        $this->assertStringContainsString('Error', $html);
+        $this->assertStringContainsString('Check the data.', $html);
     }
 
     #[Test]
     public function input_component_renders_label_hint_and_error_state(): void
     {
         $html = $this->renderBlade(
-            '<x-input.input name="email" label="E-mail" placeholder="a@b.pt" required hint="Será usado para login" />'
+            '<x-input.input name="email" label="E-mail" placeholder="a@b.pt" required hint="Will be used for login" />'
         );
 
         $this->assertStringContainsString('ui-input-field', $html);
         $this->assertStringContainsString('E-mail', $html);
         $this->assertStringContainsString('required', $html);
-        $this->assertStringContainsString('Será usado para login', $html);
+        $this->assertStringContainsString('Will be used for login', $html);
         $this->assertStringContainsString('aria-invalid="false"', $html);
 
         $errors = new ViewErrorBag;
-        $errors->put('default', new MessageBag(['email' => 'O campo e-mail é obrigatório.']));
+        $errors->put('default', new MessageBag(['email' => 'The e-mail field is required.']));
 
         View::share('errors', $errors);
 
@@ -119,26 +119,26 @@ class DesignSystemComponentsTest extends TestCase
 
         $this->assertStringContainsString('ui-input-field--error', $errorHtml);
         $this->assertStringContainsString('aria-invalid="true"', $errorHtml);
-        $this->assertStringContainsString('O campo e-mail é obrigatório.', $errorHtml);
+        $this->assertStringContainsString('The e-mail field is required.', $errorHtml);
     }
 
     #[Test]
     public function pill_component_renders_tone_and_text(): void
     {
-        $html = $this->renderBlade('<x-ui.text.pill tone="success">Concluído</x-ui.text.pill>');
+        $html = $this->renderBlade('<x-ui.text.pill tone="success">Completed</x-ui.text.pill>');
 
-        $this->assertStringContainsString('Concluído', $html);
+        $this->assertStringContainsString('Completed', $html);
     }
 
     #[Test]
     public function page_header_partial_renders_header_and_slot(): void
     {
         $html = $this->renderBlade(
-            '<x-ui.partials.page-header title="Painel" subtitle="Resumo geral">Corpo do painel</x-ui.partials.page-header>'
+            '<x-ui.partials.page-header title="Panel" subtitle="General summary">Panel body</x-ui.partials.page-header>'
         );
 
-        $this->assertStringContainsString('Painel', $html);
-        $this->assertStringContainsString('Resumo geral', $html);
-        $this->assertStringContainsString('Corpo do painel', $html);
+        $this->assertStringContainsString('Panel', $html);
+        $this->assertStringContainsString('General summary', $html);
+        $this->assertStringContainsString('Panel body', $html);
     }
 }

@@ -4,7 +4,7 @@ return [
     'urgent' => 'Steidzams',
     'normal' => 'Nērmāls',
     'web' => 'Web',
-    'qr' => 'QR Code',
+    'qr' => 'QR kods',
     'api' => 'API',
     'mobile' => 'Mobile',
     'phone' => 'Telefons',
@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Komentārs pievienots',
     'attachment_added' => 'Pielikums pievienots',
     'budget_request' => 'Budžeta pieprasījums',
-    'Estatísticas' => 'Statistika',
+    'statistics' => 'Statistika',
 ];

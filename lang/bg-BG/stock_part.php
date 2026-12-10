@@ -8,5 +8,5 @@ return [
     'details' => 'детайли',
     'edit' => 'редактиране',
     'empty' => 'празно',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Праг, над който бюджетът изисква одобрение.',
+    'threshold_above_which_a_budget_needs_approval' => 'Праг, над който бюджетът изисква одобрение.',
 ];

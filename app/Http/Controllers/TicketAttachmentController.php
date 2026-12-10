@@ -45,7 +45,7 @@ final class TicketAttachmentController extends Controller
         ]);
 
         return response()->json([
-            'message' => __('messages.Fotografia carregada com sucesso.'),
+            'message' => __('messages.photo_uploaded_successfully'),
             'attachment' => new TicketAttachmentResource($attachment),
         ], 201);
     }
@@ -76,7 +76,7 @@ final class TicketAttachmentController extends Controller
         // 2. Ensure referential integrity between the attachment and the ticket
         if ($attachment->ticket_id !== $ticket->id) {
             return response()->json([
-                'message' => __('tickets.Anexo não encontrado para este ticket.'),
+                'message' => __('tickets.attachment_not_found_for_this_ticket'),
             ], 404);
         }
 
@@ -89,7 +89,7 @@ final class TicketAttachmentController extends Controller
         $attachment->delete();
 
         return response()->json([
-            'message' => __('messages.Fotografia removida com sucesso.'),
+            'message' => __('messages.photo_removed_successfully'),
         ]);
     }
 }

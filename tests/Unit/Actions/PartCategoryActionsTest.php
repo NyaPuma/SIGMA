@@ -21,15 +21,15 @@ final class PartCategoryActionsTest extends DatabaseTestCase
     public function test_it_creates_a_part_category(): void
     {
         // Act
-        $category = $this->action->create('Componentes Elétricos', true);
+        $category = $this->action->create('Electrical Components', true);
 
         // Assert
         $this->assertInstanceOf(PartCategory::class, $category);
-        $this->assertSame('Componentes Elétricos', $category->name);
+        $this->assertSame('Electrical Components', $category->name);
         $this->assertTrue($category->active);
         $this->assertDatabaseHas('part_categories', [
             'id' => $category->id,
-            'name' => 'Componentes Elétricos',
+            'name' => 'Electrical Components',
             'active' => true,
         ]);
     }

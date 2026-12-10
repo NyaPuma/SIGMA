@@ -36,13 +36,13 @@ final class SqlPatternTest extends FeatureTestCase
     #[Test]
     public function it_matches_rows_whose_value_contains_a_literal_percent(): void
     {
-        Equipment::factory()->create(['name' => 'Álcool 70% iso']);
+        Equipment::factory()->create(['name' => 'Isopropyl alcohol 70%']);
         Equipment::factory()->create(['name' => 'Detergente neutro']);
 
         $query = Equipment::query();
         SqlPattern::whereContains($query, ['name'], '70%');
 
-        $this->assertSame(['Álcool 70% iso'], $query->pluck('name')->all());
+        $this->assertSame(['Isopropyl alcohol 70%'], $query->pluck('name')->all());
     }
 
     #[Test]

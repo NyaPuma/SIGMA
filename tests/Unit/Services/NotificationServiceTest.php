@@ -33,17 +33,17 @@ class NotificationServiceTest extends FeatureTestCase
         $ticket = $this->createTicket();
         $creatorId = $ticket->user_id;
 
-        $this->service->notifyBudgetSubmitted($ticket, 'Orçamento submetido.');
+        $this->service->notifyBudgetSubmitted($ticket, 'Budget submitted.');
 
         $this->assertDatabaseHas('notifications', [
             'user_id' => $admin->id,
             'type' => NotificationTypeEnum::BudgetRequest->value,
-            'message' => 'Orçamento submetido.',
+            'message' => 'Budget submitted.',
         ]);
         $this->assertDatabaseHas('notifications', [
             'user_id' => $creatorId,
             'type' => NotificationTypeEnum::BudgetSubmitted->value,
-            'message' => 'Orçamento submetido.',
+            'message' => 'Budget submitted.',
         ]);
     }
 
@@ -143,7 +143,7 @@ class NotificationServiceTest extends FeatureTestCase
     {
         $ticket = new Ticket(['user_id' => null, 'id' => 1]);
 
-        $this->service->notifyTicketClosed($ticket, 'Sem criador.');
+        $this->service->notifyTicketClosed($ticket, 'No creator.');
 
         $this->assertEquals(
             0,

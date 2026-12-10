@@ -112,7 +112,7 @@ final class RateLimitMiddleware
         $retryAfter = $this->limiter->availableIn($key);
 
         $response = response()->json([
-            'message' => __('common.Demasiadas tentativas. Tente novamente mais tarde.'),
+            'message' => __('common.too_many_tries_please_try_again_later'),
             'retry_after' => $retryAfter,
         ], 429);
 

@@ -65,7 +65,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(function (InvalidArgumentException $e) {
             // Domain rules raise these; vendor/framework ones must not leak internals in production.
             $message = app()->environment('production')
-                ? __('validation.Dados inválidos')
+                ? __('validation.invalid_data')
                 : $e->getMessage();
 
             return response()->json(['message' => $message], 422);

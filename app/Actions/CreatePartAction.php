@@ -44,7 +44,7 @@ final readonly class CreatePartAction
                     part: $part,
                     movementType: StockMovementTypeEnum::In,
                     quantity: $data->currentStock,
-                    reason: __('stock.Stock inicial de catalogação'),
+                    reason: __('stock.initial_cataloging_stock'),
                 );
             }
 

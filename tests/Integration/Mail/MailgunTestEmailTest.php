@@ -37,6 +37,6 @@ class MailgunTestEmailTest extends TestCase
             ->postJson('/notifications/test-email');
 
         $response->assertOk();
-        $response->assertJsonPath('message', 'Email de teste em processamento via fila.');
+        $response->assertJsonPath('message', 'Test email being processed via queue.');
     }
 }

@@ -4,10 +4,10 @@ namespace App\Enums;
 
 enum PublicTicketProblemTypeEnum: string
 {
-    case Breakdown = 'avaria';
-    case Preventive = 'manutencao_preventiva';
-    case Consumables = 'falta_consumiveis';
-    case Other = 'outro';
+    case Breakdown = 'breakdown';
+    case Preventive = 'preventive_maintenance';
+    case Consumables = 'missing_consumables';
+    case Other = 'other';
 
     /**
      * Return all raw enum values in a simple array.
@@ -24,10 +24,10 @@ enum PublicTicketProblemTypeEnum: string
     public function label(): string
     {
         return match ($this) {
-            self::Breakdown => __('common.Avaria'),
-            self::Preventive => __('maintenance_plan.Manutenção Preventiva'),
-            self::Consumables => __('common.Falta de Consumíveis'),
-            self::Other => __('common.Outro'),
+            self::Breakdown => __('common.breakdown'),
+            self::Preventive => __('maintenance_plan.preventive_maintenance'),
+            self::Consumables => __('common.lack_of_consumables'),
+            self::Other => __('common.other'),
         };
     }
 
@@ -73,10 +73,8 @@ enum PublicTicketProblemTypeEnum: string
         $sanitized = mb_strtolower(trim($value));
 
         return match ($sanitized) {
-            'breakdown', 'avaria' => self::Breakdown,
-            'preventive', 'manutencao_preventiva', 'manutenção preventiva', 'manutencao preventiva' => self::Preventive,
-            'consumables', 'falta_consumiveis', 'falta de consumíveis', 'falta de consumiveis' => self::Consumables,
-            'other', 'outro' => self::Other,
+            'preventive' => self::Preventive,
+            'consumables' => self::Consumables,
             default => self::tryFrom($sanitized),
         };
     }

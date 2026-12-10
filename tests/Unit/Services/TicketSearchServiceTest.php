@@ -56,10 +56,10 @@ class TicketSearchServiceTest extends FeatureTestCase
     #[Test]
     public function it_searches_by_description(): void
     {
-        $this->createTicket(['description' => 'O motor apresentou ruído anormal']);
-        $this->createTicket(['description' => 'Troca de lâmpadas']);
+        $this->createTicket(['description' => 'The motor showed abnormal noise']);
+        $this->createTicket(['description' => 'Lamp replacement']);
 
-        $result = $this->service->search(new TicketFilters(query: 'ruído anormal'));
+        $result = $this->service->search(new TicketFilters(query: 'abnormal noise'));
 
         $this->assertEquals(1, $result->total());
     }
@@ -179,7 +179,7 @@ class TicketSearchServiceTest extends FeatureTestCase
     {
         $this->createTicket(['title' => 'Existe']);
 
-        $result = $this->service->search(new TicketFilters(query: 'não-existe-nada'));
+        $result = $this->service->search(new TicketFilters(query: 'does-not-exist'));
 
         $this->assertEquals(0, $result->total());
         $this->assertEmpty($result->items());

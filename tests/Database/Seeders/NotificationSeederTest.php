@@ -30,7 +30,7 @@ class NotificationSeederTest extends TestCase
         $createdAtValues = DB::table('notifications')->pluck('created_at');
         $this->assertTrue(
             $createdAtValues->isNotEmpty(),
-            'O seeder deve produzir notificações.',
+            'The seeder must produce notifications.',
         );
     }
 }

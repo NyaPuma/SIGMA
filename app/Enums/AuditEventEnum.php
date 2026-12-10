@@ -26,12 +26,12 @@ enum AuditEventEnum: string
     public function label(): string
     {
         return match ($this) {
-            self::Created => __('auth.Registo Criado'),
-            self::Updated => __('auth.Registo Atualizado'),
-            self::Deleted => __('auth.Registo Eliminado'),
-            self::Login => __('auth.Início de Sessão'),
-            self::Logout => __('auth.Fim de Sessão'),
-            self::PasswordChanged => __('auth.Palavra-passe Alterada'),
+            self::Created => __('auth.record_created'),
+            self::Updated => __('auth.updated_registration'),
+            self::Deleted => __('auth.deleted_record'),
+            self::Login => __('auth.login_2'),
+            self::Logout => __('auth.end_of_session'),
+            self::PasswordChanged => __('auth.password_changed'),
         };
     }
 

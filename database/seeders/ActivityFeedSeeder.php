@@ -18,13 +18,13 @@ class ActivityFeedSeeder extends Seeder
     public function run(): void
     {
         if (app()->environment('production')) {
-            $this->command->error('ABORTADO: Este seeder não deve ser executado em produção!');
+            $this->command->error('ABORTED: this seeder must not run in production!');
 
             return;
         }
 
         if (DB::table('audits')->where('url', self::SEED_MARKER)->exists()) {
-            $this->command?->info('Auditorias já semeadas anteriormente.');
+            $this->command?->info('Audits were already seeded.');
 
             return;
         }
@@ -39,7 +39,7 @@ class ActivityFeedSeeder extends Seeder
         $adminId = DB::table('users')->where('email', 'admin@example.com')->value('id');
 
         if (empty($technicianIds)) {
-            $this->command->error('Sem técnicos para associar à auditoria. Execute o UsersSeeder primeiro.');
+            $this->command->error('No technicians to associate with the audit. Run UsersSeeder first.');
 
             return;
         }
@@ -137,7 +137,7 @@ class ActivityFeedSeeder extends Seeder
             'auditable_id' => $technicianIds[0],
             'event' => 'created',
             'old_values' => null,
-            'new_values' => json_encode(['name' => 'Técnico']),
+            'new_values' => json_encode(['name' => 'Technician']),
             'url' => self::SEED_MARKER,
             'ip_address' => '10.0.0.'.random_int(2, 254),
             'user_agent' => 'OperationalSeeder/1.0',
@@ -149,6 +149,6 @@ class ActivityFeedSeeder extends Seeder
             DB::table('audits')->insert($chunk);
         }
 
-        $this->command?->info('Feed de atividade semeados com sucesso.');
+        $this->command?->info('Activity feed seeded successfully.');
     }
 }

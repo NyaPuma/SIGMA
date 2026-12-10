@@ -8,5 +8,5 @@ return [
     'details' => 'Detailer weisen',
     'edit' => 'Bearbechten',
     'empty' => 'Keng Ersazdeeler mat den ugewannte Filteren fonnt',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'De Grenzwäert, iwwer deem e Budget guttgeheescht muss ginn.',
+    'threshold_above_which_a_budget_needs_approval' => 'De Grenzwäert, iwwer deem e Budget guttgeheescht muss ginn.',
 ];

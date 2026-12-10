@@ -24,7 +24,7 @@ class AuthorizationSecurityTest extends FeatureTestCase
 
         $ticket = Ticket::create([
             'title' => 'Ticket do User B - confidencial',
-            'description' => 'Dados industriais sensíveis do User B',
+            'description' => 'Sensitive industrial data of User B',
             'priority' => TicketPriorityEnum::High->value,
             'user_id' => $userB->id,
             'status_id' => $openStatusId,
@@ -57,7 +57,7 @@ class AuthorizationSecurityTest extends FeatureTestCase
         $openStatusId = app(TicketStatusService::class)->getByName(TicketStatusEnum::Open);
 
         $ticket = Ticket::create([
-            'title' => 'Ticket com fotos sensíveis',
+            'title' => 'Ticket with sensitive photos',
             'description' => 'Fotos de equipamento industrial',
             'priority' => TicketPriorityEnum::Low->value,
             'user_id' => $userB->id,

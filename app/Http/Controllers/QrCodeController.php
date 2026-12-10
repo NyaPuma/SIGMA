@@ -52,7 +52,7 @@ final class QrCodeController extends Controller
         ExportEquipmentQrPdfJob::dispatch($user->id);
 
         return response()->json([
-            'message' => __('common.Exportação PDF em processamento. Receberá uma notificação quando estiver pronta.'),
+            'message' => __('common.pdf_export_in_processing_you_will_receive_a_notification_whe'),
         ]);
     }
 }

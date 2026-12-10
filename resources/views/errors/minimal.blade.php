@@ -7,7 +7,7 @@
 
         {{-- Semantic Error Badge --}}
         <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-danger/20 bg-danger/10 text-xs font-bold uppercase tracking-[0.2em] text-danger mb-6" role="alert">
-            {{ __('messages.Erro') }} @yield('code')
+            {{ __('messages.error_2') }} @yield('code')
         </span>
 
         {{-- Main Title --}}
@@ -27,7 +27,7 @@
                 <svg class="h-4 w-4 mr-2 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
                 </svg>
-                <span>{{ __('ui.Voltar à Página Inicial') }}</span>
+                <span>{{ __('ui.return_to_home_page') }}</span>
             </a>
         </div>
 
@@ -38,7 +38,7 @@
                     i
                 </div>
                 <div>
-                    <h3 class="font-bold text-sm text-[var(--text)]">{{ __('ticket_detail.Detalhes do Incidente') }}</h3>
+                    <h3 class="font-bold text-sm text-[var(--text)]">{{ __('ticket_detail.incident_details') }}</h3>
                     <p class="mt-1 text-xs text-[var(--text-soft)] leading-5">
                         {{ $exception->getMessage() }}
                     </p>

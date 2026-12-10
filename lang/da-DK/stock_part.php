@@ -8,5 +8,5 @@ return [
     'details' => 'Vis detaljer',
     'edit' => 'Redigér',
     'empty' => 'Ingen del fundet med de anvendte filtre',
-    'Limiar a partir do qual um orçamento precisa de aprovação.' => 'Tærskel, fra hvilken et budget har brug for godkendelse.',
+    'threshold_above_which_a_budget_needs_approval' => 'Tærskel, fra hvilken et budget har brug for godkendelse.',
 ];

@@ -14,7 +14,7 @@ class UsersSeeder extends Seeder
     public function run(): void
     {
         if (app()->environment('production')) {
-            $this->command->error('ABORTADO: Este seeder não deve ser executado em produção!');
+            $this->command->error('ABORTED: this seeder must not run in production!');
 
             return;
         }
@@ -23,21 +23,21 @@ class UsersSeeder extends Seeder
 
         $defaultUsers = [
             [
-                'name' => 'Administrador',
+                'name' => 'Administrator',
                 'email' => 'admin@example.com',
                 'profile_name' => 'admin',
                 'password' => Hash::make('Password123!'),
                 'api_token' => User::hashToken(Str::random(60)),
             ],
             [
-                'name' => 'Técnico',
+                'name' => 'Technician',
                 'email' => 'tech@example.com',
                 'profile_name' => 'technician',
                 'password' => Hash::make('Password123!'),
                 'api_token' => User::hashToken(Str::random(60)),
             ],
             [
-                'name' => 'Utilizador',
+                'name' => 'User',
                 'email' => 'user@example.com',
                 'profile_name' => 'user',
                 'password' => Hash::make('Password123!'),
@@ -78,7 +78,7 @@ class UsersSeeder extends Seeder
 
             $name = $profileName === 'technician'
                 ? $names['first'][$nameIndex % count($names['first'])].' '.$names['last'][$nameIndex % count($names['last'])]
-                : 'Utilizador Sintético '.str_pad((string) $index, 3, '0', STR_PAD_LEFT);
+                : 'Synthetic User '.str_pad((string) $index, 3, '0', STR_PAD_LEFT);
 
             $nameIndex++;
 

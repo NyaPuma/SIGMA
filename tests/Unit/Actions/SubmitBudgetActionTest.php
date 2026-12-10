@@ -50,8 +50,8 @@ class SubmitBudgetActionTest extends FeatureTestCase
     {
         $ticket = $this->createTicket();
         $details = [
-            ['item' => 'Peça A', 'quantity' => 2, 'unit_price' => 50.00],
-            ['item' => 'Mão de obra', 'quantity' => 1, 'unit_price' => 100.00],
+            ['item' => 'Part A', 'quantity' => 2, 'unit_price' => 50.00],
+            ['item' => 'Labor', 'quantity' => 1, 'unit_price' => 100.00],
         ];
 
         $result = $this->action->execute(
@@ -71,7 +71,7 @@ class SubmitBudgetActionTest extends FeatureTestCase
     #[Test]
     public function it_resets_previous_budget_feedback_on_resubmission(): void
     {
-        $ticket = $this->createTicketWithStatus(TicketStatusEnum::Open->value, ['budget_feedback' => 'Orçamento rejeitado anteriormente']);
+        $ticket = $this->createTicketWithStatus(TicketStatusEnum::Open->value, ['budget_feedback' => 'Budget previously rejected']);
 
         $result = $this->action->execute(
             $ticket,

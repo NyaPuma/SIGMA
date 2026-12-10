@@ -4,7 +4,7 @@ return [
     'urgent' => 'Urgents',
     'normal' => 'Normals',
     'web' => 'Web',
-    'qr' => 'QR Code',
+    'qr' => 'Codi QR',
     'api' => 'API',
     'mobile' => 'Mobile',
     'phone' => 'Telèfon',
@@ -13,5 +13,5 @@ return [
     'comment_added' => 'Comentari afegit',
     'attachment_added' => 'Adjunt afegit',
     'budget_request' => 'Sol·licitud de pressupost',
-    'Estatísticas' => 'Estadístiques',
+    'statistics' => 'Estadístiques',
 ];

@@ -97,7 +97,7 @@ Single-responsibility action classes that encapsulate business operations. Each 
 
 1. Opens `DB::transaction`.
 2. Calls `Part::create()` with all fields from `$data`: `sku`, `name`, `description`, `brand`, `manufacturer_ref`, `part_category_id`, `unit_of_measure`, `cost_price`, `tax_rate_id`, `sale_price`, `current_stock` (hardcoded to `0`), `min_stock`, `max_stock`, `location`, `photo`, `active`, `technical_notes`.
-3. **Guard clause:** If `$data->currentStock > 0`, calls `$this->stockMovementService->record()` with `StockMovementTypeEnum::In`, quantity from `$data->currentStock`, and reason `__('stock.Stock inicial de catalogação')`.
+3. **Guard clause:** If `$data->currentStock > 0`, calls `$this->stockMovementService->record()` with `StockMovementTypeEnum::In`, quantity from `$data->currentStock`, and reason `__('stock.initial_cataloging_stock')`.
 4. Returns `$part->load(['category', 'taxRate', 'suppliers'])`.
 
 **Who calls it and when:**

@@ -13,5 +13,5 @@ return [
     'comment_added' => 'оссемм млагюб',
     'attachment_added' => 'млообв млагев',
     'budget_request' => 'тлитарбца буджетаря',
-    'Estatísticas' => 'статистика',
+    'statistics' => 'статистика',
 ];

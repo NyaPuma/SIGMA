@@ -95,7 +95,7 @@ class UpdateUserActionTest extends FeatureTestCase
 
         $result = $this->action->execute(
             $user,
-            new UpdateUserData(name: 'Sem troca de perfil')
+            new UpdateUserData(name: 'No profile change')
         );
 
         $this->assertEquals($user->profile_id, $result->profile_id);

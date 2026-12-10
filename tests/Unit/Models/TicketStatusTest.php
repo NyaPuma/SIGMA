@@ -30,13 +30,13 @@ class TicketStatusTest extends TestCase
     public function it_creates_status_with_valid_data(): void
     {
         $type = TicketType::create([
-            'name' => 'avaria',
-            'description' => 'Avaria',
+            'name' => 'breakdown',
+            'description' => 'Breakdown',
         ]);
 
         $status = TicketStatus::create([
             'name' => TicketStatusEnum::Open->value,
-            'description' => 'Ticket aberto aguardando atribuição',
+            'description' => 'Ticket open awaiting assignment',
             'type_id' => $type->id,
         ]);
 
@@ -50,12 +50,12 @@ class TicketStatusTest extends TestCase
     {
         $type = TicketType::create([
             'name' => 'preventiva',
-            'description' => 'Manutenção Preventiva',
+            'description' => 'Preventive maintenance',
         ]);
 
         $status = TicketStatus::create([
             'name' => TicketStatusEnum::InProgress->value,
-            'description' => 'Em execução',
+            'description' => 'Running',
             'type_id' => $type->id,
         ]);
 
@@ -66,10 +66,10 @@ class TicketStatusTest extends TestCase
     #[Test]
     public function it_has_many_tickets(): void
     {
-        $type = TicketType::create(['name' => 'avaria', 'description' => 'Avaria']);
+        $type = TicketType::create(['name' => 'breakdown', 'description' => 'Breakdown']);
         $status = TicketStatus::create([
             'name' => TicketStatusEnum::Open->value,
-            'description' => 'Aberto',
+            'description' => 'Open',
             'type_id' => $type->id,
         ]);
         $user = User::factory()->create();
@@ -110,7 +110,7 @@ class TicketStatusTest extends TestCase
     #[Test]
     public function it_requires_unique_name(): void
     {
-        $type = TicketType::create(['name' => 'avaria', 'description' => 'Avaria']);
+        $type = TicketType::create(['name' => 'breakdown', 'description' => 'Breakdown']);
 
         TicketStatus::create([
             'name' => TicketStatusEnum::Open->value,

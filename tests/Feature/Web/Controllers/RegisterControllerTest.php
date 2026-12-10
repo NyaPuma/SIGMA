@@ -16,7 +16,7 @@ class RegisterControllerTest extends FeatureTestCase
     private function registerPayload(array $overrides = []): array
     {
         return array_merge([
-            'name' => 'Novo Utilizador',
+            'name' => 'New User',
             'email' => 'novo@example.com',
             'password' => 'Password123!',
             'password_confirmation' => 'Password123!',
@@ -39,7 +39,7 @@ class RegisterControllerTest extends FeatureTestCase
 
         $user = User::where('email', 'novo@example.com')->firstOrFail();
 
-        $this->assertEquals('Novo Utilizador', $user->name);
+        $this->assertEquals('New User', $user->name);
         $this->assertEquals(
             UserProfile::where('name', UserRoleEnum::User->value)->value('id'),
             $user->profile_id,

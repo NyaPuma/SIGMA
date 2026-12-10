@@ -43,8 +43,8 @@ class TicketScheduleFeatureTest extends TestCase
     {
         return Ticket::create([
             'user_id' => $user->id,
-            'title' => 'Equipamento com falha intermitente',
-            'description' => 'A máquina falha ao arrancar.',
+            'title' => 'Equipment with intermittent failure',
+            'description' => 'The machine fails to start.',
             'priority' => TicketPriorityEnum::High->value,
             'status_id' => TicketStatus::where('name', $status)->value('id'),
             'opened_at' => now(),
@@ -184,7 +184,7 @@ class TicketScheduleFeatureTest extends TestCase
         // Test 2: scheduled_end with invalid format
         $send([
             'scheduled_at' => now()->addDays(2)->format('Y-m-d\TH:i'),
-            'scheduled_end' => 'não-é-data',
+            'scheduled_end' => 'not-a-date',
         ])->assertStatus(422)->assertJsonValidationErrors(['scheduled_end']);
 
         // Test 3: scheduled_end equal to scheduled_at (must be later)

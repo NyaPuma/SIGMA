@@ -33,7 +33,7 @@ class CreateTicketDataTest extends TestCase
         $data = [
             'title' => 'Test Ticket',
             'description' => 'Test Description',
-            'priority' => 'alta',
+            'priority' => 'high',
             'equipment_id' => 1,
             'room_id' => 2,
         ];
@@ -66,7 +66,7 @@ class CreateTicketDataTest extends TestCase
         $data = [
             'title' => 'Test Ticket',
             'description' => 'Test Description',
-            'priority' => 'média',
+            'priority' => 'medium',
         ];
 
         $dto = CreateTicketData::fromRequest($data);

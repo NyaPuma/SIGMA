@@ -53,7 +53,7 @@ class ComplianceSeedersTest extends TestCase
         foreach (TicketStatusEnum::cases() as $status) {
             $this->assertTrue(
                 $present->contains($status->value),
-                "O estado {$status->value} deve estar representado nos tickets semeados.",
+                "The status {$status->value} must be represented in the seeded tickets.",
             );
         }
     }

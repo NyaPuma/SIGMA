@@ -32,7 +32,7 @@ final class TicketLifecycleController extends Controller
         // 2. Execute the reopen in the workflow service
         if (! $this->workflowService->reopen($ticket)) {
             return response()->json([
-                'message' => __('tickets.Apenas tickets fechados ou cancelados podem ser reabertos.'),
+                'message' => __('tickets.only_closed_or_canceled_tickets_can_be_reopened'),
             ], 422);
         }
 
@@ -45,7 +45,7 @@ final class TicketLifecycleController extends Controller
         $ticket->loadMissing(['equipment', 'room', 'technician', 'status']);
 
         return response()->json([
-            'message' => __('messages.Ticket reaberto com sucesso.'),
+            'message' => __('messages.ticket_reopened_successfully'),
             'ticket' => new TicketResource($ticket),
         ]);
     }
@@ -61,7 +61,7 @@ final class TicketLifecycleController extends Controller
         // 2. Eligible state validation for cancellation
         if (! $ticket->hasStatus(TicketStatusEnum::Open)) {
             return response()->json([
-                'message' => __('tickets.Apenas tickets no estado "Aberto" podem ser cancelados.'),
+                'message' => __('tickets.only_tickets_in_the_open_state_can_be_cancelled_2'),
             ], 422);
         }
 
@@ -79,7 +79,7 @@ final class TicketLifecycleController extends Controller
         $ticket->loadMissing(['equipment', 'room', 'technician', 'status']);
 
         return response()->json([
-            'message' => __('messages.Ticket cancelado com sucesso.'),
+            'message' => __('messages.ticket_canceled_successfully'),
             'ticket' => new TicketResource($ticket),
         ]);
     }

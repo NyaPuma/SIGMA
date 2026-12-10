@@ -22,7 +22,7 @@ class SoftDeleteTest extends FeatureTestCase
         $response = $this->postJson('/tickets', [
             'title' => 'Soft Delete Test',
             'description' => 'Should be soft deleted',
-            'priority' => 'baixa',
+            'priority' => 'low',
         ]);
         $ticketId = $response->json('ticket.id');
 

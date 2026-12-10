@@ -104,7 +104,7 @@ async function fetchNotifications() {
             }
         }
         if (countLabel) {
-            countLabel.innerText = unreadCount + ' ' + (translations().unreadLabel || 'não lidas');
+            countLabel.innerText = unreadCount + ' ' + (translations().unreadLabel || 'unread');
         }
 
         const items = notifications.slice(0, 30);
@@ -145,7 +145,7 @@ function toArray(value) {
 function renderEmpty(list, badge, countLabel) {
     list.innerHTML = `
         <p class="text-xs text-center py-6 italic text-(--text-muted)">
-            ${escapeHtml(translations().noNotifications || 'Sem notificações')}
+            ${escapeHtml(translations().noNotifications || 'No notifications')}
         </p>
     `;
     if (badge) badge.classList.add('hidden');

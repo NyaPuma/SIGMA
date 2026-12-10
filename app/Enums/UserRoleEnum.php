@@ -23,9 +23,9 @@ enum UserRoleEnum: string
     public function label(): string
     {
         return match ($this) {
-            self::User => __('common.Utilizador'),
-            self::Technician => __('common.Técnico'),
-            self::Admin => __('common.Administrador'),
+            self::User => __('common.user'),
+            self::Technician => __('common.technical'),
+            self::Admin => __('common.administrator'),
         };
     }
 
@@ -123,11 +123,6 @@ enum UserRoleEnum: string
 
         $sanitized = mb_strtolower(trim($value));
 
-        return match ($sanitized) {
-            'admin', 'administrador' => self::Admin,
-            'technician', 'técnico', 'tecnico' => self::Technician,
-            'user', 'utilizador', 'usuário', 'usuario' => self::User,
-            default => self::tryFrom($sanitized),
-        };
+        return self::tryFrom($sanitized);
     }
 }

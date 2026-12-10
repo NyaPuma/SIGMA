@@ -47,7 +47,7 @@ class TicketAuthorizationFeatureTest extends TestCase
         return Ticket::create(array_merge([
             'user_id' => $owner->id,
             'title' => 'Ticket de '.$owner->name,
-            'description' => 'Descrição do ticket.',
+            'description' => 'Ticket description.',
             'priority' => TicketPriorityEnum::Medium->value,
             'status_id' => $openId,
             'opened_at' => now(),

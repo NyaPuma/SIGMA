@@ -9,7 +9,7 @@ const filterIdsByParam = {
 };
 
 /**
- * Deep links such as `/ui/tickets?priority=crítica` (the priority warning modal
+ * Deep links such as `/ui/tickets?priority=critical` (the priority warning modal
  * sends the user there) carried the filter only in the URL, so the panel rendered
  * empty while the user believed it was applied. Assigning `.value` also feeds the
  * first request, because the fetch reads these same inputs.

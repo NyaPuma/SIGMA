@@ -4,9 +4,9 @@
 
 @section('content')
 <x-ui.partials.page-header
-    :title="__('dashboard.Aparência do Painel')"
-    :subtitle="__('messages.Escolha um tema pré-definido — a sua preferência é guardada por utilizador e aplicada nos próximos acessos.')"
-    badge="{{ __('common.Aparência') }}"
+    :title="__('dashboard.dashboard_appearance')"
+    :subtitle="__('messages.choose_a_predefined_theme_your_preference_is_saved_per_user_')"
+    badge="{{ __('common.appearance') }}"
 />
 
 <form id="themeAppearanceForm" action="{{ route('ui.settings.appearance.update') }}" method="POST" class="space-y-6" novalidate>
@@ -15,12 +15,12 @@
 
     <section class="theme-settings__panel" aria-labelledby="presets-title">
         <div class="theme-settings__presets-heading">
-            <h2 id="presets-title">{{ __('ui.Temas pré-definidos') }}</h2>
-            <p>{{ __('dashboard.Cada família tem um par claro/escuro com o mesmo matiz — o botão do painel alterna entre os dois.') }}</p>
+            <h2 id="presets-title">{{ __('ui.pre_defined_themes') }}</h2>
+            <p>{{ __('dashboard.each_family_has_a_light_dark_pair_with_the_same_hue_the_pane') }}</p>
         </div>
 
         <div class="theme-settings__presets">
-            @foreach (['light' => __('common.Modo Claro'), 'dark' => __('common.Modo Escuro')] as $mode => $modeLabel)
+            @foreach (['light' => __('common.light_mode'), 'dark' => __('common.dark_mode')] as $mode => $modeLabel)
                 <div class="theme-settings__presets-group" data-mode="{{ $mode }}">
                     <h3 class="theme-settings__presets-group-title">{{ $modeLabel }}</h3>
                     <div class="theme-settings__presets-grid">
@@ -54,78 +54,78 @@
                 @if (session('status'))
                     <p class="text-sm font-semibold text-[var(--color-success)]">{{ session('status') }}</p>
                 @endif
-                <p id="themeMessage" aria-live="polite" class="theme-settings__notice">{{ __('common.As escolhas são guardadas automaticamente — o tema é aplicado em toda a aplicação.') }}</p>
+                <p id="themeMessage" aria-live="polite" class="theme-settings__notice">{{ __('common.choices_are_saved_automatically_the_theme_is_applied_across_') }}</p>
             </div>
             <p id="themeSaveStatus" class="theme-settings__save-status" aria-live="polite" role="status"></p>
         </div>
     </section>
 </form>
 
-<section class="theme-settings__preview" aria-label="{{ __('ui.Pré-visualização de temas') }}">
+<section class="theme-settings__preview" aria-label="{{ __('ui.theme_preview') }}">
     <div class="theme-settings__preview-heading">
-        <h2>{{ __('common.Pré-visualização em tempo real') }}</h2>
-        <p>{{ __('dashboard.Veja como as cores do tema aparecem em componentes reais do painel.') }}</p>
+        <h2>{{ __('common.real_time_preview') }}</h2>
+        <p>{{ __('dashboard.see_how_theme_colors_appear_on_real_dashboard_components') }}</p>
     </div>
 
     <div class="theme-settings__preview-list">
         <section class="theme-settings__preview-card">
             <div class="theme-settings__preview-card-header">
                 <div>
-                    <p class="theme-settings__preview-label">{{ __('common.Componente') }}</p>
-                    <span class="theme-settings__preview-title">{{ __('common.Botões e ações') }}</span>
+                    <p class="theme-settings__preview-label">{{ __('common.component') }}</p>
+                    <span class="theme-settings__preview-title">{{ __('common.buttons_and_actions') }}</span>
                 </div>
-                <span class="theme-badge theme-badge--active">{{ __('common.Primária') }}</span>
+                <span class="theme-badge theme-badge--active">{{ __('common.primary') }}</span>
             </div>
             <div class="theme-settings__preview-actions">
-                <button class="ui-button ui-button--primary" type="button">{{ __('ui.Guardar') }}</button>
-                <button class="ui-button ui-button--outline" type="button">{{ __('ui.Cancelar') }}</button>
-                <button class="ui-button ui-button--danger" type="button">{{ __('ui.Eliminar') }}</button>
+                <button class="ui-button ui-button--primary" type="button">{{ __('ui.save') }}</button>
+                <button class="ui-button ui-button--outline" type="button">{{ __('ui.cancel') }}</button>
+                <button class="ui-button ui-button--danger" type="button">{{ __('ui.delete') }}</button>
             </div>
         </section>
 
         <section class="theme-settings__preview-card theme-settings__preview-card--status">
             <div class="theme-settings__preview-card-header">
                 <div>
-                    <p class="theme-settings__preview-label">{{ __('common.Estados') }}</p>
-                    <span class="theme-settings__preview-title">{{ __('tickets.Estado de ticket') }}</span>
+                    <p class="theme-settings__preview-label">{{ __('common.states') }}</p>
+                    <span class="theme-settings__preview-title">{{ __('tickets.ticket_status') }}</span>
                 </div>
-                <span class="theme-badge theme-badge--urgent">{{ __('common.Prioridade') }}</span>
+                <span class="theme-badge theme-badge--urgent">{{ __('common.priority') }}</span>
             </div>
             <div class="theme-settings__status-badges">
-                <span class="badge badge--open">{{ __('tickets.Aberto') }}</span>
-                <span class="badge badge--in-progress">{{ __('tickets.Em Progresso') }}</span>
-                <span class="badge badge--resolved">{{ __('tickets.Resolvido') }}</span>
-                <span class="badge badge--urgent">{{ __('tickets.Urgente') }}</span>
+                <span class="badge badge--open">{{ __('tickets.open') }}</span>
+                <span class="badge badge--in-progress">{{ __('tickets.in_progress') }}</span>
+                <span class="badge badge--resolved">{{ __('tickets.resolved') }}</span>
+                <span class="badge badge--urgent">{{ __('tickets.urgent') }}</span>
             </div>
         </section>
 
         <section class="theme-settings__preview-card theme-settings__preview-card--status">
             <div class="theme-settings__preview-card-header">
                 <div>
-                    <p class="theme-settings__preview-label">{{ __('common.Tipografia') }}</p>
-                    <span class="theme-settings__preview-title">{{ __('common.Hierarquia de texto') }}</span>
+                    <p class="theme-settings__preview-label">{{ __('common.typography') }}</p>
+                    <span class="theme-settings__preview-title">{{ __('common.text_hierarchy') }}</span>
                 </div>
-                <span class="theme-badge theme-badge--active">{{ __('common.Legível') }}</span>
+                <span class="theme-badge theme-badge--active">{{ __('common.readable') }}</span>
             </div>
             <div class="theme-settings__preview-typography">
-                <span class="theme-settings__typography-title">{{ __('common.Título da secção') }}</span>
-                <p class="theme-settings__typography-body">{{ __('dashboard.Este é o texto principal do painel, desenhado para leitura confortável no dia a dia.') }}</p>
-                <p class="theme-settings__typography-muted">{{ __('common.Texto secundário ou notas auxiliares com contraste acessível.') }}</p>
+                <span class="theme-settings__typography-title">{{ __('common.section_title') }}</span>
+                <p class="theme-settings__typography-body">{{ __('dashboard.this_is_the_main_text_of_the_panel_designed_for_comfortable_') }}</p>
+                <p class="theme-settings__typography-muted">{{ __('common.secondary_text_or_auxiliary_notes_with_accessible_contrast') }}</p>
             </div>
         </section>
 
         <section class="theme-settings__preview-card theme-settings__preview-card--status">
             <div class="theme-settings__preview-card-header">
                 <div>
-                    <p class="theme-settings__preview-label">{{ __('common.Superfícies') }}</p>
-                    <span class="theme-settings__preview-title">{{ __('common.Cartão e bordas') }}</span>
+                    <p class="theme-settings__preview-label">{{ __('common.surfaces') }}</p>
+                    <span class="theme-settings__preview-title">{{ __('common.card_and_borders') }}</span>
                 </div>
-                <span class="theme-badge theme-badge--active">{{ __('common.Contraste') }}</span>
+                <span class="theme-badge theme-badge--active">{{ __('common.contrast') }}</span>
             </div>
             <div class="theme-settings__preview-surface">
                 <span class="theme-settings__preview-surface-accent" aria-hidden="true"></span>
-                <p class="theme-settings__status-title">{{ __('common.Cartão com superfície alternativa') }}</p>
-                <p class="theme-settings__status-copy">{{ __('common.As superfícies e as bordas estruturam a hierarquia visual sem depender de cor.') }}</p>
+                <p class="theme-settings__status-title">{{ __('common.cardboard_with_alternative_surface') }}</p>
+                <p class="theme-settings__status-copy">{{ __('common.surfaces_and_edges_structure_the_visual_hierarchy_without_de') }}</p>
             </div>
         </section>
     </div>

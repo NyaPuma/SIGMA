@@ -23,11 +23,11 @@ class CreateRoomActionTest extends FeatureTestCase
     public function it_creates_a_room_with_normalized_fields(): void
     {
         $room = $this->action->execute(
-            new StoreRoomData(name: '  Laboratório de Física  ', code: ' lab-1 ', location: '  Piso 2  ')
+            new StoreRoomData(name: '  Physics Laboratory  ', code: ' lab-1 ', location: '  Piso 2  ')
         );
 
         $this->assertInstanceOf(Room::class, $room);
-        $this->assertEquals('Laboratório de Física', $room->name);
+        $this->assertEquals('Physics Laboratory', $room->name);
         $this->assertEquals('LAB-1', $room->code);
         $this->assertEquals('Piso 2', $room->location);
         $this->assertTrue($room->active);
@@ -47,7 +47,7 @@ class CreateRoomActionTest extends FeatureTestCase
     public function it_creates_an_inactive_room_when_requested(): void
     {
         $room = $this->action->execute(
-            new StoreRoomData(name: 'Arrecadação', code: 'ARR-1', active: false)
+            new StoreRoomData(name: 'Storage room', code: 'ARR-1', active: false)
         );
 
         $this->assertFalse($room->active);

@@ -29,15 +29,15 @@ enum NotificationTypeEnum: string
     public function label(): string
     {
         return match ($this) {
-            self::BudgetRequest => __('common.Pedido de Orçamento'),
-            self::BudgetSubmitted => __('common.Orçamento Submetido'),
-            self::BudgetApproved => __('common.Orçamento Aprovado'),
-            self::BudgetRejected => __('common.Orçamento Rejeitado'),
-            self::BudgetAutoApproved => __('common.Orçamento Aprovado Automaticamente'),
-            self::TicketClosed => __('tickets.Ticket Encerrado'),
-            self::TicketCreated => __('tickets.Novo Ticket Criado'),
-            self::PriorityOverride => __('common.Alteração Manual de Prioridade'),
-            self::LowStock => __('stock.Stock Baixo'),
+            self::BudgetRequest => __('common.budget_request'),
+            self::BudgetSubmitted => __('common.submitted_budget'),
+            self::BudgetApproved => __('common.approved_budget'),
+            self::BudgetRejected => __('common.budget_rejected'),
+            self::BudgetAutoApproved => __('common.automatically_approved_budget'),
+            self::TicketClosed => __('tickets.ticket_closed'),
+            self::TicketCreated => __('tickets.new_ticket_created'),
+            self::PriorityOverride => __('common.manual_priority_change'),
+            self::LowStock => __('stock.low_stock'),
         };
     }
 

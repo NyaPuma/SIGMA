@@ -11,10 +11,10 @@ final readonly class StoreEquipmentData
      * These are Portuguese data values — do NOT rename; they match DB enum column values.
      */
     public const STATUSES = [
-        'operacional',
-        'manutenção',
-        'avariado',
-        'abatido',
+        'operational',
+        'maintenance',
+        'faulty',
+        'retired',
     ];
 
     public function __construct(
@@ -29,7 +29,7 @@ final readonly class StoreEquipmentData
         public ?string $manufacturer = null,
         public ?string $purchaseDate = null,
         public ?string $warrantyUntil = null,
-        public string $status = 'operacional',
+        public string $status = 'operational',
         public ?string $notes = null,
     ) {
         if (trim($this->name) === '') {
@@ -58,9 +58,9 @@ final readonly class StoreEquipmentData
     {
         $payload = $data instanceof FormRequest ? $data->validated() : $data;
 
-        $status = $payload['status'] ?? 'operacional';
+        $status = $payload['status'] ?? 'operational';
         if (! in_array($status, self::STATUSES, true)) {
-            $status = 'operacional';
+            $status = 'operational';
         }
 
         $rawName = $payload['name'] ?? '';

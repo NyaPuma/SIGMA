@@ -62,7 +62,7 @@ final class AdminEquipmentController extends Controller
         $equipment->loadMissing('room');
 
         return response()->json([
-            'message' => __('messages.Equipamento criado com sucesso.'),
+            'message' => __('messages.equipment_successfully_created'),
             'equipment' => new EquipmentResource($equipment),
         ], 201);
     }
@@ -82,7 +82,7 @@ final class AdminEquipmentController extends Controller
         $updatedEquipment->loadMissing('room');
 
         return response()->json([
-            'message' => __('messages.Equipamento atualizado com sucesso.'),
+            'message' => __('messages.equipment_updated_successfully'),
             'equipment' => new EquipmentResource($updatedEquipment),
         ]);
     }
@@ -99,7 +99,7 @@ final class AdminEquipmentController extends Controller
         $this->equipmentRepository->delete($equipment);
 
         return response()->json([
-            'message' => __('messages.Equipamento eliminado com sucesso.'),
+            'message' => __('messages.equipment_successfully_deleted'),
         ]);
     }
 }

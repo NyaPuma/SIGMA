@@ -96,7 +96,7 @@ return new class extends Migration
 
             /*
             |--------------------------------------------------------------------------
-            | Gestão
+            | Management
             |--------------------------------------------------------------------------
             */
 
@@ -107,11 +107,11 @@ return new class extends Migration
                 ->nullable();
 
             $table->enum('status', [
-                'operacional',
-                'manutenção',
-                'avariado',
-                'abatido',
-            ])->default('operacional');
+                'operational',
+                'maintenance',
+                'faulty',
+                'retired',
+            ])->default('operational');
 
             $table->boolean('active')
                 ->default(true);

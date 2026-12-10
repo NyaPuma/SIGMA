@@ -13,7 +13,7 @@ class TicketsSeeder extends Seeder
     public function run(): void
     {
         if (app()->environment('production')) {
-            $this->command->error('ABORTADO: Este seeder não deve ser executado em produção!');
+            $this->command->error('ABORTED: this seeder must not run in production!');
 
             return;
         }
@@ -24,7 +24,7 @@ class TicketsSeeder extends Seeder
             ->all();
 
         if (count($statusIds) < 6) {
-            $this->command->error('Faltam estados de ticket para semear. Execute o TicketLookupSeeder primeiro.');
+            $this->command->error('Missing ticket statuses to seed. Run TicketLookupSeeder first.');
 
             return;
         }
@@ -70,7 +70,7 @@ class TicketsSeeder extends Seeder
             ->all();
 
         if (empty($equipmentRows) || empty($rooms) || empty($technicianIds) || empty($reporterUserIds)) {
-            $this->command->error('Dependências em falta: execute os seeders de salas, equipamentos e utilizadores primeiro.');
+            $this->command->error('Missing dependencies: run the rooms, equipment and users seeders first.');
 
             return;
         }
@@ -82,6 +82,6 @@ class TicketsSeeder extends Seeder
             DB::table('tickets')->insertOrIgnore($chunk);
         }
 
-        $this->command?->info('Tickets sintéticos semeados com sucesso.');
+        $this->command?->info('Synthetic tickets seeded successfully.');
     }
 }

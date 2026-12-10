@@ -84,7 +84,7 @@ class RoleMiddlewareTest extends TestCase
 
         $response->assertStatus(403);
         $response->assertJson([
-            'message' => 'Acesso proibido para o seu perfil.',
+            'message' => 'Access prohibited to your profile.',
         ]);
     }
 
@@ -104,7 +104,7 @@ class RoleMiddlewareTest extends TestCase
 
         $response->assertStatus(401);
         $response->assertJson([
-            'message' => 'Token inválido ou utilizador inativo.',
+            'message' => 'Invalid token or inactive user.',
         ]);
     }
 
@@ -133,7 +133,7 @@ class RoleMiddlewareTest extends TestCase
 
         $response->assertStatus(401);
         $response->assertJson([
-            'message' => 'Token inválido ou utilizador inativo.',
+            'message' => 'Invalid token or inactive user.',
         ]);
     }
 
@@ -159,7 +159,7 @@ class RoleMiddlewareTest extends TestCase
 
         $response->assertStatus(403);
         $response->assertJson([
-            'message' => 'Perfil inválido.',
+            'message' => 'Invalid profile.',
         ]);
     }
 
@@ -248,7 +248,7 @@ class RoleMiddlewareTest extends TestCase
         $response = $this->getJson('/standalone-role');
 
         $response->assertStatus(401);
-        $response->assertJson(['message' => 'Autenticação necessária.']);
+        $response->assertJson(['message' => 'Authentication required.']);
     }
 
     #[Test]
@@ -269,7 +269,7 @@ class RoleMiddlewareTest extends TestCase
         $response = $this->actingAs($user)->getJson('/standalone-role');
 
         $response->assertStatus(403);
-        $response->assertJson(['message' => 'Perfil inválido.']);
+        $response->assertJson(['message' => 'Invalid profile.']);
     }
 
     #[Test]

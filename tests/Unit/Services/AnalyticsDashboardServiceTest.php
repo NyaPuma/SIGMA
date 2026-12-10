@@ -61,9 +61,9 @@ class AnalyticsDashboardServiceTest extends FeatureTestCase
         $this->assertArrayHasKey('users_by_role', $payload);
         $this->assertEquals(3, count($payload['by_priority']['data']));
         $this->assertEquals(4, count($payload['ticket_status_breakdown']['data']));
-        $this->assertSame(['Urgentes', 'Normais'], $payload['by_urgency']['labels']->all());
+        $this->assertSame(['Urgent', 'Normal'], $payload['by_urgency']['labels']->all());
         $this->assertSame(
-            ['Pendente', 'Aprovado', 'Rejeitado'],
+            ['Pending', 'Approved', 'Rejected'],
             $payload['by_budget_status']['labels']->all()
         );
         $this->assertCount(6, $payload['monthly_sla']['labels']);

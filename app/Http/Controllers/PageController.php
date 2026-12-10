@@ -69,12 +69,12 @@ final class PageController extends Controller
             abort(404);
         }
 
-        Mail::raw('Teste de comunicação com Mailtrap!', function (Message $message) {
+        Mail::raw('Test message from the mail transport!', function (Message $message) {
             $message->to('teste@exemplo.com')
                 ->subject('Teste do Sistema de Avarias');
         });
 
-        return __('messages.E-mail enviado com sucesso!');
+        return __('messages.email_sent_successfully');
     }
 
     /**

@@ -26,12 +26,12 @@ final class NewTicketNotification extends Notification implements ShouldQueue
      */
     public function via(object $notifiable): array
     {
-        // Só "mail": o canal `database` do framework escreve um `id` UUID e não preenche
-        // `user_id`/`title`, e a tabela `notifications` deste projecto é do painel interno
-        // (auto-incremento + colunas obrigatórias) — o INSERT falhava sempre. O painel é
-        // escrito à mão por `NotificationCreatorService` nos eventos que a aplicação
-        // mostra (fecho, override de prioridade, orçamento, stock baixo); este nunca foi
-        // um deles, por isso nada muda para quem vê o painel.
+        // "mail" only: the framework `database` channel writes a UUID `id` and does not
+        // fill `user_id`/`title`, and this project's `notifications` table belongs to the
+        // internal panel (auto-increment + required columns) — the INSERT always failed.
+        // The panel is written by hand by `NotificationCreatorService` for the events the
+        // application shows (closure, priority override, budget, low stock); this was never
+        // one of them, so nothing changes for panel viewers.
         return ['mail'];
     }
 

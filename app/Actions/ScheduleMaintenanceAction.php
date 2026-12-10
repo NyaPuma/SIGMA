@@ -34,8 +34,8 @@ final readonly class ScheduleMaintenanceAction
                 // limit). The microsecond tail is unique inside its second, so it stays collision-free.
                 'reference' => 'MNT-'.now()->format('YmdHis').'-'.strtoupper(substr(uniqid(), -5)),
                 'title' => trim($data->title),
-                'description' => trim($data->description ?? __('maintenance_plan.Manutenção preventiva agendada.')),
-                'priority' => 'média',
+                'description' => trim($data->description ?? __('maintenance_plan.scheduled_preventive_maintenance')),
+                'priority' => 'medium',
                 'user_id' => $creator->id,
                 'equipment_id' => $data->equipmentId,
                 'assigned_to' => $data->assignedTo,

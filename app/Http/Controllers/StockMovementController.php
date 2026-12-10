@@ -137,12 +137,12 @@ final class StockMovementController extends Controller
             ]);
 
             return response()->json([
-                'message' => __('common.Não foi possível registar o movimento.'),
+                'message' => __('common.the_movement_could_not_be_registered'),
             ], 500);
         }
 
         return response()->json([
-            'message' => __('messages.Movimento de stock registado com sucesso.'),
+            'message' => __('messages.stock_movement_registered_successfully'),
             'movement' => new StockMovementResource($movement->load(['part.taxRate', 'user'])),
         ], 201);
     }

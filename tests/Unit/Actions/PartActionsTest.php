@@ -51,7 +51,7 @@ final class PartActionsTest extends DatabaseTestCase
             location: 'A1',
             photo: null,
             active: true,
-            technicalNotes: 'Notas',
+            technicalNotes: 'Notes',
         );
 
         // Act

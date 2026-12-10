@@ -106,10 +106,10 @@ final class UiController extends Controller
     {
         $user = $request->user();
 
-        // A página mostra os tickets do equipamento e o trilho de auditoria,
-        // por isso a EquipmentPolicy tem de ser aplicada aqui: as rotas /ui/*
-        // não levam middleware de papel e, sem esta chamada, qualquer
-        // operador percorria os ids para ler dados de outros utilizadores.
+        // The page shows the equipment tickets and the audit trail, so
+        // EquipmentPolicy must be applied here: /ui/* routes carry no
+        // role middleware and, without this call, any operator could walk
+        // the ids and read other users' data.
         $this->authorize('view', $equipment);
 
         // 1. Relations loaded eagerly for the detail page
@@ -223,7 +223,7 @@ final class UiController extends Controller
     {
         $user = $request->user();
 
-        // Ver nota em equipmentDetail: a página expõe tickets e auditoria da sala.
+        // See the note in equipmentDetail: the page exposes the room's tickets and audit trail.
         $this->authorize('view', $room);
 
         // 1. Relations loaded eagerly for the detail page
@@ -308,10 +308,10 @@ final class UiController extends Controller
             $request->query('status'),
         );
 
-        // O endpoint serve também o selector de equipamento do reporte de
-        // avaria, que um operador usa; serial, asset_tag e notas são dados de
-        // inventário que a EquipmentPolicy reserva a admin/técnico, por isso
-        // ficam escondidos para os restantes papéis.
+        // The endpoint also serves the equipment selector of the fault report,
+        // which an operator uses; serial, asset_tag and notes are inventory data
+        // that EquipmentPolicy reserves for admin/technician, so they stay
+        // hidden from the remaining roles.
         $user = $request->user();
 
         if ($user !== null && ! $user->isAdmin() && ! $user->isTechnician()) {
@@ -342,11 +342,11 @@ final class UiController extends Controller
     {
         $user = $request->user();
 
-        // O piquete é dado operacional: o painel só o mostra a técnico/admin, por
-        // isso a rota também tem de o dizer — caso contrário qualquer operador
-        // autenticado lê o roster completo e a carga de trabalho de cada técnico.
+        // The on-call roster is operational data: the panel only shows it to
+        // technician/admin, so the route must say so too — otherwise any
+        // authenticated operator reads the full roster and each technician's workload.
         if ($user === null || (! $user->isAdmin() && ! $user->isTechnician())) {
-            return response()->json(['message' => __('common.Acesso proibido para o seu perfil.')], 403);
+            return response()->json(['message' => __('common.access_prohibited_to_your_profile')], 403);
         }
 
         $picket = User::query()
@@ -371,7 +371,7 @@ final class UiController extends Controller
 
     /**
      * Returns all active (non-final) tickets for the dashboard's
-     * "Últimas Ocorrências Registadas" list: open, in progress and pending budget.
+     * "Latest Recorded Occurrences" list: open, in progress and pending budget.
      */
     public function getActiveTickets(Request $request): JsonResponse
     {
@@ -386,9 +386,9 @@ final class UiController extends Controller
         $query = Ticket::with(['equipment', 'room', 'user', 'status', 'technician'])
             ->whereIn('status_id', $statusIds);
 
-        // Mesmo escopo de TicketController::index: este endpoint alimenta a
-        // tabela "Últimas Ocorrências" do painel e não pode devolver a pool
-        // inteira a quem só tem direitos sobre os próprios tickets.
+        // Same scope as TicketController::index: this endpoint feeds the
+        // dashboard "Latest Occurrences" table and must not return the whole
+        // pool to someone who only has rights over their own tickets.
         $user = $request->user();
 
         if ($user !== null && $user->isTechnician()) {
@@ -463,6 +463,6 @@ final class UiController extends Controller
         }
 
         return redirect()->route('ui.settings.appearance')
-            ->with('status', __('messages.Aparência atualizada com sucesso.'));
+            ->with('status', __('messages.appearance_updated_successfully'));
     }
 }

@@ -51,7 +51,7 @@ final class StoreEquipmentRequest extends FormRequest
             'manufacturer' => ['nullable', 'string', 'max:100'],
             'purchase_date' => ['nullable', 'date'],
             'warranty_until' => ['nullable', 'date'],
-            'status' => ['nullable', Rule::in(['operacional', 'manutenção', 'avariado', 'abatido'])],
+            'status' => ['nullable', Rule::in(['operational', 'maintenance', 'faulty', 'retired'])],
             'notes' => ['nullable', 'string'],
         ];
     }

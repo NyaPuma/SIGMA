@@ -72,7 +72,7 @@ final class TicketController extends Controller
         $ticket->loadMissing(['equipment', 'room', 'user', 'status']);
 
         return response()->json([
-            'message' => __('messages.Ticket criado com sucesso.'),
+            'message' => __('messages.ticket_created_successfully'),
             'ticket' => new TicketResource($ticket),
         ], 201);
     }
@@ -88,7 +88,7 @@ final class TicketController extends Controller
         $priority = $request->input('priority');
         if ($priority && ! in_array($priority, TicketPriorityEnum::acceptedValues(), true)) {
             return response()->json([
-                'message' => __('common.Prioridade inválida. Valores válidos: baixa, média, alta, crítica.'),
+                'message' => __('common.invalid_priority_valid_values_low_medium_high_critical'),
             ], 422);
         }
 
@@ -166,7 +166,7 @@ final class TicketController extends Controller
 
         $user = $this->authenticatedUser($request);
         if (! $user->profile || ! in_array($user->profile->name, [UserRoleEnum::Technician->value, UserRoleEnum::Admin->value], true)) {
-            return response()->json(['message' => __('common.Acesso proibido para o seu perfil.')], 403);
+            return response()->json(['message' => __('common.access_prohibited_to_your_profile')], 403);
         }
 
         $tickets = $this->ticketRepository->getOpenTickets();
@@ -187,7 +187,7 @@ final class TicketController extends Controller
         // Restricted to technicians/admins (sensitive operational data)
         $user = $this->authenticatedUser($request);
         if (! $user->profile || ! in_array($user->profile->name, [UserRoleEnum::Technician->value, UserRoleEnum::Admin->value], true)) {
-            return response()->json(['message' => __('common.Acesso proibido para o seu perfil.')], 403);
+            return response()->json(['message' => __('common.access_prohibited_to_your_profile')], 403);
         }
 
         $excludeId = $request->integer('exclude');
@@ -196,7 +196,7 @@ final class TicketController extends Controller
         if (! $ticket) {
             return response()->json([
                 'ticket_id' => null,
-                'message' => __('tickets.Não existem tickets abertos prioritários.'),
+                'message' => __('tickets.there_are_no_priority_open_tickets'),
             ], 404);
         }
 

@@ -13,5 +13,5 @@ return [
     'comment_added' => 'เพิ่มความคิดเห็นแล้ว',
     'attachment_added' => 'เพิ่มไฟล์แนบแล้ว',
     'budget_request' => 'คำของบประมาณ',
-    'Estatísticas' => 'สถิติ',
+    'statistics' => 'สถิติ',
 ];

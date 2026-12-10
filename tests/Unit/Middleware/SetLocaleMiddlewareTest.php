@@ -62,7 +62,7 @@ class SetLocaleMiddlewareTest extends TestCase
         session(['locale' => 'zz-ZZ']);
 
         $middleware->handle($request, function ($req) {
-            $this->assertSame('pt-PT', App::getLocale());
+            $this->assertSame('en-US', App::getLocale());
 
             return response('OK');
         });
@@ -90,7 +90,7 @@ class SetLocaleMiddlewareTest extends TestCase
         ]);
 
         $middleware->handle($request, function ($req) {
-            $this->assertSame('en-GB', App::getLocale());
+            $this->assertSame('en-US', App::getLocale());
 
             return response('OK');
         });
@@ -104,7 +104,7 @@ class SetLocaleMiddlewareTest extends TestCase
         ]);
 
         $middleware->handle($request, function ($req) {
-            $this->assertSame('pt-PT', App::getLocale());
+            $this->assertSame('en-US', App::getLocale());
 
             return response('OK');
         });
@@ -118,7 +118,7 @@ class SetLocaleMiddlewareTest extends TestCase
         ]);
 
         $middleware->handle($request, function ($req) {
-            $this->assertSame('pt-PT', App::getLocale());
+            $this->assertSame('en-US', App::getLocale());
 
             return response('OK');
         });

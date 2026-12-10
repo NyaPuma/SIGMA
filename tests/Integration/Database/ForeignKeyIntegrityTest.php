@@ -26,7 +26,7 @@ class ForeignKeyIntegrityTest extends FeatureTestCase
         $response = $this->postJson('/tickets', [
             'title' => 'FK User Test',
             'description' => 'Testing user FK',
-            'priority' => 'baixa',
+            'priority' => 'low',
         ]);
         $response->assertStatus(201);
         $ticketId = $response->json('ticket.id');
@@ -45,7 +45,7 @@ class ForeignKeyIntegrityTest extends FeatureTestCase
         $response = $this->postJson('/tickets', [
             'title' => 'FK Status Test',
             'description' => 'Testing status FK',
-            'priority' => 'alta',
+            'priority' => 'high',
         ]);
         $ticketId = $response->json('ticket.id');
 
@@ -64,7 +64,7 @@ class ForeignKeyIntegrityTest extends FeatureTestCase
         $response = $this->postJson('/tickets', [
             'title' => 'Comment FK Test',
             'description' => 'Testing comment FKs',
-            'priority' => 'baixa',
+            'priority' => 'low',
         ]);
         $ticketId = $response->json('ticket.id');
 

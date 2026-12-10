@@ -129,8 +129,8 @@ class UiControllerTest extends TestCase
 
     public function test_technical_picket_returns_technicians_with_in_progress_counts(): void
     {
-        $inProgress = TicketStatus::create(['name' => TicketStatusEnum::InProgress->value, 'code' => 'EM_CURSO']);
-        $closed = TicketStatus::create(['name' => TicketStatusEnum::Closed->value, 'code' => 'FECHADA']);
+        $inProgress = TicketStatus::create(['name' => TicketStatusEnum::InProgress->value, 'code' => 'IN_PROGRESS']);
+        $closed = TicketStatus::create(['name' => TicketStatusEnum::Closed->value, 'code' => 'CLOSED']);
 
         $technician = $this->createUserWithToken(UserRoleEnum::Technician->value);
 

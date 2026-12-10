@@ -65,7 +65,7 @@ final class CalendarController extends Controller
         }
 
         return response()->json([
-            'message' => __('messages.Manutenção preventiva agendada com sucesso.'),
+            'message' => __('messages.successfully_scheduled_preventive_maintenance'),
             'ticket' => new TicketResource($ticket),
         ], 201);
     }
@@ -86,7 +86,7 @@ final class CalendarController extends Controller
 
         if ($ticket->scheduled_at === null) {
             return response()->json([
-                'message' => __('tickets.Este ticket não tem agendamento.'),
+                'message' => __('tickets.this_ticket_is_not_scheduled'),
             ], 422);
         }
 
@@ -99,7 +99,7 @@ final class CalendarController extends Controller
         $ticket->save();
 
         return response()->json([
-            'message' => __('messages.Evento reagendado com sucesso.'),
+            'message' => __('messages.event_rescheduled_successfully'),
             'event' => [
                 'id' => $ticket->id,
                 'start' => $ticket->scheduled_at->toIso8601String(),

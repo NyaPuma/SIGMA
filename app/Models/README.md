@@ -718,7 +718,7 @@ Eloquent ORM models representing the persistence layer and domain entities of th
  - `profile_id` (FK -> `user_profiles.id`, nullable) -- the UserProfile (role) assigned to this user
  - `name` (string, max 150) -- display name
  - `email` (string, max 255, unique) -- email address (used for login)
- - `locale` (string, max 10, nullable, default `pt-PT`) -- language locale preference (added by `2026_08_10` migration)
+ - `locale` (string, max 10, nullable, default `en-US`) -- language locale preference (added by `2026_08_10`; default changed to `en-US` by `2026_12_09_000001`)
  - `theme` (string, max 64, nullable) -- theme preference identifier (added by `2026_08_29` migration)
  - `password` (string) -- hashed password (cast to `hashed`)
  - `avatar_path` (string, max 255, nullable) -- path to profile picture
