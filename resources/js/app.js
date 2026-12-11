@@ -1,6 +1,8 @@
 import './api-client';
 import './alpine';
 import { initLocalizationModal } from './components/localization-modal';
+import { refreshNotifications } from './components/notifications-modal';
+import { initRealtime } from './realtime/echo';
 import { initLayout } from './core/layout';
 import { initLogin as initAuthLogin } from './auth/login';
 import { bootPageModules } from './bootstrap/page-registry';
@@ -63,6 +65,10 @@ function initApp() {
     initTooltips(document);
     initAnimations(document);
     initLocalizationModal();
+    initRealtime({
+        onNotification: () => refreshNotifications(),
+        onRefresh: () => refreshNotifications(),
+    });
     bootPageModules(document);
 }
 

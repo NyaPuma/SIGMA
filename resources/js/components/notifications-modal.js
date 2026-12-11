@@ -87,13 +87,17 @@ async function fetchNotifications() {
 
         const data = await res.json();
         const notifications = toArray(data.notifications || data.data || data);
+        const serverUnread = Number(data.unread_count);
 
         if (!notifications.length) {
-            renderEmpty(list, badge, countLabel);
+            renderEmpty(list, badge, countLabel, Number.isFinite(serverUnread) ? serverUnread : 0);
             return;
         }
 
-        const unreadCount = notifications.filter(n => !n.is_read && !n.read_at).length;
+        // The page cannot see unread rows on other pages: prefer the server aggregate.
+        const unreadCount = Number.isFinite(serverUnread)
+            ? serverUnread
+            : notifications.filter(n => !n.is_read && !n.read_at).length;
 
         if (badge) {
             if (unreadCount > 0) {
@@ -142,14 +146,29 @@ function toArray(value) {
     return [];
 }
 
-function renderEmpty(list, badge, countLabel) {
+function renderEmpty(list, badge, countLabel, unreadCount = 0) {
     list.innerHTML = `
         <p class="text-xs text-center py-6 italic text-(--text-muted)">
             ${escapeHtml(translations().noNotifications || 'No notifications')}
         </p>
     `;
-    if (badge) badge.classList.add('hidden');
-    if (countLabel) countLabel.innerText = '0';
+    if (badge) {
+        if (unreadCount > 0) {
+            badge.innerText = unreadCount > 99 ? '99+' : String(unreadCount);
+            badge.classList.remove('hidden');
+        } else {
+            badge.classList.add('hidden');
+        }
+    }
+    if (countLabel) countLabel.innerText = unreadCount + ' ' + (translations().unreadLabel || 'unread');
+}
+
+/**
+ * Re-reads the authoritative notification state (badge, count and list).
+ * Used on page load and by the realtime/fallback refresh.
+ */
+export function refreshNotifications() {
+    return fetchNotifications();
 }
 
 function notificationIcon(type) {
@@ -240,6 +259,9 @@ export function initNotificationsModal() {
     });
 
     document.addEventListener('keydown', handleKeydown);
+
+    // Correct badge on page load (the server aggregate, not the first page).
+    fetchNotifications();
 }
 
 export function startNotificationPolling() {

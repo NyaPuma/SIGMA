@@ -14,6 +14,10 @@ use Throwable;
 
 final class NotificationCreatorService
 {
+    public function __construct(
+        private readonly ?NotificationBroadcaster $broadcaster = null,
+    ) {}
+
     /**
      * Creates a notification targeted to a specific user safely.
      */
@@ -75,7 +79,12 @@ final class NotificationCreatorService
             return 0;
         }
 
-        if ($admins->isEmpty()) {
+        $adminIds = $admins
+            ->map(static fn (mixed $id): int => is_numeric($id) ? (int) $id : 0)
+            ->filter(static fn (int $id): bool => $id > 0)
+            ->values();
+
+        if ($adminIds->isEmpty()) {
             return 0;
         }
 
@@ -85,7 +94,7 @@ final class NotificationCreatorService
         foreach ($entries as $entry) {
             $rows = [];
 
-            foreach ($admins as $adminId) {
+            foreach ($adminIds as $adminId) {
                 $rows[] = [
                     'user_id' => $adminId,
                     'title' => $entry['title'],
@@ -101,6 +110,9 @@ final class NotificationCreatorService
                 try {
                     Notification::insert($rows);
                     $created += count($rows);
+
+                    // insert() bypasses model events, so announce the new rows here.
+                    $this->broadcastInserted($rows);
                 } catch (Throwable $e) {
                     Log::warning('Failed to bulk create notifications', [
                         'error' => $e->getMessage(),
@@ -110,6 +122,34 @@ final class NotificationCreatorService
         }
 
         return $created;
+    }
+
+    /**
+     * Announces rows written with a bulk insert, which fires no model events.
+     *
+     * @param  array<int, array<string, mixed>>  $rows
+     */
+    private function broadcastInserted(array $rows): void
+    {
+        if ($rows === []) {
+            return;
+        }
+
+        $userIds = array_values(array_unique(array_map(
+            static fn (array $row): int => is_numeric($row['user_id']) ? (int) $row['user_id'] : 0,
+            $rows,
+        )));
+
+        $inserted = Notification::query()
+            ->whereIn('user_id', $userIds)
+            ->where('created_at', $rows[0]['created_at'])
+            ->get(['id', 'user_id']);
+
+        $broadcaster = $this->broadcaster ?? app(NotificationBroadcaster::class);
+
+        foreach ($inserted as $notification) {
+            $broadcaster->broadcast($notification->id, $notification->user_id);
+        }
     }
 
     /**

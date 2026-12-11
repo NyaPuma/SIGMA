@@ -19,6 +19,8 @@
 
     @include('ui.partials.locale-config')
 
+    @include('ui.partials.reverb-config')
+
     @stack('styles')
     <script>
         (function () {

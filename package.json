@@ -4,7 +4,8 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "test:js": "node --test resources/js/realtime/realtime-logic.test.js"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.3.5",
@@ -20,6 +21,8 @@
         "@fullcalendar/interaction": "^6.1.22",
         "@fullcalendar/timegrid": "^6.1.22",
         "alpinejs": "^3.17.6",
-        "chart.js": "^4.6.2"
+        "chart.js": "^4.6.2",
+        "laravel-echo": "^2.6.3",
+        "pusher-js": "^8.6.0"
     }
 }

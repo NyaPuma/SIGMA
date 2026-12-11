@@ -977,7 +977,7 @@
                 "operationId": "0f031f66cd8c52bf73e89fb2d050ad83",
                 "responses": {
                     "200": {
-                        "description": "Paginated list of notifications"
+                        "description": "Paginated list of notifications plus the authoritative unread_count"
                     }
                 },
                 "security": [
