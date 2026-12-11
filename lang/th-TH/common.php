@@ -706,4 +706,8 @@ return [
     'equipment' => 'อุปกรณ์:',
     'page' => 'หน้า',
     'no_equipment' => 'ไม่มีอุปกรณ์',
+    'quantity' => 'จำนวน',
+    'part' => 'ชิ้นส่วน',
+    'request_key' => 'คีย์คำขอ',
+    'returned' => 'คืนแล้ว',
 ];

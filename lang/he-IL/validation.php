@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'שדה :attribute לא יכול לחרוג מ-:max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'שדה :attribute לא יכול לחרוג מ-:max תווים.',
     'the_attribute_field_is_mandatory' => 'שדה :attribute הוא חובה.',
+    'the_quantity_must_be_a_positive_integer' => 'הכמות חייבת להיות מספר שלם חיובי.',
 ];

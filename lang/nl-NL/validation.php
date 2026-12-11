@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'Het veld :attribute mag niet groter zijn dan :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Het veld :attribute mag niet meer dan :max tekens bevatten.',
     'the_attribute_field_is_mandatory' => 'Het veld :attribute is verplicht.',
+    'the_quantity_must_be_a_positive_integer' => 'De hoeveelheid moet een positief geheel getal zijn.',
 ];

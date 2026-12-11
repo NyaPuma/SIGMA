@@ -706,4 +706,8 @@ return [
     'equipment' => 'Pajisjet:',
     'page' => 'Faqja',
     'no_equipment' => 'Pa pajisje',
+    'quantity' => 'Sasia',
+    'part' => 'Pjesë',
+    'request_key' => 'Çelësi i kërkesës',
+    'returned' => 'Kthyer',
 ];

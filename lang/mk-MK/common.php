@@ -706,4 +706,8 @@ return [
     'equipment' => 'Опрема:',
     'page' => 'Страница',
     'no_equipment' => 'Без опрема',
+    'quantity' => 'Количина',
+    'part' => 'Дел',
+    'request_key' => 'Клуч на барањето',
+    'returned' => 'Вратено',
 ];

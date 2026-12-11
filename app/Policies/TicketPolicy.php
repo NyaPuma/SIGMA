@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Policies;
 
+use App\Enums\TicketStatusEnum;
 use App\Models\Ticket;
 use App\Models\User;
 
@@ -164,6 +165,33 @@ final class TicketPolicy
     public function assign(User $user, Ticket $ticket): bool
     {
         return $user->isAdmin();
+    }
+
+    /**
+     * Whether the user may read the consumed parts and their cost.
+     */
+    public function viewParts(User $user, Ticket $ticket): bool
+    {
+        return $this->canAccessTicket($user, $ticket);
+    }
+
+    /**
+     * Whether the user may register or return parts for this ticket.
+     *
+     * Only an active intervention accepts stock changes: the assigned
+     * technician (or an administrator) while the ticket is In Progress.
+     */
+    public function handleParts(User $user, Ticket $ticket): bool
+    {
+        if ($ticket->status?->name !== TicketStatusEnum::InProgress->value) {
+            return false;
+        }
+
+        if ($user->isAdmin()) {
+            return true;
+        }
+
+        return $user->isTechnician() && $this->isAssignedTo($user, $ticket);
     }
 
     /**

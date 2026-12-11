@@ -706,4 +706,8 @@ return [
     'equipment' => 'Įranga:',
     'page' => 'Puslapis',
     'no_equipment' => 'Be įrangos',
+    'quantity' => 'Kiekis',
+    'part' => 'Dalis',
+    'request_key' => 'Užklausos raktas',
+    'returned' => 'Grąžinta',
 ];

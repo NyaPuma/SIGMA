@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'Reiturinn :attribute má ekki vera hærri en :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Reiturinn :attribute má ekki vera lengri en :max stafir.',
     'the_attribute_field_is_mandatory' => 'Reiturinn :attribute þarf að fylla út.',
+    'the_quantity_must_be_a_positive_integer' => 'Magnið verður að vera jákvæð heiltala.',
 ];

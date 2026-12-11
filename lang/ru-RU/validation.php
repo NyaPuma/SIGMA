@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'Поле :attribute не должно превышать :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Поле :attribute не должно содержать более :max символов.',
     'the_attribute_field_is_mandatory' => 'Поле :attribute обязательно для заполнения.',
+    'the_quantity_must_be_a_positive_integer' => 'Количество должно быть положительным целым числом.',
 ];

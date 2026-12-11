@@ -706,4 +706,8 @@ return [
     'equipment' => 'Thiết bị:',
     'page' => 'Trang',
     'no_equipment' => 'Không có thiết bị',
+    'quantity' => 'Số lượng',
+    'part' => 'Phụ tùng',
+    'request_key' => 'Khóa yêu cầu',
+    'returned' => 'Đã hoàn trả',
 ];

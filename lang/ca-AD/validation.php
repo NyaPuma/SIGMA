@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'El camp :attribute no pot ser superior a :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'El camp :attribute no pot tenir més de :max caràcters.',
     'the_attribute_field_is_mandatory' => 'El camp :attribute és d\'emplenament obligatori.',
+    'the_quantity_must_be_a_positive_integer' => 'La quantitat ha de ser un enter positiu.',
 ];

@@ -31,6 +31,8 @@ Each state transition or new comment additionally dispatches an **asynchronous J
 * **Trigger:** The Technician completes the physical mechanical/electrical repair in the factory and clicks "Close Ticket" (`PUT /technician/tickets/{id}/close`).
 * **Business Rule:**
   - The *Form Request* requires descriptive entry of the final technical report, minutes spent (`minutes_spent`), and a record of parts consumed from internal stock.
+  - **Parts consumption (while In Progress):** the assigned technician (or an administrator) registers consumed parts from the ticket detail page (`POST /tickets/{ticket}/parts/consume`, batched and atomic in the `inventory` database) and can return unused parts (`POST /tickets/{ticket}/parts/return`, which never deletes the original movement). Ticket data lives in `maintenance` and stock in `inventory`, so the two are separate transactions: the parts stay registered even if the closure later fails, and the technician can retry the closure or return the parts.
+  - The parts cost is derived from the immutable stock movements (`out` minus `return` at their historical unit price) and is shown separately from the intervention cost (`actual_cost`).
   - The system records the final timestamp in the `closed_at` column and reactively updates statistical dashboards (`Chart.js`) via WebSockets. The ticket is locked, preventing insertion of new operational comments.
 
 #### 5. From [Open] to [Cancelled]

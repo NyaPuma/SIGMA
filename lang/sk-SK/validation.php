@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'Pole :attribute nesmie byť väčšie ako :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Pole :attribute nesmie mať viac ako :max znakov.',
     'the_attribute_field_is_mandatory' => 'Pole :attribute je povinné.',
+    'the_quantity_must_be_a_positive_integer' => 'Množstvo musí byť kladné celé číslo.',
 ];

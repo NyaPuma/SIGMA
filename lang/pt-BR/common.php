@@ -706,4 +706,8 @@ return [
     'equipment' => 'Equipamentos:',
     'page' => 'Página',
     'no_equipment' => 'Sem equipamento',
+    'quantity' => 'Quantidade',
+    'part' => 'Peça',
+    'request_key' => 'Chave do pedido',
+    'returned' => 'Devolvido',
 ];

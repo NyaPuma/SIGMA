@@ -4,16 +4,22 @@ declare(strict_types=1);
 
 namespace Tests\Integration\Database;
 
+use App\Events\DashboardUpdated;
+use App\Events\TicketActivityBroadcast;
 use App\Models\Audit;
 use App\Models\Equipment;
 use App\Models\EquipmentCategory;
+use App\Models\Part;
 use App\Models\Room;
 use App\Models\Ticket;
 use App\Models\User;
+use App\Services\StockMovementService;
 use Database\Seeders\TicketLookupSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Validation\ValidationException;
 use RuntimeException;
 use Tests\TestCase;
 
@@ -113,6 +119,79 @@ final class MySqlSplitIntegrationTest extends TestCase
         });
 
         $this->assertGreaterThan($auditsBefore, Audit::query()->count());
+    }
+
+    public function test_parts_consumption_batch_is_atomic_and_broadcasts_only_after_commit(): void
+    {
+        config([
+            'broadcasting.default' => 'reverb',
+            'broadcasting.connections.reverb.key' => 'test-key',
+            'broadcasting.connections.reverb.secret' => 'test-secret',
+            'broadcasting.connections.reverb.app_id' => 'test-app',
+        ]);
+
+        $user = User::factory()->create();
+        $ticket = Ticket::factory()->create(['user_id' => $user->id]);
+        $partA = Part::factory()->create(['current_stock' => 5, 'cost_price' => 2]);
+        $partB = Part::factory()->create(['current_stock' => 1]);
+
+        // Fake after the fixtures: creating the ticket itself refreshes the dashboard.
+        Event::fake([TicketActivityBroadcast::class, DashboardUpdated::class]);
+
+        $service = app(StockMovementService::class);
+
+        // One insufficient item rolls back the whole batch and broadcasts nothing.
+        try {
+            $service->consumeForTicket($ticket->id, null, [
+                ['part_id' => $partA->id, 'quantity' => 2],
+                ['part_id' => $partB->id, 'quantity' => 3],
+            ], $user, 'mysql-batch-rollback');
+
+            $this->fail('The batch should have failed on insufficient stock.');
+        } catch (ValidationException) {
+            // expected
+        }
+
+        $this->assertSame(5, $partA->fresh()->current_stock);
+        $this->assertSame(1, $partB->fresh()->current_stock);
+        Event::assertNotDispatched(TicketActivityBroadcast::class);
+
+        // A committed batch updates stock and broadcasts exactly once.
+        $service->consumeForTicket(
+            $ticket->id,
+            null,
+            [['part_id' => $partA->id, 'quantity' => 2]],
+            $user,
+            'mysql-batch-commit',
+            static function () use ($ticket): void {
+                TicketActivityBroadcast::dispatch($ticket->id, TicketActivityBroadcast::ACTIVITY_PARTS);
+                DashboardUpdated::dispatch(DashboardUpdated::REASON_STOCK);
+            },
+        );
+
+        $this->assertSame(3, $partA->fresh()->current_stock);
+        Event::assertDispatchedTimes(TicketActivityBroadcast::class, 1);
+        Event::assertDispatchedTimes(DashboardUpdated::class, 1);
+
+        // The same idempotency key replays: no second consumption, no second broadcast.
+        $service->consumeForTicket(
+            $ticket->id,
+            null,
+            [['part_id' => $partA->id, 'quantity' => 2]],
+            $user,
+            'mysql-batch-commit',
+            static function () use ($ticket): void {
+                TicketActivityBroadcast::dispatch($ticket->id, TicketActivityBroadcast::ACTIVITY_PARTS);
+            },
+        );
+
+        $this->assertSame(3, $partA->fresh()->current_stock);
+        Event::assertDispatchedTimes(TicketActivityBroadcast::class, 1);
+
+        // The movement is linked to the cross-module ticket and equipment references.
+        $movement = DB::connection('inventory')->table('stock_movements')->where('ticket_id', $ticket->id)->sole();
+        $this->assertSame('out', $movement->movement_type);
+        $this->assertSame($user->id, (int) $movement->user_id);
     }
 
     public function test_queue_storage_lives_on_the_infrastructure_connection(): void

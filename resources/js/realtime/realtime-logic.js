@@ -98,7 +98,7 @@ export function shouldPollTicket(connectionState) {
     return shouldPoll(connectionState);
 }
 
-const TICKET_ACTIVITIES = ['comment', 'assignment'];
+const TICKET_ACTIVITIES = ['comment', 'assignment', 'parts_consumption'];
 
 /**
  * Rejects anything that is not the minimal activity envelope for this ticket.

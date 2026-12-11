@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'A(z) :attribute mező értéke nem lehet nagyobb, mint :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'A(z) :attribute mező legfeljebb :max karaktert tartalmazhat.',
     'the_attribute_field_is_mandatory' => 'A(z) :attribute mező kitöltése kötelező.',
+    'the_quantity_must_be_a_positive_integer' => 'A mennyiségnek pozitív egész számnak kell lennie.',
 ];

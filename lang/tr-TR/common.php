@@ -706,4 +706,8 @@ return [
     'equipment' => 'Ekipmanlar:',
     'page' => 'Sayfa',
     'no_equipment' => 'Ekipman yok',
+    'quantity' => 'Miktar',
+    'part' => 'Parça',
+    'request_key' => 'İstek anahtarı',
+    'returned' => 'İade edildi',
 ];

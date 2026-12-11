@@ -706,4 +706,8 @@ return [
     'equipment' => 'Echipamente:',
     'page' => 'Pagină',
     'no_equipment' => 'Fără echipament',
+    'quantity' => 'Cantitate',
+    'part' => 'Piesă',
+    'request_key' => 'Cheia cererii',
+    'returned' => 'Returnat',
 ];

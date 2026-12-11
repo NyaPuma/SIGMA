@@ -706,4 +706,8 @@ return [
     'equipment' => '장비:',
     'page' => '페이지',
     'no_equipment' => '장비 없음',
+    'quantity' => '수량',
+    'part' => '부품',
+    'request_key' => '요청 키',
+    'returned' => '반납됨',
 ];

@@ -86,6 +86,7 @@ test('shouldPollTicket keeps the old behaviour when realtime is not configured',
 test('isTicketActivityPayload accepts only known activities for a valid ticket', () => {
     assert.equal(isTicketActivityPayload({ ticket_id: 12, activity: 'comment', comment_id: 4 }), true);
     assert.equal(isTicketActivityPayload({ ticket_id: 12, activity: 'assignment', assigned_to: 3 }), true);
+    assert.equal(isTicketActivityPayload({ ticket_id: 12, activity: 'parts_consumption' }), true);
     assert.equal(isTicketActivityPayload({ ticket_id: 12, activity: 'deleted' }), false);
     assert.equal(isTicketActivityPayload({ ticket_id: 0, activity: 'comment' }), false);
     assert.equal(isTicketActivityPayload({ activity: 'comment' }), false);

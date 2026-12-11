@@ -706,4 +706,8 @@ return [
     'no_equipment' => 'No equipment',
     'no_part_selected' => 'No part selected',
     'back_to_top' => 'Back to top',
+    'quantity' => 'Quantity',
+    'part' => 'Part',
+    'request_key' => 'Request key',
+    'returned' => 'Returned',
 ];

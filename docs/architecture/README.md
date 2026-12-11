@@ -40,6 +40,11 @@ This `architecture/` folder is part of a family of related documentation folders
 
 In short: **`architecture/` records the decisions that shaped the design, `refactor/` tracks the ongoing reorganisation of the code, and `i18n/` tracks the translation work.** Together they tell the story of *how* and *why* the application looks the way it does today.
 
+### ADR-0004 — Ticket Parts Cost Accounting
+- **Context:** Parts consumed on a ticket are recorded as stock movements, while the ticket already stores a manually entered `actual_cost`. Without fixed meanings the two would be counted twice in reports.
+- **Decision:** `actual_cost` stays the manually recorded intervention cost. Parts cost is always derived from the immutable movements (outbound minus returns at their historical price). Returns reduce it, adjustments do not count, and the combined cost is displayed but never stored.
+- **Consequences:** Parts costs stay reproducible even when catalogue prices change, and a closed ticket's cost is final because returns need an active intervention.
+
 ### ADR-0003 — Database Deployment Topology
 - **Context:** The database was split into six module databases (people, equipment, tickets, stock, notifications/settings, background infrastructure). Those six databases can live in one database, one server with six databases, or six separate servers.
 - **Decision:** Keep the modular split; recommend one MySQL server with six databases for production, keep six separate servers supported for isolation, and keep one shared database as the fallback for small installs. Same code, only configuration changes.

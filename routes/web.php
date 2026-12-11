@@ -31,6 +31,7 @@ use App\Http\Controllers\ThemeController;
 use App\Http\Controllers\Ticket\TicketAssignmentController;
 use App\Http\Controllers\Ticket\TicketCloseController;
 use App\Http\Controllers\Ticket\TicketLifecycleController;
+use App\Http\Controllers\Ticket\TicketPartsController;
 use App\Http\Controllers\Ticket\TicketScheduleController;
 use App\Http\Controllers\Ticket\TicketStartController;
 use App\Http\Controllers\TicketAttachmentController;
@@ -243,6 +244,18 @@ Route::middleware(['custom.auth'])->group(function () {
     Route::delete('/tickets/{ticket}/photos/{attachment}', [TicketAttachmentController::class, 'destroy'])
         ->name('tickets.photos.destroy')
         ->withoutMiddleware([PreventRequestForgery::class]);
+
+    // --- Tickets: Parts consumption ---
+    Route::get('/tickets/{ticket}/parts', [TicketPartsController::class, 'index'])->name('tickets.parts.index');
+    Route::get('/tickets/{ticket}/parts/catalog', [TicketPartsController::class, 'catalog'])->name('tickets.parts.catalog');
+    Route::post('/tickets/{ticket}/parts/consume', [TicketPartsController::class, 'consume'])
+        ->name('tickets.parts.consume')
+        ->withoutMiddleware([PreventRequestForgery::class])
+        ->middleware('rate.limit:30,1');
+    Route::post('/tickets/{ticket}/parts/return', [TicketPartsController::class, 'returnPart'])
+        ->name('tickets.parts.return')
+        ->withoutMiddleware([PreventRequestForgery::class])
+        ->middleware('rate.limit:30,1');
 
     // --- Tickets: Status Workflow ---
     Route::post('/tickets/{ticket}/reopen', [TicketLifecycleController::class, 'reopen'])

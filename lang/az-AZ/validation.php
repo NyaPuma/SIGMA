@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => ':attribute sahəsi :max dəyərindən böyük ola bilməz.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => ':attribute sahəsi :max simvoldan çox ola bilməz.',
     'the_attribute_field_is_mandatory' => ':attribute sahəsinin doldurulması mütləqdir.',
+    'the_quantity_must_be_a_positive_integer' => 'Miqdar müsbət tam ədəd olmalıdır.',
 ];

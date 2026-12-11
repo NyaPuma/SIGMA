@@ -27,6 +27,8 @@ final class TicketActivityBroadcast implements ShouldBroadcast
 
     public const ACTIVITY_ASSIGNMENT = 'assignment';
 
+    public const ACTIVITY_PARTS = 'parts_consumption';
+
     public function __construct(
         public readonly int $ticketId,
         public readonly string $activity,

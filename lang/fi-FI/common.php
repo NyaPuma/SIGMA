@@ -706,4 +706,8 @@ return [
     'equipment' => 'Laitteet:',
     'page' => 'Sivu',
     'no_equipment' => 'Ei laitetta',
+    'quantity' => 'Määrä',
+    'part' => 'Osa',
+    'request_key' => 'Pyynnön avain',
+    'returned' => 'Palautettu',
 ];

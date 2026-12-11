@@ -706,4 +706,8 @@ return [
     'equipment' => '設備：',
     'page' => '頁',
     'no_equipment' => '無設備',
+    'quantity' => '數量',
+    'part' => '零件',
+    'request_key' => '請求鍵',
+    'returned' => '已退回',
 ];

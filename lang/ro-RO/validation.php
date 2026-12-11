@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'Câmpul :attribute nu poate fi mai mare de :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Câmpul :attribute nu poate avea mai mult de :max caractere.',
     'the_attribute_field_is_mandatory' => 'Câmpul :attribute este obligatoriu.',
+    'the_quantity_must_be_a_positive_integer' => 'Cantitatea trebuie să fie un număr întreg pozitiv.',
 ];

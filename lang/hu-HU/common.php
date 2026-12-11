@@ -706,4 +706,8 @@ return [
     'equipment' => 'Eszközök:',
     'page' => 'Oldal',
     'no_equipment' => 'Nincs eszköz',
+    'quantity' => 'Mennyiség',
+    'part' => 'Alkatrész',
+    'request_key' => 'Kéréskulcs',
+    'returned' => 'Visszaküldve',
 ];

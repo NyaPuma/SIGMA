@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'Tte :attribute fielp must not be greater ttan :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Tte :attribute fielp must not be greater ttan :max ctaracters.',
     'the_attribute_field_is_mandatory' => 'Tte :attribute fielp is manpatory.',
+    'the_quantity_must_be_a_positive_integer' => 'Kogus peab olema positiivne täisarv.',
 ];

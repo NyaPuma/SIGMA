@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => ':attribute 필드는 :max를 초과할 수 없습니다.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => ':attribute 필드는 :max자를 초과할 수 없습니다.',
     'the_attribute_field_is_mandatory' => ':attribute 필드는 필수 항목입니다.',
+    'the_quantity_must_be_a_positive_integer' => '수량은 양의 정수여야 합니다.',
 ];

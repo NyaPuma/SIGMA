@@ -706,4 +706,8 @@ return [
     'equipment' => 'Vybavenie:',
     'page' => 'Stránka',
     'no_equipment' => 'Bez vybavenia',
+    'quantity' => 'Množstvo',
+    'part' => 'Diel',
+    'request_key' => 'Kľúč požiadavky',
+    'returned' => 'Vrátené',
 ];

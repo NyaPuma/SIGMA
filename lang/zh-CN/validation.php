@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => ':attribute 字段不能大于 :max。',
     'the_attribute_field_must_not_be_greater_than_max_characters' => ':attribute 字段不能超过 :max 个字符。',
     'the_attribute_field_is_mandatory' => ':attribute 字段为必填项。',
+    'the_quantity_must_be_a_positive_integer' => '数量必须是正整数。',
 ];

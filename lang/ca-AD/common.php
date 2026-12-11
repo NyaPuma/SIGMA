@@ -706,4 +706,8 @@ return [
     'equipment' => 'Equipaments:',
     'page' => 'Pàgina',
     'no_equipment' => 'Sense equipament',
+    'quantity' => 'Quantitat',
+    'part' => 'Peça',
+    'request_key' => 'Clau de la sol·licitud',
+    'returned' => 'Retornat',
 ];

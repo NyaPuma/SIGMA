@@ -706,4 +706,8 @@ return [
     'equipment' => 'Búnaður:',
     'page' => 'Síða',
     'no_equipment' => 'Enginn búnaður',
+    'quantity' => 'Magn',
+    'part' => 'Hluti',
+    'request_key' => 'Beiðnilykill',
+    'returned' => 'Skilað',
 ];
