@@ -37,7 +37,7 @@ New to programming? See [NON_TECHNICAL_PROJECT_GUIDE.md](NON_TECHNICAL_PROJECT_G
 |---|---|
 | Runtime | PHP 8.5+ |
 | Framework | Laravel 13 |
-| Database | MySQL 8.4 (Docker), SQLite (local development) |
+| Database | MySQL 8.4 in Docker (six module connections: core, assets, maintenance, inventory, platform, infrastructure), SQLite for local development and tests |
 | Cache/Queue | Redis 7 (Docker), database (local development) |
 | App server | Octane (FrankenPHP) |
 | AI | OpenAI API (optional configuration) |
@@ -82,7 +82,7 @@ Choose Docker in the menu (default), or select native mode explicitly:
 - Installs PHP dependencies from `composer.lock` and JavaScript dependencies from `package-lock.json` in native mode, then builds the Vite assets.
 - Creates a local environment file when one does not exist and preserves existing settings and application keys.
 - Generates a Laravel `APP_KEY` and random MySQL application/root passwords for Docker.
-- Creates the database, runs pending migrations, and checks the local application health endpoint.
+- Creates the databases (six module databases in Docker), runs pending migrations, and checks the local application health endpoint.
 - Starts the Laravel application, queue worker and scheduler.
 
 The Docker setup stores credentials in ignored files named `.env.docker` and `.env.docker.runtime`. Do not commit or share them. The root MySQL password is kept out of the application/worker environment file.
@@ -121,7 +121,7 @@ The installer never runs `migrate:fresh` and never removes Docker volumes.
 
 ~~~bash
 php artisan test                    # full suite
-php artisan test --filter=Security  # one suite
+php artisan test --testsuite=Security  # one suite
 php artisan test --coverage
 ~~~
 
@@ -153,7 +153,7 @@ php artisan view:cache
 composer install --no-dev --optimize-autoloader
 php artisan test
 composer audit --locked
-```
+~~~
 
 Health check: `curl http://127.0.0.1:8000/up`
 
@@ -169,8 +169,9 @@ DB_CONNECTION=mysql
 CACHE_STORE=redis
 QUEUE_CONNECTION=redis
 SESSION_DRIVER=redis
+```
 
-Health check: GET /up.
+Health check: `GET /up`.
 
 ## Architecture
 
@@ -194,6 +195,11 @@ The application follows a layered design: HTTP, service, action/domain,
 repository, model, and database. Main patterns are repositories, action
 classes, DTOs, value objects, model observers, and policy-based authorization.
 
+The persistence layer is a modular monolith: each domain module owns a Laravel
+database connection (`core`, `assets`, `maintenance`, `inventory`, `platform`,
+`infrastructure`). All modules can share one physical database for development, or
+run as six separate databases - see [docs/database-split.md](docs/database-split.md).
+
 ## Documentation
 
 More documentation is in /docs:
@@ -207,6 +213,9 @@ More documentation is in /docs:
 - [User Guide](docs/guia-utilizador.md)
 - [Test Plan](docs/Plano-Testes.md)
 - [Workflow and Integrations](docs/workflow-integracoes.md)
+- [Database split](docs/database-split.md) and [transaction notes](docs/database-split-transactions.md)
+- [Architecture decision records](docs/architecture/README.md)
+- [Internationalization progress](docs/i18n-progress.md)
 
 ## Contributing
 
