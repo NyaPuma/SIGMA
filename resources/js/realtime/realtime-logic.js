@@ -114,3 +114,18 @@ export function isTicketActivityPayload(payload) {
         && ticketId > 0
         && TICKET_ACTIVITIES.includes(payload.activity);
 }
+
+export function dashboardChannelName() {
+    return 'dashboard.staff';
+}
+
+const DASHBOARD_REASONS = ['ticket', 'stock'];
+
+/**
+ * Rejects anything that is not the minimal dashboard envelope.
+ */
+export function isDashboardPayload(payload) {
+    return Boolean(payload)
+        && typeof payload === 'object'
+        && DASHBOARD_REASONS.includes(payload.reason);
+}

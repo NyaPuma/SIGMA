@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createDebounced, isTicketActivityPayload, isTicketStatusPayload, parseRealtimeConfig, shouldPoll, shouldPollTicket, ticketChannelName, userChannelName } from './realtime-logic.js';
+import { createDebounced, dashboardChannelName, isDashboardPayload, isTicketActivityPayload, isTicketStatusPayload, parseRealtimeConfig, shouldPoll, shouldPollTicket, ticketChannelName, userChannelName } from './realtime-logic.js';
 
 test('parseRealtimeConfig returns null when realtime is disabled', () => {
     assert.equal(parseRealtimeConfig(undefined), null);
@@ -91,4 +91,13 @@ test('isTicketActivityPayload accepts only known activities for a valid ticket',
     assert.equal(isTicketActivityPayload({ activity: 'comment' }), false);
     assert.equal(isTicketActivityPayload('<img src=x>'), false);
     assert.equal(isTicketActivityPayload(null), false);
+});
+
+test('dashboard helpers validate the minimal envelope', () => {
+    assert.equal(dashboardChannelName(), 'dashboard.staff');
+    assert.equal(isDashboardPayload({ reason: 'ticket' }), true);
+    assert.equal(isDashboardPayload({ reason: 'stock' }), true);
+    assert.equal(isDashboardPayload({ reason: 'everything' }), false);
+    assert.equal(isDashboardPayload({}), false);
+    assert.equal(isDashboardPayload(null), false);
 });

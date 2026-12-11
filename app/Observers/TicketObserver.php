@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Observers;
 
 use App\Enums\TicketStatusEnum;
+use App\Events\DashboardUpdated;
 use App\Events\TicketActivityBroadcast;
 use App\Events\TicketCreated;
 use App\Events\TicketStatusChanged;
@@ -41,6 +42,7 @@ final readonly class TicketObserver
         }
 
         $this->invalidateAnalyticsCache();
+        $this->broadcastDashboardChange();
     }
 
     /**
@@ -93,6 +95,7 @@ final readonly class TicketObserver
         }
 
         $this->invalidateAnalyticsCache();
+        $this->broadcastDashboardChange();
     }
 
     /**
@@ -101,6 +104,7 @@ final readonly class TicketObserver
     public function deleted(Ticket $ticket): void
     {
         $this->invalidateAnalyticsCache();
+        $this->broadcastDashboardChange();
     }
 
     /**
@@ -109,6 +113,21 @@ final readonly class TicketObserver
     public function restored(Ticket $ticket): void
     {
         $this->invalidateAnalyticsCache();
+        $this->broadcastDashboardChange();
+    }
+
+    /**
+     * Tells open dashboards that a ticket changed; the page re-fetches its data.
+     */
+    private function broadcastDashboardChange(): void
+    {
+        Realtime::broadcast(
+            'maintenance',
+            static function (): void {
+                DashboardUpdated::dispatch(DashboardUpdated::REASON_TICKET);
+            },
+            ['reason' => DashboardUpdated::REASON_TICKET],
+        );
     }
 
     /**

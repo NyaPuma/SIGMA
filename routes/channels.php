@@ -29,3 +29,11 @@ Broadcast::channel('tickets.{ticketId}', function (User $user, string $ticketId)
 
     return $ticket !== null && $user->can('view', $ticket);
 });
+
+/*
+ * Dashboard refresh hints for the staff who can see the operational metrics.
+ * The payload carries only a coarse reason.
+ */
+Broadcast::channel('dashboard.staff', function (User $user): bool {
+    return $user->isAdmin() || $user->isTechnician();
+});

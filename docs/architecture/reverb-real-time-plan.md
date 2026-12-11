@@ -1,8 +1,8 @@
 # Real-time notifications with Laravel Reverb - implementation plan
 
-Status: milestones 1-3 implemented (personal notification badge/list + fallback +
-Docker; live ticket status; live ticket activity); dashboard channels remain planned.
-See "Implementation status" below.
+Status: milestones 1-4 implemented (personal notification badge/list + fallback +
+Docker; live ticket status; live ticket activity; staff dashboard refresh). Presence
+and chat remain planned and need a product decision. See "Implementation status" below.
 Scope owner: next development phase after the post-merge stabilization.
 Product source: `docs/product-backlog.md` (reacting browser notifications with Echo/WebSockets).
 
@@ -57,8 +57,21 @@ Implemented in the third slice (ticket activity):
 - **Frontend:** the ticket page re-fetches the ticket and its comments on an activity
   event; payload shape is validated and nothing from the socket is rendered.
 
-Planned, not implemented: dashboard refresh triggers, presence/chat, and production
-reverse-proxy documentation beyond the notes above.
+Implemented in the fourth slice (dashboard refresh):
+
+- **Event:** `App\Events\DashboardUpdated` (`ShouldBroadcast`, queued), broadcast as
+  `dashboard.updated`, payload allowlist: `reason` (`ticket`|`stock`) only.
+- **Trigger:** `TicketObserver` on ticket create/update/delete/restore through
+  `App\Support\Realtime::broadcast()` (afterCommit, failures only logged).
+- **Channel:** `dashboard.staff` (private), authorized for administrators and
+  technicians - the roles that see the dashboard metrics.
+- **Frontend:** `resources/js/realtime/dashboard-channel.js` subscribes on the dashboard
+  and re-runs its existing loaders (debounced), with 60 s polling while a configured
+  socket is unusable.
+
+Planned, not implemented: presence/chat (needs a product decision; chat was explicitly
+out of scope for Phase 14) and production reverse-proxy documentation beyond the notes
+above.
 
 ## Goal
 

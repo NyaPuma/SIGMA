@@ -1,6 +1,8 @@
 import { authHeader } from '../utils/api.js';
 import { formatMinutes } from '../utils/duration.js';
 import { escapeHtml } from '../utils/escape.js';
+import { subscribeToDashboard, startDashboardFallbackPolling } from '../realtime/dashboard-channel.js';
+import { createDebounced } from '../realtime/realtime-logic.js';
 
 const i18n = () => window.SGM_DASHBOARD_I18N || {};
 
@@ -138,6 +140,14 @@ function init() {
      */
     loadMetrics();
     loadTechnicalPicket();
+
+    const refresh = createDebounced(() => {
+        loadMetrics();
+        loadTechnicalPicket();
+    }, 500);
+
+    subscribeToDashboard({ onUpdate: refresh });
+    startDashboardFallbackPolling(refresh);
 }
 
 async function loadTechnicalPicket() {
