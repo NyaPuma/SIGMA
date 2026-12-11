@@ -109,6 +109,35 @@ services:
       redis:
         condition: service_healthy
 
+  reverb:
+    build: .
+    image: projeto-final-cesae:latest
+    container_name: projeto-final-cesae-reverb
+    restart: unless-stopped
+    command: php artisan reverb:start --host=0.0.0.0 --port=8080
+    env_file:
+      - .env.docker.runtime
+    environment: *database-hosts
+    ports:
+      - "127.0.0.1:${REVERB_PUBLIC_PORT:-8080}:8080"
+    volumes:
+      - app-storage:/app/storage
+    depends_on:
+      db-core:
+        condition: service_healthy
+      db-assets:
+        condition: service_healthy
+      db-maintenance:
+        condition: service_healthy
+      db-inventory:
+        condition: service_healthy
+      db-platform:
+        condition: service_healthy
+      db-infrastructure:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
   db-core:
     <<: *mysql
     container_name: projeto-final-cesae-db-core

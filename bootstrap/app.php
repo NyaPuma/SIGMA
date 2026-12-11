@@ -30,6 +30,11 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
+    ->withBroadcasting(__DIR__.'/../routes/channels.php', [
+        // The project authenticates with CustomAuthMiddleware (api guard from a
+        // token in the header, cookie or session), never the default guard.
+        'middleware' => ['web', 'custom.auth'],
+    ])
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(RequestContextMiddleware::class);
 

@@ -1,8 +1,39 @@
 # Real-time notifications with Laravel Reverb - implementation plan
 
-Status: planned milestone (not implemented)
+Status: milestone 1 implemented (personal notification badge/list + fallback + Docker);
+ticket/dashboard channels remain planned. See "Implementation status" below.
 Scope owner: next development phase after the post-merge stabilization.
 Product source: `docs/product-backlog.md` (reacting browser notifications with Echo/WebSockets).
+
+## Implementation status (2026-12-11)
+
+Implemented in the first vertical slice:
+
+- **Dependencies:** `laravel/reverb` (PHP), `laravel-echo` and `pusher-js` (browser).
+- **Configuration:** `config/broadcasting.php`, `config/reverb.php`, `config/realtime.php`
+  (browser-facing host/port/scheme, never the secret), `routes/channels.php`, and the
+  `/broadcasting/auth` route registered with `web` + the project's `CustomAuthMiddleware`.
+- **Authentication:** the broadcasting endpoint uses the same middleware as the rest of
+  the app. `CustomAuthMiddleware` now also sets the request user resolver, because
+  `$request->user()` is null on routes without the framework `auth` middleware.
+- **Channel:** `App.Models.User.{id}` (private), authorizing only the matching user.
+- **Event:** `App\Events\NotificationCreated` (`ShouldBroadcast`, private channel,
+  payload allowlist = `notification_id` only).
+- **Writers covered:** every Eloquent notification write via `NotificationObserver`, and
+  the bulk `insert()` path in `NotificationCreatorService` (export jobs, admin bulk
+  notifications and low-stock alerts all flow through one of these).
+- **Transaction safety:** broadcasts are registered with
+  `DB::connection('platform')->afterCommit(...)`; a rollback never broadcasts.
+- **API:** `GET /notifications` now returns the authoritative `unread_count` next to the
+  unchanged paginated list.
+- **Frontend:** `resources/js/realtime/echo.js` (single initialization), badge and modal
+  refresh in `resources/js/components/notifications-modal.js`, 60 s HTTP fallback while
+  the socket is unavailable, and no behaviour change when Reverb is not configured.
+- **Docker:** a dedicated `reverb` service built from the application image, separate
+  from Octane; `setup.sh`/`setup.bat` generate or preserve the Reverb credentials.
+
+Planned, not implemented: ticket-specific channels, dashboard refresh triggers,
+presence/chat, and production reverse-proxy documentation beyond the notes above.
 
 ## Goal
 

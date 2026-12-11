@@ -12,6 +12,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
+ * @property int $id
+ * @property int $user_id
  * @property Carbon|null $read_at
  * @property Carbon|null $expires_at
  * @property-read User|null $user

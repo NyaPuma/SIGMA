@@ -279,6 +279,18 @@ prepare_docker_env() {
     root_password=$(env_value .env.docker MYSQL_ROOT_PASSWORD)
     [ -n "$root_password" ] || root_password=$(openssl rand -hex 32)
 
+    reverb_app_id=$(env_value .env.docker REVERB_APP_ID)
+    [ -n "$reverb_app_id" ] || reverb_app_id=$(openssl rand -hex 8)
+
+    reverb_app_key=$(env_value .env.docker REVERB_APP_KEY)
+    [ -n "$reverb_app_key" ] || reverb_app_key=$(openssl rand -hex 16)
+
+    reverb_app_secret=$(env_value .env.docker REVERB_APP_SECRET)
+    [ -n "$reverb_app_secret" ] || reverb_app_secret=$(openssl rand -hex 16)
+
+    reverb_public_port=$(env_value .env.docker REVERB_PUBLIC_PORT)
+    [ -n "$reverb_public_port" ] || reverb_public_port="8080"
+
     app_port=$(env_value .env.docker APP_PORT)
     [ -n "$app_port" ] || app_port="8000"
     case "$app_port" in
@@ -330,6 +342,20 @@ prepare_docker_env() {
     set_env .env.docker REDIS_CLIENT "phpredis"
     set_env .env.docker REDIS_HOST "redis"
     set_env .env.docker REDIS_PORT "6379"
+    # Reverb: the server publishes to the internal service, the browser connects
+    # to the public endpoint (localhost or the reverse proxy).
+    set_env .env.docker BROADCAST_CONNECTION "reverb"
+    set_env .env.docker REVERB_APP_ID "$reverb_app_id"
+    set_env .env.docker REVERB_APP_KEY "$reverb_app_key"
+    set_env .env.docker REVERB_APP_SECRET "$reverb_app_secret"
+    set_env .env.docker REVERB_HOST "reverb"
+    set_env .env.docker REVERB_PORT "8080"
+    set_env .env.docker REVERB_SCHEME "http"
+    set_env .env.docker REVERB_SERVER_HOST "0.0.0.0"
+    set_env .env.docker REVERB_SERVER_PORT "8080"
+    set_env .env.docker REVERB_PUBLIC_HOST "127.0.0.1"
+    set_env .env.docker REVERB_PUBLIC_PORT "$reverb_public_port"
+    set_env .env.docker REVERB_PUBLIC_SCHEME "http"
     set_env .env.docker MAIL_MAILER "log"
     set_env .env.docker LOG_CHANNEL "stderr"
     set_env .env.docker LOG_LEVEL "debug"
@@ -370,12 +396,12 @@ setup_docker() {
 
     if [ "$NO_START" -eq 1 ]; then
         ok "Docker image and database are prepared; app containers were not started."
-        printf 'Start later with: docker compose --env-file .env.docker up -d app queue schedule\n'
+        printf 'Start later with: docker compose --env-file .env.docker up -d app queue schedule reverb\n'
         return
     fi
 
     info "Starting the application, queue worker and scheduler."
-    docker compose --env-file .env.docker up -d app queue schedule
+    docker compose --env-file .env.docker up -d app queue schedule reverb
 
     app_port=$(env_value .env.docker APP_PORT)
     if command -v curl >/dev/null 2>&1; then

@@ -27,6 +27,24 @@ class SecurityHeadersTest extends TestCase
      *
      * On UNFIXED code, this test will FAIL because the current hardcoded CSP blocks these resources.
      */
+    public function test_csp_allows_the_configured_reverb_websocket_origin(): void
+    {
+        Config::set('realtime.enabled', true);
+        Config::set('realtime.host', 'ws.example.test');
+        Config::set('realtime.port', 8080);
+        Config::set('realtime.scheme', 'http');
+
+        $response = (new SecurityHeaders)->handle(Request::create('/', 'GET'), fn ($req) => response('OK'));
+
+        $this->assertStringContainsString('ws://ws.example.test:8080', (string) $response->headers->get('Content-Security-Policy'));
+
+        Config::set('realtime.scheme', 'https');
+
+        $response = (new SecurityHeaders)->handle(Request::create('/', 'GET'), fn ($req) => response('OK'));
+
+        $this->assertStringContainsString('wss://ws.example.test:8080', (string) $response->headers->get('Content-Security-Policy'));
+    }
+
     public function test_development_csp_allows_vite_and_fonts()
     {
         // Set development environment

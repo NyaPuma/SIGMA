@@ -43,6 +43,11 @@ final class CustomAuthMiddleware
         Auth::guard('api')->setUser($user);
         Auth::shouldUse('api');
 
+        // Without this resolver, $request->user() stays null on routes that do
+        // not run the framework's `auth` middleware (BroadcastController, for
+        // example), even though the api guard holds the user.
+        $request->setUserResolver(static fn (?string $guard = null) => Auth::guard($guard)->user());
+
         /** @var Response $response */
         $response = $next($request);
 

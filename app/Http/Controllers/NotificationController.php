@@ -21,7 +21,7 @@ final class NotificationController extends Controller
         summary: 'List user notifications',
         security: [['X-Auth-Token' => []], ['BearerAuth' => []]],
         responses: [
-            new OA\Response(response: 200, description: 'Paginated list of notifications'),
+            new OA\Response(response: 200, description: 'Paginated list of notifications plus the authoritative unread_count'),
         ]
     )]
     public function index(Request $request): JsonResponse
@@ -35,8 +35,17 @@ final class NotificationController extends Controller
             ->latest()
             ->paginate($perPage);
 
+        // Authoritative aggregate for the badge: the current page cannot know
+        // about unread rows on other pages. Soft-deleted rows are excluded by
+        // the model's SoftDeletes scope, and the user filter prevents counting
+        // somebody else's notifications.
+        $unreadCount = Notification::where('user_id', $user->id)
+            ->where('is_read', false)
+            ->count();
+
         return response()->json([
             'notifications' => NotificationResource::collection($notifications)->response()->getData(true),
+            'unread_count' => $unreadCount,
         ]);
     }
 

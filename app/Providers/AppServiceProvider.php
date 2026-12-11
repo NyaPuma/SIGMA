@@ -7,6 +7,7 @@ namespace App\Providers;
 use App\Models\Audit;
 use App\Models\Equipment;
 use App\Models\MaintenancePlan;
+use App\Models\Notification;
 use App\Models\Part;
 use App\Models\PartCategory;
 use App\Models\Room;
@@ -17,6 +18,7 @@ use App\Models\Ticket;
 use App\Models\User;
 use App\Models\UserProfile;
 use App\Observers\AuditObserver;
+use App\Observers\NotificationObserver;
 use App\Observers\TicketObserver;
 use App\Observers\UserObserver;
 use App\Policies\EquipmentPolicy;
@@ -152,6 +154,7 @@ final class AppServiceProvider extends ServiceProvider
         Ticket::observe(TicketObserver::class);
         User::observe(UserObserver::class);
         Audit::observe(AuditObserver::class);
+        Notification::observe(NotificationObserver::class);
     }
 
     /**
