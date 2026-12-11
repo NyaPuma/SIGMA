@@ -15,6 +15,7 @@ use App\Models\UserProfile;
 use App\Repositories\Contracts\UserRepositoryInterface;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use OpenApi\Attributes as OA;
 
 final class AdminUserController extends Controller
 {
@@ -27,6 +28,21 @@ final class AdminUserController extends Controller
     /**
      * Lists all users with their respective profiles.
      */
+    #[OA\Get(
+        path: '/admin/users',
+        tags: ['Admin'],
+        summary: 'List users',
+        security: [['X-Auth-Token' => []], ['BearerAuth' => []]],
+        parameters: [
+            new OA\Parameter(name: 'q', in: 'query', required: false, schema: new OA\Schema(type: 'string')),
+            new OA\Parameter(name: 'role', in: 'query', required: false, schema: new OA\Schema(type: 'string')),
+            new OA\Parameter(name: 'status', in: 'query', required: false, schema: new OA\Schema(type: 'string')),
+        ],
+        responses: [
+            new OA\Response(response: 200, description: 'Paginated users with their profiles'),
+            new OA\Response(response: 403, description: 'Forbidden'),
+        ]
+    )]
     public function index(Request $request): JsonResponse
     {
         // 1. Authorization via Policy
@@ -53,6 +69,29 @@ final class AdminUserController extends Controller
     /**
      * Registers a new user in the system.
      */
+    #[OA\Post(
+        path: '/admin/users',
+        tags: ['Admin'],
+        summary: 'Create user',
+        security: [['X-Auth-Token' => []], ['BearerAuth' => []]],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['name', 'email', 'password', 'profile_id'],
+                properties: [
+                    new OA\Property(property: 'name', type: 'string'),
+                    new OA\Property(property: 'email', type: 'string', format: 'email'),
+                    new OA\Property(property: 'password', type: 'string', format: 'password'),
+                    new OA\Property(property: 'profile_id', type: 'integer'),
+                    new OA\Property(property: 'active', type: 'boolean'),
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 201, description: 'User created'),
+            new OA\Response(response: 422, description: 'Validation error'),
+        ]
+    )]
     public function store(StoreUserRequest $request): JsonResponse
     {
         // 1. Authorization via Policy
@@ -73,6 +112,32 @@ final class AdminUserController extends Controller
     /**
      * Updates an existing user's information.
      */
+    #[OA\Patch(
+        path: '/admin/users/{targetUser}',
+        tags: ['Admin'],
+        summary: 'Update user',
+        security: [['X-Auth-Token' => []], ['BearerAuth' => []]],
+        parameters: [
+            new OA\Parameter(name: 'targetUser', in: 'path', required: true, schema: new OA\Schema(type: 'integer')),
+        ],
+        requestBody: new OA\RequestBody(
+            required: false,
+            content: new OA\JsonContent(
+                properties: [
+                    new OA\Property(property: 'name', type: 'string'),
+                    new OA\Property(property: 'email', type: 'string', format: 'email'),
+                    new OA\Property(property: 'password', type: 'string', format: 'password'),
+                    new OA\Property(property: 'profile_id', type: 'integer'),
+                    new OA\Property(property: 'active', type: 'boolean'),
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 200, description: 'User updated'),
+            new OA\Response(response: 404, description: 'User not found'),
+            new OA\Response(response: 422, description: 'Validation error'),
+        ]
+    )]
     public function update(UpdateUserRequest $request, User $targetUser): JsonResponse
     {
         // 1. Authorization via Policy
@@ -93,6 +158,19 @@ final class AdminUserController extends Controller
     /**
      * Deactivates a user account in the system.
      */
+    #[OA\Patch(
+        path: '/admin/users/{targetUser}/inactive',
+        tags: ['Admin'],
+        summary: 'Deactivate user',
+        security: [['X-Auth-Token' => []], ['BearerAuth' => []]],
+        parameters: [
+            new OA\Parameter(name: 'targetUser', in: 'path', required: true, schema: new OA\Schema(type: 'integer')),
+        ],
+        responses: [
+            new OA\Response(response: 200, description: 'User deactivated'),
+            new OA\Response(response: 422, description: 'Cannot deactivate your own account'),
+        ]
+    )]
     public function inactivate(Request $request, User $targetUser): JsonResponse
     {
         // 1. Authorization via Policy
@@ -119,6 +197,19 @@ final class AdminUserController extends Controller
     /**
      * Soft-deletes a user account from the system.
      */
+    #[OA\Delete(
+        path: '/admin/users/{targetUser}',
+        tags: ['Admin'],
+        summary: 'Delete user',
+        security: [['X-Auth-Token' => []], ['BearerAuth' => []]],
+        parameters: [
+            new OA\Parameter(name: 'targetUser', in: 'path', required: true, schema: new OA\Schema(type: 'integer')),
+        ],
+        responses: [
+            new OA\Response(response: 200, description: 'User deleted'),
+            new OA\Response(response: 422, description: 'Cannot delete your own account'),
+        ]
+    )]
     public function destroy(Request $request, User $targetUser): JsonResponse
     {
         // 1. Authorization via Policy
@@ -142,6 +233,15 @@ final class AdminUserController extends Controller
     /**
      * Lists all available profiles/roles in the system.
      */
+    #[OA\Get(
+        path: '/admin/profiles',
+        tags: ['Admin'],
+        summary: 'List profiles',
+        security: [['X-Auth-Token' => []], ['BearerAuth' => []]],
+        responses: [
+            new OA\Response(response: 200, description: 'Profiles with user counts'),
+        ]
+    )]
     public function profiles(Request $request): JsonResponse
     {
         // 1. Authorization via Policy (or reuse of UserProfile model permission)
