@@ -312,7 +312,7 @@ paths:
     post:
       tags:
         - Notifications
-      summary: 'Send test email via Mailgun'
+      summary: 'Send a test email through the configured mailer'
       description: 'Dispatches a test email in the background via queue.'
       operationId: c9f9ddcef1df2e8861c2e75c356531d1
       responses:

@@ -39,6 +39,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
+    # One SQLite database for every connection in this job. Module connections
+    # must never fall back to the MySQL names in .env.example.
+    env:
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /tmp/ci-quality.sqlite
+      DB_CORE_DATABASE: /tmp/ci-quality.sqlite
+      DB_ASSETS_DATABASE: /tmp/ci-quality.sqlite
+      DB_MAINTENANCE_DATABASE: /tmp/ci-quality.sqlite
+      DB_INVENTORY_DATABASE: /tmp/ci-quality.sqlite
+      DB_PLATFORM_DATABASE: /tmp/ci-quality.sqlite
+      DB_INFRASTRUCTURE_DATABASE: /tmp/ci-quality.sqlite
+
     steps:
       - name: Check out repository history
         uses: actions/checkout@v7
@@ -99,16 +111,14 @@ jobs:
 
       - name: Verify database queue worker
         run: |
-          DB_CONNECTION=sqlite DB_DATABASE=/tmp/ci-queue.sqlite php artisan migrate --force
-          DB_CONNECTION=sqlite DB_DATABASE=/tmp/ci-queue.sqlite php artisan queue:work --once
+          php artisan migrate --force
+          php artisan queue:work --once
 
       - name: Build Vite assets
         run: npm run build
 
       - name: Verify production caches and migrations
         env:
-          DB_CONNECTION: sqlite
-          DB_DATABASE: /tmp/ci-laravel.sqlite
           CACHE_STORE: array
           SESSION_DRIVER: array
           QUEUE_CONNECTION: sync
@@ -131,6 +141,74 @@ jobs:
           name: openapi-specifications
           path: storage/api-docs/api-docs.*
           if-no-files-found: error
+
+  mysql-integration:
+    name: MySQL 8.4 split-database integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    # One MySQL server with six isolated schemas exercises connection-level
+    # behaviour. It is not the six-container deployment topology.
+    env:
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USERNAME: root
+      DB_PASSWORD: secret
+      DB_DATABASE: sgm_core
+      DB_CORE_DATABASE: sgm_core
+      DB_ASSETS_DATABASE: sgm_assets
+      DB_MAINTENANCE_DATABASE: sgm_maintenance
+      DB_INVENTORY_DATABASE: sgm_inventory
+      DB_PLATFORM_DATABASE: sgm_platform
+      DB_INFRASTRUCTURE_DATABASE: sgm_infrastructure
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: database
+
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: secret
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -psecret --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+          --health-start-period=30s
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up PHP and Composer dependencies
+        uses: ./.github/actions/setup-php-composer
+        with:
+          extensions: mbstring, pdo, pdo_mysql, mysql, bcmath, intl, gd, zip, redis
+
+      - name: Prepare application
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Create the six module schemas
+        run: |
+          php -r '$pdo = new PDO("mysql:host=127.0.0.1;port=3306", "root", "secret"); foreach (["sgm_core", "sgm_assets", "sgm_maintenance", "sgm_inventory", "sgm_platform", "sgm_infrastructure"] as $database) { $pdo->exec("CREATE DATABASE IF NOT EXISTS `".$database."`"); } echo "Schemas ready.\n";'
+
+      - name: Run all migrations across the module schemas
+        run: php artisan migrate --force
+
+      - name: Run the MySQL split integration test
+        run: vendor/bin/phpunit tests/Integration/Database/MySqlSplitIntegrationTest.php --do-not-cache-result
+
+      - name: Verify cross-module integrity
+        run: php artisan db:check-integrity
+
+      - name: Verify database queue worker
+        run: php artisan queue:work --once
 
   tests:
     name: PHPUnit ${{ matrix.suite }} suite

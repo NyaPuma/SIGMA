@@ -1,0 +1,135 @@
+# Real-time notifications with Laravel Reverb - implementation plan
+
+Status: planned milestone (not implemented)
+Scope owner: next development phase after the post-merge stabilization.
+Product source: `docs/product-backlog.md` (reacting browser notifications with Echo/WebSockets).
+
+## Goal
+
+Push live updates to the browser (notification badge, ticket status, dashboard
+refresh) over authenticated private WebSocket channels, while the database stays the
+source of truth and the UI keeps working when the socket is unavailable.
+
+## Current state (verified)
+
+- `app/Events` has three plain events (`TicketCreated`, `TicketStatusChanged`,
+  `TicketStatusUpdated`); none implements `ShouldBroadcast`.
+- No `config/broadcasting.php`, no `routes/channels.php`, no Echo/Reverb packages
+  (`composer.json`/`package.json`).
+- Panel notifications are rows written by `NotificationCreatorService` (after commit)
+  and rendered by `resources/js/components/notifications-modal.js` by polling/reload.
+- Queue workers already process jobs; email notifications are separate.
+- Laravel 13 compatibility verified on Packagist: `laravel/reverb` v1.15 requires
+  `illuminate/* ^12.0|^13.0`, `php ^8.2`.
+
+## Dependencies to add (when the milestone starts)
+
+- PHP: `laravel/reverb` (`composer require laravel/reverb`).
+- JS: `laravel-echo`, `pusher-js` (`npm install --save-dev laravel-echo pusher-js`).
+- No other infrastructure: Reverb replaces an external Pusher service.
+
+## Architecture
+
+```
+Browser (Echo, private channels)
+   │  WSS
+Reverb server (php artisan reverb:start)
+   ▲
+   │ broadcast events (queue worker)
+Laravel app ── business write ──> module DB (source of truth)
+                  │ after commit
+                  └─> Broadcast event ─> queue ─> Reverb ─> browser
+```
+
+- **Write path:** the business transaction commits first. The broadcast event is
+  dispatched with `->afterCommit()` so a rollback never pushes an update.
+- **Read path:** on receipt, the browser updates the badge or refreshes the relevant
+  panel with the existing HTTP endpoint; the socket is a hint, never the data source.
+- **Persistence:** notifications remain in the `notifications` table on `platform`;
+  email notifications and queue processing are untouched.
+
+## Channels and authorization (`routes/channels.php`)
+
+| Channel | Who may join | Purpose |
+|---|---|---|
+| `private-App.Models.User.{id}` | the authenticated user whose id matches (web session or API token user) | badge count and personal notifications |
+| `private-tickets.{ticketId}` | the ticket reporter, the assigned technician, or admin/technician per `TicketPolicy::view` | live status of one ticket |
+| `private-dashboard.{userId}` | that user only | dashboard refresh trigger |
+
+Every channel callback returns `true`/`false` (or an ability check via
+`$user->can('view', $ticket)`), never a bare id. Channel authorization uses
+`Broadcast::channel()` and the same Policies as HTTP. Guests get no private channels.
+
+## Events to broadcast
+
+- `TicketStatusChanged` / `TicketStatusUpdated` (existing): mark
+  `ShouldBroadcast` **or** add a thin `TicketStatusBroadcast` event whose
+  `broadcastWith()` returns only:
+  `['ticket_id' => int, 'status' => 'closed', 'updated_at' => ISO8601]`.
+  Choose the thin event: existing events carry models and are used by listeners that
+  should not know about broadcasting.
+- `NotificationCreated` (new): fired when `NotificationCreatorService` writes a row.
+  `broadcastWith()` returns `['unread_count' => int, 'type' => 'ticket_created']` -
+  never the notification message, title, user name or ticket subject.
+- `DashboardUpdated` (new, optional): `['reason' => 'ticket_changed']`.
+
+Rules:
+- Never broadcast ticket titles, descriptions, comments, reporter names, emails,
+  budgets or any user-identifying data. Ids and enum values only.
+- `broadcastOn()` returns `new PrivateChannel(...)` - never `Channel(...)` for data.
+- Broadcast events are queued (`ShouldBroadcast`), so a slow socket never blocks the
+  request; the queue connection is the existing one.
+
+## Frontend
+
+- New `resources/js/realtime/echo.js`: creates Echo only when
+  `window.SGM_REVERB` is present; subscribes after the authenticated layout renders.
+- Badge: `notifications-modal.js` subscribes to the user channel and updates the
+  unread counter from `unread_count` (no HTML injection of server payloads).
+- Ticket detail: `ticket-detail` page subscribes to `tickets.{id}` and re-fetches the
+  ticket on a status event.
+- Analytics/dashboard: subscribe to the dashboard channel and re-fetch on trigger.
+- **Fallback:** if Echo fails to connect (no WSS, timeout, 5xx auth), keep a 60 s
+  polling interval of the existing endpoints and reconnect with exponential backoff
+  (Pusher's built-in retry). The feature must be purely additive: every page works
+  with WebSockets disabled.
+
+## Configuration and deployment
+
+- `.env`: `BROADCAST_CONNECTION=reverb`, `REVERB_APP_ID`, `REVERB_APP_KEY`,
+  `REVERB_APP_SECRET`, `REVERB_HOST`, `REVERB_PORT`, `REVERB_SCHEME`,
+  `REVERB_SERVER_HOST/PORT`.
+- `compose.yaml`: add a `reverb` service running
+  `php artisan reverb:start --host=0.0.0.0 --port=8080`, exposed only to the app and
+  the reverse proxy; app containers get `REVERB_HOST=reverb`.
+- Production behind TLS: terminate TLS at the reverse proxy and proxy `/app` and
+  `/apps` to Reverb; set `REVERB_SCHEME=https` and the public host.
+- Octane/FrankenPHP: Reverb runs as its own process/container, not inside Octane.
+- Credentials come from the deployment secret store; never commit the app secret.
+
+## Testing plan
+
+- PHP: channel authorization allowed/denied (user, technician, admin, other user,
+  guest); event payload contains only the allowlisted keys; event is not dispatched
+  when the transaction rolls back (afterCommit); `Broadcast::fake()` assertions for
+  channel names.
+- Feature: notification creation still writes the DB row and queues email.
+- JS: a small unit test for the badge reducer; manual browser check with Reverb
+  running and with it stopped (fallback).
+- No test may require a live WebSocket server in CI; use fakes, and one optional
+  docker-based smoke check.
+
+## Milestones
+
+1. Install and configure Reverb locally; `routes/channels.php` with authorization tests.
+2. Broadcast `NotificationCreated` with the unread count; badge updates in the panel.
+3. Broadcast thin ticket status events; ticket detail refresh.
+4. Dashboard refresh trigger.
+5. Reconnection/fallback and offline behaviour.
+6. Docker/production wiring, docs and a smoke test.
+
+## Out of scope
+
+- Chat or collaborative editing.
+- Broadcasting any ticket/user content.
+- Making the UI depend on a live socket.

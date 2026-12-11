@@ -39,3 +39,8 @@ This `architecture/` folder is part of a family of related documentation folders
 - **`i18n/`** — tracks internationalization: the work of translating the app into many languages. It holds the tools/scripts that generate translations, audit reports, and an archive of the old translation files. The overall progress of this effort is summarized in `docs/i18n-progress.md`.
 
 In short: **`architecture/` records the decisions that shaped the design, `refactor/` tracks the ongoing reorganisation of the code, and `i18n/` tracks the translation work.** Together they tell the story of *how* and *why* the application looks the way it does today.
+
+### ADR-0003 — Database Deployment Topology
+- **Context:** The database was split into six module databases (people, equipment, tickets, stock, notifications/settings, background infrastructure). Those six databases can live in one database, one server with six databases, or six separate servers.
+- **Decision:** Keep the modular split; recommend one MySQL server with six databases for production, keep six separate servers supported for isolation, and keep one shared database as the fallback for small installs. Same code, only configuration changes.
+- **Consequences:** Much lower memory cost than six database servers while keeping separate backups per module; cross-database references are checked by `php artisan db:check-integrity` instead of database foreign keys.

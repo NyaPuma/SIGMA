@@ -1,10 +1,10 @@
 {
     "openapi": "3.0.0",
     "info": {
-        "title": "Gestão de Avarias API",
-        "description": "Documentação OpenAPI da aplicação de gestão de tickets, equipamentos, auditoria e relatórios.",
+        "title": "Fault Management API",
+        "description": "OpenAPI documentation for the ticket, equipment, audit, and reporting management application.",
         "contact": {
-            "name": "Departamento de Manutenção e TI",
+            "name": "Maintenance and IT Department",
             "email": "suporte@manutencao.local"
         },
         "version": "1.0.0"
@@ -12,21 +12,113 @@
     "servers": [
         {
             "url": "/api",
-            "description": "Servidor Principal da API"
+            "description": "Main API Server"
         }
     ],
     "paths": {
+        "/analytics/stats": {
+            "get": {
+                "tags": [
+                    "Analytics"
+                ],
+                "summary": "Dashboard statistics",
+                "description": "Returns the aggregated analytical payload for the dashboard.",
+                "operationId": "da050905766d97acc67747e316888442",
+                "responses": {
+                    "200": {
+                        "description": "Metrics and analytical data"
+                    }
+                },
+                "security": [
+                    {
+                        "X-Auth-Token": []
+                    },
+                    {
+                        "BearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/analytics/export/csv": {
+            "get": {
+                "tags": [
+                    "Analytics"
+                ],
+                "summary": "Export CSV",
+                "description": "Dispatches asynchronous processing for CSV export.",
+                "operationId": "dcecb6ea9412e3415e95274597687a02",
+                "responses": {
+                    "200": {
+                        "description": "CSV export in progress"
+                    }
+                },
+                "security": [
+                    {
+                        "X-Auth-Token": []
+                    },
+                    {
+                        "BearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/analytics/export/pdf": {
+            "get": {
+                "tags": [
+                    "Analytics"
+                ],
+                "summary": "Export PDF",
+                "description": "Dispatches asynchronous processing for PDF export.",
+                "operationId": "e811405e32f1aa3a802356b7c46b474f",
+                "responses": {
+                    "200": {
+                        "description": "PDF export in progress"
+                    }
+                },
+                "security": [
+                    {
+                        "X-Auth-Token": []
+                    },
+                    {
+                        "BearerAuth": []
+                    }
+                ]
+            }
+        },
+        "/analytics/export/excel": {
+            "get": {
+                "tags": [
+                    "Analytics"
+                ],
+                "summary": "Export Excel",
+                "description": "Dispatches asynchronous processing for Excel export.",
+                "operationId": "73d76b642b24a8e91eeaeada37e024e9",
+                "responses": {
+                    "200": {
+                        "description": "Excel export in progress"
+                    }
+                },
+                "security": [
+                    {
+                        "X-Auth-Token": []
+                    },
+                    {
+                        "BearerAuth": []
+                    }
+                ]
+            }
+        },
         "/admin/audits": {
             "get": {
                 "tags": [
                     "Admin"
                 ],
-                "summary": "Listar auditoria",
-                "description": "Lista os registos de auditoria do sistema.\nProtegido globalmente via middleware e verificado via Policy.",
+                "summary": "List audits",
+                "description": "Lists the system's audit records.\nProtected globally via middleware and verified via Policy.",
                 "operationId": "395c570d8f9419ab32f3da4f449e7613",
                 "responses": {
                     "200": {
-                        "description": "Lista paginada de registos de auditoria"
+                        "description": "Paginated list of audit records"
                     }
                 },
                 "security": [
@@ -44,8 +136,8 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Listar planos de manutenção preventiva",
-                "description": "Lista paginada de planos de manutenção preventiva.",
+                "summary": "List preventive maintenance plans",
+                "description": "Paginated listing of preventive maintenance plans.",
                 "operationId": "92c08905490263cb0bf7b6112ef916b4",
                 "parameters": [
                     {
@@ -59,7 +151,7 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Lista paginada de planos"
+                        "description": "Paginated list of plans"
                     }
                 },
                 "security": [
@@ -75,8 +167,8 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Criar plano de manutenção preventiva",
-                "description": "Cria um novo plano de manutenção preventiva.",
+                "summary": "Create preventive maintenance plan",
+                "description": "Creates a new preventive maintenance plan.",
                 "operationId": "11cc569d09098407103fd3af3716ce16",
                 "requestBody": {
                     "required": true,
@@ -114,7 +206,7 @@
                                         "type": "boolean"
                                     },
                                     "parts": {
-                                        "description": "Peças do plano",
+                                        "description": "Plan parts",
                                         "type": "array",
                                         "items": {
                                             "properties": {
@@ -136,10 +228,10 @@
                 },
                 "responses": {
                     "201": {
-                        "description": "Plano criado com sucesso"
+                        "description": "Plan created successfully"
                     },
                     "422": {
-                        "description": "Dados inválidos"
+                        "description": "Invalid data"
                     }
                 },
                 "security": [
@@ -157,8 +249,8 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Detalhe de um plano de manutenção",
-                "description": "Detalhe de um plano com as peças associadas.",
+                "summary": "Maintenance plan detail",
+                "description": "Plan detail with associated parts.",
                 "operationId": "5ea3de123ae9cfed4163d642da8f29da",
                 "parameters": [
                     {
@@ -172,10 +264,10 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Plano com equipamento e peças associadas"
+                        "description": "Plan with associated equipment and parts"
                     },
                     "404": {
-                        "description": "Plano não encontrado"
+                        "description": "Plan not found"
                     }
                 },
                 "security": [
@@ -191,8 +283,8 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Eliminar plano de manutenção preventiva",
-                "description": "Elimina logicamente um plano.",
+                "summary": "Delete preventive maintenance plan",
+                "description": "Soft-deletes a plan.",
                 "operationId": "652e97b4be18939f14cb6698e3208800",
                 "parameters": [
                     {
@@ -206,10 +298,10 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Plano eliminado com sucesso"
+                        "description": "Plan deleted successfully"
                     },
                     "404": {
-                        "description": "Plano não encontrado"
+                        "description": "Plan not found"
                     }
                 },
                 "security": [
@@ -225,8 +317,8 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Atualizar plano de manutenção preventiva",
-                "description": "Atualiza um plano de manutenção preventiva.",
+                "summary": "Update preventive maintenance plan",
+                "description": "Updates a preventive maintenance plan.",
                 "operationId": "562875b8a27c3344cce4696acd13464a",
                 "parameters": [
                     {
@@ -295,10 +387,10 @@
                 },
                 "responses": {
                     "200": {
-                        "description": "Plano atualizado com sucesso"
+                        "description": "Plan updated successfully"
                     },
                     "422": {
-                        "description": "Dados inválidos"
+                        "description": "Invalid data"
                     }
                 },
                 "security": [
@@ -316,12 +408,12 @@
                 "tags": [
                     "Notifications"
                 ],
-                "summary": "Listar notificações do utilizador",
-                "description": "Lista de forma paginada as notificações do utilizador autenticado.",
+                "summary": "List user notifications",
+                "description": "Lists the authenticated user's notifications in a paginated manner.",
                 "operationId": "0f031f66cd8c52bf73e89fb2d050ad83",
                 "responses": {
                     "200": {
-                        "description": "Lista paginada de notificações"
+                        "description": "Paginated list of notifications"
                     }
                 },
                 "security": [
@@ -339,8 +431,8 @@
                 "tags": [
                     "Notifications"
                 ],
-                "summary": "Marcar notificação como lida",
-                "description": "Marca uma notificação específica como lida.",
+                "summary": "Mark notification as read",
+                "description": "Marks a specific notification as read.",
                 "operationId": "58fb6750c2d309a0bc5028c22b02f9f8",
                 "parameters": [
                     {
@@ -354,10 +446,10 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Notificação atualizada"
+                        "description": "Notification updated"
                     },
                     "404": {
-                        "description": "Notificação não encontrada"
+                        "description": "Notification not found"
                     }
                 },
                 "security": [
@@ -375,12 +467,12 @@
                 "tags": [
                     "Notifications"
                 ],
-                "summary": "Enviar email de teste via Mailgun",
-                "description": "Dispara o envio de um email de teste em background via fila.",
+                "summary": "Send a test email through the configured mailer",
+                "description": "Dispatches a test email in the background via queue.",
                 "operationId": "c9f9ddcef1df2e8861c2e75c356531d1",
                 "responses": {
                     "200": {
-                        "description": "Email de teste enviado"
+                        "description": "Test email sent"
                     }
                 },
                 "security": [
@@ -398,12 +490,12 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Listar categorias de peças",
-                "description": "Lista todas as categorias de peças.",
+                "summary": "List part categories",
+                "description": "Lists all part categories.",
                 "operationId": "0d2545e2e823e4732b5cf439b635e5f7",
                 "responses": {
                     "200": {
-                        "description": "Lista de categorias de peças"
+                        "description": "List of part categories"
                     }
                 },
                 "security": [
@@ -419,8 +511,8 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Criar categoria de peças",
-                "description": "Cria uma nova categoria.",
+                "summary": "Create part category",
+                "description": "Creates a new category.",
                 "operationId": "92c49d6e7a8ea3e681478704fce018f6",
                 "requestBody": {
                     "required": true,
@@ -445,10 +537,10 @@
                 },
                 "responses": {
                     "201": {
-                        "description": "Categoria criada com sucesso"
+                        "description": "Category created successfully"
                     },
                     "422": {
-                        "description": "Dados inválidos"
+                        "description": "Invalid data"
                     }
                 },
                 "security": [
@@ -466,8 +558,8 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Desativar categoria de peças",
-                "description": "Desativa logicamente uma categoria.",
+                "summary": "Deactivate part category",
+                "description": "Soft-deactivates a category.",
                 "operationId": "5acfd253e24d3358d14917981228f2ee",
                 "parameters": [
                     {
@@ -481,10 +573,10 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Categoria desativada com sucesso"
+                        "description": "Category deactivated successfully"
                     },
                     "404": {
-                        "description": "Categoria não encontrada"
+                        "description": "Category not found"
                     }
                 },
                 "security": [
@@ -500,8 +592,8 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Atualizar categoria de peças",
-                "description": "Atualiza uma categoria.",
+                "summary": "Update part category",
+                "description": "Updates a category.",
                 "operationId": "20224dfcc54d628fb759407f9c142f9e",
                 "parameters": [
                     {
@@ -536,10 +628,10 @@
                 },
                 "responses": {
                     "200": {
-                        "description": "Categoria atualizada com sucesso"
+                        "description": "Category updated successfully"
                     },
                     "422": {
-                        "description": "Dados inválidos"
+                        "description": "Invalid data"
                     }
                 },
                 "security": [
@@ -557,14 +649,14 @@
                 "tags": [
                     "Stock"
                 ],
-                "summary": "Listar peças",
-                "description": "Lista paginada de peças do catálogo, com filtros por pesquisa, estado e categoria.",
+                "summary": "List parts",
+                "description": "Paginated list of catalogue parts, filterable by search, status, and category.",
                 "operationId": "2680fb30daccf7e28242bc0711455363",
                 "parameters": [
                     {
                         "name": "q",
                         "in": "query",
-                        "description": "Pesquisa por SKU ou nome",
+                        "description": "Search by SKU or name",
                         "required": false,
                         "schema": {
                             "type": "string"
@@ -573,7 +665,7 @@
                     {
                         "name": "status",
                         "in": "query",
-                        "description": "Estado do stock (low_stock, out_of_stock, healthy)",
+                        "description": "Stock status (low_stock, out_of_stock, healthy)",
                         "required": false,
                         "schema": {
                             "type": "string"
@@ -598,13 +690,13 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Lista paginada de peças"
+                        "description": "Paginated list of parts"
                     },
                     "401": {
-                        "description": "Autenticação necessária"
+                        "description": "Authentication required"
                     },
                     "403": {
-                        "description": "Acesso proibido para o perfil"
+                        "description": "Access forbidden for the profile"
                     }
                 },
                 "security": [
@@ -622,8 +714,8 @@
                 "tags": [
                     "Stock"
                 ],
-                "summary": "Detalhe de uma peça",
-                "description": "Detalhe de uma peça.",
+                "summary": "Part detail",
+                "description": "Part detail view.",
                 "operationId": "6fa257f57902e6319bec35c56f239dd1",
                 "parameters": [
                     {
@@ -637,10 +729,10 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Peça com categoria, taxa de IVA e fornecedores"
+                        "description": "Part with category, VAT rate, and suppliers"
                     },
                     "404": {
-                        "description": "Peça não encontrada"
+                        "description": "Part not found"
                     }
                 },
                 "security": [
@@ -658,8 +750,8 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Criar peça",
-                "description": "Cria uma peça e regista o stock inicial como movimento de entrada.",
+                "summary": "Create part",
+                "description": "Creates a part and records the initial stock as an inward movement.",
                 "operationId": "47e21836c26b2148506390d0846c36d2",
                 "requestBody": {
                     "required": true,
@@ -676,7 +768,7 @@
                                 ],
                                 "properties": {
                                     "sku": {
-                                        "description": "Código único (SKU)",
+                                        "description": "Unique code (SKU)",
                                         "type": "string"
                                     },
                                     "name": {
@@ -742,10 +834,10 @@
                 },
                 "responses": {
                     "201": {
-                        "description": "Peça criada com sucesso"
+                        "description": "Part created successfully"
                     },
                     "422": {
-                        "description": "Dados inválidos"
+                        "description": "Invalid data"
                     }
                 },
                 "security": [
@@ -763,8 +855,8 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Eliminar peça",
-                "description": "Elimina logicamente uma peça.",
+                "summary": "Delete part",
+                "description": "Soft-deletes a part.",
                 "operationId": "28c6118a14b976200d9bf3130dec92a1",
                 "parameters": [
                     {
@@ -778,10 +870,10 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Peça eliminada com sucesso"
+                        "description": "Part deleted successfully"
                     },
                     "404": {
-                        "description": "Peça não encontrada"
+                        "description": "Part not found"
                     }
                 },
                 "security": [
@@ -797,8 +889,8 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Atualizar peça",
-                "description": "Atualiza uma peça.",
+                "summary": "Update part",
+                "description": "Updates a part.",
                 "operationId": "02170285e84d2f9b1809291259e7e6b6",
                 "parameters": [
                     {
@@ -886,10 +978,10 @@
                 },
                 "responses": {
                     "200": {
-                        "description": "Peça atualizada com sucesso"
+                        "description": "Part updated successfully"
                     },
                     "422": {
-                        "description": "Dados inválidos"
+                        "description": "Invalid data"
                     }
                 },
                 "security": [
@@ -907,12 +999,12 @@
                 "tags": [
                     "Stock"
                 ],
-                "summary": "Resumo do dashboard de stock",
-                "description": "Valor total do stock, total de peças, contagem de peças com stock baixo e lista de alertas.",
+                "summary": "Stock dashboard summary",
+                "description": "Total stock value, total parts, count of low-stock parts, and list of alerts.",
                 "operationId": "a2866a7f4f54fc164a01e5daa9ea3d90",
                 "responses": {
                     "200": {
-                        "description": "Resumo de métricas de stock"
+                        "description": "Stock metrics summary"
                     }
                 },
                 "security": [
@@ -930,8 +1022,8 @@
                 "tags": [
                     "Stock"
                 ],
-                "summary": "Peças mais consumidas",
-                "description": "Top peças mais consumidas num período.",
+                "summary": "Most consumed parts",
+                "description": "Top most-consumed parts in a period.",
                 "operationId": "ed019de109283d6b0551ac59112f7151",
                 "parameters": [
                     {
@@ -963,7 +1055,7 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Lista das peças mais consumidas"
+                        "description": "List of most consumed parts"
                     }
                 },
                 "security": [
@@ -981,8 +1073,8 @@
                 "tags": [
                     "Stock"
                 ],
-                "summary": "Peças com stock parado",
-                "description": "Peças ativas sem movimentos há X dias, ordenadas por stock atual.",
+                "summary": "Slow-moving parts",
+                "description": "Active parts with no movements for X days, sorted by current stock.",
                 "operationId": "2b84697d08526039dc9020d451d25a12",
                 "parameters": [
                     {
@@ -1004,7 +1096,7 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Lista de peças com stock parado"
+                        "description": "List of slow-moving parts"
                     }
                 },
                 "security": [
@@ -1022,8 +1114,8 @@
                 "tags": [
                     "Stock"
                 ],
-                "summary": "Custo de peças por equipamento",
-                "description": "Custo de peças por equipamento.",
+                "summary": "Cost of parts by equipment",
+                "description": "Cost of parts by equipment.",
                 "operationId": "88fc39403ba11eb0e7dc4028986d47f0",
                 "parameters": [
                     {
@@ -1047,7 +1139,7 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Custos de peças por equipamento"
+                        "description": "Part costs by equipment"
                     }
                 },
                 "security": [
@@ -1065,8 +1157,8 @@
                 "tags": [
                     "Stock"
                 ],
-                "summary": "Custo de peças por ticket",
-                "description": "Custo de peças por ticket/intervenção.",
+                "summary": "Cost of parts by ticket",
+                "description": "Cost of parts by ticket/intervention.",
                 "operationId": "666176642e91f91114a9d1c4945d3af1",
                 "parameters": [
                     {
@@ -1090,7 +1182,7 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Custos de peças por ticket"
+                        "description": "Part costs by ticket"
                     }
                 },
                 "security": [
@@ -1108,8 +1200,8 @@
                 "tags": [
                     "Stock"
                 ],
-                "summary": "Previsão de rutura de stock",
-                "description": "Estimativa de meses de stock restantes com base no consumo médio mensal.",
+                "summary": "Stock runout forecast",
+                "description": "Estimate of remaining months of stock based on average monthly consumption.",
                 "operationId": "5975bbb5c328bdcf96d82c085ac8cadf",
                 "parameters": [
                     {
@@ -1123,7 +1215,7 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Previsão de rutura de stock"
+                        "description": "Stock runout forecast"
                     }
                 },
                 "security": [
@@ -1141,8 +1233,8 @@
                 "tags": [
                     "Stock"
                 ],
-                "summary": "Listar movimentos de stock",
-                "description": "Lista paginada de movimentos, filtrável por peça, tipo de movimento e ticket.",
+                "summary": "List stock movements",
+                "description": "Paginated list of movements, filterable by part, movement type, and ticket.",
                 "operationId": "d077d854985b667853cd1c6fbc5344ad",
                 "parameters": [
                     {
@@ -1178,10 +1270,10 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Lista paginada de movimentos"
+                        "description": "Paginated list of movements"
                     },
                     "403": {
-                        "description": "Acesso proibido para o perfil"
+                        "description": "Access forbidden for the profile"
                     }
                 },
                 "security": [
@@ -1197,8 +1289,8 @@
                 "tags": [
                     "Stock"
                 ],
-                "summary": "Registar movimento de stock",
-                "description": "Regista um movimento e atualiza atomicamente o stock da peça. Saídas usam quantidade positiva.",
+                "summary": "Register stock movement",
+                "description": "Registers a movement and atomically updates the part stock. Outflows use positive quantity.",
                 "operationId": "a9702f508c0a44421fdde340130e4c93",
                 "requestBody": {
                     "required": true,
@@ -1246,13 +1338,13 @@
                 },
                 "responses": {
                     "201": {
-                        "description": "Movimento registado com sucesso"
+                        "description": "Movement recorded successfully"
                     },
                     "422": {
-                        "description": "Dados inválidos ou stock insuficiente"
+                        "description": "Invalid data or insufficient stock"
                     },
                     "500": {
-                        "description": "Não foi possível registar o movimento"
+                        "description": "Could not record the movement"
                     }
                 },
                 "security": [
@@ -1270,12 +1362,12 @@
                 "tags": [
                     "Stock"
                 ],
-                "summary": "Exportar CSV de stock baixo",
-                "description": "Exporta a lista de peças com stock baixo em CSV.",
+                "summary": "Export low-stock CSV",
+                "description": "Exports the low-stock parts list as CSV.",
                 "operationId": "d44c1aff0403e4af3e3bb930ccbb92a4",
                 "responses": {
                     "200": {
-                        "description": "Ficheiro CSV de peças com stock baixo"
+                        "description": "CSV file of low-stock parts"
                     }
                 },
                 "security": [
@@ -1293,12 +1385,12 @@
                 "tags": [
                     "Stock"
                 ],
-                "summary": "Exportar CSV do inventário",
-                "description": "Exporta o inventário completo em CSV.",
+                "summary": "Export inventory CSV",
+                "description": "Exports the complete inventory as CSV.",
                 "operationId": "b2c2d2e7a07e71872086787c931f5491",
                 "responses": {
                     "200": {
-                        "description": "Ficheiro CSV do inventário completo"
+                        "description": "CSV file of the complete inventory"
                     }
                 },
                 "security": [
@@ -1316,8 +1408,8 @@
                 "tags": [
                     "Stock"
                 ],
-                "summary": "Exportar PDF de custos por equipamento",
-                "description": "Dispara a geração assíncrona do relatório de custos por equipamento (PDF).",
+                "summary": "Export equipment costs PDF",
+                "description": "Dispatches asynchronous generation of the cost-by-equipment report (PDF).",
                 "operationId": "12562726361f4816592618005b5fb340",
                 "parameters": [
                     {
@@ -1341,7 +1433,7 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Processamento do PDF iniciado (notificação quando pronto)"
+                        "description": "PDF generation started (notification when ready)"
                     }
                 },
                 "security": [
@@ -1359,14 +1451,14 @@
                 "tags": [
                     "Stock"
                 ],
-                "summary": "Listar fornecedores",
-                "description": "Lista paginada de fornecedores, com pesquisa por nome ou NIF.",
+                "summary": "List suppliers",
+                "description": "Paginated list of suppliers, searchable by name or NIF.",
                 "operationId": "dd48fcdadf70003562d4b370b532cbd7",
                 "parameters": [
                     {
                         "name": "q",
                         "in": "query",
-                        "description": "Pesquisa por nome ou NIF",
+                        "description": "Search by name or NIF",
                         "required": false,
                         "schema": {
                             "type": "string"
@@ -1375,10 +1467,10 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Lista paginada de fornecedores"
+                        "description": "Paginated list of suppliers"
                     },
                     "403": {
-                        "description": "Acesso proibido para o perfil"
+                        "description": "Access forbidden for the profile"
                     }
                 },
                 "security": [
@@ -1396,8 +1488,8 @@
                 "tags": [
                     "Stock"
                 ],
-                "summary": "Detalhe de um fornecedor",
-                "description": "Detalhe de um fornecedor.",
+                "summary": "Supplier detail",
+                "description": "Supplier detail view.",
                 "operationId": "34425542cd31eec91e0f84672a18d848",
                 "parameters": [
                     {
@@ -1411,10 +1503,10 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Fornecedor com as peças associadas"
+                        "description": "Supplier with associated parts"
                     },
                     "404": {
-                        "description": "Fornecedor não encontrado"
+                        "description": "Supplier not found"
                     }
                 },
                 "security": [
@@ -1432,8 +1524,8 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Criar fornecedor",
-                "description": "Cria um novo fornecedor.",
+                "summary": "Create supplier",
+                "description": "Creates a new supplier.",
                 "operationId": "c978c9ce85fc730ab910e3ba84df43d8",
                 "requestBody": {
                     "required": true,
@@ -1470,10 +1562,10 @@
                 },
                 "responses": {
                     "201": {
-                        "description": "Fornecedor criado com sucesso"
+                        "description": "Supplier created successfully"
                     },
                     "422": {
-                        "description": "Dados inválidos"
+                        "description": "Invalid data"
                     }
                 },
                 "security": [
@@ -1491,8 +1583,8 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Eliminar fornecedor",
-                "description": "Elimina logicamente um fornecedor.",
+                "summary": "Delete supplier",
+                "description": "Soft-deletes a supplier.",
                 "operationId": "20cd9046e6915a1bacd71d8e73a99cb4",
                 "parameters": [
                     {
@@ -1506,10 +1598,10 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Fornecedor eliminado com sucesso"
+                        "description": "Supplier deleted successfully"
                     },
                     "404": {
-                        "description": "Fornecedor não encontrado"
+                        "description": "Supplier not found"
                     }
                 },
                 "security": [
@@ -1525,8 +1617,8 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Atualizar fornecedor",
-                "description": "Atualiza um fornecedor.",
+                "summary": "Update supplier",
+                "description": "Updates a supplier.",
                 "operationId": "63593f5e8dbb442cc17bf6adc0bac1db",
                 "parameters": [
                     {
@@ -1573,10 +1665,10 @@
                 },
                 "responses": {
                     "200": {
-                        "description": "Fornecedor atualizado com sucesso"
+                        "description": "Supplier updated successfully"
                     },
                     "422": {
-                        "description": "Dados inválidos"
+                        "description": "Invalid data"
                     }
                 },
                 "security": [
@@ -1594,12 +1686,12 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Listar taxas de IVA",
+                "summary": "List VAT rates",
                 "description": "Lista todas as taxas de IVA.",
                 "operationId": "442b6e675ceb1fd56896a0ad5d959841",
                 "responses": {
                     "200": {
-                        "description": "Lista de taxas de IVA"
+                        "description": "List of VAT rates"
                     }
                 },
                 "security": [
@@ -1615,8 +1707,8 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Criar taxa de IVA",
-                "description": "Cria uma nova taxa de IVA.",
+                "summary": "Create VAT rate",
+                "description": "Creates a new VAT rate.",
                 "operationId": "a91763441b072660e6faebb84d916bc4",
                 "requestBody": {
                     "required": true,
@@ -1648,10 +1740,10 @@
                 },
                 "responses": {
                     "201": {
-                        "description": "Taxa de IVA criada com sucesso"
+                        "description": "VAT rate created successfully"
                     },
                     "422": {
-                        "description": "Dados inválidos"
+                        "description": "Invalid data"
                     }
                 },
                 "security": [
@@ -1669,8 +1761,8 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Desativar taxa de IVA",
-                "description": "Desativa logicamente uma taxa de IVA.",
+                "summary": "Deactivate VAT rate",
+                "description": "Soft-deactivates a VAT rate.",
                 "operationId": "8263b21546e9cd002f0210fb48a30765",
                 "parameters": [
                     {
@@ -1684,10 +1776,10 @@
                 ],
                 "responses": {
                     "200": {
-                        "description": "Taxa de IVA desativada com sucesso"
+                        "description": "VAT rate deactivated successfully"
                     },
                     "404": {
-                        "description": "Taxa de IVA não encontrada"
+                        "description": "VAT rate not found"
                     }
                 },
                 "security": [
@@ -1703,8 +1795,8 @@
                 "tags": [
                     "Admin Stock"
                 ],
-                "summary": "Atualizar taxa de IVA",
-                "description": "Atualiza uma taxa de IVA.",
+                "summary": "Update VAT rate",
+                "description": "Updates a VAT rate.",
                 "operationId": "1f58e2fb3125408916d66860101bd818",
                 "parameters": [
                     {
@@ -1746,245 +1838,10 @@
                 },
                 "responses": {
                     "200": {
-                        "description": "Taxa de IVA atualizada com sucesso"
+                        "description": "VAT rate updated successfully"
                     },
                     "422": {
-                        "description": "Dados inválidos"
-                    }
-                },
-                "security": [
-                    {
-                        "X-Auth-Token": []
-                    },
-                    {
-                        "BearerAuth": []
-                    }
-                ]
-            }
-        },
-        "/analytics/stats": {
-            "get": {
-                "tags": [
-                    "Analytics"
-                ],
-                "summary": "Estatísticas do dashboard",
-                "responses": {
-                    "200": {
-                        "description": "Devolve o payload analítico agregado do dashboard."
-                    }
-                },
-                "security": [
-                    {
-                        "X-Auth-Token": []
-                    },
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "description": "Devolve o payload analítico agregado do dashboard."
-            }
-        },
-        "/analytics/export/csv": {
-            "get": {
-                "tags": [
-                    "Analytics"
-                ],
-                "summary": "Exportar CSV",
-                "responses": {
-                    "200": {
-                        "description": "Exportação CSV em processamento"
-                    }
-                },
-                "security": [
-                    {
-                        "X-Auth-Token": []
-                    },
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "description": "Exportação CSV em processamento"
-            }
-        },
-        "/analytics/export/pdf": {
-            "get": {
-                "tags": [
-                    "Analytics"
-                ],
-                "summary": "Exportar PDF",
-                "responses": {
-                    "200": {
-                        "description": "Exportação PDF em processamento"
-                    }
-                },
-                "security": [
-                    {
-                        "X-Auth-Token": []
-                    },
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "description": "Exportação PDF em processamento"
-            }
-        },
-        "/analytics/export/excel": {
-            "get": {
-                "tags": [
-                    "Analytics"
-                ],
-                "summary": "Exportar Excel",
-                "responses": {
-                    "200": {
-                        "description": "Exportação Excel em processamento"
-                    }
-                },
-                "security": [
-                    {
-                        "X-Auth-Token": []
-                    },
-                    {
-                        "BearerAuth": []
-                    }
-                ],
-                "description": "Exportação Excel em processamento"
-            }
-        },
-        "/admin/users": {
-            "get": {
-                "tags": [
-                    "Admin"
-                ],
-                "summary": "Listar utilizadores",
-                "responses": {
-                    "200": {
-                        "description": "Listar utilizadores"
-                    }
-                },
-                "security": [
-                    {
-                        "X-Auth-Token": []
-                    },
-                    {
-                        "BearerAuth": []
-                    }
-                ]
-            }
-        },
-        "/admin/equipment": {
-            "get": {
-                "tags": [
-                    "Admin"
-                ],
-                "summary": "Listar equipamentos",
-                "responses": {
-                    "200": {
-                        "description": "Listar equipamentos"
-                    }
-                },
-                "security": [
-                    {
-                        "X-Auth-Token": []
-                    },
-                    {
-                        "BearerAuth": []
-                    }
-                ]
-            }
-        },
-        "/admin/rooms": {
-            "get": {
-                "tags": [
-                    "Admin"
-                ],
-                "summary": "Listar salas",
-                "responses": {
-                    "200": {
-                        "description": "Listar salas"
-                    }
-                },
-                "security": [
-                    {
-                        "X-Auth-Token": []
-                    },
-                    {
-                        "BearerAuth": []
-                    }
-                ]
-            }
-        },
-        "/admin/preventive": {
-            "post": {
-                "tags": [
-                    "Admin"
-                ],
-                "summary": "Criar manutenção preventiva",
-                "responses": {
-                    "200": {
-                        "description": "Criar manutenção preventiva"
-                    }
-                },
-                "security": [
-                    {
-                        "X-Auth-Token": []
-                    },
-                    {
-                        "BearerAuth": []
-                    }
-                ]
-            }
-        },
-        "/admin/equipment/{id}": {
-            "patch": {
-                "tags": [
-                    "Admin"
-                ],
-                "summary": "Atualizar equipamento",
-                "responses": {
-                    "200": {
-                        "description": "Atualizar equipamento"
-                    }
-                },
-                "security": [
-                    {
-                        "X-Auth-Token": []
-                    },
-                    {
-                        "BearerAuth": []
-                    }
-                ]
-            }
-        },
-        "/admin/rooms/{id}": {
-            "patch": {
-                "tags": [
-                    "Admin"
-                ],
-                "summary": "Atualizar sala",
-                "responses": {
-                    "200": {
-                        "description": "Atualizar sala"
-                    }
-                },
-                "security": [
-                    {
-                        "X-Auth-Token": []
-                    },
-                    {
-                        "BearerAuth": []
-                    }
-                ]
-            }
-        },
-        "/admin/rooms/{id}/inactive": {
-            "patch": {
-                "tags": [
-                    "Admin"
-                ],
-                "summary": "Inativar sala",
-                "responses": {
-                    "200": {
-                        "description": "Inativar sala"
+                        "description": "Invalid data"
                     }
                 },
                 "security": [
@@ -2002,13 +1859,13 @@
         "securitySchemes": {
             "X-Auth-Token": {
                 "type": "apiKey",
-                "description": "Token de autenticação personalizado baseado em cabeçalho",
+                "description": "Custom header-based authentication token",
                 "name": "X-Auth-Token",
                 "in": "header"
             },
             "BearerAuth": {
                 "type": "http",
-                "description": "Autenticação baseada em Token JWT",
+                "description": "JWT token based authentication",
                 "bearerFormat": "JWT",
                 "scheme": "bearer"
             }
@@ -2016,12 +1873,16 @@
     },
     "tags": [
         {
+            "name": "Analytics",
+            "description": "Maintenance performance reports and metrics"
+        },
+        {
             "name": "Stock",
-            "description": "Catálogo de peças, fornecedores, movimentos de stock, dashboard e relatórios"
+            "description": "Parts catalogue, suppliers, stock movements, dashboard and reports"
         },
         {
             "name": "Admin Stock",
-            "description": "Gestão administrativa de peças, fornecedores, taxas de IVA, categorias e planos de manutenção"
+            "description": "Administrative management of parts, suppliers, VAT rates, categories and maintenance plans"
         },
         {
             "name": "Admin",
