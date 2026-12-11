@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace App\Observers;
 
 use App\Enums\TicketStatusEnum;
+use App\Events\DashboardUpdated;
+use App\Events\TicketActivityBroadcast;
 use App\Events\TicketCreated;
 use App\Events\TicketStatusChanged;
 use App\Models\Ticket;
 use App\Models\TicketStatus;
+use App\Support\Realtime;
 use Illuminate\Support\Facades\Cache;
 
 final readonly class TicketObserver
@@ -39,6 +42,7 @@ final readonly class TicketObserver
         }
 
         $this->invalidateAnalyticsCache();
+        $this->broadcastDashboardChange();
     }
 
     /**
@@ -68,7 +72,30 @@ final readonly class TicketObserver
             }
         }
 
+        if ($ticket->wasChanged('assigned_to')) {
+            $rawId = $ticket->getKey();
+            $rawAssigned = $ticket->getAttribute('assigned_to');
+
+            if (is_numeric($rawId)) {
+                $ticketId = (int) $rawId;
+                $assignedTo = is_numeric($rawAssigned) ? (int) $rawAssigned : null;
+
+                Realtime::broadcast(
+                    'maintenance',
+                    static function () use ($ticketId, $assignedTo): void {
+                        TicketActivityBroadcast::dispatch(
+                            $ticketId,
+                            TicketActivityBroadcast::ACTIVITY_ASSIGNMENT,
+                            assignedTo: $assignedTo,
+                        );
+                    },
+                    ['ticket_id' => $ticketId, 'activity' => TicketActivityBroadcast::ACTIVITY_ASSIGNMENT],
+                );
+            }
+        }
+
         $this->invalidateAnalyticsCache();
+        $this->broadcastDashboardChange();
     }
 
     /**
@@ -77,6 +104,7 @@ final readonly class TicketObserver
     public function deleted(Ticket $ticket): void
     {
         $this->invalidateAnalyticsCache();
+        $this->broadcastDashboardChange();
     }
 
     /**
@@ -85,6 +113,21 @@ final readonly class TicketObserver
     public function restored(Ticket $ticket): void
     {
         $this->invalidateAnalyticsCache();
+        $this->broadcastDashboardChange();
+    }
+
+    /**
+     * Tells open dashboards that a ticket changed; the page re-fetches its data.
+     */
+    private function broadcastDashboardChange(): void
+    {
+        Realtime::broadcast(
+            'maintenance',
+            static function (): void {
+                DashboardUpdated::dispatch(DashboardUpdated::REASON_TICKET);
+            },
+            ['reason' => DashboardUpdated::REASON_TICKET],
+        );
     }
 
     /**

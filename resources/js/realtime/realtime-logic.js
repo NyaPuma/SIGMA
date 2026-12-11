@@ -65,3 +65,67 @@ export function createDebounced(fn, delay = 500) {
 export function shouldPoll(connectionState) {
     return ['unavailable', 'failed', 'disconnected', 'closed'].includes(String(connectionState || ''));
 }
+
+export function ticketChannelName(ticketId) {
+    return `tickets.${ticketId}`;
+}
+
+/**
+ * Rejects anything that is not the minimal status envelope for this ticket.
+ */
+export function isTicketStatusPayload(payload) {
+    if (!payload || typeof payload !== 'object') {
+        return false;
+    }
+
+    const ticketId = Number(payload.ticket_id);
+
+    return Number.isInteger(ticketId)
+        && ticketId > 0
+        && typeof payload.status === 'string'
+        && payload.status.length > 0;
+}
+
+/**
+ * The ticket page polls only while a configured socket is unusable.
+ * `null` means realtime is not configured at all: keep the old behaviour.
+ */
+export function shouldPollTicket(connectionState) {
+    if (connectionState === null || connectionState === undefined) {
+        return false;
+    }
+
+    return shouldPoll(connectionState);
+}
+
+const TICKET_ACTIVITIES = ['comment', 'assignment'];
+
+/**
+ * Rejects anything that is not the minimal activity envelope for this ticket.
+ */
+export function isTicketActivityPayload(payload) {
+    if (!payload || typeof payload !== 'object') {
+        return false;
+    }
+
+    const ticketId = Number(payload.ticket_id);
+
+    return Number.isInteger(ticketId)
+        && ticketId > 0
+        && TICKET_ACTIVITIES.includes(payload.activity);
+}
+
+export function dashboardChannelName() {
+    return 'dashboard.staff';
+}
+
+const DASHBOARD_REASONS = ['ticket', 'stock'];
+
+/**
+ * Rejects anything that is not the minimal dashboard envelope.
+ */
+export function isDashboardPayload(payload) {
+    return Boolean(payload)
+        && typeof payload === 'object'
+        && DASHBOARD_REASONS.includes(payload.reason);
+}

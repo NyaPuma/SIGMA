@@ -15,10 +15,12 @@ use App\Models\StockMovement;
 use App\Models\Supplier;
 use App\Models\TaxRate;
 use App\Models\Ticket;
+use App\Models\TicketComment;
 use App\Models\User;
 use App\Models\UserProfile;
 use App\Observers\AuditObserver;
 use App\Observers\NotificationObserver;
+use App\Observers\TicketCommentObserver;
 use App\Observers\TicketObserver;
 use App\Observers\UserObserver;
 use App\Policies\EquipmentPolicy;
@@ -155,6 +157,7 @@ final class AppServiceProvider extends ServiceProvider
         User::observe(UserObserver::class);
         Audit::observe(AuditObserver::class);
         Notification::observe(NotificationObserver::class);
+        TicketComment::observe(TicketCommentObserver::class);
     }
 
     /**

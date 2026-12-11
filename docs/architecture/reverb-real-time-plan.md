@@ -1,7 +1,8 @@
 # Real-time notifications with Laravel Reverb - implementation plan
 
-Status: milestone 1 implemented (personal notification badge/list + fallback + Docker);
-ticket/dashboard channels remain planned. See "Implementation status" below.
+Status: milestones 1-4 implemented (personal notification badge/list + fallback +
+Docker; live ticket status; live ticket activity; staff dashboard refresh). Presence
+and chat remain planned and need a product decision. See "Implementation status" below.
 Scope owner: next development phase after the post-merge stabilization.
 Product source: `docs/product-backlog.md` (reacting browser notifications with Echo/WebSockets).
 
@@ -32,8 +33,45 @@ Implemented in the first vertical slice:
 - **Docker:** a dedicated `reverb` service built from the application image, separate
   from Octane; `setup.sh`/`setup.bat` generate or preserve the Reverb credentials.
 
-Planned, not implemented: ticket-specific channels, dashboard refresh triggers,
-presence/chat, and production reverse-proxy documentation beyond the notes above.
+Implemented in the second slice (ticket status):
+
+- **Event:** `App\Events\TicketStatusBroadcast` (`ShouldBroadcast`, queued) with the
+  allowlist `ticket_id`, `status`, `updated_at` (broadcast as `ticket.status`).
+- **Trigger:** `App\Listeners\BroadcastTicketStatus` listens to `TicketStatusChanged`
+  (dispatched by `TicketObserver` for every `status_id` change), so every transition
+  path is covered once.
+- **Channel:** `tickets.{ticketId}` (private) authorized by `TicketPolicy::view`.
+- **Transaction safety:** registered on the `maintenance` connection's `afterCommit`.
+- **Frontend:** `resources/js/realtime/ticket-channel.js` subscribes on the ticket
+  detail page, re-fetches `GET /tickets/{id}` on a status event, and polls it every
+  60 s only while a configured socket is unusable.
+
+Implemented in the third slice (ticket activity):
+
+- **Event:** `App\Events\TicketActivityBroadcast` (`ShouldBroadcast`, queued), broadcast
+  as `ticket.activity`, allowlist `ticket_id`, `activity` (`comment`|`assignment`) plus
+  `comment_id` or `assigned_to` when present.
+- **Triggers:** `TicketCommentObserver::created` and `TicketObserver::updated` on an
+  `assigned_to` change, both through `App\Support\Realtime::broadcast()` (afterCommit on
+  the `maintenance` connection, failures only logged).
+- **Frontend:** the ticket page re-fetches the ticket and its comments on an activity
+  event; payload shape is validated and nothing from the socket is rendered.
+
+Implemented in the fourth slice (dashboard refresh):
+
+- **Event:** `App\Events\DashboardUpdated` (`ShouldBroadcast`, queued), broadcast as
+  `dashboard.updated`, payload allowlist: `reason` (`ticket`|`stock`) only.
+- **Trigger:** `TicketObserver` on ticket create/update/delete/restore through
+  `App\Support\Realtime::broadcast()` (afterCommit, failures only logged).
+- **Channel:** `dashboard.staff` (private), authorized for administrators and
+  technicians - the roles that see the dashboard metrics.
+- **Frontend:** `resources/js/realtime/dashboard-channel.js` subscribes on the dashboard
+  and re-runs its existing loaders (debounced), with 60 s polling while a configured
+  socket is unusable.
+
+Planned, not implemented: presence/chat (needs a product decision; chat was explicitly
+out of scope for Phase 14) and production reverse-proxy documentation beyond the notes
+above.
 
 ## Goal
 

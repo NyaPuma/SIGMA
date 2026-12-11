@@ -6,9 +6,9 @@ namespace Tests\Feature\API\Broadcasting;
 
 use App\Events\NotificationCreated;
 use App\Models\User;
-use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\Str;
 use Tests\Base\FeatureTestCase;
+use Tests\Concerns\ConfiguresBroadcasting;
 
 /**
  * The /broadcasting/auth endpoint must authenticate exactly like the rest of
@@ -17,23 +17,13 @@ use Tests\Base\FeatureTestCase;
  */
 final class ChannelAuthorizationTest extends FeatureTestCase
 {
+    use ConfiguresBroadcasting;
+
     protected function setUp(): void
     {
         parent::setUp();
 
-        // The suite runs with broadcasting disabled; this test exercises the
-        // Reverb (Pusher protocol) broadcaster with throwaway credentials.
-        config([
-            'broadcasting.default' => 'reverb',
-            'broadcasting.connections.reverb.key' => 'test-key',
-            'broadcasting.connections.reverb.secret' => 'test-secret',
-            'broadcasting.connections.reverb.app_id' => 'test-app',
-        ]);
-
-        // routes/channels.php was registered on the null driver at boot; register
-        // the same channels on the Reverb driver this test authenticates against.
-        Broadcast::purge('reverb');
-        require base_path('routes/channels.php');
+        $this->configureReverbBroadcaster();
     }
 
     /**

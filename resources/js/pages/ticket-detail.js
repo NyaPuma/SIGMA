@@ -9,6 +9,7 @@ import { bindAssignmentActions } from './ticket-detail/assignment.js';
 import { finishTicket, handleBudgetAction, submitBudget } from './ticket-detail/workflow.js';
 import { bindRepairStartActions } from './ticket-detail/start-actions.js';
 import { bindPriorityModalActions } from './ticket-detail/priority-modal.js';
+import { startTicketFallbackPolling, subscribeToTicket } from '../realtime/ticket-channel.js';
 
 function currentUserIsAdmin() {
     return localStorage.getItem('user_role') === 'admin';
@@ -122,6 +123,16 @@ export function init() {
     fetchTicket();
     fetchComments();
     fetchPhotos();
+
+    // Live status: the socket is only a hint, fetchTicket re-reads over HTTP.
+    subscribeToTicket(state.ticketId, {
+        onStatusChange: fetchTicket,
+        onActivity: () => {
+            fetchTicket();
+            fetchComments();
+        },
+    });
+    startTicketFallbackPolling(fetchTicket);
 
     bindTicketActions();
     bindCommentForm();
