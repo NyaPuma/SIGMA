@@ -11,6 +11,7 @@ use App\Http\Requests\StorePreventiveRequest;
 use App\Http\Resources\TicketResource;
 use App\Models\Ticket;
 use Illuminate\Http\JsonResponse;
+use OpenApi\Attributes as OA;
 
 final class AdminController extends Controller
 {
@@ -53,6 +54,28 @@ final class AdminController extends Controller
     /**
      * Creates a new preventive maintenance ticket.
      */
+    #[OA\Post(
+        path: '/admin/preventive',
+        tags: ['Admin'],
+        summary: 'Create preventive maintenance ticket',
+        security: [['X-Auth-Token' => []], ['BearerAuth' => []]],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['title', 'scheduled_at'],
+                properties: [
+                    new OA\Property(property: 'title', type: 'string'),
+                    new OA\Property(property: 'description', type: 'string'),
+                    new OA\Property(property: 'scheduled_at', type: 'string', format: 'date-time'),
+                    new OA\Property(property: 'technician_id', type: 'integer'),
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 201, description: 'Preventive ticket created'),
+            new OA\Response(response: 422, description: 'Validation error'),
+        ]
+    )]
     public function storePreventive(StorePreventiveRequest $request): JsonResponse
     {
         // 1. Authorization via Policy (verification in Model class)

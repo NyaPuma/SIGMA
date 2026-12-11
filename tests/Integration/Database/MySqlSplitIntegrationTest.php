@@ -1,0 +1,124 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Integration\Database;
+
+use App\Models\Audit;
+use App\Models\Equipment;
+use App\Models\EquipmentCategory;
+use App\Models\Room;
+use App\Models\Ticket;
+use App\Models\User;
+use Database\Seeders\TicketLookupSeeder;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use RuntimeException;
+use Tests\TestCase;
+
+/**
+ * Runs the split database on MySQL 8.4 with six isolated schemas.
+ *
+ * The suite skips itself unless DB_CONNECTION=mysql, so the default SQLite
+ * runs are unaffected. CI runs it in the mysql-integration job.
+ */
+final class MySqlSplitIntegrationTest extends TestCase
+{
+    use DatabaseTransactions;
+
+    /** @var list<string> */
+    private const MODULES = ['core', 'assets', 'maintenance', 'inventory', 'platform', 'infrastructure'];
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        if (DB::connection()->getDriverName() !== 'mysql') {
+            $this->markTestSkipped('MySQL integration profile only (DB_CONNECTION=mysql).');
+        }
+
+        $this->seed(TicketLookupSeeder::class);
+    }
+
+    /**
+     * The default connection and `core` are the same schema in this profile;
+     * transacting it twice would deadlock, so only the modules are wrapped.
+     *
+     * @return list<string>
+     */
+    protected function connectionsToTransact(): array
+    {
+        return self::MODULES;
+    }
+
+    public function test_each_module_connects_to_its_own_schema(): void
+    {
+        $databases = [];
+
+        foreach (self::MODULES as $module) {
+            $databases[$module] = DB::connection($module)->getDatabaseName();
+
+            $this->assertNotSame('', $databases[$module], "connection {$module} has no database");
+            $this->assertTrue(Schema::connection($module)->hasTable($module === 'core' ? 'users' : ($module === 'assets' ? 'equipments' : ($module === 'maintenance' ? 'tickets' : ($module === 'inventory' ? 'parts' : ($module === 'platform' ? 'audits' : 'jobs'))))), "connection {$module} is not migrated");
+        }
+
+        $this->assertCount(count(self::MODULES), array_unique($databases));
+    }
+
+    public function test_cross_module_references_pass_the_integrity_command(): void
+    {
+        $user = User::factory()->create();
+        $room = Room::factory()->create();
+        $category = EquipmentCategory::factory()->create();
+        $equipment = Equipment::factory()->create(['room_id' => $room->id, 'category_id' => $category->id]);
+        $ticket = Ticket::factory()->create([
+            'user_id' => $user->id,
+            'equipment_id' => $equipment->id,
+            'room_id' => $room->id,
+        ]);
+
+        $this->artisan('db:check-integrity')->assertExitCode(0);
+
+        DB::connection('maintenance')->table('tickets')->where('id', $ticket->id)->update(['user_id' => 999_999]);
+
+        $this->artisan('db:check-integrity')->assertExitCode(1);
+    }
+
+    public function test_a_rolled_back_transaction_leaves_no_audit_or_notification_behind(): void
+    {
+        $user = User::factory()->create();
+        $auditsBefore = Audit::query()->count();
+
+        try {
+            DB::connection('maintenance')->transaction(function () use ($user): void {
+                Ticket::factory()->create(['user_id' => $user->id]);
+
+                throw new RuntimeException('force rollback');
+            });
+        } catch (RuntimeException) {
+            // expected
+        }
+
+        $this->assertSame($auditsBefore, Audit::query()->count());
+    }
+
+    public function test_a_committed_transaction_creates_the_audit(): void
+    {
+        $user = User::factory()->create();
+        $auditsBefore = Audit::query()->count();
+
+        DB::connection('maintenance')->transaction(function () use ($user): void {
+            Ticket::factory()->create(['user_id' => $user->id]);
+        });
+
+        $this->assertGreaterThan($auditsBefore, Audit::query()->count());
+    }
+
+    public function test_queue_storage_lives_on_the_infrastructure_connection(): void
+    {
+        $this->assertSame('infrastructure', config('queue.connections.database.connection'));
+        $this->assertTrue(Schema::connection('infrastructure')->hasTable('jobs'));
+        $this->assertTrue(Schema::connection('infrastructure')->hasTable('failed_jobs'));
+    }
+}

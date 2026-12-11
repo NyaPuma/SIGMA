@@ -11,6 +11,385 @@ servers:
     url: /api
     description: 'Main API Server'
 paths:
+  /admin/preventive:
+    post:
+      tags:
+        - Admin
+      summary: 'Create preventive maintenance ticket'
+      description: 'Creates a new preventive maintenance ticket.'
+      operationId: 42c254c0854aa9b960b70776a024b1dd
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - title
+                - scheduled_at
+              properties:
+                title:
+                  type: string
+                description:
+                  type: string
+                scheduled_at:
+                  type: string
+                  format: date-time
+                technician_id:
+                  type: integer
+              type: object
+      responses:
+        201:
+          description: 'Preventive ticket created'
+        422:
+          description: 'Validation error'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+  /admin/equipment:
+    get:
+      tags:
+        - Admin
+      summary: 'List equipment'
+      description: 'Lists all equipment registered in the system.'
+      operationId: 5dcccb7198d1a0f368c5908ee81d2b01
+      parameters:
+        -
+          name: q
+          in: query
+          required: false
+          schema:
+            type: string
+        -
+          name: status
+          in: query
+          required: false
+          schema:
+            type: string
+        -
+          name: category
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        200:
+          description: 'Paginated equipment'
+        403:
+          description: Forbidden
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+    post:
+      tags:
+        - Admin
+      summary: 'Create equipment'
+      description: 'Creates a new equipment in the system.'
+      operationId: 6af731e86db58745c29544c0c22ba06a
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - name
+                - serial
+              properties:
+                name:
+                  type: string
+                serial:
+                  type: string
+                room_id:
+                  type: integer
+                category_id:
+                  type: integer
+                brand:
+                  type: string
+                model:
+                  type: string
+                manufacturer:
+                  type: string
+                status:
+                  type: string
+                  enum:
+                    - operational
+                    - maintenance
+                    - faulty
+                    - retired
+                active:
+                  type: boolean
+                notes:
+                  type: string
+              type: object
+      responses:
+        201:
+          description: 'Equipment created'
+        422:
+          description: 'Validation error'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+  '/admin/equipment/{equipment}':
+    delete:
+      tags:
+        - Admin
+      summary: 'Delete equipment'
+      description: 'Deletes an equipment from the system.'
+      operationId: 040b3cc1b87e332580ac1ea96ef438fb
+      parameters:
+        -
+          name: equipment
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: 'Equipment deleted'
+        404:
+          description: 'Equipment not found'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+    patch:
+      tags:
+        - Admin
+      summary: 'Update equipment'
+      description: "Updates an existing equipment's data."
+      operationId: d09037f138df67b47a090557761d9317
+      parameters:
+        -
+          name: equipment
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              properties:
+                name:
+                  type: string
+                serial:
+                  type: string
+                room_id:
+                  type: integer
+                category_id:
+                  type: integer
+                status:
+                  type: string
+                  enum:
+                    - operational
+                    - maintenance
+                    - faulty
+                    - retired
+                active:
+                  type: boolean
+              type: object
+      responses:
+        200:
+          description: 'Equipment updated'
+        404:
+          description: 'Equipment not found'
+        422:
+          description: 'Validation error'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+  /admin/users:
+    get:
+      tags:
+        - Admin
+      summary: 'List users'
+      description: 'Lists all users with their respective profiles.'
+      operationId: 9ae64bba6d4900ecc2101388f1cc6699
+      parameters:
+        -
+          name: q
+          in: query
+          required: false
+          schema:
+            type: string
+        -
+          name: role
+          in: query
+          required: false
+          schema:
+            type: string
+        -
+          name: status
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        200:
+          description: 'Paginated users with their profiles'
+        403:
+          description: Forbidden
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+    post:
+      tags:
+        - Admin
+      summary: 'Create user'
+      description: 'Registers a new user in the system.'
+      operationId: 1baa18a90094949410c07149dcca2014
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - name
+                - email
+                - password
+                - profile_id
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+                profile_id:
+                  type: integer
+                active:
+                  type: boolean
+              type: object
+      responses:
+        201:
+          description: 'User created'
+        422:
+          description: 'Validation error'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+  '/admin/users/{targetUser}':
+    delete:
+      tags:
+        - Admin
+      summary: 'Delete user'
+      description: 'Soft-deletes a user account from the system.'
+      operationId: e34943be67211c6609a1be6f4dd7ea81
+      parameters:
+        -
+          name: targetUser
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: 'User deleted'
+        422:
+          description: 'Cannot delete your own account'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+    patch:
+      tags:
+        - Admin
+      summary: 'Update user'
+      description: "Updates an existing user's information."
+      operationId: 25fa00cda9817b9cf8d9f0596cbb2bf0
+      parameters:
+        -
+          name: targetUser
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              properties:
+                name:
+                  type: string
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  format: password
+                profile_id:
+                  type: integer
+                active:
+                  type: boolean
+              type: object
+      responses:
+        200:
+          description: 'User updated'
+        404:
+          description: 'User not found'
+        422:
+          description: 'Validation error'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+  '/admin/users/{targetUser}/inactive':
+    patch:
+      tags:
+        - Admin
+      summary: 'Deactivate user'
+      description: 'Deactivates a user account in the system.'
+      operationId: 10af17d8e947476900340421006e59a3
+      parameters:
+        -
+          name: targetUser
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: 'User deactivated'
+        422:
+          description: 'Cannot deactivate your own account'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+  /admin/profiles:
+    get:
+      tags:
+        - Admin
+      summary: 'List profiles'
+      description: 'Lists all available profiles/roles in the system.'
+      operationId: d524b09fa40f30b0dc2199057f993771
+      responses:
+        200:
+          description: 'Profiles with user counts'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
   /analytics/stats:
     get:
       tags:
@@ -312,7 +691,7 @@ paths:
     post:
       tags:
         - Notifications
-      summary: 'Send test email via Mailgun'
+      summary: 'Send a test email through the configured mailer'
       description: 'Dispatches a test email in the background via queue.'
       operationId: c9f9ddcef1df2e8861c2e75c356531d1
       responses:
@@ -664,6 +1043,137 @@ paths:
           description: 'Part updated successfully'
         422:
           description: 'Invalid data'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+  /admin/rooms:
+    get:
+      tags:
+        - Admin
+      summary: 'List rooms'
+      description: 'Lists all rooms registered in the system.'
+      operationId: e314a74e53273536a378fc5bfb2c3666
+      responses:
+        200:
+          description: 'Paginated rooms with equipment counts'
+        403:
+          description: Forbidden
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+    post:
+      tags:
+        - Admin
+      summary: 'Create room'
+      description: 'Creates a new room in the system.'
+      operationId: ce2c4c7bfbc0091348ab12f6047b06ff
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - name
+              properties:
+                name:
+                  type: string
+                location:
+                  type: string
+                code:
+                  type: string
+                building:
+                  type: string
+                floor:
+                  type: string
+                capacity:
+                  type: integer
+                description:
+                  type: string
+                notes:
+                  type: string
+                active:
+                  type: boolean
+              type: object
+      responses:
+        201:
+          description: 'Room created'
+        422:
+          description: 'Validation error'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+  '/admin/rooms/{room}':
+    patch:
+      tags:
+        - Admin
+      summary: 'Update room'
+      description: "Updates an existing room's data."
+      operationId: 3036e739296be008be1fa0efc285923d
+      parameters:
+        -
+          name: room
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              properties:
+                name:
+                  type: string
+                location:
+                  type: string
+                code:
+                  type: string
+                building:
+                  type: string
+                floor:
+                  type: string
+                capacity:
+                  type: integer
+                active:
+                  type: boolean
+              type: object
+      responses:
+        200:
+          description: 'Room updated'
+        404:
+          description: 'Room not found'
+        422:
+          description: 'Validation error'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+  '/admin/rooms/{room}/inactive':
+    patch:
+      tags:
+        - Admin
+      summary: 'Deactivate room'
+      description: 'Deactivates an existing room in the system.'
+      operationId: 8bf066e195d657e04801bd827c36d856
+      parameters:
+        -
+          name: room
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: 'Room deactivated'
+        404:
+          description: 'Room not found'
       security:
         -
           X-Auth-Token: []

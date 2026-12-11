@@ -21,6 +21,21 @@ final class ModuleConnectionsTest extends TestCase
         }
     }
 
+    public function test_test_environment_does_not_leak_module_database_paths(): void
+    {
+        // phpunit.xml pins every module database to :memory:. Without that, a
+        // developer .env (or .env.example) leaks a MySQL name such as sgm_core
+        // into SQLite CI jobs and breaks artisan commands with
+        // "Database file at path [sgm_core] does not exist".
+        foreach (self::MODULES as $module) {
+            $this->assertSame(
+                ':memory:',
+                config("database.connections.{$module}.database"),
+                "connection {$module} leaks a database path from the environment"
+            );
+        }
+    }
+
     public function test_framework_stores_default_to_the_infrastructure_connection(): void
     {
         $this->assertSame('infrastructure', config('session.connection'));

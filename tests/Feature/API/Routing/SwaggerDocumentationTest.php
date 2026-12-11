@@ -93,9 +93,9 @@ class SwaggerDocumentationTest extends TestCase
             }
         }
 
-        $this->assertArrayHasKey('/admin/equipment/{id}', $spec['paths']);
-        $this->assertArrayHasKey('/admin/rooms/{id}', $spec['paths']);
-        $this->assertArrayHasKey('/admin/rooms/{id}/inactive', $spec['paths']);
+        $this->assertArrayHasKey('/admin/equipment/{equipment}', $spec['paths']);
+        $this->assertArrayHasKey('/admin/rooms/{room}', $spec['paths']);
+        $this->assertArrayHasKey('/admin/rooms/{room}/inactive', $spec['paths']);
     }
 
     public function test_swagger_ui_route_requires_admin_authentication(): void
