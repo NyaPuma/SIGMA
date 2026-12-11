@@ -20,13 +20,14 @@ trait CreatesTickets
         $this->ensureTicketLookupData();
 
         $user = $attributes['user_id'] ?? User::factory()->create();
+        $userId = is_object($user) && isset($user->id) ? (int) $user->id : (int) $user;
         $statusId = $attributes['status_id'] ?? app(TicketStatusService::class)->getByName(TicketStatusEnum::Open);
 
         return Ticket::create(array_merge([
             'title' => 'Test Ticket',
             'description' => 'Test Description',
             'priority' => TicketPriorityEnum::Medium->value,
-            'user_id' => $user->id,
+            'user_id' => $userId,
             'status_id' => $statusId,
             'opened_at' => now(),
         ], $attributes));

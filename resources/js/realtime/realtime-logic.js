@@ -65,3 +65,35 @@ export function createDebounced(fn, delay = 500) {
 export function shouldPoll(connectionState) {
     return ['unavailable', 'failed', 'disconnected', 'closed'].includes(String(connectionState || ''));
 }
+
+export function ticketChannelName(ticketId) {
+    return `tickets.${ticketId}`;
+}
+
+/**
+ * Rejects anything that is not the minimal status envelope for this ticket.
+ */
+export function isTicketStatusPayload(payload) {
+    if (!payload || typeof payload !== 'object') {
+        return false;
+    }
+
+    const ticketId = Number(payload.ticket_id);
+
+    return Number.isInteger(ticketId)
+        && ticketId > 0
+        && typeof payload.status === 'string'
+        && payload.status.length > 0;
+}
+
+/**
+ * The ticket page polls only while a configured socket is unusable.
+ * `null` means realtime is not configured at all: keep the old behaviour.
+ */
+export function shouldPollTicket(connectionState) {
+    if (connectionState === null || connectionState === undefined) {
+        return false;
+    }
+
+    return shouldPoll(connectionState);
+}

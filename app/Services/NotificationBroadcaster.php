@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Events\NotificationCreated;
+use App\Support\Realtime;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -29,9 +30,7 @@ final class NotificationBroadcaster
 
         // No broadcaster configured: do not queue a job nobody will send (and
         // which, on a sync queue, would reset the requester context mid-job).
-        // env() maps the literal "null" to PHP null, so both forms are checked.
-        $broadcaster = config('broadcasting.default');
-        if ($broadcaster === null || $broadcaster === '' || $broadcaster === 'null') {
+        if (! Realtime::enabled()) {
             return;
         }
 

@@ -92,3 +92,23 @@ export function initRealtime({ onNotification, onRefresh, fallbackIntervalMs = 6
 
     return instance;
 }
+
+/**
+ * The single Echo instance, or null when realtime is disabled.
+ */
+export function getEcho() {
+    return instance?.echo ?? null;
+}
+
+/**
+ * Current socket state, or null when realtime is not configured.
+ */
+export function getConnectionState() {
+    const echo = getEcho();
+
+    if (!echo) {
+        return null;
+    }
+
+    return echo.connector?.pusher?.connection?.state || 'unavailable';
+}

@@ -7,6 +7,7 @@ namespace App\Providers;
 use App\Events\TicketCreated;
 use App\Events\TicketStatusChanged;
 use App\Events\TicketStatusUpdated;
+use App\Listeners\BroadcastTicketStatus;
 use App\Listeners\LogTicketWorkflowChange;
 use App\Listeners\NotifyAssignedTechnician;
 use App\Listeners\SendTicketCreatedNotification;
@@ -25,6 +26,7 @@ final class EventServiceProvider extends ServiceProvider
             SendTicketCreatedNotification::class,
         ],
         TicketStatusChanged::class => [
+            BroadcastTicketStatus::class,
             LogTicketWorkflowChange::class,
         ],
         TicketStatusUpdated::class => [

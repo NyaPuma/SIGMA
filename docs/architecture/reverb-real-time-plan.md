@@ -1,7 +1,8 @@
 # Real-time notifications with Laravel Reverb - implementation plan
 
-Status: milestone 1 implemented (personal notification badge/list + fallback + Docker);
-ticket/dashboard channels remain planned. See "Implementation status" below.
+Status: milestones 1 and 2 implemented (personal notification badge/list + fallback +
+Docker; live ticket status); dashboard channels remain planned. See "Implementation
+status" below.
 Scope owner: next development phase after the post-merge stabilization.
 Product source: `docs/product-backlog.md` (reacting browser notifications with Echo/WebSockets).
 
@@ -32,8 +33,21 @@ Implemented in the first vertical slice:
 - **Docker:** a dedicated `reverb` service built from the application image, separate
   from Octane; `setup.sh`/`setup.bat` generate or preserve the Reverb credentials.
 
-Planned, not implemented: ticket-specific channels, dashboard refresh triggers,
-presence/chat, and production reverse-proxy documentation beyond the notes above.
+Implemented in the second slice (ticket status):
+
+- **Event:** `App\Events\TicketStatusBroadcast` (`ShouldBroadcast`, queued) with the
+  allowlist `ticket_id`, `status`, `updated_at` (broadcast as `ticket.status`).
+- **Trigger:** `App\Listeners\BroadcastTicketStatus` listens to `TicketStatusChanged`
+  (dispatched by `TicketObserver` for every `status_id` change), so every transition
+  path is covered once.
+- **Channel:** `tickets.{ticketId}` (private) authorized by `TicketPolicy::view`.
+- **Transaction safety:** registered on the `maintenance` connection's `afterCommit`.
+- **Frontend:** `resources/js/realtime/ticket-channel.js` subscribes on the ticket
+  detail page, re-fetches `GET /tickets/{id}` on a status event, and polls it every
+  60 s only while a configured socket is unusable.
+
+Planned, not implemented: dashboard refresh triggers, presence/chat, comment and
+assignment events, and production reverse-proxy documentation beyond the notes above.
 
 ## Goal
 
