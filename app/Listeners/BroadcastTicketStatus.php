@@ -7,9 +7,6 @@ namespace App\Listeners;
 use App\Events\TicketStatusBroadcast;
 use App\Events\TicketStatusChanged;
 use App\Support\Realtime;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
-use Throwable;
 
 /**
  * Announces a committed ticket status transition on the ticket's private channel.
@@ -36,18 +33,12 @@ final class BroadcastTicketStatus
             return;
         }
 
-        DB::connection('maintenance')->afterCommit(static function () use ($ticketId, $status, $updatedAt): void {
-            try {
+        Realtime::broadcast(
+            'maintenance',
+            static function () use ($ticketId, $status, $updatedAt): void {
                 TicketStatusBroadcast::dispatch($ticketId, $status, $updatedAt);
-            } catch (Throwable $e) {
-                // The transition is already persisted: a socket or queue failure
-                // must never surface as an error to the writer.
-                Log::warning('Failed to broadcast ticket status', [
-                    'ticket_id' => $ticketId,
-                    'status' => $status,
-                    'error' => $e->getMessage(),
-                ]);
-            }
-        });
+            },
+            ['ticket_id' => $ticketId, 'status' => $status],
+        );
     }
 }

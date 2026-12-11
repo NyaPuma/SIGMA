@@ -125,7 +125,13 @@ export function init() {
     fetchPhotos();
 
     // Live status: the socket is only a hint, fetchTicket re-reads over HTTP.
-    subscribeToTicket(state.ticketId, { onStatusChange: fetchTicket });
+    subscribeToTicket(state.ticketId, {
+        onStatusChange: fetchTicket,
+        onActivity: () => {
+            fetchTicket();
+            fetchComments();
+        },
+    });
     startTicketFallbackPolling(fetchTicket);
 
     bindTicketActions();

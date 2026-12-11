@@ -97,3 +97,20 @@ export function shouldPollTicket(connectionState) {
 
     return shouldPoll(connectionState);
 }
+
+const TICKET_ACTIVITIES = ['comment', 'assignment'];
+
+/**
+ * Rejects anything that is not the minimal activity envelope for this ticket.
+ */
+export function isTicketActivityPayload(payload) {
+    if (!payload || typeof payload !== 'object') {
+        return false;
+    }
+
+    const ticketId = Number(payload.ticket_id);
+
+    return Number.isInteger(ticketId)
+        && ticketId > 0
+        && TICKET_ACTIVITIES.includes(payload.activity);
+}

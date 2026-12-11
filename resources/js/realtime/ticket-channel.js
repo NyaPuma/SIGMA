@@ -7,7 +7,7 @@
  */
 
 import { getConnectionState, getEcho } from './echo.js';
-import { isTicketStatusPayload, shouldPollTicket, ticketChannelName } from './realtime-logic.js';
+import { isTicketActivityPayload, isTicketStatusPayload, shouldPollTicket, ticketChannelName } from './realtime-logic.js';
 
 /**
  * Subscribes to the ticket's private channel once.
@@ -15,7 +15,7 @@ import { isTicketStatusPayload, shouldPollTicket, ticketChannelName } from './re
  * @param {number} ticketId
  * @param {{ onStatusChange?: (payload: object) => void }} options
  */
-export function subscribeToTicket(ticketId, { onStatusChange } = {}) {
+export function subscribeToTicket(ticketId, { onStatusChange, onActivity } = {}) {
     const echo = getEcho();
     const id = Number(ticketId);
 
@@ -23,13 +23,21 @@ export function subscribeToTicket(ticketId, { onStatusChange } = {}) {
         return null;
     }
 
-    return echo.private(ticketChannelName(id)).listen('.ticket.status', (payload) => {
-        if (!isTicketStatusPayload(payload) || Number(payload.ticket_id) !== id) {
-            return;
-        }
+    return echo.private(ticketChannelName(id))
+        .listen('.ticket.status', (payload) => {
+            if (!isTicketStatusPayload(payload) || Number(payload.ticket_id) !== id) {
+                return;
+            }
 
-        onStatusChange?.(payload);
-    });
+            onStatusChange?.(payload);
+        })
+        .listen('.ticket.activity', (payload) => {
+            if (!isTicketActivityPayload(payload) || Number(payload.ticket_id) !== id) {
+                return;
+            }
+
+            onActivity?.(payload);
+        });
 }
 
 /**

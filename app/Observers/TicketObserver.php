@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace App\Observers;
 
 use App\Enums\TicketStatusEnum;
+use App\Events\TicketActivityBroadcast;
 use App\Events\TicketCreated;
 use App\Events\TicketStatusChanged;
 use App\Models\Ticket;
 use App\Models\TicketStatus;
+use App\Support\Realtime;
 use Illuminate\Support\Facades\Cache;
 
 final readonly class TicketObserver
@@ -65,6 +67,28 @@ final readonly class TicketObserver
                     is_string($newStatusName) ? $newStatusName : TicketStatusEnum::Open->value,
                     $actor,
                 ));
+            }
+        }
+
+        if ($ticket->wasChanged('assigned_to')) {
+            $rawId = $ticket->getKey();
+            $rawAssigned = $ticket->getAttribute('assigned_to');
+
+            if (is_numeric($rawId)) {
+                $ticketId = (int) $rawId;
+                $assignedTo = is_numeric($rawAssigned) ? (int) $rawAssigned : null;
+
+                Realtime::broadcast(
+                    'maintenance',
+                    static function () use ($ticketId, $assignedTo): void {
+                        TicketActivityBroadcast::dispatch(
+                            $ticketId,
+                            TicketActivityBroadcast::ACTIVITY_ASSIGNMENT,
+                            assignedTo: $assignedTo,
+                        );
+                    },
+                    ['ticket_id' => $ticketId, 'activity' => TicketActivityBroadcast::ACTIVITY_ASSIGNMENT],
+                );
             }
         }
 

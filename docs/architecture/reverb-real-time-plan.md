@@ -1,8 +1,8 @@
 # Real-time notifications with Laravel Reverb - implementation plan
 
-Status: milestones 1 and 2 implemented (personal notification badge/list + fallback +
-Docker; live ticket status); dashboard channels remain planned. See "Implementation
-status" below.
+Status: milestones 1-3 implemented (personal notification badge/list + fallback +
+Docker; live ticket status; live ticket activity); dashboard channels remain planned.
+See "Implementation status" below.
 Scope owner: next development phase after the post-merge stabilization.
 Product source: `docs/product-backlog.md` (reacting browser notifications with Echo/WebSockets).
 
@@ -46,8 +46,19 @@ Implemented in the second slice (ticket status):
   detail page, re-fetches `GET /tickets/{id}` on a status event, and polls it every
   60 s only while a configured socket is unusable.
 
-Planned, not implemented: dashboard refresh triggers, presence/chat, comment and
-assignment events, and production reverse-proxy documentation beyond the notes above.
+Implemented in the third slice (ticket activity):
+
+- **Event:** `App\Events\TicketActivityBroadcast` (`ShouldBroadcast`, queued), broadcast
+  as `ticket.activity`, allowlist `ticket_id`, `activity` (`comment`|`assignment`) plus
+  `comment_id` or `assigned_to` when present.
+- **Triggers:** `TicketCommentObserver::created` and `TicketObserver::updated` on an
+  `assigned_to` change, both through `App\Support\Realtime::broadcast()` (afterCommit on
+  the `maintenance` connection, failures only logged).
+- **Frontend:** the ticket page re-fetches the ticket and its comments on an activity
+  event; payload shape is validated and nothing from the socket is rendered.
+
+Planned, not implemented: dashboard refresh triggers, presence/chat, and production
+reverse-proxy documentation beyond the notes above.
 
 ## Goal
 
