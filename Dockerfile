@@ -58,6 +58,10 @@ RUN composer dump-autoload \
 # Stage 3 - Production (FrankenPHP)
 ###############################################
 
+# Docker deployments use MySQL. Keep SQLite in the Composer/build and native
+# development/test environments, but do not ship the vulnerable SQLite runtime
+# library in the production image.
+
 FROM dunglas/frankenphp:1.13.4-php8.5
 
 RUN install-php-extensions \
@@ -67,7 +71,6 @@ RUN install-php-extensions \
         mbstring \
         opcache \
         pdo_mysql \
-        pdo_sqlite \
         redis \
         zip
 
