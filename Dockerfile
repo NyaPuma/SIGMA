@@ -58,7 +58,7 @@ RUN composer dump-autoload \
 # Stage 3 - Production (FrankenPHP)
 ###############################################
 
-FROM dunglas/frankenphp:1.14.1-php8.5
+FROM dunglas/frankenphp:1.14.1-php8.5 AS runtime-extensions
 
 RUN install-php-extensions \
         bcmath \
@@ -71,6 +71,8 @@ RUN install-php-extensions \
         redis \
         zip
 
+FROM runtime-extensions AS production
+
 # The upstream FrankenPHP image ships Debian build tooling and Linux kernel
 # headers that a runtime container never needs, and it can lag behind Debian
 # security updates. Upgrading the runtime packages and dropping the build-only
@@ -78,6 +80,10 @@ RUN install-php-extensions \
 # belong to the host kernel or to build tooling - verified by scanning the
 # hardened base image (4488 -> 388 findings, PHP and FrankenPHP still run).
 # Host-kernel CVEs are handled by the host operating-system updates.
+#
+# Keep this package-refresh step in its own stage: CI disables the cache for
+# `production` so `apt-get update/upgrade` runs against current security
+# repositories on every published/scanned image, without rebuilding extensions.
 RUN apt-get update \
     && apt-get upgrade -y \
     && apt-get purge -y gcc g++ cpp binutils libc6-dev linux-libc-dev make autoconf automake \
