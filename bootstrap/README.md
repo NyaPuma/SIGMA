@@ -38,8 +38,7 @@ This file is the heart of the boot process. When the app starts it runs `Applica
 
 **3. Scheduling — automatic background jobs:**
 - A **`CheckLowStockJob`** runs **every day at 06:00** (and never overlaps itself) — it checks the spare-parts inventory and flags anything that has dropped below its minimum stock level.
-- The rest of the automatic tasks are declared in `routes/console.php`:
-  - **`telemetry:simulate`** runs **every hour** — it looks for equipment anomalies and opens preventive maintenance tickets.
+- The rest of the automatic tasks are declared in `routes/console.php` (the `telemetry:simulate` command is a guarded development utility and is **never** scheduled):
   - **`backup:run --clean`** runs **every day at 02:00** — it makes a database backup and removes ones older than the retention period.
   - **`audit:partition --months=12`** runs **once a month** — it creates the monthly partitions for the audit trail table.
   - **`exports:prune`** runs **every day at 03:00** — it deletes generated report files past their retention window.

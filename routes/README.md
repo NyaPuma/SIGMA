@@ -106,7 +106,6 @@ They support the same login and role protection, but the "visitor" proves who th
 
 ### What runs automatically
 
-- **Every hour** — `telemetry:simulate` simulates sensor/telemetry readings for 5 pieces of equipment and can automatically create maintenance tickets when it detects a problem.
 - **Every day at 02:00** — `backup:run --clean` creates a full database backup (compressed), keeping 30 days of history and deleting anything older.
 - **Every month** — `audit:partition --months=12` sets up monthly partitions for the audit table, so the audit history stays fast and organised as it grows.
 - **Twice a day** — `currency:update-rates` refreshes currency exchange rates so per-user currency preferences show up-to-date conversions.
@@ -270,7 +269,6 @@ They support the same login and role protection, but the "visitor" proves who th
 ### `console.php` — scheduled tasks
 | Schedule | Command | Notes |
 |---|---|---|
-| Hourly | `telemetry:simulate --equipments=5 --probability=25` | Preventative telemetry; logs to `storage/logs/telemetry.log` |
 | Daily 02:00 | `backup:run --clean` | DB backup with retention; logs to `storage/logs/backup.log` |
 | Monthly | `audit:partition --months=12` | Creates audit table partitions; logs to `storage/logs/audit_partitions.log` |
 | Twice daily | `currency:update-rates` | Refreshes `currency_rates`; logs to `storage/logs/currency_rates.log` |

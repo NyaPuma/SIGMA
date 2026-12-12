@@ -51,7 +51,7 @@ deferred above.
 | `app/Domain/Ticket/Actions/CancelTicketAction.php:26` | platform | ticket audit; status notification |
 | `app/Services/TicketWorkflowService.php:57` | platform | nested wrapper around `CloseTicketAction` |
 | `app/Http/Controllers/TicketBudgetController.php:71` | platform | ticket audit; budget notifications are written inside the transaction |
-| `app/Console/Commands/SimulateTelemetry.php:135` | platform | ticket audit; created-ticket notification |
+| `app/Console/Commands/SimulateTelemetry.php:143` | platform | ticket audit; created-ticket notification |
 
 ### Owner: inventory
 

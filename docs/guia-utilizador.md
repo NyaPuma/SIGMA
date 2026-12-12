@@ -70,5 +70,5 @@ The focus of this profile is access management, intelligent dispatching, analyti
 ---
 
 ## Usage Tips
-* **Real-Time Notifications:** The system alerts you instantly on screen (via Laravel Echo) whenever a ticket changes status, receives a comment or triggers a reactive telemetry alert.
+* **Real-Time Notifications:** The system alerts you instantly on screen (via Laravel Echo) whenever a ticket changes status or receives a comment.
 * **Advanced Search:** In any listing, use the search bar combined with filters to quickly isolate records by ID, serial number, priority or date range.

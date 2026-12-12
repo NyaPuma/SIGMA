@@ -23,7 +23,7 @@ class SimulateTelemetry extends Command
                             {--probability=30 : Probability percentage of an anomaly (0-100)}
                             {--dry-run : Runs the simulation without persisting tickets to the database}';
 
-    protected $description = 'Simulates equipment telemetry and automatically generates preventive-maintenance tickets when anomalies are detected.';
+    protected $description = 'Development-only telemetry simulation: fabricates equipment anomalies to exercise the maintenance workflow (never scheduled).';
 
     /** @var list<array{title: string, description: string, priority: string}> */
     private array $anomalyTypes = [
@@ -56,6 +56,14 @@ class SimulateTelemetry extends Command
 
     public function handle(TicketStatusService $statusService): int
     {
+        if (! $this->simulationAllowed()) {
+            $this->error('Telemetry simulation refused: it is a development utility that fabricates equipment anomalies.');
+            $this->line('It never represents real equipment monitoring.');
+            $this->line('Enable it with TELEMETRY_SIMULATION_ENABLED=true and run it in local or testing.');
+
+            return self::FAILURE;
+        }
+
         $maxEquipments = (int) $this->option('equipments');
         $probability = (int) $this->option('probability');
         $dryRun = (bool) $this->option('dry-run');
@@ -157,5 +165,23 @@ class SimulateTelemetry extends Command
         $this->info("Simulation completed. {$prefix}{$ticketsCreated} maintenance ticket(s) generated.");
 
         return self::SUCCESS;
+    }
+
+    /**
+     * The simulation needs an explicit opt-in and a development environment.
+     * Production and staging are always refused, even with the flag set.
+     */
+    private function simulationAllowed(): bool
+    {
+        $allowed = config('telemetry.simulation.allowed_environments', ['local', 'testing']);
+        $environments = is_array($allowed)
+            ? array_values(array_filter($allowed, 'is_string'))
+            : ['local', 'testing'];
+
+        if ($environments === [] || ! app()->environment($environments)) {
+            return false;
+        }
+
+        return (bool) config('telemetry.simulation.enabled', false);
     }
 }

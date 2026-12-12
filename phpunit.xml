@@ -47,6 +47,7 @@
         <env name="APP_KEY" value="base64:2CK4nP+T1v4NFYQWc4TXQ79OW1zZp6eqKNsN2sANVHQ="/>
         <env name="APP_LOCALE" value="en-US"/>
         <env name="APP_FALLBACK_LOCALE" value="en-US"/>
+        <env name="TELEMETRY_SIMULATION_ENABLED" value="true"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="REVERB_APP_KEY" value=""/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>

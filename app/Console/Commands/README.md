@@ -1,6 +1,6 @@
 # `app/Console/Commands`
 
-Artisan console commands for database maintenance, data repair, feature-flag overrides, currency updates, export-artifact retention, and telemetry simulation.
+Artisan console commands for database maintenance, data repair, feature-flag overrides, currency updates, export-artifact retention, and a guarded telemetry simulation utility.
 
 > **New to programming?** See [NON_TECHNICAL_PROJECT_GUIDE.md](../../../NON_TECHNICAL_PROJECT_GUIDE.md) -- this folder is explained as "The Night Shift Crew" -- automated tasks that run on schedule without human help.
 
@@ -13,7 +13,7 @@ Artisan console commands for database maintenance, data repair, feature-flag ove
 | `FixTicketEncoding.php` | (manual/data-repair) | `tickets:fix-encoding` | Byte-precise repair of Mojibake (double-encoded latin1/utf8mb4) ticket text |
 | `PartitionAudits.php` | | `audit:partition` | Creates/drops RANGE partitions on the `audits` table |
 | `PruneExports.php` | | `exports:prune` | Removes generated report artifacts older than the retention window |
-| `SimulateTelemetry.php` | | `telemetry:simulate` | Simulates equipment telemetry and auto-creates preventive tickets on anomalies |
+| `SimulateTelemetry.php` | | `telemetry:simulate` | Development-only telemetry simulation (guarded, never scheduled) |
 | `UpdateCurrencyRates.php` | | `currency:update-rates` | Fetches ECB-backed exchange rates into the `currency_rates` table | All commands extend Laravel's `Illuminate\Console\Command` (or final subclasses of it). Scheduling is defined in `routes/console.php`.
 
 ---
@@ -22,11 +22,11 @@ Artisan console commands for database maintenance, data repair, feature-flag ove
 
 | Command & options | Cadence | Notes |
 |---|---|---|
-| `telemetry:simulate --equipments=5 --probability=25` | hourly | `->withoutOverlapping()->runInBackground()->appendOutputTo(storage_path('logs/telemetry.log'))` |
 | `backup:run --clean` (alias of `db:backup`) | daily at `02:00` | `->withoutOverlapping()`; `onFailure` logs `backup.scheduled_failure` metric and `Sentry\captureMessage('Scheduled backup failed')`; appends to `storage/logs/backup.log` |
 | `exports:prune` | daily at `03:00` | `->withoutOverlapping()`; drops report artifacts older than `filesystems.exports.retention_days`; appends to `storage/logs/exports_prune.log` |
 | `audit:partition --months=12` | monthly | `->withoutOverlapping()`; appends to `storage/logs/audit_partitions.log` |
-| `currency:update-rates` | twice daily | `->withoutOverlapping()`; appends to `storage/logs/currency_rates.log` | The scheduler itself requires the host cron entry, documented in `routes/console.php`:
+| `currency:update-rates` | twice daily | `->withoutOverlapping()`; appends to `storage/logs/currency_rates.log` |
+| `maintenance:generate-due` | daily at `03:00` | `->withoutOverlapping()`; generates preventive tickets for due day-based plans; appends to `storage/logs/maintenance-scheduler.log` | The scheduler itself requires the host cron entry, documented in `routes/console.php`:
 ```
 * * * * * php /path-to-project/artisan schedule:run >> /dev/null 2>&1
 ```
@@ -213,7 +213,7 @@ For the three valid actions it prints a completion message and returns `SUCCESS`
 8. Prints a summary: `Simulation completed. N maintenance ticket(s) generated.` (or `[DRY-RUN] ...`).
 
 ### WHEN it runs
-- **Scheduled hourly** as `telemetry:simulate --equipments=5 --probability=25` (see schedule table), in background without overlapping, appended to `storage/logs/telemetry.log`. Also runnable manually with custom equipment count / probability and `--dry-run`.
+- **Never scheduled.** It fabricates anomalies and must not run automatically. It refuses to run unless `TELEMETRY_SIMULATION_ENABLED=true` **and** the application environment is `local` or `testing` (`config/telemetry.php`); production and staging always refuse it, and a refused run writes nothing. It never represented real equipment monitoring. Runnable manually with custom equipment count / probability and `--dry-run`.
 
 ---
 
@@ -242,10 +242,25 @@ For the three valid actions it prints a completion message and returns `SUCCESS`
 - `DatabaseBackup` supports MySQL and SQLite drivers; others are rejected at runtime with `FAILURE`.
 - `PartitionAudits` and `FixTicketEncoding` are MySQL-specific and will fail gracefully on other drivers.
 - `SimulateTelemetry` uses `TicketStatusService` to resolve status IDs and creates tickets in a DB transaction, and skips equipment that already has an open ticket to prevent duplicates.
-- **Scheduled (4 commands)** via `routes/console.php`: `telemetry:simulate` (hourly), `backup:run --clean` (daily 02:00), `audit:partition --months=12` (monthly), `currency:update-rates` (twice daily). The scheduled subsystem requires the `artisan schedule:run` cron (documented in `routes/console.php`).
+- **Scheduled (5 commands)** via `routes/console.php`: `maintenance:generate-due` (daily 03:00), `backup:run --clean` (daily 02:00), `exports:prune` (daily 03:00), `audit:partition --months=12` (monthly), `currency:update-rates` (twice daily). `telemetry:simulate` is deliberately not scheduled. The scheduled subsystem requires the `artisan schedule:run` cron (documented in `routes/console.php`).
 - **Manual-only (2 commands):** `feature {action} {name}` and `tickets:fix-encoding` (with `--dry-run` support).
 - CLI option descriptions and output strings are user-facing (i18n domain) and remain in Portuguese pending the i18n migration.
 - All commands support `--dry-run` where applicable for safe testing (`db:backup --clean`, `tickets:fix-encoding --dry-run`, `audit:partition --dry-run`, `telemetry:simulate --dry-run`).
+
+### Identifying historical synthetic telemetry tickets (read-only)
+
+Tickets fabricated by the old automatic simulation are titled with the `[TELEMETRIA]` prefix. Nothing is deleted or modified automatically. To review them (read-only, on the maintenance connection):
+
+```php
+DB::connection('maintenance')
+    ->table('tickets')
+    ->select(['id', 'title', 'equipment_id', 'created_at', 'deleted_at'])
+    ->where('title', 'like', '[TELEMETRIA]%')
+    ->orderBy('id')
+    ->get();
+```
+
+The equivalent SQL is `SELECT id, title, equipment_id, created_at, deleted_at FROM tickets WHERE title LIKE '[TELEMETRIA]%' ORDER BY id;` run against the maintenance database. Review the rows with the maintenance team before closing or deleting anything: they are ordinary historical tickets once created.
 
 ## Related Folders
 
