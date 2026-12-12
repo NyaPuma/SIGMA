@@ -41,6 +41,9 @@ jobs:
           load: true
           tags: scan-target:latest
           cache-from: type=gha
+          # The production stage contains apt-get update/upgrade and must be
+          # re-executed to pick up newly published Debian security fixes.
+          no-cache-filters: production
           # Manual runs can disable all BuildKit cache to force Composer and
           # every other Dockerfile stage to execute from scratch. Normal CI
           # events and manual runs with the default input keep using the cache.
