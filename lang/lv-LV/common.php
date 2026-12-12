@@ -706,4 +706,8 @@ return [
     'equipment' => 'Iekārtas:',
     'page' => 'Lapa',
     'no_equipment' => 'Bez iekārtas',
+    'quantity' => 'Daudzums',
+    'part' => 'Daļa',
+    'request_key' => 'Pieprasījuma atslēga',
+    'returned' => 'Atgriezts',
 ];

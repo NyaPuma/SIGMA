@@ -32,8 +32,13 @@ The focus of this profile is repair efficiency, stock control and workflow updat
     * Add technical notes and upload photos of replaced components throughout the ticket's life cycle.
 * **Budget Request:**
     * If the breakdown requires high-cost components, change the status to "Pending Budget" and attach the respective financial justification for review by Management.
+* **Register Consumed Parts (while In Progress):**
+    * In the ticket detail page, open the **Parts** section.
+    * Search by SKU or name, check the available stock and unit of measure, enter the quantity and confirm. Stock is deducted immediately and the movement is linked to the ticket.
+    * If a part was not used, enter the return quantity next to the part. The original entry stays in the history and the returned quantity goes back to stock.
+    * The section shows the consumed parts, the recent movements and the total parts cost.
 * **Ticket Closure:**
-    * Upon completing the physical repair, submit the technical report, the minutes spent and the cost of parts consumed from internal stock. The system calculates the MTTR and updates the statistical indicators.
+    * Upon completing the physical repair, submit the technical report, the minutes spent and the intervention cost. The parts cost is shown separately and is not typed in again. The system calculates the MTTR and updates the statistical indicators.
 
 ---
 

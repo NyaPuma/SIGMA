@@ -706,4 +706,8 @@ return [
     'equipment' => 'Utrustning:',
     'page' => 'Sida',
     'no_equipment' => 'Ingen utrustning',
+    'quantity' => 'Antal',
+    'part' => 'Del',
+    'request_key' => 'Förfrågningsnyckel',
+    'returned' => 'Återlämnad',
 ];

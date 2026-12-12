@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'Fusha :attribute nuk mund të jetë më e madhe se :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Fusha :attribute nuk mund të ketë më shumë se :max karaktere.',
     'the_attribute_field_is_mandatory' => 'Fusha :attribute është e detyrueshme për plotësim.',
+    'the_quantity_must_be_a_positive_integer' => 'Sasia duhet të jetë një numër i plotë pozitiv.',
 ];

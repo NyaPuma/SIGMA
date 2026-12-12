@@ -706,4 +706,8 @@ return [
     'equipment' => 'Seadmed:',
     'page' => 'Leht',
     'no_equipment' => 'Seade puudub',
+    'quantity' => 'Kogus',
+    'part' => 'Osa',
+    'request_key' => 'Päringu võti',
+    'returned' => 'Tagastatud',
 ];

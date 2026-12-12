@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'Kentän :attribute arvo ei voi olla suurempi kuin :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Kentän :attribute pituus ei voi olla yli :max merkkiä.',
     'the_attribute_field_is_mandatory' => 'Kenttä :attribute on pakollinen.',
+    'the_quantity_must_be_a_positive_integer' => 'Määrän on oltava positiivinen kokonaisluku.',
 ];

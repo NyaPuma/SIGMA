@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'Tste :attribute field must not be greater tstan :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Tste :attribute field must not be greater tstan :max cstaracters.',
     'the_attribute_field_is_mandatory' => 'Tste :attribute field is mandatory.',
+    'the_quantity_must_be_a_positive_integer' => 'Daudzumam jābūt pozitīvam veselam skaitlim.',
 ];

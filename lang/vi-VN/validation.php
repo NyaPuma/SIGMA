@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'Trường :attribute không được lớn hơn :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Trường :attribute không được vượt quá :max ký tự.',
     'the_attribute_field_is_mandatory' => 'Trường :attribute là bắt buộc.',
+    'the_quantity_must_be_a_positive_integer' => 'Số lượng phải là số nguyên dương.',
 ];

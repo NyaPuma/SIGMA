@@ -199,6 +199,10 @@
                         <input type="number" id="techTotalCost" step="0.01" placeholder="0.00" class="w-full rounded-xl border border-(--border) bg-(--surface-2) px-3 py-1.5 text-xs text-(--text) font-mono">
                     </div>
                     <div>
+                        <label for="techMinutesSpent" class="block text-xs font-bold uppercase tracking-wider text-(--text-soft) mb-1">{{ __('common.minutes_spent') }}</label>
+                        <input type="number" id="techMinutesSpent" min="0" step="1" placeholder="0" class="w-full rounded-xl border border-(--border) bg-(--surface-2) px-3 py-1.5 text-xs text-(--text) font-mono">
+                    </div>
+                    <div>
                         <label for="techFinalReport" class="block text-xs font-bold uppercase tracking-wider text-(--text-soft) mb-1">{{ __('common.technical_report') }}</label>
                         <textarea id="techFinalReport" rows="2" placeholder="{{ __('common.description_of_the_repair_carried_out') }}" class="w-full rounded-xl border border-(--border) bg-(--surface-2) px-3 py-1.5 text-xs text-(--text) resize-none"></textarea>
                     </div>
@@ -208,6 +212,37 @@
                 </div>
             </div>
             @endif
+
+            <div id="partsCard" class="hidden rounded-2xl border border-(--border) bg-(--surface) p-4 shadow-sm space-y-3">
+                <div class="flex items-center justify-between border-b border-(--border) pb-2">
+                    <span class="text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-2 py-0.5 rounded-lg">{{ __('stock.parts') }}</span>
+                    <span id="partsTotal" class="text-xs font-mono font-bold text-(--text-soft)">0</span>
+                </div>
+
+                <div id="partsCanHandle" class="hidden space-y-2">
+                    <div>
+                        <label for="partSearch" class="block text-xs font-bold uppercase tracking-wider text-(--text-soft) mb-1">{{ __('common.search_by_sku_or_name') }}</label>
+                        <input id="partSearch" type="search" autocomplete="off" class="w-full rounded-xl border border-(--border) bg-(--surface-2) px-3 py-1.5 text-xs text-(--text) outline-none">
+                    </div>
+                    <div id="partSearchResults" class="max-h-40 space-y-1 overflow-y-auto"></div>
+                    <div class="flex items-end gap-2">
+                        <div class="flex-1">
+                            <label for="partQuantity" class="block text-xs font-bold uppercase tracking-wider text-(--text-soft) mb-1">{{ __('common.quantity') }}</label>
+                            <input id="partQuantity" type="number" min="1" step="1" value="1" class="w-full rounded-xl border border-(--border) bg-(--surface-2) px-3 py-1.5 text-xs text-(--text) font-mono">
+                        </div>
+                        <button type="button" id="btnAddPart" disabled class="rounded-xl border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary transition hover:bg-primary/20 disabled:cursor-not-allowed disabled:opacity-50">{{ __('stock.add_part') }}</button>
+                    </div>
+                </div>
+
+                <div id="partsList" class="space-y-1"></div>
+
+                <details class="pt-1">
+                    <summary class="cursor-pointer text-xs font-bold uppercase tracking-wider text-(--text-soft)">{{ __('stock.movements') }}</summary>
+                    <div id="partsMovements" class="mt-2 space-y-1"></div>
+                </details>
+
+                <p id="partsFeedback" class="text-xs font-medium" role="status" aria-live="polite"></p>
+            </div>
 
         </div>
     </div>

@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'Pole :attribute nie może być większe niż :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Pole :attribute nie może mieć więcej niż :max znaków.',
     'the_attribute_field_is_mandatory' => 'Pole :attribute jest wymagane.',
+    'the_quantity_must_be_a_positive_integer' => 'Ilość musi być dodatnią liczbą całkowitą.',
 ];

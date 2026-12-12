@@ -706,4 +706,8 @@ return [
     'equipment' => 'उपकरण:',
     'page' => 'पृष्ठ',
     'no_equipment' => 'कोई उपकरण नहीं',
+    'quantity' => 'मात्रा',
+    'part' => 'भाग',
+    'request_key' => 'अनुरोध कुंजी',
+    'returned' => 'वापस किया गया',
 ];

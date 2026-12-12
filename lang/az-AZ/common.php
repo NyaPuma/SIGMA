@@ -706,4 +706,8 @@ return [
     'equipment' => 'Avadanlıqlar:',
     'page' => 'Səhifə',
     'no_equipment' => 'Avadanlıqsız',
+    'quantity' => 'Miqdar',
+    'part' => 'Hissə',
+    'request_key' => 'Sorğu açarı',
+    'returned' => 'Qaytarıldı',
 ];

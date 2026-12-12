@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'يجب ألا يتجاوز الحقل :attribute :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'يجب ألا يتجاوز الحقل :attribute :max حرف.',
     'the_attribute_field_is_mandatory' => 'الحقل :attribute مطلوب.',
+    'the_quantity_must_be_a_positive_integer' => 'يجب أن تكون الكمية عددًا صحيحًا موجبًا.',
 ];

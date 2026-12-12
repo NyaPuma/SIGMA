@@ -1758,6 +1758,154 @@ paths:
           X-Auth-Token: []
         -
           BearerAuth: []
+  '/tickets/{ticket}/parts':
+    get:
+      tags:
+        - Tickets
+      summary: 'List the parts consumed on a ticket'
+      description: 'Lists the parts consumed on this ticket and their cost.'
+      operationId: 31357ad62402e4b1076f2311e4ca5a7f
+      parameters:
+        -
+          name: ticket
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: 'Consumed parts, recent movements, total cost and whether the user may register more'
+        403:
+          description: Forbidden
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+  '/tickets/{ticket}/parts/catalog':
+    get:
+      tags:
+        - Tickets
+      summary: 'Search parts available to consume on a ticket'
+      description: 'Searches the parts catalogue for the consumption form.'
+      operationId: 410498b0dabdc2e1b25f3d51624d8db6
+      parameters:
+        -
+          name: ticket
+          in: path
+          required: true
+          schema:
+            type: integer
+        -
+          name: q
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        200:
+          description: 'Matching active parts'
+        403:
+          description: Forbidden
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+  '/tickets/{ticket}/parts/consume':
+    post:
+      tags:
+        - Tickets
+      summary: 'Register parts consumed on a ticket'
+      description: 'Registers consumed parts for this ticket (one atomic stock batch).'
+      operationId: ac5eac49e7b32c9184536a233eb4a344
+      parameters:
+        -
+          name: ticket
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - items
+                - idempotency_key
+              properties:
+                items:
+                  type: array
+                  items:
+                    properties:
+                      part_id:
+                        type: integer
+                      quantity:
+                        type: integer
+                        minimum: 1
+                    type: object
+                idempotency_key:
+                  type: string
+                  maxLength: 64
+              type: object
+      responses:
+        201:
+          description: 'Parts registered; returns the updated summary'
+        403:
+          description: Forbidden
+        422:
+          description: 'Validation error or insufficient stock'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+  '/tickets/{ticket}/parts/return':
+    post:
+      tags:
+        - Tickets
+      summary: 'Return parts consumed on a ticket'
+      description: 'Returns unused parts of this ticket to stock.'
+      operationId: 55407ee8a84d6eb375565daa7081b286
+      parameters:
+        -
+          name: ticket
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - part_id
+                - quantity
+                - idempotency_key
+              properties:
+                part_id:
+                  type: integer
+                quantity:
+                  type: integer
+                  minimum: 1
+                idempotency_key:
+                  type: string
+                  maxLength: 64
+              type: object
+      responses:
+        200:
+          description: 'Part returned; returns the updated summary'
+        403:
+          description: Forbidden
+        422:
+          description: 'Validation error or quantity above the consumed amount'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
 components:
   securitySchemes:
     X-Auth-Token:
@@ -1771,6 +1919,9 @@ components:
       bearerFormat: JWT
       scheme: bearer
 tags:
+  -
+    name: Tickets
+    description: 'Ticket management, history, statuses and comments'
   -
     name: Analytics
     description: 'Maintenance performance reports and metrics'

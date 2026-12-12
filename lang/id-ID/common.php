@@ -706,4 +706,8 @@ return [
     'equipment' => 'Peralatan:',
     'page' => 'Halaman',
     'no_equipment' => 'Tanpa peralatan',
+    'quantity' => 'Jumlah',
+    'part' => 'Suku cadang',
+    'request_key' => 'Kunci permintaan',
+    'returned' => 'Dikembalikan',
 ];

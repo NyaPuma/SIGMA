@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'D’Feld :attribute däerf net méi grouss wéi :max sinn.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'D’Feld :attribute däerf net méi wéi :max Zeechen hunn.',
     'the_attribute_field_is_mandatory' => 'D’Feld :attribute ass obligatoresch auszefëllen.',
+    'the_quantity_must_be_a_positive_integer' => 'D\'Quantitéit muss eng positiv ganz Zuel sinn.',
 ];

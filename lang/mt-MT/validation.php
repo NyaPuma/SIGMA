@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'Il-qasam :attribute ma jistax jaqbeż :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Il-qasam :attribute ma jistax ikollu aktar minn :max karattri.',
     'the_attribute_field_is_mandatory' => 'Il-qasam :attribute irid jiġi mimli.',
+    'the_quantity_must_be_a_positive_integer' => 'Il-kwantità trid tkun numru sħiħ pożittiv.',
 ];

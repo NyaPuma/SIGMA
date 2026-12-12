@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => ':attribute alanı :max\'ten büyük olamaz.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => ':attribute alanı en fazla :max karakter içerebilir.',
     'the_attribute_field_is_mandatory' => ':attribute alanının doldurulması zorunludur.',
+    'the_quantity_must_be_a_positive_integer' => 'Miktar pozitif bir tam sayı olmalıdır.',
 ];

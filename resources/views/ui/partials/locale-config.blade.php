@@ -202,6 +202,17 @@
         'web' => __('ticket_detail.web'),
         'system' => __('ticket_detail.system'),
         'noDescription' => __('ticket_detail.no_description'),
+        'quantity' => __('common.quantity'),
+        'part' => __('common.part'),
+        'returned' => __('common.returned'),
+        'partsSaved' => __('messages.stock_movement_registered_successfully'),
+        'noParts' => __('stock.stock_inflows_and_outflows_will_appear_here'),
+        'noMovements' => __('stock.stock_inflows_and_outflows_will_appear_here'),
+        'noResults' => __('ui.no_results'),
+        'loadError' => __('ui.load_error'),
+        'saveError' => __('ui.save_error'),
+        'networkError' => __('ui.offline_mode'),
+        'invalidQuantity' => __('validation.the_quantity_must_be_a_positive_integer'),
     ];
     $roomTranslations = [
         'equipmentCount' => __('room.equipment_count'),

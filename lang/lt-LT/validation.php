@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'Lauko :attribute reikšmė negali viršyti :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Lauke :attribute negali būti daugiau nei :max ženklai.',
     'the_attribute_field_is_mandatory' => 'Laukas :attribute yra privalomas.',
+    'the_quantity_must_be_a_positive_integer' => 'Kiekis turi būti teigiamas sveikasis skaičius.',
 ];

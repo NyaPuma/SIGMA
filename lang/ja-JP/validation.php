@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => ':attribute フィールドは :max を超えることはできません。',
     'the_attribute_field_must_not_be_greater_than_max_characters' => ':attribute フィールドは :max 文字を超えることはできません。',
     'the_attribute_field_is_mandatory' => ':attribute フィールドは必須です。',
+    'the_quantity_must_be_a_positive_integer' => '数量は正の整数である必要があります。',
 ];

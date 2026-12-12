@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'O campo :attribute não pode ser superior a :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'O campo :attribute não pode ter mais de :max caracteres.',
     'the_attribute_field_is_mandatory' => 'O campo :attribute é obrigatório.',
+    'the_quantity_must_be_a_positive_integer' => 'A quantidade deve ser um número inteiro positivo.',
 ];

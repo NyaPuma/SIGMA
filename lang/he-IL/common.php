@@ -706,4 +706,8 @@ return [
     'equipment' => 'ציוד:',
     'page' => 'עמוד',
     'no_equipment' => 'ללא ציוד',
+    'quantity' => 'כמות',
+    'part' => 'חלק',
+    'request_key' => 'מפתח הבקשה',
+    'returned' => 'הוחזר',
 ];

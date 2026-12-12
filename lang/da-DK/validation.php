@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'Feltet :attribute må ikke være større end :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Feltet :attribute må ikke have mere end :max tegn.',
     'the_attribute_field_is_mandatory' => 'Feltet :attribute er obligatorisk.',
+    'the_quantity_must_be_a_positive_integer' => 'Antallet skal være et positivt heltal.',
 ];

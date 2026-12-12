@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => ':attribute 欄位不能大於 :max。',
     'the_attribute_field_must_not_be_greater_than_max_characters' => ':attribute 欄位不能超過 :max 個字元。',
     'the_attribute_field_is_mandatory' => ':attribute 欄位為必填項。',
+    'the_quantity_must_be_a_positive_integer' => '數量必須是正整數。',
 ];

@@ -706,4 +706,8 @@ return [
     'equipment' => 'Tagħmir:',
     'page' => 'Paġna',
     'no_equipment' => 'Mingħajr tagħmir',
+    'quantity' => 'Kwantità',
+    'part' => 'Parti',
+    'request_key' => 'Ċavetta tat-talba',
+    'returned' => 'Miġjub lura',
 ];

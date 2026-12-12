@@ -706,4 +706,8 @@ return [
     'equipment' => 'Udstyr:',
     'page' => 'Side',
     'no_equipment' => 'Intet udstyr',
+    'quantity' => 'Antal',
+    'part' => 'Del',
+    'request_key' => 'Anmodningsnøgle',
+    'returned' => 'Returneret',
 ];

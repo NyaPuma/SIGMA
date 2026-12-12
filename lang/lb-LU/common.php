@@ -706,4 +706,8 @@ return [
     'equipment' => 'Equipementer:',
     'page' => 'Säit',
     'no_equipment' => 'Kee Equipement',
+    'quantity' => 'Quantitéit',
+    'part' => 'Deel',
+    'request_key' => 'Ufro-Schlëssel',
+    'returned' => 'Zréckginn',
 ];

@@ -706,4 +706,8 @@ return [
     'equipment' => 'المعدّات:',
     'page' => 'صفحة',
     'no_equipment' => 'بدون معدّات',
+    'quantity' => 'الكمية',
+    'part' => 'القطعة',
+    'request_key' => 'مفتاح الطلب',
+    'returned' => 'تم الإرجاع',
 ];

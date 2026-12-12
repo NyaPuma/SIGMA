@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'Medan :attribute tidak boleh lebih besar daripada :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Medan :attribute tidak boleh lebih daripada :max aksara.',
     'the_attribute_field_is_mandatory' => 'Medan :attribute wajib diisi.',
+    'the_quantity_must_be_a_positive_integer' => 'Kuantiti mesti integer positif.',
 ];

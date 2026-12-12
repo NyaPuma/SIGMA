@@ -1,6 +1,8 @@
 import { authHeader } from '../../utils/api.js';
 import { formatCurrency } from '../../utils/locale.js';
 import { escapeHtml } from '../../utils/escape.js';
+import { subscribeToDashboard, startDashboardFallbackPolling } from '../../realtime/dashboard-channel.js';
+import { createDebounced } from '../../realtime/realtime-logic.js';
 
 async function fetchJson(url) {
     const response = await fetch(url, { headers: authHeader() });
@@ -139,10 +141,19 @@ async function loadRunout() {
     }
 }
 
-function init() {
+function reload() {
     loadSummary().catch(() => {});
     loadTopConsumed();
     loadRunout();
+}
+
+function init() {
+    reload();
+
+    const refresh = createDebounced(reload, 500);
+
+    subscribeToDashboard({ onUpdate: refresh });
+    startDashboardFallbackPolling(refresh);
 }
 
 export { init };

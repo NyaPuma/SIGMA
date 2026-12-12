@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => ':attribute դաշտը չի կարող գերազանցել :max-ը։',
     'the_attribute_field_must_not_be_greater_than_max_characters' => ':attribute դաշտը չի կարող ունենալ :max-ից ավելի նիշ։',
     'the_attribute_field_is_mandatory' => ':attribute դաշտի լրացումը պարտադիր է։',
+    'the_quantity_must_be_a_positive_integer' => 'Քանակը պետք է լինի դրական ամբողջ թիվ։',
 ];

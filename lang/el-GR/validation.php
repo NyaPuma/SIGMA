@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'Το πεδίο :attribute δεν μπορεί να υπερβαίνει το :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Το πεδίο :attribute δεν μπορεί να έχει περισσότερους από :max χαρακτήρες.',
     'the_attribute_field_is_mandatory' => 'Το πεδίο :attribute είναι υποχρεωτικό.',
+    'the_quantity_must_be_a_positive_integer' => 'Η ποσότητα πρέπει να είναι θετικός ακέραιος.',
 ];

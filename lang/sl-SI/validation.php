@@ -35,4 +35,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max' => 'Polje :attribute ne sme biti večje od :max.',
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Polje :attribute ne sme imeti več kot :max znakov.',
     'the_attribute_field_is_mandatory' => 'Polje :attribute je obvezno.',
+    'the_quantity_must_be_a_positive_integer' => 'Količina mora biti pozitivno celo število.',
 ];

@@ -9,6 +9,7 @@ import { bindAssignmentActions } from './ticket-detail/assignment.js';
 import { finishTicket, handleBudgetAction, submitBudget } from './ticket-detail/workflow.js';
 import { bindRepairStartActions } from './ticket-detail/start-actions.js';
 import { bindPriorityModalActions } from './ticket-detail/priority-modal.js';
+import { fetchParts, initParts } from './ticket-detail/parts.js';
 import { startTicketFallbackPolling, subscribeToTicket } from '../realtime/ticket-channel.js';
 
 function currentUserIsAdmin() {
@@ -127,9 +128,13 @@ export function init() {
     // Live status: the socket is only a hint, fetchTicket re-reads over HTTP.
     subscribeToTicket(state.ticketId, {
         onStatusChange: fetchTicket,
-        onActivity: () => {
+        onActivity: (payload) => {
             fetchTicket();
             fetchComments();
+
+            if (payload.activity === 'parts_consumption' || payload.activity === 'assignment') {
+                fetchParts();
+            }
         },
     });
     startTicketFallbackPolling(fetchTicket);
@@ -137,6 +142,7 @@ export function init() {
     bindTicketActions();
     bindCommentForm();
     bindPhotoForm();
+    initParts();
     bindAssignmentActions(fetchTicket);
     bindPriorityModalActions(fetchTicket);
     setupEventDelegation();

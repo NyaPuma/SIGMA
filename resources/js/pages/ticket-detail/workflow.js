@@ -91,6 +91,10 @@ export async function submitBudget(onSuccess) {
 export async function finishTicket(onSuccess) {
     const cost = parseFloat(document.getElementById('techTotalCost')?.value) || 0;
     const report = document.getElementById('techFinalReport')?.value.trim();
+    const minutesInput = document.getElementById('techMinutesSpent')?.value;
+    const minutesSpent = minutesInput !== undefined && minutesInput !== '' && Number.isInteger(Number(minutesInput)) && Number(minutesInput) >= 0
+        ? Number(minutesInput)
+        : null;
 
     if (cost <= 0) {
         showMessage(translations().invalidFinalCost || 'Please enter the final intervention cost.', true);
@@ -100,7 +104,7 @@ export async function finishTicket(onSuccess) {
     const response = await fetch(`/tickets/${state.ticketId}/close`, {
         method: 'POST',
         headers: { ...authHeader(), 'Content-Type': 'application/json' },
-        body: JSON.stringify({ actual_cost: cost, report }),
+        body: JSON.stringify({ actual_cost: cost, report, ...(minutesSpent !== null ? { minutes_spent: minutesSpent } : {}) }),
     });
 
     const data = await response.json();

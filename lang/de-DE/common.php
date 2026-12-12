@@ -706,4 +706,8 @@ return [
     'equipment' => 'Geräte:',
     'page' => 'Seite',
     'no_equipment' => 'Kein Gerät',
+    'quantity' => 'Menge',
+    'part' => 'Teil',
+    'request_key' => 'Anfrageschlüssel',
+    'returned' => 'Zurückgegeben',
 ];
