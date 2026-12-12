@@ -7,6 +7,12 @@ on:
   pull_request:
     branches: [main, develop]
   workflow_dispatch:
+    inputs:
+      no_cache:
+        description: "Disable BuildKit cache for a fresh image build, including Composer dependency installation."
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -19,7 +25,7 @@ jobs:
   trivy:
     name: Scan Docker Image
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     permissions:
       security-events: write
@@ -35,6 +41,10 @@ jobs:
           load: true
           tags: scan-target:latest
           cache-from: type=gha
+          # Manual runs can disable all BuildKit cache to force Composer and
+          # every other Dockerfile stage to execute from scratch. Normal CI
+          # events and manual runs with the default input keep using the cache.
+          no-cache: ${{ github.event_name == 'workflow_dispatch' && inputs.no_cache }}
 
       # Keep the SARIF upload in this workflow so GitHub's existing
       # .github/workflows/trivy.yml analysis configuration remains valid.
