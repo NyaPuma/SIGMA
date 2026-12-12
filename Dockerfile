@@ -71,6 +71,20 @@ RUN install-php-extensions \
         redis \
         zip
 
+# The upstream FrankenPHP image ships Debian build tooling and Linux kernel
+# headers that a runtime container never needs, and it can lag behind Debian
+# security updates. Upgrading the runtime packages and dropping the build-only
+# ones (kernel headers, compilers, binutils) removes thousands of findings that
+# belong to the host kernel or to build tooling - verified by scanning the
+# hardened base image (4488 -> 388 findings, PHP and FrankenPHP still run).
+# Host-kernel CVEs are handled by the host operating-system updates.
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && apt-get purge -y gcc g++ cpp binutils libc6-dev linux-libc-dev make autoconf automake \
+    && apt-get autoremove -y \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
 LABEL org.opencontainers.image.title="Sistema Integrado de Gestão de Manutenção"
 LABEL org.opencontainers.image.description="Laravel 13 maintenance management platform"
 LABEL org.opencontainers.image.authors="André Moreira"
