@@ -7,6 +7,12 @@ on:
   pull_request:
     branches: [main, develop]
   workflow_dispatch:
+    inputs:
+      no_cache:
+        description: "Disable BuildKit cache for a fresh image build, including Composer dependency installation."
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -19,7 +25,7 @@ jobs:
   trivy:
     name: Scan Docker Image
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     permissions:
       security-events: write
@@ -35,6 +41,10 @@ jobs:
           load: true
           tags: scan-target:latest
           cache-from: type=gha
+          # Manual runs can disable all BuildKit cache to force Composer and
+          # every other Dockerfile stage to execute from scratch. Normal CI
+          # events and manual runs with the default input keep using the cache.
+          no-cache: ${{ github.event_name == 'workflow_dispatch' && inputs.no_cache }}
 
       # Keep the SARIF upload in this workflow so GitHub's existing
       # .github/workflows/trivy.yml analysis configuration remains valid.
@@ -62,7 +72,7 @@ jobs:
         run: |
           php -r '
             $file = "trivy-results.json";
-            if (! is_file($file)) { echo "No Trivy JSON report produced.\n"; exit(0); }
+            if (! is_file($file)) { echo "No Trivy JSON report produced.\\n"; exit(0); }
             $data = json_decode((string) file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
             $rows = [];
             foreach ($data["Results"] ?? [] as $result) {
@@ -73,10 +83,10 @@ jobs:
                 }
             }
             uasort($rows, fn ($a, $b) => [$b["severity"], $a["package"]] <=> [$a["severity"], $b["package"]]);
-            $summary = "## Trivy: actionable container findings\n\n";
-            $summary .= count($rows) === 0 ? "No findings with an available fix.\n" : "| Severity | Package | Installed | Fixed | CVEs |\n|---|---|---|---|---|\n";
+            $summary = "## Trivy: actionable container findings\\n\\n";
+            $summary .= count($rows) === 0 ? "No findings with an available fix.\\n" : "| Severity | Package | Installed | Fixed | CVEs |\\n|---|---|---|---|---|\\n";
             foreach ($rows as $row) {
-                $summary .= sprintf("| %s | %s | %s | %s | %d |\n", $row["severity"], $row["package"], $row["version"], $row["fixed"], count($row["cvEs"]));
+                $summary .= sprintf("| %s | %s | %s | %s | %d |\\n", $row["severity"], $row["package"], $row["version"], $row["fixed"], count($row["cvEs"]));
             }
             file_put_contents(getenv("GITHUB_STEP_SUMMARY") ?: "/dev/stdout", $summary, FILE_APPEND);
             echo $summary;
