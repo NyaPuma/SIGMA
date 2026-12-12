@@ -16,8 +16,8 @@ concurrency:
   cancel-in-progress: ${{ github.ref == 'refs/heads/develop' }}
 
 jobs:
-  scan:
-    name: Trivy Container Scan
+  trivy:
+    name: Scan Docker Image
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
