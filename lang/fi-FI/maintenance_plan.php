@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Suunnitelmaa ei löytynyt',
     'plans' => 'Suunnitelmat',
     'preventive_maintenance_plans' => 'Ennaltaehkäisevän huollon suunnitelmat',
+    'overdue' => 'Myöhässä',
+    'automatic_scheduling_requires_usage_readings' => 'Automaattinen aikataulutus vaatii käyttölukemia',
 ];

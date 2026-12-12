@@ -7,6 +7,7 @@ namespace App\Actions;
 use App\Enums\MaintenancePlanIntervalTypeEnum;
 use App\Models\Equipment;
 use App\Models\MaintenancePlan;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
 
@@ -32,6 +33,11 @@ final readonly class MaintenancePlanActions
                 'interval_value' => $intervalValue,
                 'description' => $description ? trim($description) : null,
                 'active' => $active,
+                // Only day-based plans can be scheduled automatically: there is
+                // no equipment usage-meter or cycle-reading subsystem yet.
+                'next_due_date' => $intervalType === MaintenancePlanIntervalTypeEnum::Days
+                    ? now()->addDays(max(1, $intervalValue))->toDateString()
+                    : null,
             ]);
 
             $this->syncParts($plan, $parts);
@@ -59,12 +65,38 @@ final readonly class MaintenancePlanActions
                 'interval_value' => $intervalValue,
                 'description' => $description ? trim($description) : null,
                 'active' => $active,
+                'next_due_date' => $this->nextDueDateAfterUpdate($plan, $intervalType, $intervalValue),
             ]);
 
             $this->syncParts($plan, $parts);
 
             return $plan->load('equipment')->loadParts();
         });
+    }
+
+    /**
+     * Explicit next-due-date behaviour on edit:
+     * - non day-based plans are never scheduled automatically (null);
+     * - an overdue plan keeps its overdue date (pending work is not hidden);
+     * - otherwise the date is recomputed from the last occurrence (or today)
+     *   plus the new interval.
+     */
+    private function nextDueDateAfterUpdate(MaintenancePlan $plan, MaintenancePlanIntervalTypeEnum $intervalType, int $intervalValue): ?string
+    {
+        if ($intervalType !== MaintenancePlanIntervalTypeEnum::Days) {
+            return null;
+        }
+
+        $current = $plan->next_due_date;
+
+        if ($current !== null && $current->lte(today())) {
+            return $current->toDateString();
+        }
+
+        $lastDue = $plan->occurrences()->max('due_date');
+        $anchor = is_string($lastDue) && $lastDue !== '' ? Carbon::parse($lastDue) : today();
+
+        return $anchor->addDays(max(1, $intervalValue))->toDateString();
     }
 
     /**

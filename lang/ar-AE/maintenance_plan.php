@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'لم يتم العثور على الخطة',
     'plans' => 'خطط',
     'preventive_maintenance_plans' => 'خطط الصيانة الوقائية',
+    'overdue' => 'متأخر',
+    'automatic_scheduling_requires_usage_readings' => 'الجدولة التلقائية تتطلب قراءات الاستخدام',
 ];

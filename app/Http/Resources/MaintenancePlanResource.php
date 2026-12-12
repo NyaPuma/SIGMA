@@ -6,6 +6,7 @@ namespace App\Http\Resources;
 
 use App\Enums\MaintenancePlanIntervalTypeEnum;
 use App\Models\MaintenancePlan;
+use App\Models\MaintenancePlanOccurrence;
 use App\Models\Part;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -28,6 +29,18 @@ final class MaintenancePlanResource extends JsonResource
             'interval_value' => $this->interval_value,
             'description' => $this->description,
             'active' => $this->active,
+            'next_due_date' => $this->next_due_date?->toDateString(),
+            'last_generated_at' => $this->last_generated_at?->toIso8601String(),
+            'auto_scheduling_supported' => $this->supportsAutomaticScheduling(),
+            'is_overdue' => $this->isOverdue(),
+            'occurrences' => $this->whenLoaded('occurrences', fn () => $this->occurrences->map(
+                fn (MaintenancePlanOccurrence $occurrence): array => [
+                    'id' => $occurrence->id,
+                    'due_date' => $occurrence->due_date->toDateString(),
+                    'ticket_id' => $occurrence->ticket_id,
+                    'generated_at' => $occurrence->generated_at->toIso8601String(),
+                ]
+            )),
             'parts' => $this->whenLoaded('parts', fn () => $this->parts->map(fn (Part $part): array => [
                 'id' => $part->id,
                 'sku' => $part->sku,

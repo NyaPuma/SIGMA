@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Plāns nav atrasts',
     'plans' => 'Plāni',
     'preventive_maintenance_plans' => 'Preventive Apkope Plans',
+    'overdue' => 'Nokavēts',
+    'automatic_scheduling_requires_usage_readings' => 'Automātiskai plānošanai nepieciešami lietojuma rādījumi',
 ];

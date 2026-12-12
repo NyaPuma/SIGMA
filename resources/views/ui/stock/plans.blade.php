@@ -136,13 +136,14 @@
         body_id="plansTableBody"
         :aria_label="__('maintenance_plan.list_of_maintenance_plans')"
         :loading_message="__('ui.loading_plans')"
-        :columns="5"
+        :columns="6"
     >
         <x-slot:head>
             <tr>
                 <th class="px-5 py-4 font-bold">{{ __('maintenance_plan.flat') }}</th>
                 <th class="px-5 py-4 font-bold">{{ __('equipment.equipment') }}</th>
                 <th class="px-5 py-4 font-bold">{{ __('common.periodicity') }}</th>
+                <th class="px-5 py-4 font-bold">{{ __('common.next_intervention') }}</th>
                 <th class="px-5 py-4 font-bold">{{ __('stock.parts') }}</th>
                 <th class="px-5 py-4 font-bold text-right">{{ __('common.actions') }}</th>
             </tr>
@@ -150,5 +151,13 @@
     </x-ui.listing.table-card>
 
     <x-ui.listing.pagination />
+
+    <div id="planHistoryPanel" class="mt-4 hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm">
+        <div class="mb-2 flex items-center justify-between">
+            <h3 id="planHistoryTitle" class="text-xs font-black uppercase tracking-wider text-[var(--text)]"></h3>
+            <button type="button" id="planHistoryClose" aria-label="{{ __('ui.cancel') }}" class="text-xs font-bold text-[var(--text-soft)] hover:text-[var(--text)]">&times;</button>
+        </div>
+        <div id="planHistoryList" class="space-y-1 text-xs text-[var(--text-soft)]"></div>
+    </div>
 </x-ui.partials.page-header>
 @endsection

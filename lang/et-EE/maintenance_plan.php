@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Plan not founp',
     'plans' => 'Plans',
     'preventive_maintenance_plans' => 'Preventive Hoolpus Plans',
+    'overdue' => 'Hilinenud',
+    'automatic_scheduling_requires_usage_readings' => 'Automaatne ajastamine vajab kasutusnäite',
 ];

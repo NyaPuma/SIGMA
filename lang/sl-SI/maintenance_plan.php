@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Načrt ni najden',
     'plans' => 'Načrti',
     'preventive_maintenance_plans' => 'Načrti preventivnega vzdrževanja',
+    'overdue' => 'Zapadlo',
+    'automatic_scheduling_requires_usage_readings' => 'Samodejno načrtovanje zahteva odčitke uporabe',
 ];

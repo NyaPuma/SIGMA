@@ -17,6 +17,7 @@
 * **RF07:** The life cycle of a fault must necessarily pass through 3 immutable logical states: Open (`Aberto`), In Progress (`Em Curso`) and Closed (`Fechado`).
 * **RF08:** The system must automatically capture and record in MySQL the *timestamp* of each transition between the three states using server time (`NOW()`).
 * **RF09:** When closing a ticket, the technician is required to enter the final technical report, minutes spent and the record of **parts consumed from internal stock** of the factory for automatic cost calculation.
+* **RF10:** Active preventive maintenance plans with a day-based interval must automatically generate a preventive ticket when their next due date is reached, recording one occurrence per due date and advancing the plan without duplicates. `usage_hours` and `cycles` plans must not be generated until equipment usage readings exist.
   * Implemented: parts are registered on the ticket detail page during the intervention (`tickets.parts.*` endpoints), each batch is a single atomic transaction in the inventory database with an idempotency key, returns are recorded as new movements, and the ticket shows the consumed parts and their historical cost. The close form now submits `minutes_spent`.
 
 #### 1.4 Data Intelligence, AI and Reactivity

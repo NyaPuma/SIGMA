@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Planul nu a fost găsit',
     'plans' => 'Planuri',
     'preventive_maintenance_plans' => 'Planuri de Întreținere Preventivă',
+    'overdue' => 'Întârziat',
+    'automatic_scheduling_requires_usage_readings' => 'Programarea automată necesită citiri de utilizare',
 ];

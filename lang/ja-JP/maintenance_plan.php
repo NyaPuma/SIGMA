@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'プランが見つかりません',
     'plans' => 'プラン',
     'preventive_maintenance_plans' => '予防メンテナンスプラン',
+    'overdue' => '期限切れ',
+    'automatic_scheduling_requires_usage_readings' => '自動スケジュールには使用量の測定値が必要です',
 ];

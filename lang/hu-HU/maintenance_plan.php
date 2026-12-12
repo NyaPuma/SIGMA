@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'A terv nem található',
     'plans' => 'Tervek',
     'preventive_maintenance_plans' => 'Megelőző karbantartási tervek',
+    'overdue' => 'Lejárt',
+    'automatic_scheduling_requires_usage_readings' => 'Az automatikus ütemezéshez használati mérések kellenek',
 ];

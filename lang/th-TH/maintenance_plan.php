@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'ไม่พบแผน',
     'plans' => 'แผน',
     'preventive_maintenance_plans' => 'แผนการบำรุงรักษาเชิงป้องกัน',
+    'overdue' => 'เกินกำหนด',
+    'automatic_scheduling_requires_usage_readings' => 'การจัดตารางอัตโนมัติต้องใช้ค่าการใช้งาน',
 ];

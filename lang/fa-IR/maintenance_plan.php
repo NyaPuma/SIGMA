@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'برنامه یافت نشد',
     'plans' => 'برنامه‌ها',
     'preventive_maintenance_plans' => 'برنامه‌های نگهداری پیشگیرانه',
+    'overdue' => 'سررسید گذشته',
+    'automatic_scheduling_requires_usage_readings' => 'زمان‌بندی خودکار به خوانش مصرف نیاز دارد',
 ];

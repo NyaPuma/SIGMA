@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Planen hittades inte',
     'plans' => 'Planer',
     'preventive_maintenance_plans' => 'Planer för Förebyggande Underhåll',
+    'overdue' => 'Försenad',
+    'automatic_scheduling_requires_usage_readings' => 'Automatisk schemaläggning kräver användningsavläsningar',
 ];

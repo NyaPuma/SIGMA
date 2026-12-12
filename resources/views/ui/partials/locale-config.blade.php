@@ -260,6 +260,11 @@
         'edit' => __('maintenance_plan.edit'),
         'delete' => __('maintenance_plan.delete'),
         'empty' => __('maintenance_plan.empty'),
+        'nextDue' => __('common.next_intervention'),
+        'history' => __('common.history'),
+        'overdue' => __('maintenance_plan.overdue'),
+        'manualOnly' => __('maintenance_plan.automatic_scheduling_requires_usage_readings'),
+        'noOccurrences' => __('ui.no_results'),
     ];
     $userManagementTranslations = [
         'details' => __('common.view_details'),

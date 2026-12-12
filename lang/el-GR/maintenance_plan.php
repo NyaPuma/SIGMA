@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Δεν βρέθηκε το σχέδιο',
     'plans' => 'Σχέδια',
     'preventive_maintenance_plans' => 'Σχέδια Προληπτικής Συντήρησης',
+    'overdue' => 'Καθυστερημένο',
+    'automatic_scheduling_requires_usage_readings' => 'Ο αυτόματος προγραμματισμός απαιτεί μετρήσεις χρήσης',
 ];

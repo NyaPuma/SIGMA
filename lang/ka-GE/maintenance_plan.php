@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'გეგმა ვერ მოიძებნა',
     'plans' => 'გეგმები',
     'preventive_maintenance_plans' => 'პრევენციული მოვლა-შენახვის გეგმები',
+    'overdue' => 'ვადაგადაცილებული',
+    'automatic_scheduling_requires_usage_readings' => 'ავტომატურ დაგეგმვას სჭირდება გამოყენების მაჩვენებლები',
 ];

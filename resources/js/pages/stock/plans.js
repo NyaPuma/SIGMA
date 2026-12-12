@@ -1,6 +1,6 @@
 import { createPlan, deletePlan, fetchPlan, fetchPlans, updatePlan } from './plans/api.js';
 import { bindPagination, clearPlanFilters, renderLoadingState } from './plans/dom.js';
-import { renderEmptyState, renderErrorState, renderPagination, renderPlans, renderResultsCount, showFeedback } from './plans/render.js';
+import { renderEmptyState, renderErrorState, renderPagination, renderPlanHistory, renderPlans, renderResultsCount, showFeedback } from './plans/render.js';
 import { plansState, setCurrentPage } from './plans/state.js';
 import { openItemSelectorModal } from '../../components/item-selector-modal.js';
 
@@ -284,6 +284,19 @@ async function handleDelete(id) {
 function bindTableActions() {
     const tbody = document.getElementById('plansTableBody');
     if (!tbody) return;
+
+    document.addEventListener('click', async (event) => {
+        const historyButton = event.target.closest('[data-plan-history]');
+        if (historyButton) {
+            const data = await fetchPlan(historyButton.dataset.planHistory);
+            if (data) renderPlanHistory(data.plan ?? data);
+            return;
+        }
+
+        if (event.target.closest('#planHistoryClose')) {
+            document.getElementById('planHistoryPanel')?.classList.add('hidden');
+        }
+    });
 
     tbody.addEventListener('click', (event) => {
         const editButton = event.target.closest('[data-plan-edit]');

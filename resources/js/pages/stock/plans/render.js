@@ -16,6 +16,11 @@ function translations() {
         edit: configured.edit || data.planEdit || '',
         delete: configured.delete || data.planDelete || '',
         empty: configured.empty || data.planEmpty || '',
+        nextDue: configured.nextDue || data.planNextDue || '',
+        history: configured.history || data.planHistory || '',
+        overdue: configured.overdue || data.planOverdue || '',
+        manualOnly: configured.manualOnly || data.planManualOnly || '',
+        noOccurrences: configured.noOccurrences || data.planNoOccurrences || '',
     };
 }
 
@@ -40,9 +45,11 @@ function renderPlanRow(plan) {
         </td>
         <td class="px-5 py-4 font-semibold text-(--text-soft)" data-label="Equipment">${escapeHtml(plan.equipment?.name ?? `#${plan.equipment_id}`)}</td>
         <td class="px-5 py-4 font-semibold text-(--text-soft)" data-label="Frequency">${escapeHtml(renderIntervalLabel(plan))}</td>
+        <td class="px-5 py-4" data-label="Next due">${renderNextDue(plan)}</td>
         <td class="px-5 py-4 font-semibold text-(--text-soft)" data-label="Parts">${partsCount} ${translations().parts}</td>
         <td class="ui-listing-actions px-5 py-4 text-right">
             <div class="inline-flex items-center justify-end gap-1.5">
+                <button type="button" data-plan-history="${plan.id}" class="inline-flex min-h-[28px] items-center justify-center rounded-lg border border-(--border) bg-(--surface) px-3 py-1.5 text-xs font-semibold text-(--text) shadow-sm transition-all hover:bg-(--surface-2)">${escapeHtml(translations().history)}</button>
                 <button type="button" data-plan-edit="${plan.id}" class="inline-flex min-h-[28px] items-center justify-center rounded-lg border border-(--border) bg-(--surface) px-3 py-1.5 text-xs font-semibold text-(--text) shadow-sm transition-all hover:bg-(--surface-2)">${translations().edit}</button>
                 <button type="button" data-plan-delete="${plan.id}" class="inline-flex min-h-[28px] items-center justify-center rounded-lg border border-danger/25 bg-danger/10 px-3 py-1.5 text-xs font-semibold text-danger shadow-sm transition-all hover:bg-danger/20">${translations().delete}</button>
             </div>
@@ -61,7 +68,7 @@ export function renderResultsCount(total) {
 export function renderEmptyState() {
     renderTableEmptyState({
         tbody: getPlanTableBody(),
-        colspan: 5,
+        colspan: 6,
         message: translations().empty,
     });
 
@@ -72,9 +79,45 @@ export function renderEmptyState() {
 export function renderErrorState(message) {
     renderTableErrorState({
         tbody: getPlanTableBody(),
-        colspan: 5,
+        colspan: 6,
         message,
     });
+}
+
+function renderNextDue(plan) {
+    const text = translations();
+
+    if (!plan.next_due_date) {
+        return `<span class="text-xs italic text-(--text-soft)">${escapeHtml(plan.auto_scheduling_supported ? '—' : text.manualOnly)}</span>`;
+    }
+
+    const overdue = plan.is_overdue
+        ? ` <span class="rounded bg-danger/10 px-1.5 py-0.5 text-[10px] font-bold uppercase text-danger">${escapeHtml(text.overdue)}</span>`
+        : '';
+
+    return `<span class="font-mono text-xs">${escapeHtml(plan.next_due_date)}</span>${overdue}`;
+}
+
+/**
+ * Renders the occurrence history of one plan in the panel below the table.
+ */
+export function renderPlanHistory(plan) {
+    const panel = document.getElementById('planHistoryPanel');
+    const title = document.getElementById('planHistoryTitle');
+    const list = document.getElementById('planHistoryList');
+    if (!panel || !title || !list) return;
+
+    panel.classList.remove('hidden');
+    title.textContent = `${translations().history}: ${plan.name}`;
+
+    const occurrences = Array.isArray(plan.occurrences) ? plan.occurrences : [];
+
+    list.innerHTML = occurrences.length
+        ? occurrences.map((occurrence) => `<div class="flex items-center justify-between gap-2 rounded-lg border border-(--border) bg-(--surface-2) px-2 py-1.5">
+                <span class="font-mono">${escapeHtml(String(occurrence.due_date))}</span>
+                <span class="font-mono text-(--text)">${occurrence.ticket_id ? '#' + escapeHtml(String(occurrence.ticket_id)) : '&mdash;'}</span>
+            </div>`).join('')
+        : `<p class="italic">${escapeHtml(translations().noOccurrences)}</p>`;
 }
 
 export function renderPlans(plans) {

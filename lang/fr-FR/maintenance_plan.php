@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Plan introuvable',
     'plans' => 'Plans',
     'preventive_maintenance_plans' => 'Plans de Maintenance Préventive',
+    'overdue' => 'En retard',
+    'automatic_scheduling_requires_usage_readings' => 'La planification automatique nécessite des relevés d\'utilisation',
 ];

@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Planen blev ikke fundet',
     'plans' => 'Planer',
     'preventive_maintenance_plans' => 'Planer for Forebyggende Vedligeholdelse',
+    'overdue' => 'Forsinket',
+    'automatic_scheduling_requires_usage_readings' => 'Automatisk planlægning kræver brugsaflæsninger',
 ];
