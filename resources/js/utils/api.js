@@ -2,6 +2,7 @@
  * API Utilities Module
  * Shared utility functions for API calls, authentication headers, and common operations
  */
+import { clearAuthCookie } from './cookies.js';
 
 /**
  * Get authentication headers for API requests
@@ -98,8 +99,8 @@ export function logout() {
     localStorage.removeItem('user_role');
     localStorage.removeItem('theme');
     localStorage.removeItem('theme_name');
-    document.cookie = 'auth_token=; path=/; max-age=0; SameSite=Lax';
-    document.cookie = 'api_token=; path=/; max-age=0; SameSite=Lax';
+    document.cookie = clearAuthCookie('auth_token');
+    document.cookie = clearAuthCookie('api_token');
     window.location.href = '/ui/login';
 }
 

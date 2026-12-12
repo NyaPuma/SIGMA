@@ -6,6 +6,7 @@
 | Helper functions for API, DOM, and UI State.
 |
 */
+import { authCookie } from '../utils/cookies.js';
 
 // Configuration
 const STORAGE_PREFIX = '';  // Compatible with auth_token (no prefix) used in login
@@ -108,8 +109,8 @@ export const saveToken = (token, user = null) => {
     if (!token) return;
     localStorage.setItem(`${STORAGE_PREFIX}api_token`, token);
     localStorage.setItem(`${STORAGE_PREFIX}auth_token`, token);
-    document.cookie = `api_token=${token}; path=/; max-age=2592000; SameSite=Lax`;
-    document.cookie = `auth_token=${token}; path=/; max-age=2592000; SameSite=Lax`;
+    document.cookie = authCookie('api_token', token, 2592000);
+    document.cookie = authCookie('auth_token', token, 2592000);
     if (user) {
         localStorage.setItem(`${STORAGE_PREFIX}user_name`, user.name || 'User');
         localStorage.setItem(`${STORAGE_PREFIX}user_role`, user.profile?.name || 'user');
