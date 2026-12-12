@@ -58,6 +58,10 @@ RUN composer dump-autoload \
 # Stage 3 - Production (FrankenPHP)
 ###############################################
 
+# Docker deployments use MySQL. Keep SQLite in the Composer/build and native
+# development/test environments, but do not ship the vulnerable SQLite runtime
+# library in the production image.
+
 FROM dunglas/frankenphp:1.13.4-php8.5
 
 RUN install-php-extensions \
@@ -67,7 +71,6 @@ RUN install-php-extensions \
         mbstring \
         opcache \
         pdo_mysql \
-        pdo_sqlite \
         redis \
         zip
 
@@ -84,6 +87,11 @@ RUN apt-get update \
     && apt-get autoremove -y \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
+
+# Fail the image build if the production PHP runtime accidentally regains
+# SQLite support. Docker deployments use MySQL; SQLite remains available to
+# native development and test environments.
+RUN php -r 'foreach (["pdo_sqlite", "sqlite3"] as $extension) { if (extension_loaded($extension)) { fwrite(STDERR, "Unexpected production PHP extension: {$extension}\n"); exit(1); } }'
 
 LABEL org.opencontainers.image.title="Sistema Integrado de Gestão de Manutenção"
 LABEL org.opencontainers.image.description="Laravel 13 maintenance management platform"
