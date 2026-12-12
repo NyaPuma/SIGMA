@@ -2,6 +2,7 @@
  * Authentication Module
  * Handles authentication state, headers, and session management
  */
+import { clearAuthCookie } from '../utils/cookies.js';
 
 export function authHeader() {
     const token = localStorage.getItem('auth_token');
@@ -50,8 +51,8 @@ export function logout(logoutUrl) {
         localStorage.removeItem('user_role');
         localStorage.removeItem('theme');
         localStorage.removeItem('theme_name');
-        document.cookie = 'auth_token=; path=/; max-age=0; SameSite=Lax';
-        document.cookie = 'api_token=; path=/; max-age=0; SameSite=Lax';
+        document.cookie = clearAuthCookie('auth_token');
+        document.cookie = clearAuthCookie('api_token');
         window.location = loginUrl;
     });
 }
