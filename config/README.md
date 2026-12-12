@@ -98,6 +98,10 @@ Each file controls one area of the app. The value of every setting can usually b
 - **What it controls:** The single definition of the application tunables read as `services.custom.*` — auth attempts, lockout and token expiry, budget threshold, availability KPI, AI model/temperature, photo upload limits, pagination defaults, API token length, and the notification mailer.
 - **How it works:** It wins over the `services.custom` tree of any other file, because Laravel merges config in name order with `array_set()`; `tests/Unit/Config/ServiceConfigTest.php` keeps the readers and these keys aligned.
 
+### `telemetry.php`
+- **What it controls:** Whether the synthetic telemetry simulation may run. It is a development utility, never scheduled.
+- **How it works:** `telemetry:simulate` refuses to run unless `TELEMETRY_SIMULATION_ENABLED=true` and the app is in `local` or `testing`; production and staging always refuse it.
+
 ### `session.php`
 - **What it controls:** How the app remembers a logged-in user's browser session — where sessions are stored (default database), how long they last (default 120 minutes), and whether they're encrypted.
 - **How it works:** When you log in, a session is created that the server remembers. After the lifetime (120 min of inactivity) or expiry, you're logged out. This is what keeps you logged in between page visits.
@@ -229,7 +233,7 @@ type.
 
 | Path | Relationship |
 |---|---|
-| `app/Console/Commands/` | Commands that read backup and telemetry config |
+| `app/Console/Commands/` | Commands that read backup config and the guarded telemetry utility |
 | `app/Providers/` | Service providers that consume config values |
 | `app/Services/` | Services reading OpenAI, mail, and locale config |
-| `routes/console.php` | Scheduler referencing backup and telemetry commands |
+| `routes/console.php` | Scheduler referencing the backup, export, audit, currency and preventive maintenance commands |

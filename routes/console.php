@@ -11,21 +11,6 @@ Artisan::command('inspire', function () {
 
 /*
 |--------------------------------------------------------------------------
-| Preventive Telemetry Scheduling
-|--------------------------------------------------------------------------
-| The telemetry:simulate command runs automatically every hour,
-| checking for equipment anomalies and creating maintenance tickets.
-| To activate, ensure the Laravel cron is configured:
-|   * * * * * php /path-to-project/artisan schedule:run >> /dev/null 2>&1
-*/
-Schedule::command('telemetry:simulate --equipments=5 --probability=25')
-    ->hourly()
-    ->withoutOverlapping()
-    ->runInBackground()
-    ->appendOutputTo(storage_path('logs/telemetry.log'));
-
-/*
-|--------------------------------------------------------------------------
 | Recurring Preventive Maintenance
 |--------------------------------------------------------------------------
 | Evaluates active day-based maintenance plans whose next due date has
