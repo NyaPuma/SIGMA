@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Plan niet gevonden',
     'plans' => 'Plannen',
     'preventive_maintenance_plans' => 'Plannen voor preventief onderhoud',
+    'overdue' => 'Achterstallig',
+    'automatic_scheduling_requires_usage_readings' => 'Automatische planning vereist gebruiksmetingen',
 ];

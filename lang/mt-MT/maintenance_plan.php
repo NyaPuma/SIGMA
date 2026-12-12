@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Il-pjan ma nstabx',
     'plans' => 'Pjani',
     'preventive_maintenance_plans' => 'Pjani ta’ Manuttenzjoni Preventiva',
+    'overdue' => 'Skadut',
+    'automatic_scheduling_requires_usage_readings' => 'L-ippjanar awtomatiku jeħtieġ qari tal-użu',
 ];

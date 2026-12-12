@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Plani nuk u gjet',
     'plans' => 'Planet',
     'preventive_maintenance_plans' => 'Planet e mirëmbajtjes parandaluese',
+    'overdue' => 'Vonuar',
+    'automatic_scheduling_requires_usage_readings' => 'Planifikimi automatik kërkon leximet e përdorimit',
 ];

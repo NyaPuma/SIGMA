@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Plán nebyl nalezen',
     'plans' => 'Plány',
     'preventive_maintenance_plans' => 'Plány Preventivní Údržby',
+    'overdue' => 'Po termínu',
+    'automatic_scheduling_requires_usage_readings' => 'Automatické plánování vyžaduje odečty použití',
 ];

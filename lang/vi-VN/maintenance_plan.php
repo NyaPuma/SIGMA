@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Không tìm thấy kế hoạch',
     'plans' => 'Kế hoạch',
     'preventive_maintenance_plans' => 'Kế hoạch bảo trì phòng ngừa',
+    'overdue' => 'Quá hạn',
+    'automatic_scheduling_requires_usage_readings' => 'Lập lịch tự động cần số liệu sử dụng',
 ];

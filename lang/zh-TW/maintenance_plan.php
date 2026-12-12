@@ -32,4 +32,6 @@ return [
     'plan_not_found' => '未找到計畫',
     'plans' => '計畫',
     'preventive_maintenance_plans' => '預防性維護計畫',
+    'overdue' => '逾期',
+    'automatic_scheduling_requires_usage_readings' => '自動排程需要設備使用讀數',
 ];

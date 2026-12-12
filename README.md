@@ -13,7 +13,7 @@ New to programming? See [NON_TECHNICAL_PROJECT_GUIDE.md](NON_TECHNICAL_PROJECT_G
 ## Features
 
 - Fault/ticket management: create, assign, track, resolve
-- Preventive maintenance plans with automatic alerts
+- Preventive maintenance plans with automatic recurring ticket generation
 - Stock and inventory tracking with low-stock notifications
 - Role-based access control (Operator, Technician, Admin)
 - Notifications and dashboard alerts

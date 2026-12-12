@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Rencana tidak ditemukan',
     'plans' => 'Rencana',
     'preventive_maintenance_plans' => 'Rencana Pemeliharaan Preventif',
+    'overdue' => 'Terlambat',
+    'automatic_scheduling_requires_usage_readings' => 'Penjadwalan otomatis memerlukan pembacaan penggunaan',
 ];

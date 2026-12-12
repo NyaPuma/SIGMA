@@ -10,10 +10,20 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
+ * @property int $id
+ * @property int $equipment_id
+ * @property string $name
+ * @property string $interval_type
+ * @property int $interval_value
+ * @property bool $active
+ * @property Carbon|null $next_due_date
+ * @property Carbon|null $last_generated_at
  * @property-read Equipment|null $equipment
  * @property-read Collection<int, Part> $parts
  */
@@ -33,6 +43,8 @@ final class MaintenancePlan extends Model
         'interval_value',
         'description',
         'active',
+        'next_due_date',
+        'last_generated_at',
     ];
 
     protected function casts(): array
@@ -40,6 +52,8 @@ final class MaintenancePlan extends Model
         return [
             'interval_value' => 'integer',
             'active' => 'boolean',
+            'next_due_date' => 'date',
+            'last_generated_at' => 'datetime',
         ];
     }
 
@@ -98,5 +112,27 @@ final class MaintenancePlan extends Model
     public function scopeActive(Builder $query): Builder
     {
         return $query->where('active', true);
+    }
+
+    /** @return HasMany<MaintenancePlanOccurrence, $this> */
+    public function occurrences(): HasMany
+    {
+        return $this->hasMany(MaintenancePlanOccurrence::class);
+    }
+
+    /**
+     * Only day-based intervals can be scheduled automatically: there is no
+     * equipment usage-meter or cycle-reading subsystem yet.
+     */
+    public function supportsAutomaticScheduling(): bool
+    {
+        return $this->interval_type === 'days';
+    }
+
+    public function isOverdue(): bool
+    {
+        return $this->active
+            && $this->next_due_date !== null
+            && $this->next_due_date->lte(today());
     }
 }

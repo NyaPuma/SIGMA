@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Pla no trobat',
     'plans' => 'Plans',
     'preventive_maintenance_plans' => 'Preventive Manteniment Plans',
+    'overdue' => 'Endarrerit',
+    'automatic_scheduling_requires_usage_readings' => 'La planificació automàtica requereix lectures d\'ús',
 ];

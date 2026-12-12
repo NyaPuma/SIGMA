@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Áætlun fannst ekki',
     'plans' => 'Áætlanir',
     'preventive_maintenance_plans' => 'Áætlanir um fyrirbyggjandi viðhald',
+    'overdue' => 'Séð',
+    'automatic_scheduling_requires_usage_readings' => 'Sjálfvirk tímasetning krefst notkunarálesturs',
 ];

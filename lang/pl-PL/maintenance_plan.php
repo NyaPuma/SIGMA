@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Nie znaleziono planu',
     'plans' => 'Plany',
     'preventive_maintenance_plans' => 'Plany konserwacji zapobiegawczej',
+    'overdue' => 'Zaległe',
+    'automatic_scheduling_requires_usage_readings' => 'Automatyczne planowanie wymaga odczytów zużycia',
 ];

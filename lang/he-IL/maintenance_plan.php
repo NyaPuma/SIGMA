@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'תוכנית לא נמצאה',
     'plans' => 'תוכניות',
     'preventive_maintenance_plans' => 'תוכניות תחזוקה מונעת',
+    'overdue' => 'באיחור',
+    'automatic_scheduling_requires_usage_readings' => 'תזמון אוטומטי דורש קריאות שימוש',
 ];

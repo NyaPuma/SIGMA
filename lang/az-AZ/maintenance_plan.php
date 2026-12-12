@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Plan tapılmadı',
     'plans' => 'Planlar',
     'preventive_maintenance_plans' => 'Profilaktik Baxım Planları',
+    'overdue' => 'Gecikmiş',
+    'automatic_scheduling_requires_usage_readings' => 'Avtomatik planlaşdırma istifadə göstəriciləri tələb edir',
 ];

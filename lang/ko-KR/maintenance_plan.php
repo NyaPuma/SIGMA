@@ -32,4 +32,6 @@ return [
     'plan_not_found' => '계획을 찾을 수 없음',
     'plans' => '계획',
     'preventive_maintenance_plans' => '예방 유지보수 계획',
+    'overdue' => '기한 초과',
+    'automatic_scheduling_requires_usage_readings' => '자동 일정에는 사용량 측정값이 필요합니다',
 ];

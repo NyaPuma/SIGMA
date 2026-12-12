@@ -39,3 +39,43 @@ Each state transition or new comment additionally dispatches an **asynchronous J
 * **Trigger:** The operator decides to cancel the alert due to a registration error or duplication via route `POST /tickets/{id}/cancel`.
 * **Business Rule:**
   - **Strict Security Condition:** The operation is only validated by the controller if the ticket remains in the original `Open` state and the `user_id` matches the record creator. If the ticket has already been claimed by a technician (`In Progress`), the controller blocks the request and returns an HTTP `403 Access Denied` exception.
+
+---
+
+## Automatic preventive maintenance (day-based plans)
+
+Active maintenance plans whose interval type is `days` are evaluated by the scheduler and generate standard preventive tickets.
+
+### Recurrence
+
+- A plan stores its next due date (`maintenance_plans.next_due_date`). A new day-based plan starts at creation + interval; a plan edited to another interval is recomputed from its last occurrence (or today) + the new interval.
+- An overdue plan keeps its overdue date on edit, so pending work is never hidden.
+- Switching a plan to `usage_hours` or `cycles` clears the due date: those types are not scheduled automatically because the project has no equipment usage-meter or cycle-reading subsystem.
+- The next due date is always **the due date + interval** (never "today + interval"), so a late scheduler run does not drift the schedule.
+
+### Generation
+
+`php artisan maintenance:generate-due [--dry-run] [--limit=N]` (scheduled daily at 03:00, `withoutOverlapping`):
+
+1. Selects active day-based plans with `next_due_date <= today`, oldest first, up to the limit.
+2. For each plan, inside one `maintenance` transaction: locks the plan row, re-checks the due date, resolves the equipment, creates (or resumes) the occurrence row for that due date, creates the preventive ticket scheduled for that due date, links it to the occurrence, then advances the due date by one interval.
+3. The unique index on `(maintenance_plan_id, due_date)` is the final idempotency guarantee; a crashed run resumes from the occurrence instead of duplicating it.
+4. A failure rolls back ticket, occurrence and due date together and is logged; the plan stays due for the next run.
+
+### Catch-up policy
+
+Each run generates **at most one occurrence per plan** and processes at most `limit` plans. A plan that missed several intervals drains its backlog over several runs (one per day) instead of creating an unbounded burst. No occurrence is silently skipped.
+
+### Realtime, audit and notifications
+
+Generated tickets are normal tickets: the existing observers broadcast the dashboard update and create audit rows on `platform` after commit. No stock is deducted - expected parts on a plan are a reference, not consumption (see PR #212's workflow).
+
+### Creator attribution
+
+Tickets are system-generated with no reporter (the schema allows it, like public QR tickets) unless `MAINTENANCE_SCHEDULER_ACTOR_ID` names an active administrator. A configured but invalid actor makes the run fail visibly instead of attributing the ticket to an arbitrary user.
+
+### Troubleshooting
+
+- `php artisan maintenance:generate-due --dry-run` shows what would be generated.
+- `storage/logs/maintenance-scheduler.log` holds the daily summary; failures also go to the application log with the plan id.
+- In local SQLite development all six connections share one file; a cache write inside the maintenance transaction can hit "database is locked". Run `CACHE_STORE=array php artisan maintenance:generate-due` locally, or use separate database files / MySQL.

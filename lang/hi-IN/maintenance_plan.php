@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'योजना नहीं मिली',
     'plans' => 'योजनाएँ',
     'preventive_maintenance_plans' => 'निवारक रखरखाव योजनाएँ',
+    'overdue' => 'अतिदेय',
+    'automatic_scheduling_requires_usage_readings' => 'स्वचालित शेड्यूलिंग के लिए उपयोग रीडिंग आवश्यक है',
 ];

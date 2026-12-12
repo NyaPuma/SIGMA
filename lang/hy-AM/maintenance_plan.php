@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Պլանը չի գտնվել',
     'plans' => 'Պլաներ',
     'preventive_maintenance_plans' => 'Կանխարգելիչ սպասարկման պլաններ',
+    'overdue' => 'Ժամկետանց',
+    'automatic_scheduling_requires_usage_readings' => 'Ավտոմատ պլանավորումը պահանջում է օգտագործման ցուցումներ',
 ];

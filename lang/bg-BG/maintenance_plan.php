@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Планът не е намерен',
     'plans' => 'Планове',
     'preventive_maintenance_plans' => 'Планове за превантивна поддръжка',
+    'overdue' => 'Просрочено',
+    'automatic_scheduling_requires_usage_readings' => 'Автоматичното планиране изисква отчитания на използването',
 ];

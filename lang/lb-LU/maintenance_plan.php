@@ -32,4 +32,6 @@ return [
     'plan_not_found' => 'Plang net fonnt',
     'plans' => 'Pläng',
     'preventive_maintenance_plans' => 'Prävëntiv Ënnerhaltspläng',
+    'overdue' => 'Iwwerfälleg',
+    'automatic_scheduling_requires_usage_readings' => 'Automatesch Planung brauch Benotzungsmesswäerter',
 ];

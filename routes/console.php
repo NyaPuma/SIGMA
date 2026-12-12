@@ -26,6 +26,26 @@ Schedule::command('telemetry:simulate --equipments=5 --probability=25')
 
 /*
 |--------------------------------------------------------------------------
+| Recurring Preventive Maintenance
+|--------------------------------------------------------------------------
+| Evaluates active day-based maintenance plans whose next due date has
+| arrived and generates their preventive tickets. usage_hours / cycles plans
+| are skipped until an equipment usage-meter or cycle-reading subsystem
+| exists. Each run generates at most one occurrence per plan, oldest first.
+*/
+Schedule::command('maintenance:generate-due')
+    ->daily()
+    ->at('03:00')
+    ->withoutOverlapping()
+    ->onFailure(function (): void {
+        Log::error('Scheduled preventive maintenance generation failed', [
+            'metric' => 'maintenance.scheduler.failure',
+        ]);
+    })
+    ->appendOutputTo(storage_path('logs/maintenance-scheduler.log'));
+
+/*
+|--------------------------------------------------------------------------
 | Database Backup Scheduling
 |--------------------------------------------------------------------------
 | Creates a daily MySQL database backup with 30-day retention.

@@ -42,6 +42,15 @@ The focus of this profile is repair efficiency, stock control and workflow updat
 
 ---
 
+## 2.1 Preventive maintenance automation
+
+* **Admin:** when you create a maintenance plan with the interval "days", the system computes its next due date. The plan list shows the next due date, an **Overdue** badge when it has passed, and a **History** button with the generated occurrences and their tickets.
+* Plans measured in usage hours or cycles are shown as needing usage readings: they are not scheduled automatically.
+* Every day the scheduler creates the due preventive tickets (open status, scheduled for the original due date, linked to the plan occurrence) and advances the plan. If several intervals were missed, the backlog is drained one occurrence per day.
+* **Technician:** generated tickets appear in your normal queue, assigned only if the plan defines a technician. Expected parts on the plan are a reference - register the parts you actually consume in the ticket, as usual.
+
+---
+
 ## 3. Administrator Profile (Operations Director)
 The focus of this profile is access management, intelligent dispatching, analytical control and strategic decision-making.
 
