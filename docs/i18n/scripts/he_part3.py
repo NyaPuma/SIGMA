@@ -396,7 +396,7 @@ T = {
     'stock.Peças mais consumidas': 'חלקים עם Consumption הכי גבוהים',
     'stock.Peças previstas (deixe em branco se não aplicável)': 'חלקים מוערכים (השאר ריק אם לא רלוונטי)',
     'stock.Previsão de rutura de stock': 'חיזוי אזילת מלאי',
-    'stock.Recebemos uma solicitação para redefinir as credenciais de acesso associadas à sua conta. Para prosseguir com a alteração, utilize o botão de verificação abaixo:', 'קיבלנו בקשה לאיפוס פרטי הזיהוי המשויכים לחשבון שלך. כדי להמשיך בשינוי, השתמש בכפתור האימות למטה:',
+    'stock.Recebemos uma solicitação para redefinir as credenciais de acesso associadas à sua conta. Para prosseguir com a alteração, utilize o botão de verificação abaixo:': 'קיבלנו בקשה לאיפוס פרטי הזיהוי המשויכים לחשבון שלך. כדי להמשיך בשינוי, השתמש בכפתור האימות למטה:',
     'stock.Regista um movimento e atualiza atomicamente o stock da peça. Saídas usam quantidade positiva.': 'רשום תנועה ועדכן אטומית את המלאי של החלק. יציאות משתמשות בכמות חיובית.',
     'stock.Registar movimento de stock': 'רישום תנועת מלאי',
     'stock.Registe entradas, saídas, ajustes e devoluções de peças.': 'רשום כניסות, יציאות, התאמות והחזרות של חלקי.',
