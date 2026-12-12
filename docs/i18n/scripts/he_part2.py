@@ -522,7 +522,7 @@ T = {
     'common.Sem fornecedores associados.': 'ללא ספקים משויכים.',
     'common.Sem localização registada.': 'ללא מיקום רשום.',
     'common.Sem motivo': 'ללא סיבה',
-    'common.Sem movimentos registados.': 'ל Movimentos registados.': 'ללא תנועות רשומות.',
+    'common.Sem movimentos registados.': 'ללא תנועות רשומות.',
     'common.Semana': 'שבוע',
     'common.Servidor': 'שרת',
     'common.Servidor Principal da API': 'שרת ראשי של API',
