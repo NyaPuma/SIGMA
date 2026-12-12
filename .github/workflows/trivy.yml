@@ -61,7 +61,7 @@ jobs:
         run: |
           php -r '
             $file = "trivy-results.json";
-            if (! is_file($file)) { echo "No Trivy JSON report produced.\\n"; exit(0); }
+            if (! is_file($file)) { echo "No Trivy JSON report produced.\n"; exit(0); }
             $data = json_decode((string) file_get_contents($file), true, 512, JSON_THROW_ON_ERROR);
             $rows = [];
             foreach ($data["Results"] ?? [] as $result) {
@@ -72,10 +72,10 @@ jobs:
                 }
             }
             uasort($rows, fn ($a, $b) => [$b["severity"], $a["package"]] <=> [$a["severity"], $b["package"]]);
-            $summary = "## Trivy: actionable container findings\\n\\n";
-            $summary .= count($rows) === 0 ? "No findings with an available fix.\\n" : "| Severity | Package | Installed | Fixed | CVEs |\\n|---|---|---|---|---|\\n";
+            $summary = "## Trivy: actionable container findings\n\n";
+            $summary .= count($rows) === 0 ? "No findings with an available fix.\n" : "| Severity | Package | Installed | Fixed | CVEs |\n|---|---|---|---|---|\n";
             foreach ($rows as $row) {
-                $summary .= sprintf("| %s | %s | %s | %s | %d |\\n", $row["severity"], $row["package"], $row["version"], $row["fixed"], count($row["cvEs"]));
+                $summary .= sprintf("| %s | %s | %s | %s | %d |\n", $row["severity"], $row["package"], $row["version"], $row["fixed"], count($row["cvEs"]));
             }
             file_put_contents(getenv("GITHUB_STEP_SUMMARY") ?: "/dev/stdout", $summary, FILE_APPEND);
             echo $summary;
