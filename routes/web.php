@@ -175,6 +175,9 @@ Route::middleware(['custom.auth'])->group(function () {
     Route::post('/equipments/{equipment}/meter-readings', [EquipmentMeterReadingController::class, 'store'])
         ->name('equipments.meter-readings.store')
         ->middleware('rate.limit:30,1');
+    Route::post('/equipments/{equipment}/meter-readings/reset', [EquipmentMeterReadingController::class, 'reset'])
+        ->name('equipments.meter-readings.reset')
+        ->middleware('rate.limit:10,1');
 
     // --- Rooms ---
     Route::get('/ui/rooms', [UiController::class, 'rooms'])->name('ui.rooms');

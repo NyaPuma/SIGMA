@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Koodid rikete teatamiseks — kleebi iga seadme juurde.',
     'usage_meters' => 'Kasutusloendurid',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Uus näit ei tohi olla väiksem kui eelmine.',
+    'meter_reason_replacement' => 'Loenduri vahetus',
+    'meter_reason_hardware_reset' => 'Riistvara lähtestamine',
+    'meter_reason_counter_rollover' => 'Loenduri ületäitumine',
+    'reset_or_replace_meter' => 'Lähtesta või vaheta loendur',
+    'confirm_reset' => 'Kinnita lähtestamine',
+    'new_meter_baseline' => 'Uue loenduri algväärtus',
+    'the_meter_has_no_baseline_reading_yet' => 'Enne lähtestamist salvestage esimene näit.',
+    'generation' => 'Põlvkond',
+    'cumulative_usage' => 'Kogunenud kasutus',
 ];

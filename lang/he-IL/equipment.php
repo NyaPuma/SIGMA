@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'קודים לדיווח על תקלות — יש לתלות ליד כל פריט ציוד.',
     'usage_meters' => 'מוני שימוש',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'הקריאה החדשה לא יכולה להיות נמוכה מהקודמת.',
+    'meter_reason_replacement' => 'החלפת מונה',
+    'meter_reason_hardware_reset' => 'איפוס חומרה',
+    'meter_reason_counter_rollover' => 'הצפת מונה',
+    'reset_or_replace_meter' => 'איפוס או החלפת מונה',
+    'confirm_reset' => 'אשר איפוס',
+    'new_meter_baseline' => 'ערך התחלתי של המונה החדש',
+    'the_meter_has_no_baseline_reading_yet' => 'רשום קריאה ראשונה לפני איפוס המונה.',
+    'generation' => 'דור',
+    'cumulative_usage' => 'שימוש מצטבר',
 ];

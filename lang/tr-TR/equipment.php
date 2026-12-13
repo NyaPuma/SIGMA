@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Arızaları bildirmek için kodlar — her ekipmanın yakınına asın.',
     'usage_meters' => 'Kullanım sayaçları',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Yeni değer öncekinden küçük olamaz.',
+    'meter_reason_replacement' => 'Sayaç değişimi',
+    'meter_reason_hardware_reset' => 'Donanım sıfırlama',
+    'meter_reason_counter_rollover' => 'Sayaç taşması',
+    'reset_or_replace_meter' => 'Sayacı sıfırla veya değiştir',
+    'confirm_reset' => 'Sıfırlamayı onayla',
+    'new_meter_baseline' => 'Yeni sayacın başlangıç değeri',
+    'the_meter_has_no_baseline_reading_yet' => 'Sayacı sıfırlamadan önce ilk değeri kaydedin.',
+    'generation' => 'Nesil',
+    'cumulative_usage' => 'Birikimli kullanım',
 ];

@@ -119,4 +119,5 @@ return [
     'connection_established_successfully' => '연결이 성공적으로 설정되었습니다',
     'service_verification' => '서비스 검증',
     'meter_reading_recorded_successfully' => '측정값이 기록되었습니다.',
+    'meter_reset_recorded_successfully' => '계량기 재설정이 기록되었습니다.',
 ];

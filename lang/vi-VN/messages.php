@@ -119,4 +119,5 @@ return [
     'connection_established_successfully' => 'Kết nối được thiết lập thành công',
     'service_verification' => 'Xác minh dịch vụ',
     'meter_reading_recorded_successfully' => 'Đã ghi chỉ số.',
+    'meter_reset_recorded_successfully' => 'Đã ghi nhận đặt lại đồng hồ.',
 ];

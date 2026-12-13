@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Кодови за пријавување кварови — прикачете ги до секој пар опрема.',
     'usage_meters' => 'Бројачи на користење',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Новото читање не може да биде помало од претходното.',
+    'meter_reason_replacement' => 'Замена на бројач',
+    'meter_reason_hardware_reset' => 'Ресетирање на хардвер',
+    'meter_reason_counter_rollover' => 'Прелевање на бројач',
+    'reset_or_replace_meter' => 'Ресетирај или замени бројач',
+    'confirm_reset' => 'Потврди ресетирање',
+    'new_meter_baseline' => 'Почетна вредност на новиот бројач',
+    'the_meter_has_no_baseline_reading_yet' => 'Прво забележете го првото читање на бројачот.',
+    'generation' => 'Генерација',
+    'cumulative_usage' => 'Кумулативна употреба',
 ];

@@ -553,6 +553,61 @@ paths:
           X-Auth-Token: []
         -
           BearerAuth: []
+  '/equipments/{equipment}/meter-readings/reset':
+    post:
+      tags:
+        - Equipment
+      summary: 'Reset, replace or register a rollover of an equipment meter'
+      description: 'Resets, replaces or registers a rollover of a physical meter.'
+      operationId: 999439006dfa5c0253a484db40f2fffb
+      parameters:
+        -
+          name: equipment
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required:
+                - meter_type
+                - baseline_value
+                - reason
+              properties:
+                meter_type:
+                  type: string
+                  enum:
+                    - usage_hours
+                    - cycles
+                baseline_value:
+                  description: 'Initial value of the new physical meter'
+                  type: string
+                  example: '0'
+                reason:
+                  type: string
+                  enum:
+                    - replacement
+                    - hardware_reset
+                    - counter_rollover
+                notes:
+                  type: string
+                  maxLength: 500
+              type: object
+      responses:
+        201:
+          description: 'Meter generation created; cumulative usage unchanged'
+        403:
+          description: Forbidden
+        422:
+          description: 'Validation error or no baseline reading yet'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
   /admin/maintenance-plans:
     get:
       tags:

@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'Połączenie nawiązane pomyślnie',
     'service_verification' => 'Weryfikacja usługi',
     'meter_reading_recorded_successfully' => 'Odczyt licznika został zapisany.',
+    'meter_reset_recorded_successfully' => 'Zresetowanie licznika zapisano.',
 ];

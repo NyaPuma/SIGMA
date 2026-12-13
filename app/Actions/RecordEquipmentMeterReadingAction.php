@@ -46,8 +46,14 @@ final readonly class RecordEquipmentMeterReadingAction
                 ->lockForUpdate()
                 ->first();
 
+            $generation = $previous instanceof EquipmentMeterReading ? $previous->meter_generation : 1;
             $previousValue = $previous instanceof EquipmentMeterReading ? (string) $previous->value : null;
+            $previousCumulative = $previous instanceof EquipmentMeterReading && $previous->cumulative_value !== null
+                ? (string) $previous->cumulative_value
+                : ($previousValue ?? '0.00');
 
+            // Raw values are monotonic *within* a generation; a replaced meter
+            // starts a new generation with its own baseline.
             if ($previousValue !== null
                 && is_numeric($previousValue)
                 && bccomp($normalized, $previousValue, $meterType->decimals()) < 0) {
@@ -56,10 +62,18 @@ final readonly class RecordEquipmentMeterReadingAction
                 ]);
             }
 
+            // Logical usage never resets: cumulative = generation offset + raw.
+            $offset = is_numeric($previousValue) && is_numeric($previousCumulative)
+                ? bcsub($previousCumulative, $previousValue, 2)
+                : '0.00';
+            $cumulative = bcadd($offset, $normalized, 2);
+
             return EquipmentMeterReading::create([
                 'equipment_id' => $locked->id,
                 'meter_type' => $meterType->value,
+                'meter_generation' => $generation,
                 'value' => $normalized,
+                'cumulative_value' => $cumulative,
                 'recorded_at' => now(),
                 'recorded_by' => $user->id,
                 'notes' => $notes !== null && trim($notes) !== '' ? trim($notes) : null,

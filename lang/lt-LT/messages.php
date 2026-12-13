@@ -119,4 +119,5 @@ Globaliai apsaugomas per middleware ir tikrinamas per Policy.',
     'connection_established_successfully' => 'Ryšys sėkmingai užmegztas',
     'service_verification' => 'Paslaugos tikrinimas',
     'meter_reading_recorded_successfully' => 'Rodmuo išsaugotas.',
+    'meter_reset_recorded_successfully' => 'Skaitliuko atstatymas išsaugotas.',
 ];

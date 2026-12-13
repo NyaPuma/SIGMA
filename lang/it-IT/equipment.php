@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Codici per segnalare i guasti — da affiggere accanto a ciascuna apparecchiatura.',
     'usage_meters' => 'Contatori d\'uso',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'La nuova lettura non può essere inferiore alla precedente.',
+    'meter_reason_replacement' => 'Sostituzione del contatore',
+    'meter_reason_hardware_reset' => 'Reset hardware',
+    'meter_reason_counter_rollover' => 'Trabocco del contatore',
+    'reset_or_replace_meter' => 'Reimposta o sostituisci il contatore',
+    'confirm_reset' => 'Conferma reimpostazione',
+    'new_meter_baseline' => 'Valore iniziale del nuovo contatore',
+    'the_meter_has_no_baseline_reading_yet' => 'Registra la prima lettura del contatore prima di reimpostarlo.',
+    'generation' => 'Generazione',
+    'cumulative_usage' => 'Utilizzo cumulato',
 ];

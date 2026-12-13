@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Kode untuk melaporkan kerusakan — tempel di dekat masing-masing peralatan.',
     'usage_meters' => 'Meter penggunaan',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Pembacaan baru tidak boleh lebih kecil dari yang sebelumnya.',
+    'meter_reason_replacement' => 'Penggantian meter',
+    'meter_reason_hardware_reset' => 'Reset perangkat keras',
+    'meter_reason_counter_rollover' => 'Counter overflow',
+    'reset_or_replace_meter' => 'Reset atau ganti meter',
+    'confirm_reset' => 'Konfirmasi reset',
+    'new_meter_baseline' => 'Nilai awal meter baru',
+    'the_meter_has_no_baseline_reading_yet' => 'Catat pembacaan pertama sebelum mereset meter ini.',
+    'generation' => 'Generasi',
+    'cumulative_usage' => 'Pemakaian terakumulasi',
 ];

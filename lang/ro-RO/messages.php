@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'Conexiune stabilită cu succes',
     'service_verification' => 'Verificarea serviciului',
     'meter_reading_recorded_successfully' => 'Citirea contorului a fost înregistrată.',
+    'meter_reset_recorded_successfully' => 'Resetarea contorului a fost înregistrată.',
 ];

@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'Anslutningen har upprättats',
     'service_verification' => 'Verifiering av tjänsten',
     'meter_reading_recorded_successfully' => 'Mätaravläsningen registrerades.',
+    'meter_reset_recorded_successfully' => 'Mätaråterställningen registrerades.',
 ];

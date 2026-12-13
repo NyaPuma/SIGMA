@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'A kapcsolat sikeresen létesült',
     'service_verification' => 'Szolgáltatás ellenőrzése',
     'meter_reading_recorded_successfully' => 'A mérőállás rögzítése megtörtént.',
+    'meter_reset_recorded_successfully' => 'A mérő visszaállítása rögzítve.',
 ];

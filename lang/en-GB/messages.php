@@ -119,4 +119,5 @@ Globally protected via middleware and verified via Policy.',
     'connection_established_successfully' => 'Connection Established Successfully',
     'service_verification' => 'Service Verification',
     'meter_reading_recorded_successfully' => 'Meter reading recorded successfully.',
+    'meter_reset_recorded_successfully' => 'Meter reset recorded successfully.',
 ];

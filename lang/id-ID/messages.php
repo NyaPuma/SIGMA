@@ -119,4 +119,5 @@ Dilindungi secara global melalui middleware dan diverifikasi melalui Policy.',
     'connection_established_successfully' => 'Koneksi berhasil dibuat',
     'service_verification' => 'Verifikasi Layanan',
     'meter_reading_recorded_successfully' => 'Pembacaan tercatat.',
+    'meter_reset_recorded_successfully' => 'Reset meter tercatat.',
 ];

@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'Connexion établie avec succès',
     'service_verification' => 'Vérification du service',
     'meter_reading_recorded_successfully' => 'Relevé du compteur enregistré avec succès.',
+    'meter_reset_recorded_successfully' => 'Réinitialisation du compteur enregistrée.',
 ];

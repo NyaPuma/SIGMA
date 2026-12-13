@@ -119,4 +119,5 @@ return [
     'connection_established_successfully' => 'החיבור הוקם בהצלחה',
     'service_verification' => 'בדיקת שירות',
     'meter_reading_recorded_successfully' => 'הקריאה נרשמה.',
+    'meter_reset_recorded_successfully' => 'איפוס המונה נרשם.',
 ];

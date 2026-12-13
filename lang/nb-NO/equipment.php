@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Koder for å rapportere feil — settes ved siden av hvert utstyr.',
     'usage_meters' => 'Bruksmålere',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Den nye avlesningen kan ikke være lavere enn den forrige.',
+    'meter_reason_replacement' => 'Bytte av måler',
+    'meter_reason_hardware_reset' => 'Tilbakestilling av maskinvare',
+    'meter_reason_counter_rollover' => 'Telleroverløp',
+    'reset_or_replace_meter' => 'Tilbakestill eller bytt måler',
+    'confirm_reset' => 'Bekreft tilbakestilling',
+    'new_meter_baseline' => 'Startverdi for ny måler',
+    'the_meter_has_no_baseline_reading_yet' => 'Registrer en første avlesning før måleren tilbakestilles.',
+    'generation' => 'Generasjon',
+    'cumulative_usage' => 'Akkumulert bruk',
 ];

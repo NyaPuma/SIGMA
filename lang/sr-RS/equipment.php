@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Kodovi za prijavu kvarova — zalepiti pored svake opreme.',
     'usage_meters' => 'Бројачи потрошње',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Ново очитавање не може бити мање од претходног.',
+    'meter_reason_replacement' => 'Замена бројача',
+    'meter_reason_hardware_reset' => 'Ресет хардвера',
+    'meter_reason_counter_rollover' => 'Прелив бројача',
+    'reset_or_replace_meter' => 'Ресетуј или замени бројач',
+    'confirm_reset' => 'Потврди ресет',
+    'new_meter_baseline' => 'Почетна вредност новог бројача',
+    'the_meter_has_no_baseline_reading_yet' => 'Прво забележите прво очитавање бројача.',
+    'generation' => 'Генерација',
+    'cumulative_usage' => 'Кумулативна потрошња',
 ];

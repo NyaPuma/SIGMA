@@ -49,21 +49,48 @@ function renderCurrent(current) {
         }
 
         if (metaElement) {
+            const i18n = window.SGM_UI_I18N || {};
             metaElement.textContent = reading
-                ? [String(reading.recorded_at || '').slice(0, 10), reading.recorded_by_name].filter(Boolean).join(' · ')
+                ? [
+                    String(reading.recorded_at || '').slice(0, 10),
+                    reading.recorded_by_name,
+                    `${i18n.generation || 'Generation'} ${reading.meter_generation ?? 1}`,
+                    `${i18n.cumulativeUsage || 'Accumulated usage'} ${reading.cumulative_value ?? reading.value}`,
+                ].filter(Boolean).join(' · ')
                 : '';
         }
     }
 }
 
-function renderHistory(entries, append) {
+function renderResets(resets) {
+    const i18n = window.SGM_UI_I18N || {};
+
+    return (Array.isArray(resets) ? resets : []).map((reset) => `
+        <div class="rounded-xl border border-warning/40 bg-warning/5 px-3 py-2">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-warning">${escapeHtml(reset.reason_label || reset.reason)}</span>
+                <span class="font-mono text-xs text-[var(--text)]">gen ${escapeHtml(String(reset.previous_generation))} &rarr; ${escapeHtml(String(reset.new_generation))}</span>
+            </div>
+            <div class="mt-0.5 text-[10px] text-[var(--text-soft)]">
+                ${escapeHtml(String(reset.previous_raw_value))} &rarr; ${escapeHtml(String(reset.new_baseline_value))} · ${escapeHtml(i18n.cumulativeUsage || 'Accumulated usage')} ${escapeHtml(String(reset.previous_cumulative_value))}
+            </div>
+            <div class="mt-0.5 text-[10px] text-[var(--text-soft)]">
+                ${escapeHtml(String(reset.recorded_at || '').replace('T', ' ').slice(0, 16))}${reset.recorded_by_name ? ` · ${escapeHtml(reset.recorded_by_name)}` : ''}
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderHistory(entries, append, resets = []) {
     const list = document.getElementById('meterHistory');
     if (!list) return;
 
-    if (!append) list.innerHTML = '';
+    if (!append) list.innerHTML = renderResets(resets);
 
     if (!entries.length && !append) {
-        list.innerHTML = `<p class="text-xs italic text-[var(--text-soft)]">${escapeHtml(window.SGM_UI_I18N?.noResults || 'No results')}</p>`;
+        if (!resets.length) {
+            list.innerHTML = `<p class="text-xs italic text-[var(--text-soft)]">${escapeHtml(window.SGM_UI_I18N?.noResults || 'No results')}</p>`;
+        }
         return;
     }
 
@@ -74,7 +101,7 @@ function renderHistory(entries, append) {
                 <span class="font-mono text-xs text-[var(--text)]">${escapeHtml(String(entry.value))}${entry.unit ? ` ${escapeHtml(entry.unit)}` : ''}</span>
             </div>
             <div class="mt-0.5 flex items-center justify-between gap-2 text-[10px] text-[var(--text-soft)]">
-                <span>${escapeHtml(String(entry.recorded_at || '').replace('T', ' ').slice(0, 16))}${entry.recorded_by_name ? ` · ${escapeHtml(entry.recorded_by_name)}` : ''}</span>
+                <span>${escapeHtml(String(entry.recorded_at || '').replace('T', ' ').slice(0, 16))}${entry.recorded_by_name ? ` · ${escapeHtml(entry.recorded_by_name)}` : ''} · gen ${escapeHtml(String(entry.meter_generation ?? 1))} · ${escapeHtml(String(entry.cumulative_value ?? entry.value))}</span>
                 ${entry.notes ? `<span class="truncate">${escapeHtml(entry.notes)}</span>` : ''}
             </div>
         </div>
@@ -95,7 +122,7 @@ async function load(page = 1, append = false) {
         const data = await response.json();
 
         renderCurrent(data.current);
-        renderHistory(data.readings?.data || [], append);
+        renderHistory(data.readings?.data || [], append, data.resets || []);
 
         nextPage = data.readings?.next_page_url ? page + 1 : null;
         document.getElementById('meterLoadMore')?.classList.toggle('hidden', nextPage === null);
@@ -137,9 +164,58 @@ async function submit(form) {
     }
 }
 
+async function submitReset(form) {
+    const element = root();
+    if (!element) return;
+
+    const data = new FormData(form);
+    const feedbackEl = document.getElementById('meterResetFeedback');
+
+    try {
+        const response = await fetch(`${element.dataset.urlIndex}/reset`, {
+            method: 'POST',
+            headers: headers(),
+            body: JSON.stringify({
+                meter_type: String(data.get('meter_type') || ''),
+                baseline_value: String(data.get('baseline_value') || '').trim(),
+                reason: String(data.get('reason') || ''),
+                notes: String(data.get('notes') || '').trim() || null,
+            }),
+        });
+
+        const payload = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            const firstError = Object.values(payload.errors || {})?.[0]?.[0];
+            if (feedbackEl) {
+                feedbackEl.textContent = firstError || payload.message || 'Unable to save the data at the moment.';
+                feedbackEl.className = 'text-xs font-medium text-danger';
+            }
+            return;
+        }
+
+        form.reset();
+        if (feedbackEl) {
+            feedbackEl.textContent = payload.message || 'Saved successfully!';
+            feedbackEl.className = 'text-xs font-medium text-success';
+        }
+        await load(1);
+    } catch (e) {
+        if (feedbackEl) {
+            feedbackEl.textContent = 'Unable to save the data at the moment.';
+            feedbackEl.className = 'text-xs font-medium text-danger';
+        }
+    }
+}
+
 export function initEquipmentMeters() {
     const element = root();
     if (!element) return;
+
+    document.getElementById('meterResetForm')?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        submitReset(event.target);
+    });
 
     document.getElementById('meterForm')?.addEventListener('submit', (event) => {
         event.preventDefault();

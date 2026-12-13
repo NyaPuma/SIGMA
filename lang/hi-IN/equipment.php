@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'खराबी रिपोर्ट करने के कोड — हर उपकरण के पास लगाएँ।',
     'usage_meters' => 'उपयोग मीटर',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'नई रीडिंग पिछली रीडिंग से कम नहीं हो सकती।',
+    'meter_reason_replacement' => 'मीटर प्रतिस्थापन',
+    'meter_reason_hardware_reset' => 'हार्डवेयर रीसेट',
+    'meter_reason_counter_rollover' => 'काउंटर ओवरफ़्लो',
+    'reset_or_replace_meter' => 'मीटर रीसेट या बदलें',
+    'confirm_reset' => 'रीसेट की पुष्टि करें',
+    'new_meter_baseline' => 'नए मीटर का प्रारंभिक मान',
+    'the_meter_has_no_baseline_reading_yet' => 'इस मीटर को रीसेट करने से पहले पहली रीडिंग दर्ज करें।',
+    'generation' => 'पीढ़ी',
+    'cumulative_usage' => 'संचित उपयोग',
 ];

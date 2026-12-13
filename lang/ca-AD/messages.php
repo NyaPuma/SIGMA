@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'Connexió establerta correctament',
     'service_verification' => 'Verificació del servei',
     'meter_reading_recorded_successfully' => 'La lectura del comptador s\'ha registrat.',
+    'meter_reset_recorded_successfully' => 'Reinici del comptador registrat.',
 ];

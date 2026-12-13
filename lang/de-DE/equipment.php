@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Codes zur Störungsmeldung — neben jedem Gerät anbringen.',
     'usage_meters' => 'Nutzungszähler',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Der neue Stand darf nicht niedriger sein als der vorherige.',
+    'meter_reason_replacement' => 'Zählertausch',
+    'meter_reason_hardware_reset' => 'Hardware-Reset',
+    'meter_reason_counter_rollover' => 'Zählerüberlauf',
+    'reset_or_replace_meter' => 'Zähler zurücksetzen oder tauschen',
+    'confirm_reset' => 'Zurücksetzen bestätigen',
+    'new_meter_baseline' => 'Startwert des neuen Zählers',
+    'the_meter_has_no_baseline_reading_yet' => 'Erfassen Sie zuerst einen Zählerstand, bevor Sie diesen Zähler zurücksetzen.',
+    'generation' => 'Generation',
+    'cumulative_usage' => 'Kumulierte Nutzung',
 ];

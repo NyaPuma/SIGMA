@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Kódok meghibásodások bejelentéséhez — helyezze ki minden eszköz mellé.',
     'usage_meters' => 'Használatmérők',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Az új érték nem lehet kisebb az előzőnél.',
+    'meter_reason_replacement' => 'Mérő cseréje',
+    'meter_reason_hardware_reset' => 'Hardver újraindítás',
+    'meter_reason_counter_rollover' => 'Számláló túlcsordulás',
+    'reset_or_replace_meter' => 'Mérő visszaállítása vagy cseréje',
+    'confirm_reset' => 'Visszaállítás megerősítése',
+    'new_meter_baseline' => 'Az új mérő kezdőértéke',
+    'the_meter_has_no_baseline_reading_yet' => 'Rögzítsen egy első mérőállást a visszaállítás előtt.',
+    'generation' => 'Generáció',
+    'cumulative_usage' => 'Halmozott használat',
 ];

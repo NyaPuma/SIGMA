@@ -119,4 +119,5 @@ Protett globalment permezz tal-middleware u vverifikat permezz tal-Policy.',
     'connection_established_successfully' => 'Konnessjoni stabbilita b’suċċess',
     'service_verification' => 'Verifika tas-Servizz',
     'meter_reading_recorded_successfully' => 'Il-qari ġie rreġistrat.',
+    'meter_reset_recorded_successfully' => 'Ir-reset tal-meter ġie rreġistrat.',
 ];

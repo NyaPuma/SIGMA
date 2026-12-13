@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Šifre za prijavu kvara — zalijepite ih uz svaku opremu.',
     'usage_meters' => 'Brojila potrošnje',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Novo očitanje ne može biti manje od prethodnog.',
+    'meter_reason_replacement' => 'Zamjena brojila',
+    'meter_reason_hardware_reset' => 'Reset hardvera',
+    'meter_reason_counter_rollover' => 'Preljev brojila',
+    'reset_or_replace_meter' => 'Resetuj ili zamijeni brojilo',
+    'confirm_reset' => 'Potvrdi reset',
+    'new_meter_baseline' => 'Početna vrijednost novog brojila',
+    'the_meter_has_no_baseline_reading_yet' => 'Prvo zabilježite prvo očitanje brojača.',
+    'generation' => 'Generacija',
+    'cumulative_usage' => 'Kumulativna potrošnja',
 ];

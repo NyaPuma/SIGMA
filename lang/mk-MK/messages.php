@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'Врската е успешно воспоставена',
     'service_verification' => 'Проверка на услугата',
     'meter_reading_recorded_successfully' => 'Читањето е зачувано.',
+    'meter_reset_recorded_successfully' => 'Ресетирањето е зачувано.',
 ];

@@ -119,4 +119,5 @@ return [
     'connection_established_successfully' => 'Злучэнне паспяхова ўсталявана',
     'service_verification' => 'Праверка сэрвісу',
     'meter_reading_recorded_successfully' => 'Паказчык захаваны.',
+    'meter_reset_recorded_successfully' => 'Скід лічыльніка захаваны.',
 ];

@@ -119,4 +119,5 @@ return [
     'connection_established_successfully' => 'Връзката е успешно установена',
     'service_verification' => 'Проверка на услугата',
     'meter_reading_recorded_successfully' => 'Отчитането на брояча е записано.',
+    'meter_reset_recorded_successfully' => 'Нулирането на брояча е записано.',
 ];

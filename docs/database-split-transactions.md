@@ -8,6 +8,8 @@ commits.
 
 ## Usage-based preventive scheduling
 
+`ResetEquipmentMeterAction` writes the meter generation, the baseline reading and the lifecycle event inside one `assets` transaction; its audit row goes to `platform` after commit.
+
 `UsageBasedPreventiveMaintenanceScheduler` reads the latest `equipment_meter_readings` row from `assets` and performs all writes (plan threshold, meter occurrence, ticket) inside one `maintenance` transaction - no distributed transaction. Audit and notification writes to `platform` keep their after-commit behaviour.
 
 ## Deferred platform writes

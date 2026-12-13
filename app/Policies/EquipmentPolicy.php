@@ -67,6 +67,15 @@ final class EquipmentPolicy
     }
 
     /**
+     * Whether the user may reset/replace a physical meter. A separate ability
+     * so the role list can be tightened without touching reading permissions.
+     */
+    public function resetMeter(User $user, Equipment $equipment): bool
+    {
+        return $user->isAdmin() || $user->isTechnician();
+    }
+
+    /**
      * Custom method kept for compatibility.
      */
     public function manage(User $user, ?Equipment $equipment = null): bool

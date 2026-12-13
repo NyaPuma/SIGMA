@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Koder til fejlrapportering — sættes op ved siden af hvert udstyr.',
     'usage_meters' => 'Forbrugsmålere',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Den nye aflæsning må ikke være lavere end den forrige.',
+    'meter_reason_replacement' => 'Udskiftning af måler',
+    'meter_reason_hardware_reset' => 'Hardwarenulstilling',
+    'meter_reason_counter_rollover' => 'Tælleroverløb',
+    'reset_or_replace_meter' => 'Nulstil eller udskift måler',
+    'confirm_reset' => 'Bekræft nulstilling',
+    'new_meter_baseline' => 'Ny måler startværdi',
+    'the_meter_has_no_baseline_reading_yet' => 'Registrér en første aflæsning, før måleren nulstilles.',
+    'generation' => 'Generation',
+    'cumulative_usage' => 'Akkumuleret brug',
 ];

@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Codes om storingen te melden — ophangen naast elk apparaat.',
     'usage_meters' => 'Gebruiksmeters',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'De nieuwe stand mag niet lager zijn dan de vorige.',
+    'meter_reason_replacement' => 'Meter vervangen',
+    'meter_reason_hardware_reset' => 'Hardware-reset',
+    'meter_reason_counter_rollover' => 'Telleroverloop',
+    'reset_or_replace_meter' => 'Meter resetten of vervangen',
+    'confirm_reset' => 'Reset bevestigen',
+    'new_meter_baseline' => 'Beginwaarde nieuwe meter',
+    'the_meter_has_no_baseline_reading_yet' => 'Leg eerst een meterstand vast voordat u deze meter reset.',
+    'generation' => 'Generatie',
+    'cumulative_usage' => 'Gecumuleerd gebruik',
 ];

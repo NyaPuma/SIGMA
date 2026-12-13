@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Mã để báo sự cố — dán cạnh mỗi thiết bị.',
     'usage_meters' => 'Đồng hồ sử dụng',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Chỉ số mới không được nhỏ hơn chỉ số trước đó.',
+    'meter_reason_replacement' => 'Thay đồng hồ',
+    'meter_reason_hardware_reset' => 'Đặt lại phần cứng',
+    'meter_reason_counter_rollover' => 'Tràn bộ đếm',
+    'reset_or_replace_meter' => 'Đặt lại hoặc thay đồng hồ',
+    'confirm_reset' => 'Xác nhận đặt lại',
+    'new_meter_baseline' => 'Giá trị đầu của đồng hồ mới',
+    'the_meter_has_no_baseline_reading_yet' => 'Ghi chỉ số đầu tiên trước khi đặt lại đồng hồ.',
+    'generation' => 'Thế hệ',
+    'cumulative_usage' => 'Mức sử dụng tích lũy',
 ];

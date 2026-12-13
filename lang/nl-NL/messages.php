@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'Verbinding met succes tot stand gebracht',
     'service_verification' => 'Serviceverificatie',
     'meter_reading_recorded_successfully' => 'Meterstand succesvol vastgelegd.',
+    'meter_reset_recorded_successfully' => 'Meterreset vastgelegd.',
 ];

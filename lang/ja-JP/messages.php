@@ -119,4 +119,5 @@ return [
     'connection_established_successfully' => '接続が正常に確立されました',
     'service_verification' => 'サービス検証',
     'meter_reading_recorded_successfully' => '測定値を記録しました。',
+    'meter_reset_recorded_successfully' => 'メーターのリセットを記録しました。',
 ];

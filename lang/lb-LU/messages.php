@@ -119,4 +119,5 @@ Global iwwer Middleware geschéiert an iwwer eng Policy préifbar.',
     'connection_established_successfully' => 'Verbindung erfollegräich hiergestallt',
     'service_verification' => 'Iwwerpréiwung vum Service',
     'meter_reading_recorded_successfully' => 'De Stand gouf gespäichert.',
+    'meter_reset_recorded_successfully' => 'Ziler-Reset gespäichert.',
 ];

@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'Verbindung erfolgreich hergestellt',
     'service_verification' => 'Überprüfung des Dienstes',
     'meter_reading_recorded_successfully' => 'Zählerstand erfolgreich erfasst.',
+    'meter_reset_recorded_successfully' => 'Zähler-Reset erfolgreich erfasst.',
 ];

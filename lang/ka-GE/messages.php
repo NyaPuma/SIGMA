@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'კავშირი წარმატებით დამდგარა',
     'service_verification' => 'სერვისის შემოწმება',
     'meter_reading_recorded_successfully' => 'მაჩვენებელი შენახულია.',
+    'meter_reset_recorded_successfully' => 'მრიცხველის გადატვირთვა შენახულია.',
 ];

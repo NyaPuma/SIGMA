@@ -119,4 +119,5 @@ return [
     'connection_established_successfully' => 'เชื่อมต่อเรียบร้อยแล้ว',
     'service_verification' => 'การตรวจสอบบริการ',
     'meter_reading_recorded_successfully' => 'บันทึกค่าที่อ่านแล้ว',
+    'meter_reset_recorded_successfully' => 'บันทึกการรีเซ็ตมิเตอร์แล้ว.',
 ];

@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'کدهای گزارش خرابی — کنار هر تجهیز نصب شود.',
     'usage_meters' => 'شمارنده‌های مصرف',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'خوانش جدید نمی‌تواند کمتر از خوانش قبلی باشد.',
+    'meter_reason_replacement' => 'تعویض شمارنده',
+    'meter_reason_hardware_reset' => 'بازنشانی سخت‌افزار',
+    'meter_reason_counter_rollover' => 'سرریز شمارنده',
+    'reset_or_replace_meter' => 'بازنشانی یا تعویض شمارنده',
+    'confirm_reset' => 'تأیید بازنشانی',
+    'new_meter_baseline' => 'مقدار اولیه شمارنده جدید',
+    'the_meter_has_no_baseline_reading_yet' => 'پیش از بازنشانی، اولین خوانش را ثبت کنید.',
+    'generation' => 'نسل',
+    'cumulative_usage' => 'مصرف تجمعی',
 ];

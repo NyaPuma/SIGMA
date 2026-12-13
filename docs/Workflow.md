@@ -116,6 +116,16 @@ At most one occurrence per plan per run and at most `limit` tickets per run, old
 
 ### Limitations
 
-- Meter resets/replacements still require a future audited workflow.
 - Catch-up is intentionally one occurrence per plan per run.
+
+---
+
+## Equipment meter lifecycle (generations)
+
+- **Raw value** is what the physical meter displays. **Cumulative usage** is the equipment's logical usage and never decreases: `cumulative = generation offset + raw`.
+- A **reset, replacement or counter rollover** (`POST /equipments/{equipment}/meter-readings/reset`) creates an immutable `equipment_meter_resets` event and a baseline reading in a new generation. The offset keeps the cumulative usage continuous, so preventive thresholds stay valid.
+- Reasons: `replacement`, `hardware_reset`, `counter_rollover`. A reset requires an existing baseline reading; the first reading must use the normal reading workflow.
+- Readings are monotonic **within** a generation; a new generation accepts lower raw values. Equal values are accepted, fractional cycles are not.
+- Authorized: administrators and technicians (equipment policy `resetMeter`); operators cannot record or reset. The reset event is audited after commit.
+- A reset never generates a preventive ticket and never changes `next_due_value`; the next threshold is reached after the remaining usage.
 

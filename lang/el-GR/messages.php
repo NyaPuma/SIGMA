@@ -119,4 +119,5 @@ return [
     'connection_established_successfully' => 'Η σύνδεση δημιουργήθηκε με επιτυχία',
     'service_verification' => 'Έλεγχος Υπηρεσίας',
     'meter_reading_recorded_successfully' => 'Η μέτρηση του μετρητή καταχωρήθηκε.',
+    'meter_reset_recorded_successfully' => 'Η επαναφορά του μετρητή καταχωρήθηκε.',
 ];
