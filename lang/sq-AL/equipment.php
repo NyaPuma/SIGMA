@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'P.sh.: ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'P.sh.: Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Kodet për raportimin e defekteve — vendos pranë çdo pajisjeje.',
+    'usage_meters' => 'Matësat e përdorimit',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'Leximi i ri nuk mund të jetë më i vogël se ai i mëparshmi.',
 ];

@@ -117,4 +117,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Ky është një provë validimi strukturor e dërguar për të konfirmuar integrimin e saktë, kredencialet dhe dorëzimin e mesazheve në platformë.',
     'connection_established_successfully' => 'Lidhja u vendos me sukses',
     'service_verification' => 'Verifikimi i shërbimit',
+    'meter_reading_recorded_successfully' => 'Leximi u regjistrua.',
 ];

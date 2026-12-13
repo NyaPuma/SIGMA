@@ -118,4 +118,5 @@ Beskyttet globalt via mellomvare og kontrollert via Policy.',
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Dette er en strukturvalidering som er sendt ut for å bekrefte korrekt integrasjon, autentisering og levering av meldinger på plattformen.',
     'connection_established_successfully' => 'Tilkobling vellykket',
     'service_verification' => 'Verifisering av tjenesten',
+    'meter_reading_recorded_successfully' => 'Avlesningen ble registrert.',
 ];

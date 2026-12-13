@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Pole :attribute nie może mieć więcej niż :max znaków.',
     'the_attribute_field_is_mandatory' => 'Pole :attribute jest wymagane.',
     'the_quantity_must_be_a_positive_integer' => 'Ilość musi być dodatnią liczbą całkowitą.',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Wartość musi być liczbą dodatnią z maksymalnie dwoma miejscami po przecinku (liczby całkowite dla cykli).',
 ];

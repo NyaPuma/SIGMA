@@ -118,4 +118,5 @@ Protett globalment permezz tal-middleware u vverifikat permezz tal-Policy.',
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Dan huwa bagħit ta’ validazzjoni strutturali mibgħut biex tiġi kkonfermata l-integrazzjoni, l-awtentikazzjoni u l-kunsinna t-tajba tal-messaġġi fuq il-pjattaforma.',
     'connection_established_successfully' => 'Konnessjoni stabbilita b’suċċess',
     'service_verification' => 'Verifika tas-Servizz',
+    'meter_reading_recorded_successfully' => 'Il-qari ġie rreġistrat.',
 ];

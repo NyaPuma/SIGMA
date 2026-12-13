@@ -50,7 +50,7 @@ Active maintenance plans whose interval type is `days` are evaluated by the sche
 
 - A plan stores its next due date (`maintenance_plans.next_due_date`). A new day-based plan starts at creation + interval; a plan edited to another interval is recomputed from its last occurrence (or today) + the new interval.
 - An overdue plan keeps its overdue date on edit, so pending work is never hidden.
-- Switching a plan to `usage_hours` or `cycles` clears the due date: those types are not scheduled automatically because the project has no equipment usage-meter or cycle-reading subsystem.
+- Switching a plan to `usage_hours` or `cycles` clears the due date: those types are not scheduled automatically yet. Equipment usage readings (operating hours / cycles) can now be recorded from the equipment page, but integrating them into the scheduler is Phase 15.
 - The next due date is always **the due date + interval** (never "today + interval"), so a late scheduler run does not drift the schedule.
 
 ### Generation

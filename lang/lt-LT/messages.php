@@ -118,4 +118,5 @@ Globaliai apsaugomas per middleware ir tikrinamas per Policy.',
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Tai struktūrinio tikrinimo pranešimas, siųstas norint patvirtinti taisyklingą integraciją, autentifikavimą ir žinučių pristatymą platformoje.',
     'connection_established_successfully' => 'Ryšys sėkmingai užmegztas',
     'service_verification' => 'Paslaugos tikrinimas',
+    'meter_reading_recorded_successfully' => 'Rodmuo išsaugotas.',
 ];

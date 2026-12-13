@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => '示例：ThinkPad X1 Carbon',
     'ex_lenovo_group' => '示例：Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => '用于报告故障的代码 — 请张贴在每台设备旁。',
+    'usage_meters' => '使用计量',
+    'the_reading_cannot_be_lower_than_the_previous_one' => '新读数不能小于上一次读数。',
 ];

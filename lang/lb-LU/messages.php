@@ -118,4 +118,5 @@ Global iwwer Middleware geschéiert an iwwer eng Policy préifbar.',
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Dëst ass e Test vun der struktureller Validatioun, deen verschéckt gouf, fir déi richteg Integratioun, Authentifikatioun an d’Liwwerung vun den Noriichten op der Plattform ze bestätegen.',
     'connection_established_successfully' => 'Verbindung erfollegräich hiergestallt',
     'service_verification' => 'Iwwerpréiwung vum Service',
+    'meter_reading_recorded_successfully' => 'De Stand gouf gespäichert.',
 ];

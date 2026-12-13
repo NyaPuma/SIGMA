@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'فیلد :attribute نمی‌تواند بیش از :max کاراکتر داشته باشد.',
     'the_attribute_field_is_mandatory' => 'فیلد :attribute الزامی است.',
     'the_quantity_must_be_a_positive_integer' => 'مقدار باید یک عدد صحیح مثبت باشد.',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => 'مقدار باید عددی مثبت با حداکثر دو رقم اعشار باشد (برای چرخه‌ها عدد صحیح).',
 ];

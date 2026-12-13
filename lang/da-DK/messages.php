@@ -117,4 +117,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Dette er en strukturel valideringstest, der er sendt for at bekræfte korrekt integration, autentifikation og levering af beskeder på platformen.',
     'connection_established_successfully' => 'Forbindelse etableret',
     'service_verification' => 'Verificering af tjenesten',
+    'meter_reading_recorded_successfully' => 'Måleraflæsningen blev registreret.',
 ];

@@ -118,4 +118,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Це тестовий запуск структурної валідації, надісланий для підтвердження правильної інтеграції, автентифікації та доставки повідомлень на платформі.',
     'connection_established_successfully' => 'З’єднання успішно встановлено',
     'service_verification' => 'Перевірка сервісу',
+    'meter_reading_recorded_successfully' => 'Показник лічильника збережено.',
 ];

@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => ':attribute alanı en fazla :max karakter içerebilir.',
     'the_attribute_field_is_mandatory' => ':attribute alanının doldurulması zorunludur.',
     'the_quantity_must_be_a_positive_integer' => 'Miktar pozitif bir tam sayı olmalıdır.',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Değer en fazla iki ondalık basamaklı pozitif bir sayı olmalıdır (döngüler için tam sayı).',
 ];

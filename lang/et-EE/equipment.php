@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'Nt: ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'Nt: Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Koodid rikete teatamiseks — kleebi iga seadme juurde.',
+    'usage_meters' => 'Kasutusloendurid',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'Uus näit ei tohi olla väiksem kui eelmine.',
 ];

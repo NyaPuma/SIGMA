@@ -118,4 +118,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => '這是一則已傳送的結構驗證觸發，用於確認平台上的整合、身分驗證與訊息傳遞均正確無誤。',
     'connection_established_successfully' => '連線已成功建立',
     'service_verification' => '服務驗證',
+    'meter_reading_recorded_successfully' => '讀數已記錄。',
 ];

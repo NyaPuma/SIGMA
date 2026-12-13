@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Polje :attribute ne sme imati više od :max znakova.',
     'the_attribute_field_is_mandatory' => 'Polje :attribute je obavezno za unos.',
     'the_quantity_must_be_a_positive_integer' => 'Количина мора бити позитиван цео број.',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Вредност мора бити позитиван број са највише две децимале (цели бројеви за циклусе).',
 ];

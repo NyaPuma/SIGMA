@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Полето :attribute не смее да има повеќе од :max знаци.',
     'the_attribute_field_is_mandatory' => 'Полето :attribute мора да се пополни.',
     'the_quantity_must_be_a_positive_integer' => 'Количината мора да биде позитивен цел број.',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Вредноста мора да биде позитивен број со најмногу две децимали (цели броеви за циклуси).',
 ];

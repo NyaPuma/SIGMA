@@ -117,4 +117,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'To je preizkus strukturne validacije, poslan za potrditev pravilne integracije, preverjanja pristnosti in dostave sporočil na platformi.',
     'connection_established_successfully' => 'Povezava uspešno vzpostavljena',
     'service_verification' => 'Preverjanje storitve',
+    'meter_reading_recorded_successfully' => 'Odčitek je bil shranjen.',
 ];

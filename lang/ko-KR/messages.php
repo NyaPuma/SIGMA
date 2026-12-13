@@ -118,4 +118,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => '이는 플랫폼에서의 올바른 통합, 인증 및 메시지 전달을 확인하기 위해 전송된 구조 검증 트리거입니다.',
     'connection_established_successfully' => '연결이 성공적으로 설정되었습니다',
     'service_verification' => '서비스 검증',
+    'meter_reading_recorded_successfully' => '측정값이 기록되었습니다.',
 ];

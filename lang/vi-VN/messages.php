@@ -118,4 +118,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Đây là bản kiểm tra tính hợp lệ về cấu trúc được gửi đi nhằm xác nhận rằng việc tích hợp, xác thực và phân phối tin nhắn trên nền tảng được thực hiện chính xác.',
     'connection_established_successfully' => 'Kết nối được thiết lập thành công',
     'service_verification' => 'Xác minh dịch vụ',
+    'meter_reading_recorded_successfully' => 'Đã ghi chỉ số.',
 ];

@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'A(z) :attribute mező legfeljebb :max karaktert tartalmazhat.',
     'the_attribute_field_is_mandatory' => 'A(z) :attribute mező kitöltése kötelező.',
     'the_quantity_must_be_a_positive_integer' => 'A mennyiségnek pozitív egész számnak kell lennie.',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Az értéknek pozitív számnak kell lennie legfeljebb két tizedesjeggyel (ciklusoknál egész szám).',
 ];

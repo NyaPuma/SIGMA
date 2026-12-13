@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Поле :attribute не має перевищувати :max символів.',
     'the_attribute_field_is_mandatory' => 'Поле :attribute є обов’язковим для заповнення.',
     'the_quantity_must_be_a_positive_integer' => 'Кількість має бути додатним цілим числом.',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Значення має бути додатним числом щонайбільше з двома знаками після коми (цілі числа для циклів).',
 ];

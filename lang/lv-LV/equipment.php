@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'Piemērs: ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'Piemērs: Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Kodi bojājumu pieteikšanai — piestipriniet pie katras iekārtas.',
+    'usage_meters' => 'Lietojuma skaitītāji',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'Jaunajam rādījumam jābūt ne mazākam par iepriekšējo.',
 ];

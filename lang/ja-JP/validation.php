@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => ':attribute フィールドは :max 文字を超えることはできません。',
     'the_attribute_field_is_mandatory' => ':attribute フィールドは必須です。',
     'the_quantity_must_be_a_positive_integer' => '数量は正の整数である必要があります。',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => '値は正の数で、小数は最大2桁までです（サイクル数は整数）。',
 ];

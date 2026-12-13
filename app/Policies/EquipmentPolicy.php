@@ -50,6 +50,23 @@ final class EquipmentPolicy
     }
 
     /**
+     * Whether the user may inspect meter readings of this equipment.
+     */
+    public function viewMeterReadings(User $user, Equipment $equipment): bool
+    {
+        return $this->view($user, $equipment);
+    }
+
+    /**
+     * Whether the user may record meter readings: administrators and
+     * technicians, never operators.
+     */
+    public function recordMeterReading(User $user, Equipment $equipment): bool
+    {
+        return $user->isAdmin() || $user->isTechnician();
+    }
+
+    /**
      * Custom method kept for compatibility.
      */
     public function manage(User $user, ?Equipment $equipment = null): bool

@@ -7,6 +7,7 @@ use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\AuditController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\EquipmentMeterReadingController;
 use App\Http\Controllers\ExportDownloadController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\MaintenancePlanController;
@@ -167,6 +168,13 @@ Route::middleware(['custom.auth'])->group(function () {
     Route::get('/ui/equipments/{equipment}/edit', [UiController::class, 'equipmentEdit'])
         ->name('ui.equipments.edit')
         ->middleware('role:admin');
+
+    // --- Equipment: usage meter readings (append-only) ---
+    Route::get('/equipments/{equipment}/meter-readings', [EquipmentMeterReadingController::class, 'index'])
+        ->name('equipments.meter-readings.index');
+    Route::post('/equipments/{equipment}/meter-readings', [EquipmentMeterReadingController::class, 'store'])
+        ->name('equipments.meter-readings.store')
+        ->middleware('rate.limit:30,1');
 
     // --- Rooms ---
     Route::get('/ui/rooms', [UiController::class, 'rooms'])->name('ui.rooms');

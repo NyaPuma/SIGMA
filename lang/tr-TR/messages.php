@@ -118,4 +118,5 @@ Middleware üzerinden genel olarak korunur ve Policy üzerinden doğrulanır.',
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Bu, platformda doğru entegrasyonu, kimlik doğrulamayı ve mesaj iletimini doğrulamak için gönderilen yapısal bir doğrulama tetiklemesidir.',
     'connection_established_successfully' => 'Bağlantı Başarıyla Kuruldu',
     'service_verification' => 'Hizmet Doğrulaması',
+    'meter_reading_recorded_successfully' => 'Sayaç değeri kaydedildi.',
 ];

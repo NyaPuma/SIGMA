@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Feltet :attribute må ikke have mere end :max tegn.',
     'the_attribute_field_is_mandatory' => 'Feltet :attribute er obligatorisk.',
     'the_quantity_must_be_a_positive_integer' => 'Antallet skal være et positivt heltal.',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Værdien skal være et positivt tal med højst to decimaler (hele tal for cyklusser).',
 ];

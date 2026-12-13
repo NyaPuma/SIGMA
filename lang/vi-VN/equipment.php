@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'Ví dụ: ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'Ví dụ: Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Mã để báo sự cố — dán cạnh mỗi thiết bị.',
+    'usage_meters' => 'Đồng hồ sử dụng',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'Chỉ số mới không được nhỏ hơn chỉ số trước đó.',
 ];

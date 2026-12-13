@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'مثال: ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'مثال: Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'کدهای گزارش خرابی — کنار هر تجهیز نصب شود.',
+    'usage_meters' => 'شمارنده‌های مصرف',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'خوانش جدید نمی‌تواند کمتر از خوانش قبلی باشد.',
 ];

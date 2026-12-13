@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => '例：ThinkPad X1 Carbon',
     'ex_lenovo_group' => '例：Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => '故障報告用のコード — 各設備の見える場所に掲示してください。',
+    'usage_meters' => '使用量メーター',
+    'the_reading_cannot_be_lower_than_the_previous_one' => '新しい測定値は前回より小さくできません。',
 ];

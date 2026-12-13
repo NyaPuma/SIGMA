@@ -117,4 +117,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Ez egy strukturális validációs kiküldés, amelyet a megfelelő integráció, hitelesítés és üzenetkézbesítés megerősítésére küldtek a platformon.',
     'connection_established_successfully' => 'A kapcsolat sikeresen létesült',
     'service_verification' => 'Szolgáltatás ellenőrzése',
+    'meter_reading_recorded_successfully' => 'A mérőállás rögzítése megtörtént.',
 ];

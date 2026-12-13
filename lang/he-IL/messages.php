@@ -118,4 +118,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'זוהי הפעלת בדיקת מבנה שנשלחה כדי לאשר את השילוב, את האימות ואת מסירת ההודעות בפלטפורמה.',
     'connection_established_successfully' => 'החיבור הוקם בהצלחה',
     'service_verification' => 'בדיקת שירות',
+    'meter_reading_recorded_successfully' => 'הקריאה נרשמה.',
 ];

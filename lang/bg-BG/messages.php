@@ -118,4 +118,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Това е тестово стартиране на структурна валидация, изпратено за да потвърди правилната интеграция, удостоверяването и доставката на съобщения в платформата.',
     'connection_established_successfully' => 'Връзката е успешно установена',
     'service_verification' => 'Проверка на услугата',
+    'meter_reading_recorded_successfully' => 'Отчитането на брояча е записано.',
 ];

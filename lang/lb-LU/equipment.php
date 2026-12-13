@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'z. B. ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'z. B. Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Code fir Pannen ze mellen — nieft all Equipement ophänken.',
+    'usage_meters' => 'Benotzungszieler',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'Den neie Stand däerf net méi kleng si wéi deen virdrun.',
 ];

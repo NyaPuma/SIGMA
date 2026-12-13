@@ -118,4 +118,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'これは、プラットフォーム上での正しい統合、認証、およびメッセージ配信を確認するために送信された構造検証用のトリガーです。',
     'connection_established_successfully' => '接続が正常に確立されました',
     'service_verification' => 'サービス検証',
+    'meter_reading_recorded_successfully' => '測定値を記録しました。',
 ];

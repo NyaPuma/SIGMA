@@ -37,18 +37,25 @@ trait Auditable
         // The `audits.event` schema accepts exactly these four values
         // (see 0001_01_01_000006_create_audits_table.php); without 'restored' here,
         // `$model->restore()` left no trace in the audit.
+        // Listen on the dispatcher directly instead of Model::{event}(): the
+        // static registration methods for `restored` only exist on models using
+        // SoftDeletes, and the __callStatic fallback instantiates the model
+        // while it is still booting (a re-entrant boot).
         foreach (['created', 'updated', 'deleted', 'restored'] as $event) {
-            call_user_func([static::class, $event], function (Model $model) use ($event): void {
-                try {
-                    self::createAudit($model, $event);
-                } catch (Throwable $e) {
-                    Log::warning('Audit trail failed', [
-                        'model' => get_class($model),
-                        'event' => $event,
-                        'error' => $e->getMessage(),
-                    ]);
+            static::getEventDispatcher()?->listen(
+                "eloquent.{$event}: ".static::class,
+                function (Model $model) use ($event): void {
+                    try {
+                        self::createAudit($model, $event);
+                    } catch (Throwable $e) {
+                        Log::warning('Audit trail failed', [
+                            'model' => get_class($model),
+                            'event' => $event,
+                            'error' => $e->getMessage(),
+                        ]);
+                    }
                 }
-            });
+            );
         }
     }
 

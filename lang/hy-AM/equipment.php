@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'Օրինակ՝ ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'Օրինակ՝ Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Սխալների մասին հաղորդելու կոդեր: Տեղադրեք դրանք յուրաքանչյուր սարքավորման կողքին:',
+    'usage_meters' => 'Օգտագործման հաշվիչներ',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'Նոր ցուցմունքը չի կարող փոքր լինել նախորդից։',
 ];

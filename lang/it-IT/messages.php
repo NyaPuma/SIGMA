@@ -117,4 +117,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Questo è un test di validazione strutturale inviato per confermare la corretta integrazione, autenticazione e consegna dei messaggi sulla piattaforma.',
     'connection_established_successfully' => 'Connessione stabilita con successo',
     'service_verification' => 'Verifica del servizio',
+    'meter_reading_recorded_successfully' => 'Lettura del contatore registrata correttamente.',
 ];

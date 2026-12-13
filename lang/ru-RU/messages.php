@@ -118,4 +118,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Это пробный запуск структурной валидации, отправленный для подтверждения правильной интеграции, аутентификации и доставки сообщений на платформе.',
     'connection_established_successfully' => 'Соединение успешно установлено',
     'service_verification' => 'Проверка сервиса',
+    'meter_reading_recorded_successfully' => 'Показание счетчика сохранено.',
 ];

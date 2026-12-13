@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Das Feld :attribute darf nicht mehr als :max Zeichen enthalten.',
     'the_attribute_field_is_mandatory' => 'Das Feld :attribute ist ein Pflichtfeld.',
     'the_quantity_must_be_a_positive_integer' => 'Die Menge muss eine positive ganze Zahl sein.',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Der Wert muss eine positive Zahl mit höchstens zwei Nachkommastellen sein (ganze Zahlen für Zyklen).',
 ];

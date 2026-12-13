@@ -117,4 +117,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Ова е тестно активирање на структурна валидација, испратено за да се потврди правилната интеграција, акредитацијата и доставката на пораки на платформата.',
     'connection_established_successfully' => 'Врската е успешно воспоставена',
     'service_verification' => 'Проверка на услугата',
+    'meter_reading_recorded_successfully' => 'Читањето е зачувано.',
 ];

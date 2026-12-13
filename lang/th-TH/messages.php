@@ -118,4 +118,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'นี่คือการส่งตรวจสอบโครงสร้าง เพื่อยืนยันว่าการผสานรวม การยืนยันตัวตน และการส่งข้อความบนแพลตฟอร์มทำงานได้อย่างถูกต้อง',
     'connection_established_successfully' => 'เชื่อมต่อเรียบร้อยแล้ว',
     'service_verification' => 'การตรวจสอบบริการ',
+    'meter_reading_recorded_successfully' => 'บันทึกค่าที่อ่านแล้ว',
 ];

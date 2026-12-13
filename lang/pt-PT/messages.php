@@ -118,4 +118,5 @@ Protegido globalmente via middleware e verificado via Policy.',
     'total_stock_value_total_parts_count_of_low_stock_parts_and_a' => 'Valor total do stock, total de peças, contagem de peças com stock baixo e lista de alertas.',
     'connection_established_successfully' => 'Ligação Estabelecida com Sucesso',
     'service_verification' => 'Verificação de Serviço',
+    'meter_reading_recorded_successfully' => 'Leitura do contador registada com sucesso.',
 ];

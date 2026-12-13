@@ -118,4 +118,5 @@ Protegido globalmente mediante middleware y verificado mediante Policy.',
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Esta es una prueba de validación estructural enviada para confirmar la correcta integración, autenticación y entrega de mensajes en la plataforma.',
     'connection_established_successfully' => 'Conexión establecida con éxito',
     'service_verification' => 'Verificación de servicio',
+    'meter_reading_recorded_successfully' => 'Lectura del medidor registrada correctamente.',
 ];

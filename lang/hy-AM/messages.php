@@ -117,4 +117,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Սա կառուցվածքային վավերացման փորձարկում է, որն ուղարկվել է՝ հարթակում հաղորդագրությունների ճիշտ ինտեգրումը, հավատարմագրումը և առաքումը հաստատելու համար։',
     'connection_established_successfully' => 'Կապը հաջողությամբ հաստատվեց',
     'service_verification' => 'Ծառայության ստուգում',
+    'meter_reading_recorded_successfully' => 'Ցուցմունքը գրանցվեց։',
 ];

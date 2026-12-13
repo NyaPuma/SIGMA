@@ -117,4 +117,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Jedná se o testovací odeslání strukturální validace, zaslané k potvrzení správné integrace, ověření a doručování zpráv na platformě.',
     'connection_established_successfully' => 'Připojení úspěšně navázáno',
     'service_verification' => 'Ověření služby',
+    'meter_reading_recorded_successfully' => 'Odečet byl úspěšně zaznamenán.',
 ];

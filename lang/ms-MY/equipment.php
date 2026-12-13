@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'Cth: ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'Cth: Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Kod untuk melaporkan kerosakan — tampal di sebelah setiap peralatan.',
+    'usage_meters' => 'Meter penggunaan',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'Bacaan baharu tidak boleh lebih rendah daripada yang sebelumnya.',
 ];

@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'उदा.: ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'उदा.: Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'खराबी रिपोर्ट करने के कोड — हर उपकरण के पास लगाएँ।',
+    'usage_meters' => 'उपयोग मीटर',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'नई रीडिंग पिछली रीडिंग से कम नहीं हो सकती।',
 ];

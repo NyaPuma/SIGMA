@@ -695,6 +695,134 @@
                 ]
             }
         },
+        "/equipments/{equipment}/meter-readings": {
+            "get": {
+                "tags": [
+                    "Equipment"
+                ],
+                "summary": "List an equipment item meter readings",
+                "description": "Latest reading of each meter type plus the paginated history.",
+                "operationId": "2ce747f65df81dc1127ba8a44b00d72a",
+                "parameters": [
+                    {
+                        "name": "equipment",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "meter_type",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "usage_hours",
+                                "cycles"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Latest readings, paginated history and whether the user may record"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Equipment not found"
+                    }
+                },
+                "security": [
+                    {
+                        "X-Auth-Token": []
+                    },
+                    {
+                        "BearerAuth": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Equipment"
+                ],
+                "summary": "Record an equipment meter reading",
+                "description": "Records a new cumulative reading.",
+                "operationId": "03ca502dbf8d69040d804cccf92cb400",
+                "parameters": [
+                    {
+                        "name": "equipment",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "meter_type",
+                                    "value"
+                                ],
+                                "properties": {
+                                    "meter_type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "usage_hours",
+                                            "cycles"
+                                        ]
+                                    },
+                                    "value": {
+                                        "description": "Cumulative value: up to two decimals for usage_hours, a whole number for cycles",
+                                        "type": "string",
+                                        "example": "1250.50"
+                                    },
+                                    "notes": {
+                                        "type": "string",
+                                        "maxLength": 500
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Reading recorded"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "422": {
+                        "description": "Validation error or a reading lower than the previous one"
+                    }
+                },
+                "security": [
+                    {
+                        "X-Auth-Token": []
+                    },
+                    {
+                        "BearerAuth": []
+                    }
+                ]
+            }
+        },
         "/admin/maintenance-plans": {
             "get": {
                 "tags": [
@@ -2876,6 +3004,10 @@
         {
             "name": "Admin",
             "description": "Admin"
+        },
+        {
+            "name": "Equipment",
+            "description": "Equipment"
         },
         {
             "name": "Notifications",

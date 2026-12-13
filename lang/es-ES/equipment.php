@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'Ej: ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'Ej: Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Códigos para comunicar averías — colocar junto a cada equipo.',
+    'usage_meters' => 'Medidores de uso',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'La nueva lectura no puede ser inferior a la anterior.',
 ];

@@ -118,4 +118,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => '这是一条已发送的结构验证触发，用于确认平台上的集成、身份验证和消息投递均正确无误。',
     'connection_established_successfully' => '连接已成功建立',
     'service_verification' => '服务验证',
+    'meter_reading_recorded_successfully' => '读数已记录。',
 ];

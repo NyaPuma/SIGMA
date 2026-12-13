@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'Ex: ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'Ex: Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Coduri pentru raportarea defecțiunilor — de fixat lângă fiecare echipament.',
+    'usage_meters' => 'Contoare de utilizare',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'Noua citire nu poate fi mai mică decât cea anterioară.',
 ];

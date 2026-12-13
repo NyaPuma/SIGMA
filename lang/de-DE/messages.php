@@ -117,4 +117,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Dies ist eine strukturelle Validierungsmeldung, die gesendet wurde, um die korrekte Integration, Authentifizierung und Zustellung von Nachrichten auf der Plattform zu bestätigen.',
     'connection_established_successfully' => 'Verbindung erfolgreich hergestellt',
     'service_verification' => 'Überprüfung des Dienstes',
+    'meter_reading_recorded_successfully' => 'Zählerstand erfolgreich erfasst.',
 ];

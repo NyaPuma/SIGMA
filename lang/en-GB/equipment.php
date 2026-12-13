@@ -95,4 +95,6 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Codes for reporting faults — post next to each piece of equipment.',
     'operational_2' => 'Operational',
     'click_to_select_equipment' => 'Click to select equipment...',
+    'usage_meters' => 'Usage meters',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'The new reading cannot be lower than the previous one.',
 ];

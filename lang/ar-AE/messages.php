@@ -118,4 +118,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'هذا استدعاء تحقق هيكلي أُرسل للتأكد من صحة التكامل والمصادقة وتسليم الرسائل على المنصة.',
     'connection_established_successfully' => 'تم إنشاء الاتصال بنجاح',
     'service_verification' => 'التحقق من الخدمة',
+    'meter_reading_recorded_successfully' => 'تم تسجيل القراءة.',
 ];
