@@ -11,7 +11,7 @@ Department. Three roles: Operator (standard user), Technician, Administrator
 
 | Layer | Technology |
 |-------|-----------|
-| Runtime | PHP 8.5+ |
+| Runtime | PHP 8.5+ (PHP 8.6 is the target runtime) |
 | Framework | Laravel 13 |
 | Database | SQLite (dev/tests), PostgreSQL/MySQL (prod) |
 | Auth | Laravel Sanctum + session, RBAC via UserProfile |
@@ -87,7 +87,7 @@ vendor/bin/pint --test
 
 ## Conventions
 
-- PHP 8.5+ strict types, readonly actions, constructor promotion.
+- PHP 8.5+ (8.6 target) strict types, readonly actions, constructor promotion.
 - Keep controllers thin; use Form Requests for HTTP validation and DTOs where the existing workflow uses them.
 - Use Actions/Domain Actions for single-purpose operations and Services for orchestration.
 - Eloquent models use explicit `$fillable`, `$casts()`, relationships, and scopes.

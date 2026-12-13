@@ -35,7 +35,7 @@ New to programming? See [NON_TECHNICAL_PROJECT_GUIDE.md](NON_TECHNICAL_PROJECT_G
 
 | Layer | Technology |
 |---|---|
-| Runtime | PHP 8.5+ |
+| Runtime | PHP 8.5+ (PHP 8.6 is the target runtime) |
 | Framework | Laravel 13 |
 | Database | MySQL 8.4 in Docker (six module connections: core, assets, maintenance, inventory, platform, infrastructure), SQLite for local development and tests |
 | Cache/Queue | Redis 7 (Docker), database (local development) |
@@ -87,7 +87,7 @@ Choose Docker in the menu (default), or select native mode explicitly:
 
 The Docker setup stores credentials in ignored files named `.env.docker` and `.env.docker.runtime`. Do not commit or share them. The root MySQL password is kept out of the application/worker environment file.
 
-The installer does **not** install Docker or system-wide PHP/Node runtimes. Install Docker Desktop/Engine with Compose v2 for Docker mode, or PHP 8.5+, Composer 2 and Node.js 22+ for native mode. Native mode uses a local SQLite database. It refuses to migrate a non-SQLite database.
+The installer does **not** install Docker or system-wide PHP/Node runtimes. Install Docker Desktop/Engine with Compose v2 for Docker mode, or PHP 8.5+ (8.6 recommended), Composer 2 and Node.js 22+ for native mode. Native mode uses a local SQLite database. It refuses to migrate a non-SQLite database.
 
 ### Demo data and accounts
 
