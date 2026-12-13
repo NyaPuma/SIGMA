@@ -33,7 +33,29 @@ re-done blindly.
 | Build-only packages (`gcc`, `binutils`, `libc6-dev`, autotools) | Not needed at runtime; PHP and FrankenPHP keep running without them | Purged from the runtime image (measured 4488 -> 388 findings on the base image) |
 | 9 alerts in the `.github/workflows/docker.yml:scan` category | That scan job no longer exists in `docker.yml`; the current scan runs in `trivy.yml` | Dismissed as `won't fix` (obsolete analysis category), documented per alert |
 | CVE-2026-78661 (high), CVE-2026-97045 (medium) - `golang.org/x/net` in the FrankenPHP/Caddy binary | The newest upstream image available (`1.14.1-php8.6`) still ships `x/net` 0.63.0 while the fix is 0.64.0 | Fix unavailable upstream; keep open and reassess on the next FrankenPHP release |
-| Remaining OS-package CVEs | Inherited from the upstream base image; most without a Debian fix | Kept visible; they re-evaluate on every successful scan upload |
+| Remaining OS-package CVEs | Inherited from the upstream base image; most without a Debian fix | Risk accepted and dismissed on 2026-12-13, see below |
+
+### Risk-accepted dismissals (2026-12-13)
+
+After the register above was written, the maintainer decided to dismiss the
+remaining 998 alerts, all of them findings with **no fix this project can
+apply**:
+
+- OS packages inherited from the upstream base image for which Trivy reports
+  no fixed version (`won't fix` with that evidence in each alert comment);
+- the Go library CVEs inside the FrankenPHP/Caddy binary, whose fix is not
+  shipped by any upstream release yet.
+
+They were dismissed through the GitHub API with a per-alert comment and the
+`won't fix` reason - never `false positive`, because the findings are real.
+The full alert-by-alert manifest stays outside the repository (raw exports are
+never committed).
+
+**Important:** dismissed alerts do not reopen automatically. If a later base
+image or upstream release carries a newer vulnerable version, GitHub opens a
+*new* alert for the new fingerprint, but the dismissed one stays dismissed.
+Re-run the export and compare against this register after every base-image
+upgrade.
 
 After a Docker build fix or a base-image upgrade, refresh the export and compare:
 
