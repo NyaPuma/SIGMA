@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Genereerimine...',
     'export_start_error' => 'Eksportimise alustamine ebaõnnestus.',
     'export_network_error' => 'Võrguviga eksportimise alustamisel. Proovi uuesti.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Pole saadaval',
+    'intervals' => 'Kehtivad intervallid',
+    'samples' => 'Valimid',
+    'failures' => 'Riked',
+    'measurement_coverage' => 'Mõõtmise katvus',
+    'reliability' => 'Seadmete töökindlus',
+    'resolution_lead_time' => 'Lahendusaeg',
 ];

@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Generuojama...',
     'export_start_error' => 'Nepavyko pradėti eksportavimo.',
     'export_network_error' => 'Tinklo klaida pradedant eksportavimą. Bandykite dar kartą.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Nepasiekiama',
+    'intervals' => 'Galiojantys intervalai',
+    'samples' => 'Ėminiai',
+    'failures' => 'Gedimai',
+    'measurement_coverage' => 'Matavimų aprėptis',
+    'reliability' => 'Įrangos patikimumas',
+    'resolution_lead_time' => 'Sprendimo laikas',
 ];

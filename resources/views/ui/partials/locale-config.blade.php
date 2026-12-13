@@ -291,6 +291,15 @@
         'loading' => __('ui.loading'),
     ];
     $analyticsTranslations = [
+        'mtbf' => __('analytics.mtbf'),
+        'mcbf' => __('analytics.mcbf'),
+        'unavailable' => __('analytics.unavailable'),
+        'intervals' => __('analytics.intervals'),
+        'samples' => __('analytics.samples'),
+        'failures' => __('analytics.failures'),
+        'coverage' => __('analytics.measurement_coverage'),
+        'reliability' => __('analytics.reliability'),
+        'resolutionLeadTime' => __('analytics.resolution_lead_time'),
         'resolution' => __('analytics.resolution'),
         'waiting' => __('analytics.waiting'),
         'open' => __('analytics.open'),

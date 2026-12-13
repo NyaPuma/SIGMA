@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Generovanie...',
     'export_start_error' => 'Nepodarilo sa spustiť export.',
     'export_network_error' => 'Pri spúšťaní exportu došlo k chybe siete. Skúste to znova.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Nedostupné',
+    'intervals' => 'Platné intervaly',
+    'samples' => 'Vzorky',
+    'failures' => 'Poruchy',
+    'measurement_coverage' => 'Pokrytie merania',
+    'reliability' => 'Spoľahlivosť zariadení',
+    'resolution_lead_time' => 'Čas do vyriešenia',
 ];

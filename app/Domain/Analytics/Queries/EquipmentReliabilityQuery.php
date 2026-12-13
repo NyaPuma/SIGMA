@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Domain\Analytics\Queries;
 
 use App\Enums\EquipmentMeterTypeEnum;
-use App\Enums\TicketStatusEnum;
 use App\Models\Equipment;
 use App\Models\Ticket;
 use App\Models\TicketMeterSnapshot;
@@ -28,24 +27,15 @@ final readonly class EquipmentReliabilityQuery
      */
     public function execute(int $limit = 50): array
     {
-        $failures = Ticket::query()
-            ->whereNull('tickets.deleted_at')
-            ->whereNotNull('tickets.equipment_id')
-            ->where(function ($query): void {
-                $query->whereNull('tickets.source')->orWhere('tickets.source', '!=', 'preventive');
-            })
-            ->join('ticket_statuses', 'ticket_statuses.id', '=', 'tickets.status_id')
-            ->whereNotIn('ticket_statuses.name', [TicketStatusEnum::Cancelled->value, TicketStatusEnum::Rejected->value])
+        // Same eligible population as the coverage and global MTBF queries.
+        $failureRows = Ticket::query()
+            ->correctiveFailures()
             ->groupBy('tickets.equipment_id')
             ->selectRaw('tickets.equipment_id, COUNT(*) as failures, MAX(tickets.opened_at) as last_failure')
-            ->pluck('failures', 'tickets.equipment_id');
+            ->get();
 
-        $last = Ticket::query()
-            ->whereNull('tickets.deleted_at')
-            ->whereNotNull('tickets.equipment_id')
-            ->groupBy('tickets.equipment_id')
-            ->selectRaw('tickets.equipment_id, MAX(tickets.opened_at) as last_failure')
-            ->pluck('last_failure', 'tickets.equipment_id');
+        $failures = $failureRows->pluck('failures', 'equipment_id');
+        $last = $failureRows->pluck('last_failure', 'equipment_id');
 
         /** @var array<int, array{snapshots: int, intervals: int, sum: string}> $intervals */
         $intervals = [];
@@ -55,7 +45,7 @@ final readonly class EquipmentReliabilityQuery
         $rows = TicketMeterSnapshot::query()
             ->join('tickets', 'tickets.id', '=', 'ticket_meter_snapshots.ticket_id')
             ->where('ticket_meter_snapshots.meter_type', $this->meterType->value)
-            ->whereNull('tickets.deleted_at')
+            ->whereIn('ticket_meter_snapshots.ticket_id', Ticket::query()->correctiveFailures()->select('tickets.id'))
             ->whereNotNull('tickets.opened_at')
             ->orderBy('ticket_meter_snapshots.equipment_id')
             ->orderBy('tickets.opened_at')

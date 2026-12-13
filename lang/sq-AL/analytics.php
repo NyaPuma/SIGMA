@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Duke gjeneruar...',
     'export_start_error' => 'Nisja e eksportimit dështoi.',
     'export_network_error' => 'Gabim rrjeti gjatë nisjes së eksportimit. Provo përsëri.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'E padisponueshme',
+    'intervals' => 'Intervalet e vlefshme',
+    'samples' => 'Kampionë',
+    'failures' => 'Dështime',
+    'measurement_coverage' => 'Mbulimi i matjeve',
+    'reliability' => 'Besueshmëria e pajisjeve',
+    'resolution_lead_time' => 'Koha e zgjidhjes',
 ];

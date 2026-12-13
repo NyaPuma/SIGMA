@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Generoidaan...',
     'export_start_error' => 'Vientiä ei voitu käynnistää.',
     'export_network_error' => 'Verkkovirhe vientiä käynnistettäessä. Yritä uudelleen.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Ei saatavilla',
+    'intervals' => 'Kelvolliset välit',
+    'samples' => 'Otokset',
+    'failures' => 'Viat',
+    'measurement_coverage' => 'Mittauksen kattavuus',
+    'reliability' => 'Laitteiden luotettavuus',
+    'resolution_lead_time' => 'Ratkaisuaika',
 ];

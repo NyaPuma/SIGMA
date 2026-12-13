@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Δημιουργία...',
     'export_start_error' => 'Αποτυχία έναρξης της εξαγωγής.',
     'export_network_error' => 'Σφάλμα δικτύου κατά την έναρξη της εξαγωγής. Δοκιμάστε ξανά.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Μη διαθέσιμο',
+    'intervals' => 'Έγκυρα διαστήματα',
+    'samples' => 'Δείγματα',
+    'failures' => 'Βλάβες',
+    'measurement_coverage' => 'Κάλυψη μετρήσεων',
+    'reliability' => 'Αξιοπιστία εξοπλισμού',
+    'resolution_lead_time' => 'Χρόνος επίλυσης',
 ];

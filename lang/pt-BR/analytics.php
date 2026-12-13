@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Gerando...',
     'export_start_error' => 'Não foi possível iniciar a exportação.',
     'export_network_error' => 'Não foi possível iniciar a exportação por causa de um erro de rede. Tente novamente.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Indisponível',
+    'intervals' => 'Intervalos válidos',
+    'samples' => 'Amostras',
+    'failures' => 'Falhas',
+    'measurement_coverage' => 'Cobertura de medição',
+    'reliability' => 'Confiabilidade do equipamento',
+    'resolution_lead_time' => 'Tempo de resolução',
 ];

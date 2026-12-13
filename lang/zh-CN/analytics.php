@@ -19,4 +19,13 @@ return [
     'export_processing' => '正在生成...',
     'export_start_error' => '无法启动导出。',
     'export_network_error' => '启动导出时出现网络错误。请重试。',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => '不可用',
+    'intervals' => '有效区间',
+    'samples' => '样本',
+    'failures' => '故障',
+    'measurement_coverage' => '测量覆盖率',
+    'reliability' => '设备可靠性',
+    'resolution_lead_time' => '解决用时',
 ];

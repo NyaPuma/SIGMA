@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Gëtt erstallt...',
     'export_start_error' => 'Den Export konnt net gestart ginn.',
     'export_network_error' => 'Netzwerkfeeler beim Start vum Export. Probéiert nach eng Kéier.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Net verfügbar',
+    'intervals' => 'Gülteg Intervaller',
+    'samples' => 'Stéchproben',
+    'failures' => 'Ausfäll',
+    'measurement_coverage' => 'Miessdecken',
+    'reliability' => 'Zuverlässegkeet vun den Apparater',
+    'resolution_lead_time' => 'Léisungsdauer',
 ];

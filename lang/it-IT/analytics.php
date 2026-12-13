@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Generazione...',
     'export_start_error' => 'Impossibile avviare l\'esportazione.',
     'export_network_error' => 'Errore di rete durante l\'avvio dell\'esportazione. Riprova.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Non disponibile',
+    'intervals' => 'Intervalli validi',
+    'samples' => 'Campioni',
+    'failures' => 'Guasti',
+    'measurement_coverage' => 'Copertura delle misure',
+    'reliability' => 'Affidabilità delle apparecchiature',
+    'resolution_lead_time' => 'Tempo di risoluzione',
 ];

@@ -19,4 +19,13 @@ return [
     'export_processing' => 'در حال تولید...',
     'export_start_error' => 'شروع صادرات انجام نشد.',
     'export_network_error' => 'خطای شبکه هنگام شروع صادرات. لطفاً دوباره تلاش کنید.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'در دسترس نیست',
+    'intervals' => 'بازه‌های معتبر',
+    'samples' => 'نمونه‌ها',
+    'failures' => 'خرابی‌ها',
+    'measurement_coverage' => 'پوشش اندازه‌گیری',
+    'reliability' => 'قابلیت اطمینان تجهیزات',
+    'resolution_lead_time' => 'زمان حل',
 ];

@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Generálás...',
     'export_start_error' => 'Nem sikerült elindítani az exportálást.',
     'export_network_error' => 'Hálózati hiba az exportálás indításakor. Próbálja újra.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Nem elérhető',
+    'intervals' => 'Érvényes intervallumok',
+    'samples' => 'Minták',
+    'failures' => 'Hibák',
+    'measurement_coverage' => 'Mérési lefedettség',
+    'reliability' => 'Berendezések megbízhatósága',
+    'resolution_lead_time' => 'Megoldási idő',
 ];

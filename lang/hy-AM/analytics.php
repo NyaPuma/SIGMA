@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Ստեղծվում է...',
     'export_start_error' => 'Չհաջողվեց սկսել արտահանումը:',
     'export_network_error' => 'Ցանցի սխալ արտահանումը սկսելիս: Խնդրում ենք կրկին փորձել:',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Անհասանելի է',
+    'intervals' => 'Վավեր միջակայքեր',
+    'samples' => 'Նմուշներ',
+    'failures' => 'Խափանումներ',
+    'measurement_coverage' => 'Չափումների ծածկույթ',
+    'reliability' => 'Սարքավորումների հուսալիություն',
+    'resolution_lead_time' => 'Լուծման ժամանակ',
 ];

@@ -45,7 +45,9 @@ The focus of this profile is repair efficiency, stock control and workflow updat
 ## 2.1 Preventive maintenance automation
 
 * **Admin:** when you create a maintenance plan with the interval "days", the system computes its next due date. The plan list shows the next due date, an **Overdue** badge when it has passed, and a **History** button with the generated occurrences and their tickets.
-* Plans measured in usage hours or cycles are shown as needing usage readings: they are not scheduled automatically.
+* Plans can be measured by the calendar (**days**) or by the equipment meters (**usage hours** / **cycles**). Usage-based plans are scheduled automatically too: without a meter reading they wait for a baseline (shown in the list), and the first reading only establishes that baseline - it never creates retroactive work.
+* When the equipment reaches the plan's threshold, one preventive ticket is generated for that threshold, the occurrence is recorded and the next threshold is calculated. If several thresholds were crossed, they are generated one per run (oldest first), never skipped.
+* Replacing or resetting a physical meter does not restart the accumulated usage: the thresholds continue from the cumulative value (see the meter section above).
 * Every day the scheduler creates the due preventive tickets (open status, scheduled for the original due date, linked to the plan occurrence) and advances the plan. If several intervals were missed, the backlog is drained one occurrence per day.
 * **Technician:** generated tickets appear in your normal queue, assigned only if the plan defines a technician. Expected parts on the plan are a reference - register the parts you actually consume in the ticket, as usual.
 
@@ -57,7 +59,12 @@ The focus of this profile is repair efficiency, stock control and workflow updat
 * **What you see:** the latest operating-hours and cycles values, with unit, recording date and who recorded them.
 * **Recording a reading:** choose the meter type, enter the new cumulative value (up to two decimals for hours, whole numbers for cycles) and an optional note. Readings can never decrease - a lower value is rejected because a meter reset needs a separate audited process. Equal values are accepted (idle equipment).
 * **History:** the readings are listed newest first with the user and notes; the list is paginated (bounded response).
-* **Reliability:** the Analytics dashboard shows MTTR (average recorded repair minutes), MTBF (estimated operating hours between failures, based on the meter snapshots taken when each fault ticket is created), the separate resolution lead time and how much of the history can actually be measured. A dash means "not enough data", never zero.
+* **Reliability:** the Analytics dashboard separates the indicators clearly:
+    * **MTTR** - average recorded repair minutes (`minutes_spent`) with the number of observations. It is repair effort, **not** machine downtime.
+    * **Resolution lead time** - average elapsed time from opening to closure, including waiting; it is not repair time.
+    * **MTBF / MCBF** - estimated operating hours (or cycles) between reported failures, calculated from the cumulative meter snapshots taken when each fault ticket is created. They never mix equipment or units.
+    * **Measurement coverage** - how many corrective tickets have a usable reading, how many have none, and how old the source readings were when captured.
+    * "Unavailable" means there is not enough data; it is never displayed as zero.
 * **Automatic scheduling:** a plan measured in operating hours or cycles is scheduled from these readings. The first reading only sets the baseline; afterwards a preventive ticket is created automatically whenever the equipment reaches the next threshold (one ticket per threshold, even after downtime).
 * **Meter replacement or reset:** when a physical meter is replaced, reset or rolls over, use the **Reset or replace meter** form (administrators and technicians). Enter the new meter's initial value and the reason. The accumulated usage is preserved, so maintenance thresholds do not restart - the new meter simply starts a new generation, shown next to each reading in the history.
 

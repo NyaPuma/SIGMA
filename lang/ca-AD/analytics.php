@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Generant...',
     'export_start_error' => 'No s\'ha pogut iniciar l\'exportació.',
     'export_network_error' => 'Error de xarxa en iniciar l\'exportació. Torneu-ho a provar.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'No disponible',
+    'intervals' => 'Intervals vàlids',
+    'samples' => 'Mostres',
+    'failures' => 'Avaries',
+    'measurement_coverage' => 'Cobertura de mesura',
+    'reliability' => 'Fiabilitat de l\'equip',
+    'resolution_lead_time' => 'Temps de resolució',
 ];

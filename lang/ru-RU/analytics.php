@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Генерация...',
     'export_start_error' => 'Не удалось запустить экспорт.',
     'export_network_error' => 'Ошибка сети при запуске экспорта. Повторите попытку.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Недоступно',
+    'intervals' => 'Допустимые интервалы',
+    'samples' => 'Наблюдения',
+    'failures' => 'Отказы',
+    'measurement_coverage' => 'Покрытие измерениями',
+    'reliability' => 'Надежность оборудования',
+    'resolution_lead_time' => 'Время до решения',
 ];

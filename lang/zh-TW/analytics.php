@@ -19,4 +19,13 @@ return [
     'export_processing' => '正在產生...',
     'export_start_error' => '無法啟動匯出。',
     'export_network_error' => '啟動匯出時發生網路錯誤。請再試一次。',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => '不可用',
+    'intervals' => '有效區間',
+    'samples' => '樣本',
+    'failures' => '故障',
+    'measurement_coverage' => '測量覆蓋率',
+    'reliability' => '設備可靠性',
+    'resolution_lead_time' => '解決用時',
 ];

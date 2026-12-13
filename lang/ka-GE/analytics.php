@@ -19,4 +19,13 @@ return [
     'export_processing' => 'გენერირება...',
     'export_start_error' => 'ექსპორტის დაწყება ვერ მოხერხდა.',
     'export_network_error' => 'ქსელის შეცდომა ექსპორტის დაწყებისას. გთხოვთ, სცადოთ ხელახლა.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'მიუწვდომელია',
+    'intervals' => 'მოქმედი ინტერვალები',
+    'samples' => 'ნიმუშები',
+    'failures' => 'გაუმართაობები',
+    'measurement_coverage' => 'გაზომვების დაფარვა',
+    'reliability' => 'აღჭურვილობის საიმედოობა',
+    'resolution_lead_time' => 'გადაწყვეტის დრო',
 ];
