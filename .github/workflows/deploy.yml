@@ -39,12 +39,26 @@ jobs:
         with:
           ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
 
+      - name: Detect deployment configuration
+        id: deploy-config
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          if [ -n "$DEPLOY_HOST" ]; then
+            echo 'configured=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'configured=false' >> "$GITHUB_OUTPUT"
+            echo '::notice title=Production deployment skipped::The production deployment secrets are not configured; nothing was deployed.'
+          fi
+
       - name: Configure SSH agent
+        if: steps.deploy-config.outputs.configured == 'true'
         uses: webfactory/ssh-agent@v0.10.0
         with:
           ssh-private-key: ${{ secrets.DEPLOY_SSH_PRIVATE_KEY }}
 
       - name: Pin deployment host key
+        if: steps.deploy-config.outputs.configured == 'true'
         shell: bash
         env:
           DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
@@ -55,6 +69,7 @@ jobs:
           chmod 600 ~/.ssh/known_hosts
 
       - name: Validate deployment inputs
+        if: steps.deploy-config.outputs.configured == 'true'
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -69,6 +84,7 @@ jobs:
           esac
 
       - name: Prepare remote release directory
+        if: steps.deploy-config.outputs.configured == 'true'
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -79,6 +95,7 @@ jobs:
           REMOTE
 
       - name: Upload release source
+        if: steps.deploy-config.outputs.configured == 'true'
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -93,6 +110,7 @@ jobs:
             ./ "$DEPLOY_USER@$DEPLOY_HOST:$release_path/"
 
       - name: Install dependencies and activate release
+        if: steps.deploy-config.outputs.configured == 'true'
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -138,6 +156,7 @@ jobs:
           REMOTE
 
       - name: Verify deployed application health
+        if: steps.deploy-config.outputs.configured == 'true'
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -154,7 +173,7 @@ jobs:
           exit 1
 
       - name: Roll back to the previous release
-        if: ${{ failure() }}
+        if: ${{ failure() && steps.deploy-config.outputs.configured == 'true' }}
         continue-on-error: true
         shell: bash
         run: |
