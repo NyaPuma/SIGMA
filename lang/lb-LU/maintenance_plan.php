@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Prävëntiv Ënnerhaltspläng',
     'overdue' => 'Iwwerfälleg',
     'automatic_scheduling_requires_usage_readings' => 'Automatesch Planung brauch Benotzungsmesswäerter',
+    'awaiting_baseline' => 'Waart op e Stand',
+    'due_threshold' => 'Schwellwäert',
+    'triggering_reading' => 'Ausléisende Stand',
 ];

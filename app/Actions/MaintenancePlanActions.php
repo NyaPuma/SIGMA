@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Enums\EquipmentMeterTypeEnum;
 use App\Enums\MaintenancePlanIntervalTypeEnum;
 use App\Models\Equipment;
+use App\Models\EquipmentMeterReading;
 use App\Models\MaintenancePlan;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -33,11 +35,13 @@ final readonly class MaintenancePlanActions
                 'interval_value' => $intervalValue,
                 'description' => $description ? trim($description) : null,
                 'active' => $active,
-                // Only day-based plans can be scheduled automatically: there is
-                // no equipment usage-meter or cycle-reading subsystem yet.
                 'next_due_date' => $intervalType === MaintenancePlanIntervalTypeEnum::Days
                     ? now()->addDays(max(1, $intervalValue))->toDateString()
                     : null,
+                // Usage-based plans start from the equipment's latest meter
+                // reading; without one they wait for a baseline and generate
+                // nothing (the first reading must never create retroactive work).
+                'next_due_value' => $this->initialNextDueValue($equipment->id, $intervalType, $intervalValue),
             ]);
 
             $this->syncParts($plan, $parts);
@@ -66,12 +70,77 @@ final readonly class MaintenancePlanActions
                 'description' => $description ? trim($description) : null,
                 'active' => $active,
                 'next_due_date' => $this->nextDueDateAfterUpdate($plan, $intervalType, $intervalValue),
+                'next_due_value' => $this->nextDueValueAfterUpdate($plan, $intervalType, $intervalValue),
             ]);
 
             $this->syncParts($plan, $parts);
 
             return $plan->load('equipment')->loadParts();
         });
+    }
+
+    /**
+     * Latest recorded value of one meter type for an equipment item.
+     */
+    private function latestMeterValue(int $equipmentId, EquipmentMeterTypeEnum $meterType): ?string
+    {
+        $reading = EquipmentMeterReading::query()
+            ->where('equipment_id', $equipmentId)
+            ->where('meter_type', $meterType->value)
+            ->orderByDesc('recorded_at')
+            ->orderByDesc('id')
+            ->first();
+
+        return $reading instanceof EquipmentMeterReading ? (string) $reading->value : null;
+    }
+
+    private function initialNextDueValue(int $equipmentId, MaintenancePlanIntervalTypeEnum $intervalType, int $intervalValue): ?string
+    {
+        $meterType = EquipmentMeterTypeEnum::normalize($intervalType->value);
+
+        if ($meterType === null) {
+            return null;
+        }
+
+        $latest = $this->latestMeterValue($equipmentId, $meterType);
+
+        return is_numeric($latest) ? bcadd($latest, (string) max(1, $intervalValue), 2) : null;
+    }
+
+    /**
+     * Explicit next-due-value behaviour on edit:
+     * - a day-based plan has no meter threshold;
+     * - changing the meter type re-baselines on the new meter (values are never
+     *   compared across meters);
+     * - an overdue threshold is preserved;
+     * - otherwise the threshold is recomputed from the last occurrence (or the
+     *   current meter baseline) plus the new interval.
+     */
+    private function nextDueValueAfterUpdate(MaintenancePlan $plan, MaintenancePlanIntervalTypeEnum $intervalType, int $intervalValue): ?string
+    {
+        $meterType = EquipmentMeterTypeEnum::normalize($intervalType->value);
+
+        if ($meterType === null) {
+            return null;
+        }
+
+        $latest = $this->latestMeterValue($plan->equipment_id, $meterType);
+        $interval = (string) max(1, $intervalValue);
+
+        if ($plan->meterType() !== $meterType) {
+            return is_numeric($latest) ? bcadd($latest, $interval, 2) : null;
+        }
+
+        $current = $plan->next_due_value;
+
+        if (is_numeric($current) && is_numeric($latest) && bccomp($current, $latest, 2) <= 0) {
+            return $current;
+        }
+
+        $lastDue = $plan->meterOccurrences()->max('due_value');
+        $anchor = is_numeric($lastDue) ? (string) $lastDue : $latest;
+
+        return is_numeric($anchor) ? bcadd($anchor, $interval, 2) : null;
     }
 
     /**

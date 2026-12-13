@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Планы профилактического обслуживания',
     'overdue' => 'Просрочено',
     'automatic_scheduling_requires_usage_readings' => 'Автоматическое планирование требует показаний использования',
+    'awaiting_baseline' => 'Ожидание показания счетчика',
+    'due_threshold' => 'Порог наработки',
+    'triggering_reading' => 'Вызвавшее показание',
 ];

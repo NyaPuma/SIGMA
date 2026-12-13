@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Rencana Pemeliharaan Preventif',
     'overdue' => 'Terlambat',
     'automatic_scheduling_requires_usage_readings' => 'Penjadwalan otomatis memerlukan pembacaan penggunaan',
+    'awaiting_baseline' => 'Menunggu pembacaan meter',
+    'due_threshold' => 'Ambang jatuh tempo',
+    'triggering_reading' => 'Pembacaan pemicu',
 ];

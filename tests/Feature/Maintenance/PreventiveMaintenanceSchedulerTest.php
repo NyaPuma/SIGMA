@@ -56,13 +56,18 @@ final class PreventiveMaintenanceSchedulerTest extends FeatureTestCase
         Carbon::setTestNow();
     }
 
-    public function test_a_non_day_plan_is_not_scheduled_automatically(): void
+    public function test_a_non_day_plan_is_not_processed_by_the_day_scheduler(): void
     {
         $equipment = Equipment::factory()->create();
         $plan = app(MaintenancePlanActions::class)->create($equipment, 'Hour based', MaintenancePlanIntervalTypeEnum::UsageHours, 500);
 
         $this->assertNull($plan->next_due_date);
-        $this->assertFalse($plan->supportsAutomaticScheduling());
+        // Usage-based plans are scheduled by the meter command (Phase 15), not here.
+        $this->assertTrue($plan->supportsAutomaticScheduling());
+
+        $this->artisan('maintenance:generate-due')->assertExitCode(0);
+
+        $this->assertSame(0, $plan->fresh()->occurrences()->count());
     }
 
     public function test_an_interval_update_recomputes_a_future_due_date(): void

@@ -21,6 +21,7 @@ function translations() {
         overdue: configured.overdue || data.planOverdue || '',
         manualOnly: configured.manualOnly || data.planManualOnly || '',
         noOccurrences: configured.noOccurrences || data.planNoOccurrences || '',
+        awaitingBaseline: configured.awaitingBaseline || data.planAwaitingBaseline || '',
     };
 }
 
@@ -84,8 +85,37 @@ export function renderErrorState(message) {
     });
 }
 
+function formatMeterValue(plan, value) {
+    const number = Number(value);
+
+    if (plan.meter_type === 'cycles') {
+        return String(Math.trunc(number));
+    }
+
+    return number.toFixed(2).replace(/\.00$/, '');
+}
+
 function renderNextDue(plan) {
     const text = translations();
+
+    if (plan.meter_type) {
+        if (!plan.next_due_value) {
+            return `<span class="text-xs italic text-(--text-soft)">${escapeHtml(text.awaitingBaseline)}</span>`;
+        }
+
+        const due = Number(plan.next_due_value);
+        const current = plan.current_meter_value !== undefined && plan.current_meter_value !== null
+            ? Number(plan.current_meter_value)
+            : null;
+        const unit = plan.meter_type === 'cycles' ? '' : ' h';
+        const progress = current !== null && due > 0 ? Math.min(100, Math.max(0, Math.round((current / due) * 100))) : null;
+        const overdue = plan.is_meter_overdue
+            ? ` <span class="rounded bg-danger/10 px-1.5 py-0.5 text-[10px] font-bold uppercase text-danger">${escapeHtml(text.overdue)}</span>`
+            : '';
+
+        return `<div class="font-mono text-xs">${current !== null ? escapeHtml(formatMeterValue(plan, current)) : '--'} / ${escapeHtml(formatMeterValue(plan, due))}${unit}${overdue}</div>
+            ${progress !== null ? `<div class="mt-1 h-1.5 w-24 overflow-hidden rounded bg-(--surface-2)"><div class="h-full bg-primary" style="width:${progress}%"></div></div>` : ''}`;
+    }
 
     if (!plan.next_due_date) {
         return `<span class="text-xs italic text-(--text-soft)">${escapeHtml(plan.auto_scheduling_supported ? '—' : text.manualOnly)}</span>`;
@@ -111,12 +141,22 @@ export function renderPlanHistory(plan) {
     title.textContent = `${translations().history}: ${plan.name}`;
 
     const occurrences = Array.isArray(plan.occurrences) ? plan.occurrences : [];
+    const meterOccurrences = Array.isArray(plan.meter_occurrences) ? plan.meter_occurrences : [];
 
-    list.innerHTML = occurrences.length
-        ? occurrences.map((occurrence) => `<div class="flex items-center justify-between gap-2 rounded-lg border border-(--border) bg-(--surface-2) px-2 py-1.5">
-                <span class="font-mono">${escapeHtml(String(occurrence.due_date))}</span>
-                <span class="font-mono text-(--text)">${occurrence.ticket_id ? '#' + escapeHtml(String(occurrence.ticket_id)) : '&mdash;'}</span>
-            </div>`).join('')
+    const dateRows = occurrences.map((occurrence) => `<div class="flex items-center justify-between gap-2 rounded-lg border border-(--border) bg-(--surface-2) px-2 py-1.5">
+            <span class="font-mono">${escapeHtml(String(occurrence.due_date))}</span>
+            <span class="font-mono text-(--text)">${occurrence.ticket_id ? '#' + escapeHtml(String(occurrence.ticket_id)) : '&mdash;'}</span>
+        </div>`);
+
+    const meterRows = meterOccurrences.map((occurrence) => `<div class="flex items-center justify-between gap-2 rounded-lg border border-(--border) bg-(--surface-2) px-2 py-1.5">
+            <span class="font-mono">${escapeHtml(String(occurrence.meter_type))}: ${escapeHtml(String(occurrence.due_value))}</span>
+            <span class="font-mono text-(--text-soft)">${escapeHtml(String(occurrence.triggered_value))} &rarr; ${occurrence.ticket_id ? '#' + escapeHtml(String(occurrence.ticket_id)) : '&mdash;'}</span>
+        </div>`);
+
+    const rows = [...dateRows, ...meterRows];
+
+    list.innerHTML = rows.length
+        ? rows.join('')
         : `<p class="italic">${escapeHtml(translations().noOccurrences)}</p>`;
 }
 

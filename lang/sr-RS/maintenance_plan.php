@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Planovi preventivnog održavanja',
     'overdue' => 'Касни',
     'automatic_scheduling_requires_usage_readings' => 'Аутоматско планирање захтева очитавања потрошње',
+    'awaiting_baseline' => 'Чека се очитавање бројача',
+    'due_threshold' => 'Праг доспећа',
+    'triggering_reading' => 'Очитавање које је покренуло',
 ];

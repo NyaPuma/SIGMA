@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Načrti preventivnega vzdrževanja',
     'overdue' => 'Zapadlo',
     'automatic_scheduling_requires_usage_readings' => 'Samodejno načrtovanje zahteva odčitke uporabe',
+    'awaiting_baseline' => 'Čakanje na odčitek',
+    'due_threshold' => 'Mejna vrednost',
+    'triggering_reading' => 'Sprožilni odčitek',
 ];

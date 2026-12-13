@@ -18,6 +18,25 @@ Artisan::command('inspire', function () {
 | are skipped until an equipment usage-meter or cycle-reading subsystem
 | exists. Each run generates at most one occurrence per plan, oldest first.
 */
+/*
+|--------------------------------------------------------------------------
+| Usage-Based Preventive Maintenance
+|--------------------------------------------------------------------------
+| Evaluates active plans measured by equipment meters (operating hours or
+| cycles) and generates one ticket per reached threshold. Runs every 15
+| minutes because readings can arrive at any time; each run drains at most
+| one occurrence per plan, oldest threshold first.
+*/
+Schedule::command('maintenance:generate-meter-due')
+    ->everyFifteenMinutes()
+    ->withoutOverlapping()
+    ->onFailure(function (): void {
+        Log::error('Scheduled usage-based preventive maintenance generation failed', [
+            'metric' => 'maintenance.meter_scheduler.failure',
+        ]);
+    })
+    ->appendOutputTo(storage_path('logs/maintenance-scheduler.log'));
+
 Schedule::command('maintenance:generate-due')
     ->daily()
     ->at('03:00')

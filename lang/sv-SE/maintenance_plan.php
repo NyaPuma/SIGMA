@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Planer för Förebyggande Underhåll',
     'overdue' => 'Försenad',
     'automatic_scheduling_requires_usage_readings' => 'Automatisk schemaläggning kräver användningsavläsningar',
+    'awaiting_baseline' => 'Väntar på mätaravläsning',
+    'due_threshold' => 'Tröskelvärde',
+    'triggering_reading' => 'Utlösande avläsning',
 ];

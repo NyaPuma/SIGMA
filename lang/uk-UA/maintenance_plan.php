@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Плани профілактичного обслуговування',
     'overdue' => 'Прострочено',
     'automatic_scheduling_requires_usage_readings' => 'Автоматичне планування потребує показників використання',
+    'awaiting_baseline' => 'Очікування показника лічильника',
+    'due_threshold' => 'Поріг напрацювання',
+    'triggering_reading' => 'Показник, що спричинив',
 ];

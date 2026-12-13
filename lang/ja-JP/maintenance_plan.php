@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => '予防メンテナンスプラン',
     'overdue' => '期限切れ',
     'automatic_scheduling_requires_usage_readings' => '自動スケジュールには使用量の測定値が必要です',
+    'awaiting_baseline' => 'メーター値を待機中',
+    'due_threshold' => 'しきい値',
+    'triggering_reading' => 'きっかけとなった値',
 ];

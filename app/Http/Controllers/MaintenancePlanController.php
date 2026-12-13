@@ -10,9 +10,11 @@ use App\Http\Requests\StoreMaintenancePlanRequest;
 use App\Http\Requests\UpdateMaintenancePlanRequest;
 use App\Http\Resources\MaintenancePlanResource;
 use App\Models\Equipment;
+use App\Models\EquipmentMeterReading;
 use App\Models\MaintenancePlan;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use OpenApi\Attributes as OA;
 
 final class MaintenancePlanController extends Controller
@@ -48,6 +50,8 @@ final class MaintenancePlanController extends Controller
 
         $plans = $query->orderBy('name')->paginate(15);
 
+        $this->attachMeterData($plans->getCollection());
+
         return response()->json([
             'plans' => MaintenancePlanResource::collection($plans),
             'pagination' => [
@@ -78,13 +82,60 @@ final class MaintenancePlanController extends Controller
     {
         $this->authorize('view', $plan);
 
+        $this->attachMeterData(collect([$plan]));
+
         return response()->json([
             'plan' => new MaintenancePlanResource(
                 $plan->load('equipment')
                     ->loadParts()
-                    ->load(['occurrences' => fn ($query) => $query->latest('due_date')->limit(20)])
+                    ->load([
+                        'occurrences' => fn ($query) => $query->latest('due_date')->limit(20),
+                        'meterOccurrences' => fn ($query) => $query->limit(20),
+                    ])
             ),
         ]);
+    }
+
+    /**
+     * Attaches the current meter value (and derived fields) to usage-based
+     * plans with one assets query for the whole collection - no N+1.
+     *
+     * @param  Collection<int, MaintenancePlan>  $plans
+     * @return Collection<int, MaintenancePlan>
+     */
+    private function attachMeterData(Collection $plans): Collection
+    {
+        $meterPlans = $plans->filter(fn (MaintenancePlan $plan): bool => $plan->requiresMeterReading());
+
+        if ($meterPlans->isNotEmpty()) {
+            $readings = EquipmentMeterReading::query()
+                ->whereIn('equipment_id', $meterPlans->pluck('equipment_id')->unique()->values()->all())
+                ->orderBy('recorded_at')
+                ->orderBy('id')
+                ->get()
+                ->keyBy(static fn (EquipmentMeterReading $reading): string => $reading->equipment_id.':'.$reading->meter_type);
+
+            foreach ($meterPlans as $plan) {
+                $meterType = $plan->meterType();
+                $reading = $meterType !== null ? $readings->get($plan->equipment_id.':'.$meterType->value) : null;
+
+                if (! $reading instanceof EquipmentMeterReading) {
+                    continue;
+                }
+
+                $current = (string) $reading->value;
+                $due = $plan->next_due_value;
+                $plan->setAttribute('current_meter_value', $current);
+
+                if (is_numeric($current) && is_numeric($due)) {
+                    $remaining = bcsub($due, $current, 2);
+                    $plan->setAttribute('remaining_value', bccomp($remaining, '0', 2) > 0 ? $remaining : '0.00');
+                    $plan->setAttribute('is_meter_overdue', bccomp($current, $due, 2) >= 0 ? 1 : 0);
+                }
+            }
+        }
+
+        return $plans;
     }
 
     /**

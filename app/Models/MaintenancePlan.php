@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\EquipmentMeterTypeEnum;
 use Database\Factories\MaintenancePlanFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -23,6 +24,7 @@ use Illuminate\Support\Carbon;
  * @property int $interval_value
  * @property bool $active
  * @property Carbon|null $next_due_date
+ * @property string|null $next_due_value
  * @property Carbon|null $last_generated_at
  * @property-read Equipment|null $equipment
  * @property-read Collection<int, Part> $parts
@@ -44,6 +46,7 @@ final class MaintenancePlan extends Model
         'description',
         'active',
         'next_due_date',
+        'next_due_value',
         'last_generated_at',
     ];
 
@@ -53,6 +56,7 @@ final class MaintenancePlan extends Model
             'interval_value' => 'integer',
             'active' => 'boolean',
             'next_due_date' => 'date',
+            'next_due_value' => 'decimal:2',
             'last_generated_at' => 'datetime',
         ];
     }
@@ -120,13 +124,44 @@ final class MaintenancePlan extends Model
         return $this->hasMany(MaintenancePlanOccurrence::class);
     }
 
+    /** @return HasMany<MaintenancePlanMeterOccurrence, $this> */
+    public function meterOccurrences(): HasMany
+    {
+        return $this->hasMany(MaintenancePlanMeterOccurrence::class)->latest('generated_at')->latest('id');
+    }
+
     /**
-     * Only day-based intervals can be scheduled automatically: there is no
-     * equipment usage-meter or cycle-reading subsystem yet.
+     * All three interval types can be scheduled automatically now: days from
+     * the calendar, usage_hours/cycles from the equipment meter readings.
      */
     public function supportsAutomaticScheduling(): bool
     {
-        return $this->interval_type === 'days';
+        return $this->requiresMeterReading() || $this->interval_type === 'days';
+    }
+
+    /**
+     * Whether the interval is measured by an equipment meter.
+     */
+    public function requiresMeterReading(): bool
+    {
+        return EquipmentMeterTypeEnum::normalize($this->interval_type) !== null;
+    }
+
+    /**
+     * The meter type this plan consumes, when it is usage-based.
+     */
+    public function meterType(): ?EquipmentMeterTypeEnum
+    {
+        return EquipmentMeterTypeEnum::normalize($this->interval_type);
+    }
+
+    /**
+     * A usage-based plan without a threshold has no baseline reading yet and
+     * must not generate anything.
+     */
+    public function isAwaitingBaseline(): bool
+    {
+        return $this->requiresMeterReading() && $this->next_due_value === null;
     }
 
     public function isOverdue(): bool

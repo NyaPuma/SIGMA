@@ -265,6 +265,7 @@
         'overdue' => __('maintenance_plan.overdue'),
         'manualOnly' => __('maintenance_plan.automatic_scheduling_requires_usage_readings'),
         'noOccurrences' => __('ui.no_results'),
+        'awaitingBaseline' => __('maintenance_plan.awaiting_baseline'),
     ];
     $userManagementTranslations = [
         'details' => __('common.view_details'),

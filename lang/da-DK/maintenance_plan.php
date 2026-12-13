@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Planer for Forebyggende Vedligeholdelse',
     'overdue' => 'Forsinket',
     'automatic_scheduling_requires_usage_readings' => 'Automatisk planlægning kræver brugsaflæsninger',
+    'awaiting_baseline' => 'Venter på måleraflæsning',
+    'due_threshold' => 'Tærskelværdi',
+    'triggering_reading' => 'Udløsende aflæsning',
 ];

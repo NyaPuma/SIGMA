@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Ennaltaehkäisevän huollon suunnitelmat',
     'overdue' => 'Myöhässä',
     'automatic_scheduling_requires_usage_readings' => 'Automaattinen aikataulutus vaatii käyttölukemia',
+    'awaiting_baseline' => 'Odotetaan mittarilukemaa',
+    'due_threshold' => 'Raja-arvo',
+    'triggering_reading' => 'Laukaissut lukema',
 ];

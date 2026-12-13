@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Áætlanir um fyrirbyggjandi viðhald',
     'overdue' => 'Séð',
     'automatic_scheduling_requires_usage_readings' => 'Sjálfvirk tímasetning krefst notkunarálesturs',
+    'awaiting_baseline' => 'Bíður lestrar',
+    'due_threshold' => 'Þröskuldur',
+    'triggering_reading' => 'Lestur sem kallaði á',
 ];

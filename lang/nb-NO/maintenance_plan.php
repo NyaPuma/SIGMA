@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Forebyggende vedlikeholdsplaner',
     'overdue' => 'Forfalt',
     'automatic_scheduling_requires_usage_readings' => 'Automatisk planlegging krever bruksavlesninger',
+    'awaiting_baseline' => 'Venter på avlesning',
+    'due_threshold' => 'Terskelverdi',
+    'triggering_reading' => 'Utløsende avlesning',
 ];

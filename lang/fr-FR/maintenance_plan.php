@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Plans de Maintenance Préventive',
     'overdue' => 'En retard',
     'automatic_scheduling_requires_usage_readings' => 'La planification automatique nécessite des relevés d\'utilisation',
+    'awaiting_baseline' => 'En attente d\'un relevé de compteur',
+    'due_threshold' => 'Seuil d\'échéance',
+    'triggering_reading' => 'Relevé déclencheur',
 ];

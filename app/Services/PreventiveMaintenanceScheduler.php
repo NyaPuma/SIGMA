@@ -9,7 +9,7 @@ use App\Enums\MaintenancePlanIntervalTypeEnum;
 use App\Models\Equipment;
 use App\Models\MaintenancePlan;
 use App\Models\MaintenancePlanOccurrence;
-use App\Models\User;
+use App\Services\Concerns\ResolvesMaintenanceSchedulerActor;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
@@ -30,6 +30,8 @@ use Throwable;
  */
 final readonly class PreventiveMaintenanceScheduler
 {
+    use ResolvesMaintenanceSchedulerActor;
+
     public function __construct(
         private CreatePreventiveTicketAction $createTicket,
     ) {}
@@ -158,31 +160,6 @@ final readonly class PreventiveMaintenanceScheduler
 
             return 'generated';
         });
-    }
-
-    /**
-     * Optional configured actor; without it the ticket is a system ticket with
-     * no reporter (the schema allows it, like public QR tickets).
-     */
-    private function resolveActor(): ?User
-    {
-        $rawId = config('maintenance.scheduler.actor_id');
-
-        if ($rawId === null || $rawId === '') {
-            return null;
-        }
-
-        if (! is_numeric($rawId)) {
-            throw new RuntimeException('MAINTENANCE_SCHEDULER_ACTOR_ID must be a user id.');
-        }
-
-        $user = User::find((int) $rawId);
-
-        if (! $user instanceof User || ! $user->active || ! $user->isAdmin()) {
-            throw new RuntimeException('MAINTENANCE_SCHEDULER_ACTOR_ID must reference an active administrator.');
-        }
-
-        return $user;
     }
 
     private function description(MaintenancePlan $plan, Equipment $equipment): string

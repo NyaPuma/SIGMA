@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Megelőző karbantartási tervek',
     'overdue' => 'Lejárt',
     'automatic_scheduling_requires_usage_readings' => 'Az automatikus ütemezéshez használati mérések kellenek',
+    'awaiting_baseline' => 'Mérőállásra vár',
+    'due_threshold' => 'Esedékességi küszöb',
+    'triggering_reading' => 'Kiváltó érték',
 ];

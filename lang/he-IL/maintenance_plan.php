@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'תוכניות תחזוקה מונעת',
     'overdue' => 'באיחור',
     'automatic_scheduling_requires_usage_readings' => 'תזמון אוטומטי דורש קריאות שימוש',
+    'awaiting_baseline' => 'ממתין לקריאת מונה',
+    'due_threshold' => 'סף יעד',
+    'triggering_reading' => 'הקריאה שעוררה',
 ];

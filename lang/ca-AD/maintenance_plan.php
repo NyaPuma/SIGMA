@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Preventive Manteniment Plans',
     'overdue' => 'Endarrerit',
     'automatic_scheduling_requires_usage_readings' => 'La planificació automàtica requereix lectures d\'ús',
+    'awaiting_baseline' => 'S\'espera una lectura del comptador',
+    'due_threshold' => 'Llindar de venciment',
+    'triggering_reading' => 'Lectura que l\'ha activat',
 ];

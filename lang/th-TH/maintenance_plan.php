@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'แผนการบำรุงรักษาเชิงป้องกัน',
     'overdue' => 'เกินกำหนด',
     'automatic_scheduling_requires_usage_readings' => 'การจัดตารางอัตโนมัติต้องใช้ค่าการใช้งาน',
+    'awaiting_baseline' => 'รอค่ามิเตอร์',
+    'due_threshold' => 'เกณฑ์ครบกำหนด',
+    'triggering_reading' => 'ค่าที่กระตุ้น',
 ];

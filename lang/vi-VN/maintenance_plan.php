@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Kế hoạch bảo trì phòng ngừa',
     'overdue' => 'Quá hạn',
     'automatic_scheduling_requires_usage_readings' => 'Lập lịch tự động cần số liệu sử dụng',
+    'awaiting_baseline' => 'Đang chờ chỉ số đồng hồ',
+    'due_threshold' => 'Ngưỡng đến hạn',
+    'triggering_reading' => 'Chỉ số kích hoạt',
 ];

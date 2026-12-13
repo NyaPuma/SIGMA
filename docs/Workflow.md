@@ -50,7 +50,7 @@ Active maintenance plans whose interval type is `days` are evaluated by the sche
 
 - A plan stores its next due date (`maintenance_plans.next_due_date`). A new day-based plan starts at creation + interval; a plan edited to another interval is recomputed from its last occurrence (or today) + the new interval.
 - An overdue plan keeps its overdue date on edit, so pending work is never hidden.
-- Switching a plan to `usage_hours` or `cycles` clears the due date: those types are not scheduled automatically yet. Equipment usage readings (operating hours / cycles) can now be recorded from the equipment page, but integrating them into the scheduler is Phase 15.
+- Switching a plan to `usage_hours` or `cycles` clears the due date and switches it to meter-based scheduling (`maintenance:generate-meter-due`, every 15 minutes): see "Usage-based preventive maintenance" below.
 - The next due date is always **the due date + interval** (never "today + interval"), so a late scheduler run does not drift the schedule.
 
 ### Generation
@@ -79,3 +79,43 @@ Tickets are system-generated with no reporter (the schema allows it, like public
 - `php artisan maintenance:generate-due --dry-run` shows what would be generated.
 - `storage/logs/maintenance-scheduler.log` holds the daily summary; failures also go to the application log with the plan id.
 - In local SQLite development all six connections share one file; a cache write inside the maintenance transaction can hit "database is locked". Run `CACHE_STORE=array php artisan maintenance:generate-due` locally, or use separate database files / MySQL.
+
+---
+
+## Usage-based preventive maintenance (operating hours / cycles)
+
+`php artisan maintenance:generate-meter-due [--dry-run] [--limit=N]` runs every 15 minutes (`withoutOverlapping`) and is independent from the day-based `maintenance:generate-due`.
+
+### Baseline
+
+- A plan stores `next_due_value` (decimal, same precision as the meter readings).
+- Creating a usage-based plan with an existing meter reading sets `next_due_value = latest reading + interval`.
+- Without a reading the threshold stays empty ("waiting for a meter reading"): the plan generates nothing. The first reading that arrives becomes the baseline once - **it never generates a retroactive ticket**, because the usage before the first reading is unknown.
+
+### Threshold progression
+
+1. The plan row is locked in a `maintenance` transaction.
+2. The latest reading of the plan's meter type is read from `assets`.
+3. `bccomp(reading, next_due_value)` decides: below the threshold → skip; at or above → generate.
+4. One preventive ticket is created (Open status, the plan equipment, `source = preventive`, description with the meter type, due threshold and triggering reading), an occurrence is recorded and `next_due_value` advances by the interval (from the due value, never from the reading).
+
+### Occurrences and idempotency
+
+`maintenance_plan_meter_occurrences` stores `(plan, due_value, triggered_value, triggering_reading_id, ticket_id, generated_at)` with a **unique (maintenance_plan_id, due_value)** index. Duplicate workers, retries and crashes are safe: an occurrence with a ticket is finished (the plan advances) and never duplicated; an occurrence without a ticket is resumed.
+
+### Catch-up
+
+At most one occurrence per plan per run and at most `limit` tickets per run, oldest threshold first. A backlog (for example a plan 3 intervals behind) drains over several runs and no threshold is skipped.
+
+### Editing plans
+
+- Changing the interval while a threshold is already reached keeps it (overdue work is not hidden).
+- Otherwise the threshold is recomputed from the last occurrence or the current reading plus the new interval.
+- Changing the meter type re-baselines on the new meter (hours are never compared with cycles).
+- Deactivating stops generation; reactivating keeps any overdue threshold, so it generates on the next run.
+
+### Limitations
+
+- Meter resets/replacements still require a future audited workflow.
+- Catch-up is intentionally one occurrence per plan per run.
+

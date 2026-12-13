@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Plány preventívnej údržby',
     'overdue' => 'Po termíne',
     'automatic_scheduling_requires_usage_readings' => 'Automatické plánovanie vyžaduje odpočty použitia',
+    'awaiting_baseline' => 'Čaká sa na odpočet',
+    'due_threshold' => 'Hranica splatnosti',
+    'triggering_reading' => 'Spúšťací odpočet',
 ];

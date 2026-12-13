@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'निवारक रखरखाव योजनाएँ',
     'overdue' => 'अतिदेय',
     'automatic_scheduling_requires_usage_readings' => 'स्वचालित शेड्यूलिंग के लिए उपयोग रीडिंग आवश्यक है',
+    'awaiting_baseline' => 'मीटर रीडिंग की प्रतीक्षा',
+    'due_threshold' => 'सीमा मान',
+    'triggering_reading' => 'ट्रिगर करने वाली रीडिंग',
 ];

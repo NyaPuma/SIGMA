@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Pläne für vorbeugende Wartung',
     'overdue' => 'Überfällig',
     'automatic_scheduling_requires_usage_readings' => 'Automatische Planung erfordert Nutzungsmesswerte',
+    'awaiting_baseline' => 'Warten auf einen Zählerstand',
+    'due_threshold' => 'Fälligkeitsschwelle',
+    'triggering_reading' => 'Auslösender Stand',
 ];

@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'برنامه‌های نگهداری پیشگیرانه',
     'overdue' => 'سررسید گذشته',
     'automatic_scheduling_requires_usage_readings' => 'زمان‌بندی خودکار به خوانش مصرف نیاز دارد',
+    'awaiting_baseline' => 'در انتظار خوانش شمارنده',
+    'due_threshold' => 'آستانه سررسید',
+    'triggering_reading' => 'خوانش برانگیزنده',
 ];
