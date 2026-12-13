@@ -19,7 +19,7 @@ RUN npm run build
 # Stage 2 - Composer
 ###############################################
 
-FROM dunglas/frankenphp:1.14.1-php8.5 AS vendor
+FROM dunglas/frankenphp:1.14.1-php8.6 AS vendor
 
 RUN install-php-extensions \
         bcmath \
@@ -58,7 +58,7 @@ RUN composer dump-autoload \
 # Stage 3 - Production (FrankenPHP)
 ###############################################
 
-FROM dunglas/frankenphp:1.14.1-php8.5 AS runtime-extensions
+FROM dunglas/frankenphp:1.14.1-php8.6 AS runtime-extensions
 
 RUN install-php-extensions \
         bcmath \
