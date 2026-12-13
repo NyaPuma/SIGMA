@@ -13,6 +13,7 @@ final readonly class CreateTicketAction
 {
     public function __construct(
         private TicketStatusService $statusService,
+        private CaptureTicketMeterSnapshots $meterSnapshots,
     ) {}
 
     public function execute(User $user, CreateTicketData $data): Ticket
@@ -30,6 +31,9 @@ final readonly class CreateTicketAction
                 'status_id' => $openStatusId,
                 'opened_at' => now(),
             ]);
+
+            // Failure-time meter observation, in the same transaction.
+            $this->meterSnapshots->execute($ticket);
 
             return $ticket->load(['user', 'equipment', 'room', 'status']);
         });

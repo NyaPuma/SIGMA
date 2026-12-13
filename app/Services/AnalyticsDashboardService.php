@@ -4,11 +4,16 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Domain\Analytics\Queries\EquipmentReliabilityQuery;
+use App\Domain\Analytics\Queries\FailureMeasurementCoverageQuery;
+use App\Domain\Analytics\Queries\MeanRepairTimeQuery;
+use App\Domain\Analytics\Queries\MeanTimeBetweenFailuresQuery;
 use App\Domain\Ticket\Queries\MonthlyTicketsQuery;
 use App\Domain\Ticket\Queries\TicketKpiQuery;
 use App\Domain\Ticket\Queries\TicketPriorityQuery;
 use App\Domain\Ticket\Queries\TopEntitiesQuery;
 use App\Enums\BudgetStatusEnum;
+use App\Enums\EquipmentMeterTypeEnum;
 use App\Enums\NotificationTypeEnum;
 use App\Enums\StockMovementTypeEnum;
 use App\Enums\TicketPriorityEnum;
@@ -79,8 +84,25 @@ final class AnalyticsDashboardService
 
         $monthlyPerformance = $this->monthlyPerformanceData($monthlyData['labels']);
 
+        $mttr = (new MeanRepairTimeQuery($closedStatusId))->execute();
+        $mtbf = (new MeanTimeBetweenFailuresQuery(EquipmentMeterTypeEnum::UsageHours))->execute();
+        $mcbf = (new MeanTimeBetweenFailuresQuery(EquipmentMeterTypeEnum::Cycles))->execute();
+        $staleRaw = config('services.analytics.snapshot_max_age_hours', 168);
+        $coverage = (new FailureMeasurementCoverageQuery(is_numeric($staleRaw) ? (int) $staleRaw : 168))->execute();
+        $equipmentReliability = (new EquipmentReliabilityQuery)->execute();
+
         return [
+            // Elapsed time from creation to closure (not repair time, not downtime).
             'average_resolution_minutes' => round($kpiData['avg_resolution'], 1),
+            // MTTR: reported technician repair effort.
+            'mttr_minutes' => $mttr['minutes'],
+            'mttr_sample_count' => $mttr['samples'],
+            'mtbf_operating_hours' => $mtbf['value'],
+            'mtbf_interval_count' => $mtbf['intervals'],
+            'mcbf_cycles' => $mcbf['value'],
+            'mcbf_interval_count' => $mcbf['intervals'],
+            'failure_measurement_coverage' => $coverage,
+            'equipment_reliability' => $equipmentReliability,
             'average_waiting_minutes' => round($kpiData['avg_waiting'], 1),
             'open_tickets' => $kpiData['open_tickets'],
             'in_progress_tickets' => $kpiData['in_progress_tickets'],
@@ -131,6 +153,10 @@ final class AnalyticsDashboardService
                 'labels' => $monthlyData['labels'],
                 'data' => $monthlyPerformance['mttr'],
             ],
+            'monthly_resolution_lead_time' => [
+                'labels' => $monthlyData['labels'],
+                'data' => $monthlyPerformance['lead_time'],
+            ],
             'by_urgency' => $this->urgencyBreakdown($baseQuery),
             'by_room' => $this->roomBreakdown($baseQuery),
             'by_budget_status' => $this->budgetBreakdown($baseQuery),
@@ -151,12 +177,12 @@ final class AnalyticsDashboardService
      * Monthly performance: SLA rate (percentage) and MTTR (minutes) by month.
      *
      * @param  array<int, string>  $monthLabels
-     * @return array{sla: array<int, float|null>, mttr: array<int, float|null>}
+     * @return array{sla: array<int, float|null>, mttr: array<int, float|null>, lead_time: array<int, float|null>}
      */
     private function monthlyPerformanceData(array $monthLabels): array
     {
         if ($monthLabels === []) {
-            return ['sla' => [], 'mttr' => []];
+            return ['sla' => [], 'mttr' => [], 'lead_time' => []];
         }
 
         $start = Carbon::parse($monthLabels[0])->startOfMonth();
@@ -186,8 +212,30 @@ final class AnalyticsDashboardService
             ->get()
             ->keyBy('month');
 
+        // True MTTR: reported repair effort grouped by completion month.
+        $mttrMonthExpr = DateSql::month('closed_at');
+
+        $mttrRows = Ticket::query()
+            ->select(new SqlFragment("
+                {$mttrMonthExpr} as month,
+                AVG(minutes_spent) as avg_mttr
+            "))
+            ->whereNull('tickets.deleted_at')
+            ->where('status_id', $closedId)
+            ->whereNotNull('minutes_spent')
+            ->whereNotNull('equipment_id')
+            ->where(function ($query): void {
+                $query->whereNull('source')->orWhere('source', '!=', 'preventive');
+            })
+            ->whereNotNull('closed_at')
+            ->whereBetween('closed_at', [$start, $end])
+            ->groupBy(new SqlFragment($mttrMonthExpr))
+            ->get()
+            ->keyBy('month');
+
         $sla = [];
         $mttr = [];
+        $leadTime = [];
 
         foreach ($monthLabels as $month) {
             $row = $rows->get($month);
@@ -196,13 +244,19 @@ final class AnalyticsDashboardService
             $closed = is_numeric($closedCount) ? (int) $closedCount : 0;
             $slaMet = is_numeric($slaMetCount) ? (int) $slaMetCount : 0;
             $sla[] = $closed > 0 ? round(($slaMet / $closed) * 100, 1) : null;
+
+            // Elapsed ticket time is lead time, never repair time.
             $averageResolution = data_get($row, 'avg_resolution');
-            $mttr[] = is_numeric($averageResolution) ? round((float) $averageResolution, 1) : null;
+            $leadTime[] = is_numeric($averageResolution) ? round((float) $averageResolution, 1) : null;
+
+            $averageMttr = data_get($mttrRows->get($month), 'avg_mttr');
+            $mttr[] = is_numeric($averageMttr) ? round((float) $averageMttr, 1) : null;
         }
 
         return [
             'sla' => $sla,
             'mttr' => $mttr,
+            'lead_time' => $leadTime,
         ];
     }
 
