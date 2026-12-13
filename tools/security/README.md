@@ -19,6 +19,28 @@ python3 tools/security/github_alerts.py --repo NyaPuma/SIGMA --offline /tmp/secu
 Outputs go to `--out` (never into the repository): the raw alert JSON, a
 deduplicated findings file and `summary.md`.
 
+## Triage register
+
+Latest export (2026-12-13, after the container-hardening work): 998 open
+code-scanning alerts, all produced by the `Trivy Security Scan` workflow
+(`.github/workflows/trivy.yml`) on the Docker image; the CodeQL findings are
+fixed. The register below records every manual decision so it is never
+re-done blindly.
+
+| Item | Evidence | Decision |
+|---|---|---|
+| `linux-libc-dev` kernel CVEs (previously 3367 alerts) | Container shares the host kernel; the package only ships userspace headers; removed from the runtime image | Fixed by hardening the image; host-kernel CVEs belong to the host OS updates |
+| Build-only packages (`gcc`, `binutils`, `libc6-dev`, autotools) | Not needed at runtime; PHP and FrankenPHP keep running without them | Purged from the runtime image (measured 4488 -> 388 findings on the base image) |
+| 9 alerts in the `.github/workflows/docker.yml:scan` category | That scan job no longer exists in `docker.yml`; the current scan runs in `trivy.yml` | Dismissed as `won't fix` (obsolete analysis category), documented per alert |
+| CVE-2026-78661 (high), CVE-2026-97045 (medium) - `golang.org/x/net` in the FrankenPHP/Caddy binary | The newest upstream image available (`1.14.1-php8.6`) still ships `x/net` 0.63.0 while the fix is 0.64.0 | Fix unavailable upstream; keep open and reassess on the next FrankenPHP release |
+| Remaining OS-package CVEs | Inherited from the upstream base image; most without a Debian fix | Kept visible; they re-evaluate on every successful scan upload |
+
+After a Docker build fix or a base-image upgrade, refresh the export and compare:
+
+```bash
+python3 tools/security/github_alerts.py --repo NyaPuma/SIGMA --out /tmp/security --commit "$(git rev-parse HEAD)"
+```
+
 ## Classification scheme
 
 Every unique finding gets one of these classes, with evidence:
