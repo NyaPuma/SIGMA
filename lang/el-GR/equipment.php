@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'Π.χ.: ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'Π.χ.: Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Κωδικοί αναφοράς βλαβών — αναρτήστε δίπλα σε κάθε εξοπλισμό.',
+    'usage_meters' => 'Μετρητές χρήσης',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'Η νέα μέτρηση δεν μπορεί να είναι μικρότερη από την προηγούμενη.',
 ];

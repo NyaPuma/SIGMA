@@ -118,4 +118,5 @@ Protegipo globalmente via mippleware e verificapo via Policy.',
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'See on struktuurse valideerimise test, mis saadetakse platvormi õige liidestamise, volitamise ja sõnumite kättetoimetamise kinnitamiseks.',
     'connection_established_successfully' => 'Ühendus loodud edukalt',
     'service_verification' => 'Teenuse kontroll',
+    'meter_reading_recorded_successfully' => 'Näit salvestati.',
 ];

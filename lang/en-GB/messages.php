@@ -118,4 +118,5 @@ Globally protected via middleware and verified via Policy.',
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'This is a structural validation dispatch sent to confirm correct integration, authentication and message delivery on the platform.',
     'connection_established_successfully' => 'Connection Established Successfully',
     'service_verification' => 'Service Verification',
+    'meter_reading_recorded_successfully' => 'Meter reading recorded successfully.',
 ];

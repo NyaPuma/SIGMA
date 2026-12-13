@@ -344,5 +344,56 @@
 
         </div>
     </div>
+
+    <div id="equipmentMeters"
+         class="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+         data-equipment-id="{{ $equipment->id }}"
+         data-url-index="{{ route('equipments.meter-readings.index', $equipment) }}"
+         data-url-store="{{ route('equipments.meter-readings.store', $equipment) }}">
+        <div class="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-3">
+            <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('equipment.usage_meters') }}</h2>
+            <span class="rounded-lg bg-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">{{ __('common.history_2') }}</span>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2">
+            @foreach ([['usage_hours', __('common.usage_hours'), 'meterUsageValue', 'meterUsageMeta'], ['cycles', __('common.cycles'), 'meterCyclesValue', 'meterCyclesMeta']] as [$type, $label, $valueId, $metaId])
+                <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ $label }}</p>
+                    <p id="{{ $valueId }}" data-current="{{ $type }}" class="mt-1 text-2xl font-black text-[var(--text)]">--</p>
+                    <p id="{{ $metaId }}" class="mt-1 text-[10px] text-[var(--text-soft)]"></p>
+                </div>
+            @endforeach
+        </div>
+
+        @can('recordMeterReading', $equipment)
+            <form id="meterForm" class="mt-4 grid gap-3 md:grid-cols-4" novalidate>
+                <div>
+                    <label for="meterType" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.type') }}</label>
+                    <select id="meterType" name="meter_type" class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs text-[var(--text)] outline-none">
+                        <option value="usage_hours">{{ __('common.usage_hours') }}</option>
+                        <option value="cycles">{{ __('common.cycles') }}</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="meterValue" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.value') }}</label>
+                    <input id="meterValue" name="value" type="text" inputmode="decimal" autocomplete="off" class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs font-mono text-[var(--text)] outline-none">
+                </div>
+                <div class="md:col-span-2">
+                    <label for="meterNotes" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.notes') }}</label>
+                    <input id="meterNotes" name="notes" type="text" maxlength="500" autocomplete="off" class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs text-[var(--text)] outline-none">
+                </div>
+                <div class="flex items-center gap-3 md:col-span-4">
+                    <button type="submit" id="meterSubmit" class="rounded-xl bg-primary px-4 py-2 text-xs font-black uppercase tracking-wider text-[var(--on-primary)] transition hover:opacity-90 disabled:opacity-50">{{ __('common.register') }}</button>
+                    <p id="meterFeedback" class="text-xs font-medium" role="status" aria-live="polite"></p>
+                </div>
+            </form>
+        @endcan
+
+        <div class="mt-5">
+            <h3 class="mb-2 text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.history') }}</h3>
+            <div id="meterHistory" class="space-y-1"></div>
+            <button type="button" id="meterLoadMore" class="mt-2 hidden rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-bold text-[var(--text-soft)] transition hover:text-[var(--text)]">{{ __('ui.next') }}</button>
+        </div>
+    </div>
 </x-ui.partials.page-header>
 @endsection

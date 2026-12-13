@@ -34,6 +34,9 @@ final class EquipmentResource extends JsonResource
                 'id' => $this->category->id,
                 'name' => $this->category->name,
             ] : null),
+            // Only present when the caller eager-loads the readings: collection
+            // endpoints must not trigger one query per equipment item.
+            'meter_readings' => $this->whenLoaded('meterReadings', fn () => EquipmentMeterReadingResource::collection($this->meterReadings)),
             'created_at' => $this->created_at?->toIso8601String(),
             'updated_at' => $this->updated_at?->toIso8601String(),
         ];

@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'მაგ: ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'მაგ: Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'კოდები შეცდომების შესახებ. განათავსეთ ისინი თითოეული მოწყობილობის გვერდით.',
+    'usage_meters' => 'გამოყენების მრიცხველები',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'ახალი მაჩვენებელი არ შეიძლება იყოს წინაზე ნაკლები.',
 ];

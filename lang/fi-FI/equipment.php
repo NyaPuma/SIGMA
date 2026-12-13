@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'Esim. ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'Esim. Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Koodit vikailmoitusten tekemiseen — kiinnitetään jokaisen laitteen viereen.',
+    'usage_meters' => 'Käyttömittarit',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'Uusi lukema ei voi olla pienempi kuin edellinen.',
 ];

@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'Napr. ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'Napr. Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Kódy na hlásenie porúch — vyvesite pri každom vybavení.',
+    'usage_meters' => 'Počítadlá používania',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'Nový odpočet nesmie byť nižší ako predchádzajúci.',
 ];

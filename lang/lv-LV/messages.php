@@ -118,4 +118,5 @@ Globāli aizsargāts, izmantojot middleware, un pārbaudīts, izmantojot Policy.
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Šis ir strukturālās validācijas izpildes paziņojums, kas nosūtīts, lai apstiprinātu pareizu ziņu integrāciju, akreditāciju un piegādi platformā.',
     'connection_established_successfully' => 'Savienojums veiksmīgi izveidots',
     'service_verification' => 'Servisa pārbaude',
+    'meter_reading_recorded_successfully' => 'Rādījums saglabāts.',
 ];

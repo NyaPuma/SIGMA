@@ -117,4 +117,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Þetta er prófunarskot sent til að staðfesta rétta samþættingu, auðkenningu og afhendingu skilaboða á pallinum.',
     'connection_established_successfully' => 'Tenging hefur verið náð með góðum árangri',
     'service_verification' => 'Staðfesting á þjónustu',
+    'meter_reading_recorded_successfully' => 'Lesturinn var skráður.',
 ];

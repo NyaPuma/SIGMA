@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'Nümunə: ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'Nümunə: Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Nasazlıqların bildirilməsi üçün kodlar — hər avadanlığın yanında asın.',
+    'usage_meters' => 'İstifadə sayğacları',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'Yeni göstərici əvvəlkindən kiçik ola bilməz.',
 ];

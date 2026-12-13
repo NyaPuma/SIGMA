@@ -117,4 +117,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Dit is een test voor structurele validatie, verzonden om de juiste integratie, authenticatie en bezorging van berichten op het platform te bevestigen.',
     'connection_established_successfully' => 'Verbinding met succes tot stand gebracht',
     'service_verification' => 'Serviceverificatie',
+    'meter_reading_recorded_successfully' => 'Meterstand succesvol vastgelegd.',
 ];

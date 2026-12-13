@@ -118,4 +118,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'این یک راه‌اندازی اعتبارسنجی ساختاری است که برای تأیید یکپارچه‌سازی، احراز هویت و تحویل پیام‌ها در پلتفرم ارسال شده است.',
     'connection_established_successfully' => 'اتصال با موفقیت برقرار شد',
     'service_verification' => 'اعتبارسنجی سرویس',
+    'meter_reading_recorded_successfully' => 'خوانش ثبت شد.',
 ];

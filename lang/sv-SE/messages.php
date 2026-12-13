@@ -117,4 +117,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Detta är ett strukturellt valideringsavskick som skickats för att bekräfta korrekt integration, autentisering och leverans av meddelanden på plattformen.',
     'connection_established_successfully' => 'Anslutningen har upprättats',
     'service_verification' => 'Verifiering av tjänsten',
+    'meter_reading_recorded_successfully' => 'Mätaravläsningen registrerades.',
 ];

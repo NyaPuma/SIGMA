@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'Npr. ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'Npr. Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Kodovi za prijavu kvarova — zakačiti uz svaku opremu.',
+    'usage_meters' => 'Brojila potrošnje',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'Novo očitanje ne može biti manje od prethodnog.',
 ];

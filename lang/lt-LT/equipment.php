@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'Pvz.: ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'Pvz.: Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Kodai pranešti apie gedimus – iškabinkite prie kiekvienos įrangos.',
+    'usage_meters' => 'Naudojimo skaitliukai',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'Naujas rodmuo negali būti mažesnis už ankstesnį.',
 ];

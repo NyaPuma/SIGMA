@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'Напр.: ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'Напр.: Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Коди для повідомлень про аварії — розмістіть біля одиниці обладнання.',
+    'usage_meters' => 'Лічильники напрацювання',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'Новий показник не може бути меншим за попередній.',
 ];

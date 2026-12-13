@@ -117,4 +117,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'ეს სტრუქტურული ვალიდაციის გაშვებაა, რომელიც პლატფორმაზე ინტეგრაციის, ავთენტიფიკაციისა და შეტყობინებათა მიწოდების გამოსაყვანილად გაიგზავნა.',
     'connection_established_successfully' => 'კავშირი წარმატებით დამდგარა',
     'service_verification' => 'სერვისის შემოწმება',
+    'meter_reading_recorded_successfully' => 'მაჩვენებელი შენახულია.',
 ];

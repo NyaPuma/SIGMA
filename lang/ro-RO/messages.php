@@ -117,4 +117,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Aceasta este o probă de validare structurală trimisă pentru a confirma integrarea, autentificarea și livrarea corectă a mesajelor pe platformă.',
     'connection_established_successfully' => 'Conexiune stabilită cu succes',
     'service_verification' => 'Verificarea serviciului',
+    'meter_reading_recorded_successfully' => 'Citirea contorului a fost înregistrată.',
 ];

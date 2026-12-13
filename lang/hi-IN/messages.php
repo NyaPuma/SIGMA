@@ -118,4 +118,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'यह एक संरचनात्मक सत्यापन ट्रिगर है जिसे प्लेटफ़ॉर्म पर सही एकीकरण, प्रमाणीकरण और संदेश वितरण की पुष्टि करने के लिए भेजा गया है।',
     'connection_established_successfully' => 'कनेक्शन सफलतापूर्वक स्थापित किया गया',
     'service_verification' => 'सेवा सत्यापन',
+    'meter_reading_recorded_successfully' => 'रीडिंग दर्ज हो गई।',
 ];

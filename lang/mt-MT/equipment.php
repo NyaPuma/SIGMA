@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'Eż.: ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'Eż.: Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Kodiċijiet biex tirrapporta ħsarat — waħħal maġenb kull tagħmir.',
+    'usage_meters' => 'Meters tal-użu',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'Il-qari l-ġdid ma jistax ikun inqas mill-preċedenti.',
 ];

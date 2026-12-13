@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => ':attribute 欄位不能超過 :max 個字元。',
     'the_attribute_field_is_mandatory' => ':attribute 欄位為必填項。',
     'the_quantity_must_be_a_positive_integer' => '數量必須是正整數。',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => '數值必須為正數，最多兩位小數（循環次數為整數）。',
 ];

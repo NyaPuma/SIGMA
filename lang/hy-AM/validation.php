@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => ':attribute դաշտը չի կարող ունենալ :max-ից ավելի նիշ։',
     'the_attribute_field_is_mandatory' => ':attribute դաշտի լրացումը պարտադիր է։',
     'the_quantity_must_be_a_positive_integer' => 'Քանակը պետք է լինի դրական ամբողջ թիվ։',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Արժեքը պետք է լինի դրական թիվ՝ առավելագույնը երկու տասնորդականով (ցիկլերի համար՝ ամբողջ թիվ)։',
 ];

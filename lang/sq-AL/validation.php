@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Fusha :attribute nuk mund të ketë më shumë se :max karaktere.',
     'the_attribute_field_is_mandatory' => 'Fusha :attribute është e detyrueshme për plotësim.',
     'the_quantity_must_be_a_positive_integer' => 'Sasia duhet të jetë një numër i plotë pozitiv.',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Vlera duhet të jetë një numër pozitiv me më së shumti dy dhjetore (numra të plotë për ciklet).',
 ];

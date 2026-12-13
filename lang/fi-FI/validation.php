@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Kentän :attribute pituus ei voi olla yli :max merkkiä.',
     'the_attribute_field_is_mandatory' => 'Kenttä :attribute on pakollinen.',
     'the_quantity_must_be_a_positive_integer' => 'Määrän on oltava positiivinen kokonaisluku.',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Arvon on oltava positiivinen luku, jossa on enintään kaksi desimaalia (kokonaislukuja jaksoille).',
 ];

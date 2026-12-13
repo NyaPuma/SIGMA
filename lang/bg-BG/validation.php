@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Полето :attribute не може да има повече от :max знака.',
     'the_attribute_field_is_mandatory' => 'Полето :attribute е задължително за попълване.',
     'the_quantity_must_be_a_positive_integer' => 'Количеството трябва да е положително цяло число.',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Стойността трябва да е положително число с най-много два знака след десетичната запетая (цели числа за цикли).',
 ];

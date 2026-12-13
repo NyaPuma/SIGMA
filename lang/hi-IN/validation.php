@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => ':attribute फ़ील्ड में :max से अधिक अक्षर नहीं हो सकते।',
     'the_attribute_field_is_mandatory' => ':attribute फ़ील्ड भरना अनिवार्य है।',
     'the_quantity_must_be_a_positive_integer' => 'मात्रा एक धनात्मक पूर्णांक होनी चाहिए।',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => 'मान एक धनात्मक संख्या होनी चाहिए जिसमें अधिकतम दो दशमलव हों (चक्रों के लिए पूर्णांक)।',
 ];

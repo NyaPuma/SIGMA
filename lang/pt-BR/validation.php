@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'O campo :attribute não pode ter mais de :max caracteres.',
     'the_attribute_field_is_mandatory' => 'O campo :attribute é obrigatório.',
     'the_quantity_must_be_a_positive_integer' => 'A quantidade deve ser um número inteiro positivo.',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => 'O valor deve ser um número positivo com no máximo duas casas decimais (números inteiros para ciclos).',
 ];

@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => '예: ThinkPad X1 Carbon',
     'ex_lenovo_group' => '예: Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => '고장 보고용 코드 — 각 장비 근처에 부착하세요.',
+    'usage_meters' => '사용량 계량기',
+    'the_reading_cannot_be_lower_than_the_previous_one' => '새 측정값은 이전 값보다 작을 수 없습니다.',
 ];

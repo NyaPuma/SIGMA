@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\EquipmentMeterTypeEnum;
 use App\Traits\Auditable;
 use Database\Factories\EquipmentFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -95,6 +96,23 @@ final class Equipment extends Model
     public function maintenancePlans(): HasMany
     {
         return $this->hasMany(MaintenancePlan::class);
+    }
+
+    /**
+     * Cumulative meter readings (operating hours / cycles), newest first.
+     */
+    /** @return HasMany<EquipmentMeterReading, $this> */
+    public function meterReadings(): HasMany
+    {
+        return $this->hasMany(EquipmentMeterReading::class)->latest('recorded_at')->latest('id');
+    }
+
+    /**
+     * Latest reading of one meter type, or null when none was recorded.
+     */
+    public function latestMeterReading(EquipmentMeterTypeEnum $meterType): ?EquipmentMeterReading
+    {
+        return $this->meterReadings()->ofType($meterType)->first();
     }
 
     /**

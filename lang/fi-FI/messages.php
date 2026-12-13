@@ -117,4 +117,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Tämä on rakenteellisen validoinnin testilähetys, joka on lähetetty varmistamaan alustan oikean integraation, todennuksen ja viestien toimituksen.',
     'connection_established_successfully' => 'Yhteys muodostettu onnistuneesti',
     'service_verification' => 'Palvelun tarkistus',
+    'meter_reading_recorded_successfully' => 'Mittarilukema tallennettiin.',
 ];

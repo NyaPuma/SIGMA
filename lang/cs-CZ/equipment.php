@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'Např. ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'Např. Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Kódy pro hlášení poruch — umístěte je u každého zařízení.',
+    'usage_meters' => 'Počítadla použití',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'Nový odečet nesmí být nižší než předchozí.',
 ];

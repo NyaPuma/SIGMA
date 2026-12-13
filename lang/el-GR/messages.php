@@ -118,4 +118,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Πρόκειται για δοκιμαστική εκτέλεση δομικής επικύρωσης, που εστάλη για να επιβεβαιώσει τη σωστή ενσωμάτωση, την πιστοποίηση και την παράδοση μηνυμάτων στην πλατφόρμα.',
     'connection_established_successfully' => 'Η σύνδεση δημιουργήθηκε με επιτυχία',
     'service_verification' => 'Έλεγχος Υπηρεσίας',
+    'meter_reading_recorded_successfully' => 'Η μέτρηση του μετρητή καταχωρήθηκε.',
 ];

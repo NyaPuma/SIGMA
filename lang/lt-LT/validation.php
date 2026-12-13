@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'Lauke :attribute negali būti daugiau nei :max ženklai.',
     'the_attribute_field_is_mandatory' => 'Laukas :attribute yra privalomas.',
     'the_quantity_must_be_a_positive_integer' => 'Kiekis turi būti teigiamas sveikasis skaičius.',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Reikšmė turi būti teigiamas skaičius, turintis ne daugiau kaip du dešimtainius skaitmenis (ciklams - sveikasis skaičius).',
 ];

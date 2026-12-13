@@ -117,4 +117,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Bu, platformada düzgün inteqrasiyanı, səlahiyyətləndirməni və mesajların çatdırılmasını təsdiqləmək üçün göndərilmiş struktur doğrulama işə salmasıdır.',
     'connection_established_successfully' => 'Əlaqə Uğurla Quruldu',
     'service_verification' => 'Xidmət Yoxlanışı',
+    'meter_reading_recorded_successfully' => 'Göstərici qeyd edildi.',
 ];

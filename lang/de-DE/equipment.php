@@ -95,4 +95,6 @@ return [
     'ex_thinkpad_x1_carbon' => 'Z. B.: ThinkPad X1 Carbon',
     'ex_lenovo_group' => 'Z. B.: Lenovo Group',
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Codes zur Störungsmeldung — neben jedem Gerät anbringen.',
+    'usage_meters' => 'Nutzungszähler',
+    'the_reading_cannot_be_lower_than_the_previous_one' => 'Der neue Stand darf nicht niedriger sein als der vorherige.',
 ];

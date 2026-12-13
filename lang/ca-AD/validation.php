@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'El camp :attribute no pot tenir més de :max caràcters.',
     'the_attribute_field_is_mandatory' => 'El camp :attribute és d\'emplenament obligatori.',
     'the_quantity_must_be_a_positive_integer' => 'La quantitat ha de ser un enter positiu.',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => 'El valor ha de ser un nombre positiu amb com a màxim dos decimals (nombres enters per als cicles).',
 ];

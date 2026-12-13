@@ -36,4 +36,5 @@ return [
     'the_attribute_field_must_not_be_greater_than_max_characters' => 'ฟิลด์ :attribute ต้องไม่เกิน :max ตัวอักษร',
     'the_attribute_field_is_mandatory' => 'ฟิลด์ :attribute เป็นฟิลด์ที่จำเป็น',
     'the_quantity_must_be_a_positive_integer' => 'จำนวนต้องเป็นจำนวนเต็มบวก',
+    'the_value_must_be_a_positive_number_with_the_correct_precision' => 'ค่าต้องเป็นจำนวนบวกที่มีทศนิยมไม่เกินสองตำแหน่ง (จำนวนเต็มสำหรับรอบ)',
 ];

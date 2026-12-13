@@ -118,4 +118,5 @@ Globálne chránené cez middleware a overované cez Policy.',
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Toto je odoslanie štrukturálnej validácie poslané na potvrdenie správnej integrácie, autentifikácie a doručovania správ na platforme.',
     'connection_established_successfully' => 'Pripojenie úspešne nadviazané',
     'service_verification' => 'Overenie služby',
+    'meter_reading_recorded_successfully' => 'Odpočet bol uložený.',
 ];

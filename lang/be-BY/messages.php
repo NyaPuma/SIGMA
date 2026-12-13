@@ -118,4 +118,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Гэта тэставы запуск структурнай валідацыі, адпраўлены, каб пацвердзіць правільную інтэграцыю, аўтэнтыфікацыю і дастаўку паведамленняў на плятформе.',
     'connection_established_successfully' => 'Злучэнне паспяхова ўсталявана',
     'service_verification' => 'Праверка сэрвісу',
+    'meter_reading_recorded_successfully' => 'Паказчык захаваны.',
 ];

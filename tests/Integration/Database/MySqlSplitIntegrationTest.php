@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace Tests\Integration\Database;
 
+use App\Actions\RecordEquipmentMeterReadingAction;
+use App\Enums\EquipmentMeterTypeEnum;
 use App\Events\DashboardUpdated;
 use App\Events\TicketActivityBroadcast;
 use App\Models\Audit;
 use App\Models\Equipment;
 use App\Models\EquipmentCategory;
+use App\Models\EquipmentMeterReading;
 use App\Models\MaintenancePlan;
 use App\Models\MaintenancePlanOccurrence;
 use App\Models\Part;
@@ -17,6 +20,7 @@ use App\Models\Ticket;
 use App\Models\User;
 use App\Services\StockMovementService;
 use Database\Seeders\TicketLookupSeeder;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
@@ -219,6 +223,43 @@ final class MySqlSplitIntegrationTest extends TestCase
             today()->subDay()->addDays(30)->toDateString(),
             $plan->fresh()->next_due_date?->toDateString()
         );
+    }
+
+    public function test_equipment_meter_readings_are_monotonic_and_foreign_keyed_on_mysql(): void
+    {
+        $equipment = Equipment::factory()->create();
+        $user = User::factory()->create();
+        $action = app(RecordEquipmentMeterReadingAction::class);
+
+        $first = $action->execute($equipment, EquipmentMeterTypeEnum::UsageHours, '10.5', $user);
+        $this->assertSame('assets', $first->getConnectionName());
+
+        try {
+            $action->execute($equipment, EquipmentMeterTypeEnum::UsageHours, '9', $user);
+            $this->fail('A decreasing reading must be rejected.');
+        } catch (ValidationException) {
+            // expected
+        }
+
+        $this->assertSame(1, EquipmentMeterReading::where('equipment_id', $equipment->id)->count());
+
+        // The composite index is used by the latest-reading query.
+        $this->assertSame('10.50', EquipmentMeterReading::query()
+            ->where('equipment_id', $equipment->id)
+            ->where('meter_type', EquipmentMeterTypeEnum::UsageHours->value)
+            ->orderByDesc('recorded_at')->orderByDesc('id')->value('value'));
+
+        // The assets foreign key rejects an orphan reading.
+        $this->expectException(QueryException::class);
+
+        DB::connection('assets')->table('equipment_meter_readings')->insert([
+            'equipment_id' => 999_999,
+            'meter_type' => 'cycles',
+            'value' => 1,
+            'recorded_at' => now(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
     }
 
     public function test_queue_storage_lives_on_the_infrastructure_connection(): void

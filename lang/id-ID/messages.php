@@ -118,4 +118,5 @@ Dilindungi secara global melalui middleware dan diverifikasi melalui Policy.',
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Ini adalah pengiriman validasi struktural yang dikirim untuk mengonfirmasi integrasi, autentikasi, dan pengiriman pesan yang benar pada platform.',
     'connection_established_successfully' => 'Koneksi berhasil dibuat',
     'service_verification' => 'Verifikasi Layanan',
+    'meter_reading_recorded_successfully' => 'Pembacaan tercatat.',
 ];

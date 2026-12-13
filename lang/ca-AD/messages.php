@@ -117,4 +117,5 @@ return [
     'this_is_a_structural_validation_dispatch_sent_to_confirm_cor' => 'Aquest és un enviament de validació estructural fet per confirmar que la integració, la credenciació i l\'entrega de missatges a la plataforma són correctes.',
     'connection_established_successfully' => 'Connexió establerta correctament',
     'service_verification' => 'Verificació del servei',
+    'meter_reading_recorded_successfully' => 'La lectura del comptador s\'ha registrat.',
 ];
