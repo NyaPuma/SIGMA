@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Preventive Hoolpus Plans',
     'overdue' => 'Hilinenud',
     'automatic_scheduling_requires_usage_readings' => 'Automaatne ajastamine vajab kasutusnäite',
+    'awaiting_baseline' => 'Oodetakse näitu',
+    'due_threshold' => 'Läviväärtus',
+    'triggering_reading' => 'Käivitanud näit',
 ];

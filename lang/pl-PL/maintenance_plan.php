@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Plany konserwacji zapobiegawczej',
     'overdue' => 'Zaległe',
     'automatic_scheduling_requires_usage_readings' => 'Automatyczne planowanie wymaga odczytów zużycia',
+    'awaiting_baseline' => 'Oczekiwanie na odczyt licznika',
+    'due_threshold' => 'Próg wymagalności',
+    'triggering_reading' => 'Odczyt wyzwalający',
 ];

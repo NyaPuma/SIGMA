@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Piani di manutenzione preventiva',
     'overdue' => 'In ritardo',
     'automatic_scheduling_requires_usage_readings' => 'La pianificazione automatica richiede letture d\'uso',
+    'awaiting_baseline' => 'In attesa di una lettura del contatore',
+    'due_threshold' => 'Soglia di scadenza',
+    'triggering_reading' => 'Lettura che l\'ha attivato',
 ];

@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Планови за превентивно одржување',
     'overdue' => 'Задоцнето',
     'automatic_scheduling_requires_usage_readings' => 'Автоматското планирање бара отчитувања на користењето',
+    'awaiting_baseline' => 'Се чека читање',
+    'due_threshold' => 'Праг на доспевање',
+    'triggering_reading' => 'Читање што го активираше',
 ];

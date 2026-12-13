@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Preventive Apkope Plans',
     'overdue' => 'Nokavēts',
     'automatic_scheduling_requires_usage_readings' => 'Automātiskai plānošanai nepieciešami lietojuma rādījumi',
+    'awaiting_baseline' => 'Gaida skaitītāja rādījumu',
+    'due_threshold' => 'Sliekšņa vērtība',
+    'triggering_reading' => 'Ierosinājušais rādījums',
 ];

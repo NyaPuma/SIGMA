@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Preventive Maintenance Plans',
     'overdue' => 'Overdue',
     'automatic_scheduling_requires_usage_readings' => 'Automatic scheduling needs usage readings',
+    'awaiting_baseline' => 'Waiting for a meter reading',
+    'due_threshold' => 'Due threshold',
+    'triggering_reading' => 'Triggering reading',
 ];

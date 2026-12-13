@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Σχέδια Προληπτικής Συντήρησης',
     'overdue' => 'Καθυστερημένο',
     'automatic_scheduling_requires_usage_readings' => 'Ο αυτόματος προγραμματισμός απαιτεί μετρήσεις χρήσης',
+    'awaiting_baseline' => 'Αναμονή μέτρησης μετρητή',
+    'due_threshold' => 'Όριο λήξης',
+    'triggering_reading' => 'Μέτρηση που το ενεργοποίησε',
 ];

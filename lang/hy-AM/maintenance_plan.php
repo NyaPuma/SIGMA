@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Կանխարգելիչ սպասարկման պլաններ',
     'overdue' => 'Ժամկետանց',
     'automatic_scheduling_requires_usage_readings' => 'Ավտոմատ պլանավորումը պահանջում է օգտագործման ցուցումներ',
+    'awaiting_baseline' => 'Սպասվում է ցուցմունքի',
+    'due_threshold' => 'Շեմային արժեք',
+    'triggering_reading' => 'Առաջացրած ցուցմունքը',
 ];

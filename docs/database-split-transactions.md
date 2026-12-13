@@ -6,6 +6,10 @@ transaction must run on the connection of the module it writes, and a write
 that belongs to another module must only happen after that transaction
 commits.
 
+## Usage-based preventive scheduling
+
+`UsageBasedPreventiveMaintenanceScheduler` reads the latest `equipment_meter_readings` row from `assets` and performs all writes (plan threshold, meter occurrence, ticket) inside one `maintenance` transaction - no distributed transaction. Audit and notification writes to `platform` keep their after-commit behaviour.
+
 ## Deferred platform writes
 
 `audits` and `notifications` live on `platform`, while the rows they describe

@@ -36,7 +36,9 @@ final class MaintenancePlanRecurrenceApiTest extends FeatureTestCase
                 'interval_value' => 500,
             ])
             ->assertCreated()
-            ->assertJsonPath('plan.auto_scheduling_supported', false)
+            ->assertJsonPath('plan.auto_scheduling_supported', true)
+            ->assertJsonPath('plan.next_due_value', null)
+            ->assertJsonPath('plan.awaiting_baseline', true)
             ->assertJsonPath('plan.next_due_date', null);
     }
 

@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Planuri de Întreținere Preventivă',
     'overdue' => 'Întârziat',
     'automatic_scheduling_requires_usage_readings' => 'Programarea automată necesită citiri de utilizare',
+    'awaiting_baseline' => 'Se așteaptă o citire a contorului',
+    'due_threshold' => 'Prag de scadență',
+    'triggering_reading' => 'Citirea declanșatoare',
 ];

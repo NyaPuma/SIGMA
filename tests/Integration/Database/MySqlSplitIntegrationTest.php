@@ -13,6 +13,7 @@ use App\Models\Equipment;
 use App\Models\EquipmentCategory;
 use App\Models\EquipmentMeterReading;
 use App\Models\MaintenancePlan;
+use App\Models\MaintenancePlanMeterOccurrence;
 use App\Models\MaintenancePlanOccurrence;
 use App\Models\Part;
 use App\Models\Room;
@@ -259,6 +260,42 @@ final class MySqlSplitIntegrationTest extends TestCase
             'recorded_at' => now(),
             'created_at' => now(),
             'updated_at' => now(),
+        ]);
+    }
+
+    public function test_usage_based_scheduler_generates_one_ticket_per_threshold_on_mysql(): void
+    {
+        config(['broadcasting.default' => 'null']);
+
+        $equipment = Equipment::factory()->create();
+        $technician = User::factory()->create();
+        app(RecordEquipmentMeterReadingAction::class)
+            ->execute($equipment, EquipmentMeterTypeEnum::UsageHours, '3200', $technician);
+
+        $plan = MaintenancePlan::factory()->create([
+            'equipment_id' => $equipment->id,
+            'interval_type' => 'usage_hours',
+            'interval_value' => 500,
+            'active' => true,
+            'next_due_date' => null,
+            'next_due_value' => '1500.00',
+        ]);
+
+        $this->artisan('maintenance:generate-meter-due')->assertExitCode(0);
+        $this->artisan('maintenance:generate-meter-due')->assertExitCode(0);
+
+        // Bounded catch-up: one threshold per run, no duplicates.
+        $this->assertSame(2, MaintenancePlanMeterOccurrence::where('maintenance_plan_id', $plan->id)->count());
+        $this->assertSame('2500.00', $plan->fresh()->next_due_value);
+
+        // The unique index still guards the same threshold.
+        $this->expectException(QueryException::class);
+        MaintenancePlanMeterOccurrence::create([
+            'maintenance_plan_id' => $plan->id,
+            'meter_type' => 'usage_hours',
+            'due_value' => '1500.00',
+            'triggered_value' => '3200.00',
+            'generated_at' => now(),
         ]);
     }
 

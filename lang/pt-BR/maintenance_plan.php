@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Planos de Manutenção Preventiva',
     'overdue' => 'Atrasado',
     'automatic_scheduling_requires_usage_readings' => 'O agendamento automático requer leituras de uso',
+    'awaiting_baseline' => 'Aguardando uma leitura do medidor',
+    'due_threshold' => 'Limite de vencimento',
+    'triggering_reading' => 'Leitura que acionou',
 ];

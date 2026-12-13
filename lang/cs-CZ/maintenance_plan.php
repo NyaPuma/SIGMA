@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Plány Preventivní Údržby',
     'overdue' => 'Po termínu',
     'automatic_scheduling_requires_usage_readings' => 'Automatické plánování vyžaduje odečty použití',
+    'awaiting_baseline' => 'Čeká se na odečet',
+    'due_threshold' => 'Hranice splatnosti',
+    'triggering_reading' => 'Spouštěcí odečet',
 ];

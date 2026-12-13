@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Önleyici Bakım Planları',
     'overdue' => 'Gecikmiş',
     'automatic_scheduling_requires_usage_readings' => 'Otomatik planlama kullanım okumaları gerektirir',
+    'awaiting_baseline' => 'Sayaç değeri bekleniyor',
+    'due_threshold' => 'Eşik değeri',
+    'triggering_reading' => 'Tetikleyen değer',
 ];

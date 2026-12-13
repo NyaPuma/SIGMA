@@ -57,7 +57,7 @@ The focus of this profile is repair efficiency, stock control and workflow updat
 * **What you see:** the latest operating-hours and cycles values, with unit, recording date and who recorded them.
 * **Recording a reading:** choose the meter type, enter the new cumulative value (up to two decimals for hours, whole numbers for cycles) and an optional note. Readings can never decrease - a lower value is rejected because a meter reset needs a separate audited process. Equal values are accepted (idle equipment).
 * **History:** the readings are listed newest first with the user and notes; the list is paginated (bounded response).
-* **Automatic scheduling:** usage-based preventive maintenance is **not active yet** - day-based plans are still the only ones the scheduler generates. `usage_hours`/`cycles` plans stay manual until Phase 15 integrates these readings.
+* **Automatic scheduling:** a plan measured in operating hours or cycles is scheduled from these readings. The first reading only sets the baseline; afterwards a preventive ticket is created automatically whenever the equipment reaches the next threshold (one ticket per threshold, even after downtime).
 
 ---
 

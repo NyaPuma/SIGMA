@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Preventinės techninės priežiūros planai',
     'overdue' => 'Vėluoja',
     'automatic_scheduling_requires_usage_readings' => 'Automatiniam planavimui reikia naudojimo rodmenų',
+    'awaiting_baseline' => 'Laukiama skaitliuko rodmens',
+    'due_threshold' => 'Ribinė vertė',
+    'triggering_reading' => 'Suaktyvinęs rodmuo',
 ];

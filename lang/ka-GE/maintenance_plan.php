@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'პრევენციული მოვლა-შენახვის გეგმები',
     'overdue' => 'ვადაგადაცილებული',
     'automatic_scheduling_requires_usage_readings' => 'ავტომატურ დაგეგმვას სჭირდება გამოყენების მაჩვენებლები',
+    'awaiting_baseline' => 'მაჩვენებლის მოლოდინი',
+    'due_threshold' => 'ზღვრული მნიშვნელობა',
+    'triggering_reading' => 'გამომწვევი მაჩვენებელი',
 ];

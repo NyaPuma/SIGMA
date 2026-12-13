@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Profilaktik Baxım Planları',
     'overdue' => 'Gecikmiş',
     'automatic_scheduling_requires_usage_readings' => 'Avtomatik planlaşdırma istifadə göstəriciləri tələb edir',
+    'awaiting_baseline' => 'Göstərici gözlənilir',
+    'due_threshold' => 'Hədd dəyəri',
+    'triggering_reading' => 'Tətikləyən göstərici',
 ];

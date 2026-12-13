@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Planet e mirëmbajtjes parandaluese',
     'overdue' => 'Vonuar',
     'automatic_scheduling_requires_usage_readings' => 'Planifikimi automatik kërkon leximet e përdorimit',
+    'awaiting_baseline' => 'Po pritet një lexim',
+    'due_threshold' => 'Pragu i afatit',
+    'triggering_reading' => 'Leximi që e aktivizoi',
 ];

@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Plannen voor preventief onderhoud',
     'overdue' => 'Achterstallig',
     'automatic_scheduling_requires_usage_readings' => 'Automatische planning vereist gebruiksmetingen',
+    'awaiting_baseline' => 'Wachten op een meterstand',
+    'due_threshold' => 'Drempelwaarde',
+    'triggering_reading' => 'Triggerende stand',
 ];

@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Pjani ta’ Manuttenzjoni Preventiva',
     'overdue' => 'Skadut',
     'automatic_scheduling_requires_usage_readings' => 'L-ippjanar awtomatiku jeħtieġ qari tal-użu',
+    'awaiting_baseline' => 'Qed jistenna qari',
+    'due_threshold' => 'Limitu',
+    'triggering_reading' => 'Qari li wassal għalih',
 ];

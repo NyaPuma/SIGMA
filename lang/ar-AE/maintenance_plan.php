@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'خطط الصيانة الوقائية',
     'overdue' => 'متأخر',
     'automatic_scheduling_requires_usage_readings' => 'الجدولة التلقائية تتطلب قراءات الاستخدام',
+    'awaiting_baseline' => 'بانتظار قراءة العداد',
+    'due_threshold' => 'عتبة الاستحقاق',
+    'triggering_reading' => 'القراءة المسببة',
 ];

@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => '예방 유지보수 계획',
     'overdue' => '기한 초과',
     'automatic_scheduling_requires_usage_readings' => '자동 일정에는 사용량 측정값이 필요합니다',
+    'awaiting_baseline' => '계량기 값 대기 중',
+    'due_threshold' => '임계값',
+    'triggering_reading' => '트리거 측정값',
 ];

@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => '預防性維護計畫',
     'overdue' => '逾期',
     'automatic_scheduling_requires_usage_readings' => '自動排程需要設備使用讀數',
+    'awaiting_baseline' => '等待儀表讀數',
+    'due_threshold' => '到期閾值',
+    'triggering_reading' => '觸發讀數',
 ];

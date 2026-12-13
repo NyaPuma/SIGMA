@@ -34,4 +34,7 @@ return [
     'preventive_maintenance_plans' => 'Планы прафілактычнага абслугоўвання',
     'overdue' => 'Прагледжана',
     'automatic_scheduling_requires_usage_readings' => 'Аўтаматычнае планаванне патрабуе паказчыкаў выкарыстання',
+    'awaiting_baseline' => 'Чакаецца паказчык',
+    'due_threshold' => 'Парогавае значэнне',
+    'triggering_reading' => 'Паказчык, які выклікаў',
 ];
