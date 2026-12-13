@@ -29,7 +29,10 @@ RUN install-php-extensions \
         opcache \
         pdo_mysql \
         pdo_sqlite \
-        redis \
+        # phpredis 6.3.0 does not compile on PHP 8.6 (removed zval_dtor,
+        # ZEND_WRONG_PARAM_COUNT); 6.4.0RC3 is the first release that does.
+        # Move to 6.4.0 stable once published.
+        redis-6.4.0RC3 \
         zip
 
 COPY --from=composer:2.8 /usr/bin/composer /usr/bin/composer
@@ -68,7 +71,10 @@ RUN install-php-extensions \
         opcache \
         pdo_mysql \
         pdo_sqlite \
-        redis \
+        # phpredis 6.3.0 does not compile on PHP 8.6 (removed zval_dtor,
+        # ZEND_WRONG_PARAM_COUNT); 6.4.0RC3 is the first release that does.
+        # Move to 6.4.0 stable once published.
+        redis-6.4.0RC3 \
         zip
 
 FROM runtime-extensions AS production
