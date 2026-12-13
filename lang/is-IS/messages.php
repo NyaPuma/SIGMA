@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'Tenging hefur verið náð með góðum árangri',
     'service_verification' => 'Staðfesting á þjónustu',
     'meter_reading_recorded_successfully' => 'Lesturinn var skráður.',
+    'meter_reset_recorded_successfully' => 'Endurstilling mælis skráð.',
 ];

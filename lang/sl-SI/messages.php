@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'Povezava uspešno vzpostavljena',
     'service_verification' => 'Preverjanje storitve',
     'meter_reading_recorded_successfully' => 'Odčitek je bil shranjen.',
+    'meter_reset_recorded_successfully' => 'Ponastavitev števca je shranjena.',
 ];

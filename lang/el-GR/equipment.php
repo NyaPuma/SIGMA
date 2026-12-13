@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Κωδικοί αναφοράς βλαβών — αναρτήστε δίπλα σε κάθε εξοπλισμό.',
     'usage_meters' => 'Μετρητές χρήσης',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Η νέα μέτρηση δεν μπορεί να είναι μικρότερη από την προηγούμενη.',
+    'meter_reason_replacement' => 'Αντικατάσταση μετρητή',
+    'meter_reason_hardware_reset' => 'Επαναφορά υλικού',
+    'meter_reason_counter_rollover' => 'Υπερχείλιση μετρητή',
+    'reset_or_replace_meter' => 'Επαναφορά ή αντικατάσταση μετρητή',
+    'confirm_reset' => 'Επιβεβαίωση επαναφοράς',
+    'new_meter_baseline' => 'Αρχική τιμή νέου μετρητή',
+    'the_meter_has_no_baseline_reading_yet' => 'Καταχωρίστε την πρώτη μέτρηση πριν από την επαναφορά.',
+    'generation' => 'Γενιά',
+    'cumulative_usage' => 'Σωρευτική χρήση',
 ];

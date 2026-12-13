@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Kóðar fyrir bilunartilkynningar – festir við hvern einasta búnað.',
     'usage_meters' => 'Notkunarmælar',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Nýja lesturinn má ekki vera lægri en sá fyrri.',
+    'meter_reason_replacement' => 'Skipti á mæli',
+    'meter_reason_hardware_reset' => 'Endurstilling vélbúnaðar',
+    'meter_reason_counter_rollover' => 'Yfirrennsli mælis',
+    'reset_or_replace_meter' => 'Endurstilla eða skipta um mæli',
+    'confirm_reset' => 'Staðfesta endurstillingu',
+    'new_meter_baseline' => 'Upphafsgildi nýs mælis',
+    'the_meter_has_no_baseline_reading_yet' => 'Skráið fyrsta lestur áður en mælirinn er endurstilltur.',
+    'generation' => 'Kynslóð',
+    'cumulative_usage' => 'Uppsöfnuð notkun',
 ];

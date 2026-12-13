@@ -104,7 +104,7 @@ final readonly class UsageBasedPreventiveMaintenanceScheduler
         $due = $candidates->filter(function (MaintenancePlan $plan) use ($readings): bool {
             $meterType = $plan->meterType();
             $reading = $meterType !== null ? $readings[$plan->equipment_id.':'.$meterType->value] ?? null : null;
-            $readingValue = $reading instanceof EquipmentMeterReading ? (string) $reading->value : null;
+            $readingValue = $reading instanceof EquipmentMeterReading ? (string) ($reading->cumulative_value ?? $reading->value) : null;
             $due = $plan->next_due_value;
 
             return $readingValue !== null
@@ -260,7 +260,7 @@ final readonly class UsageBasedPreventiveMaintenanceScheduler
                 throw new RuntimeException("Plan {$locked->id} has an invalid due value.");
             }
 
-            $readingValue = (string) $reading->value;
+            $readingValue = (string) ($reading->cumulative_value ?? $reading->value);
 
             if (! is_numeric($readingValue)) {
                 throw new RuntimeException("Reading {$reading->id} has an invalid value.");
@@ -292,7 +292,11 @@ final readonly class UsageBasedPreventiveMaintenanceScheduler
                     'maintenance_plan_id' => $locked->id,
                     'meter_type' => $meterType->value,
                     'due_value' => $due,
+                    // `triggered_value` keeps its historical meaning (the raw
+                    // meter at generation); the cumulative value is explicit.
                     'triggered_value' => (string) $reading->value,
+                    'triggered_cumulative_value' => (string) ($reading->cumulative_value ?? $reading->value),
+                    'meter_generation' => $reading->meter_generation,
                     'triggering_reading_id' => $reading->id,
                     'generated_at' => $reading->recorded_at,
                 ]);
@@ -301,7 +305,7 @@ final readonly class UsageBasedPreventiveMaintenanceScheduler
             $ticket = $this->createTicket->execute(
                 admin: $this->resolveActor(),
                 title: $locked->name.' - '.__('maintenance_plan.preventive_maintenance'),
-                description: $this->description($locked, $equipment, $meterType, $due, (string) $reading->value),
+                description: $this->description($locked, $equipment, $meterType, $due, (string) ($reading->cumulative_value ?? $reading->value)),
                 scheduledAt: $reading->recorded_at,
                 equipmentId: $equipment->id,
                 source: 'preventive',

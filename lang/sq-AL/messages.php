@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'Lidhja u vendos me sukses',
     'service_verification' => 'Verifikimi i shërbimit',
     'meter_reading_recorded_successfully' => 'Leximi u regjistrua.',
+    'meter_reset_recorded_successfully' => 'Rivendosja u regjistrua.',
 ];

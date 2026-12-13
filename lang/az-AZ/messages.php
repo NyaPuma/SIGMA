@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'Əlaqə Uğurla Quruldu',
     'service_verification' => 'Xidmət Yoxlanışı',
     'meter_reading_recorded_successfully' => 'Göstərici qeyd edildi.',
+    'meter_reset_recorded_successfully' => 'Sayğacın sıfırlanması qeyd edildi.',
 ];

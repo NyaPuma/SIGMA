@@ -5,11 +5,16 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Actions\RecordEquipmentMeterReadingAction;
+use App\Actions\ResetEquipmentMeterAction;
+use App\Enums\EquipmentMeterResetReasonEnum;
 use App\Enums\EquipmentMeterTypeEnum;
+use App\Http\Requests\ResetEquipmentMeterRequest;
 use App\Http\Requests\StoreEquipmentMeterReadingRequest;
 use App\Http\Resources\EquipmentMeterReadingResource;
+use App\Http\Resources\EquipmentMeterResetResource;
 use App\Models\Equipment;
 use App\Models\EquipmentMeterReading;
+use App\Models\EquipmentMeterReset;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -24,6 +29,7 @@ final class EquipmentMeterReadingController extends Controller
 {
     public function __construct(
         private readonly RecordEquipmentMeterReadingAction $recordReading,
+        private readonly ResetEquipmentMeterAction $resetMeter,
     ) {}
 
     /**
@@ -107,10 +113,31 @@ final class EquipmentMeterReadingController extends Controller
             return $reading;
         });
 
+        $resets = EquipmentMeterReset::query()
+            ->where('equipment_id', $equipment->id)
+            ->orderByDesc('recorded_at')
+            ->orderByDesc('id')
+            ->limit(20)
+            ->get();
+
+        $resetUserIds = $resets->pluck('recorded_by')->filter()->unique()->values()->all();
+
+        if ($resetUserIds !== []) {
+            /** @var array<int, string> $resetNames */
+            $resetNames = User::query()->whereIn('id', $resetUserIds)->pluck('name', 'id')->all();
+
+            $resets->each(function (EquipmentMeterReset $reset) use ($resetNames): void {
+                $recordedBy = $reset->recorded_by;
+                $reset->setAttribute('recorded_by_name', $recordedBy !== null ? ($resetNames[$recordedBy] ?? null) : null);
+            });
+        }
+
         return response()->json([
             'current' => $latest,
             'readings' => EquipmentMeterReadingResource::collection($readings)->response()->getData(true),
+            'resets' => EquipmentMeterResetResource::collection($resets),
             'can_record' => $request->user()?->can('recordMeterReading', $equipment) ?? false,
+            'can_reset' => $request->user()?->can('resetMeter', $equipment) ?? false,
         ]);
     }
 
@@ -166,6 +193,65 @@ final class EquipmentMeterReadingController extends Controller
         return response()->json([
             'message' => __('messages.meter_reading_recorded_successfully'),
             'reading' => new EquipmentMeterReadingResource($reading),
+        ], 201);
+    }
+
+    /**
+     * Resets, replaces or registers a rollover of a physical meter.
+     */
+    #[OA\Post(
+        path: '/equipments/{equipment}/meter-readings/reset',
+        tags: ['Equipment'],
+        summary: 'Reset, replace or register a rollover of an equipment meter',
+        security: [['X-Auth-Token' => []], ['BearerAuth' => []]],
+        parameters: [
+            new OA\Parameter(name: 'equipment', in: 'path', required: true, schema: new OA\Schema(type: 'integer')),
+        ],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                required: ['meter_type', 'baseline_value', 'reason'],
+                properties: [
+                    new OA\Property(property: 'meter_type', type: 'string', enum: ['usage_hours', 'cycles']),
+                    new OA\Property(property: 'baseline_value', type: 'string', example: '0', description: 'Initial value of the new physical meter'),
+                    new OA\Property(property: 'reason', type: 'string', enum: ['replacement', 'hardware_reset', 'counter_rollover']),
+                    new OA\Property(property: 'notes', type: 'string', maxLength: 500),
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 201, description: 'Meter generation created; cumulative usage unchanged'),
+            new OA\Response(response: 403, description: 'Forbidden'),
+            new OA\Response(response: 422, description: 'Validation error or no baseline reading yet'),
+        ]
+    )]
+    public function reset(ResetEquipmentMeterRequest $request, Equipment $equipment): JsonResponse
+    {
+        $this->authorize('resetMeter', $equipment);
+
+        /** @var string $meterType */
+        $meterType = $request->validated('meter_type');
+        /** @var string $baseline */
+        $baseline = $request->validated('baseline_value');
+        /** @var string $reason */
+        $reason = $request->validated('reason');
+        /** @var string|null $notes */
+        $notes = $request->validated('notes');
+
+        $event = $this->resetMeter->execute(
+            $equipment,
+            EquipmentMeterTypeEnum::from($meterType),
+            $baseline,
+            EquipmentMeterResetReasonEnum::from($reason),
+            $this->authenticatedUser($request),
+            $notes,
+        );
+
+        $event->setAttribute('recorded_by_name', $this->authenticatedUser($request)->name);
+
+        return response()->json([
+            'message' => __('messages.meter_reset_recorded_successfully'),
+            'reset' => new EquipmentMeterResetResource($event),
         ], 201);
     }
 }

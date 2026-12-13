@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Tests\Integration\Database;
 
 use App\Actions\RecordEquipmentMeterReadingAction;
+use App\Actions\ResetEquipmentMeterAction;
+use App\Enums\EquipmentMeterResetReasonEnum;
 use App\Enums\EquipmentMeterTypeEnum;
 use App\Events\DashboardUpdated;
 use App\Events\TicketActivityBroadcast;
@@ -297,6 +299,26 @@ final class MySqlSplitIntegrationTest extends TestCase
             'triggered_value' => '3200.00',
             'generated_at' => now(),
         ]);
+    }
+
+    public function test_meter_generations_and_cumulative_values_on_mysql(): void
+    {
+        $equipment = Equipment::factory()->create();
+        $technician = User::factory()->create();
+
+        $record = app(RecordEquipmentMeterReadingAction::class);
+        $reset = app(ResetEquipmentMeterAction::class);
+
+        $record->execute($equipment, EquipmentMeterTypeEnum::UsageHours, '8500', $technician);
+        $event = $reset->execute($equipment, EquipmentMeterTypeEnum::UsageHours, '0', EquipmentMeterResetReasonEnum::Replacement, $technician);
+        $reading = $record->execute($equipment, EquipmentMeterTypeEnum::UsageHours, '125', $technician);
+
+        $this->assertSame('8500.00', $event->previous_cumulative_value);
+        $this->assertSame('8625.00', $reading->cumulative_value);
+        $this->assertSame(2, $reading->meter_generation);
+
+        $this->assertTrue(Schema::connection('assets')->hasTable('equipment_meter_resets'));
+        $this->assertTrue(Schema::connection('assets')->hasColumns('equipment_meter_readings', ['meter_generation', 'cumulative_value']));
     }
 
     public function test_queue_storage_lives_on_the_infrastructure_connection(): void

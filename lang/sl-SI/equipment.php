@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Kode za prijavo okvar — namestite jih ob vsaki napravi.',
     'usage_meters' => 'Števci uporabe',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Nov odčitek ne sme biti nižji od prejšnjega.',
+    'meter_reason_replacement' => 'Zamenjava števca',
+    'meter_reason_hardware_reset' => 'Ponastavitev strojne opreme',
+    'meter_reason_counter_rollover' => 'Prekoračitev števca',
+    'reset_or_replace_meter' => 'Ponastavi ali zamenjaj števec',
+    'confirm_reset' => 'Potrdi ponastavitev',
+    'new_meter_baseline' => 'Začetna vrednost novega števca',
+    'the_meter_has_no_baseline_reading_yet' => 'Pred ponastavitvijo zabeležite prvi odčitek.',
+    'generation' => 'Generacija',
+    'cumulative_usage' => 'Kumulativna uporaba',
 ];

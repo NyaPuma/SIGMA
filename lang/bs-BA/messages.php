@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'Veza je uspješno uspostavljena',
     'service_verification' => 'Provjera usluge',
     'meter_reading_recorded_successfully' => 'Očitanje je zabilježeno.',
+    'meter_reset_recorded_successfully' => 'Reset brojila zabilježen.',
 ];

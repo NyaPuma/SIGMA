@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'კოდები შეცდომების შესახებ. განათავსეთ ისინი თითოეული მოწყობილობის გვერდით.',
     'usage_meters' => 'გამოყენების მრიცხველები',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'ახალი მაჩვენებელი არ შეიძლება იყოს წინაზე ნაკლები.',
+    'meter_reason_replacement' => 'მრიცხველის შეცვლა',
+    'meter_reason_hardware_reset' => 'აპარატურის გადატვირთვა',
+    'meter_reason_counter_rollover' => 'მრიცხველის გადავსება',
+    'reset_or_replace_meter' => 'გადატვირთეთ ან შეცვალეთ მრიცხველი',
+    'confirm_reset' => 'დაადასტურეთ გადატვირთვა',
+    'new_meter_baseline' => 'ახალი მრიცხველის საწყისი მნიშვნელობა',
+    'the_meter_has_no_baseline_reading_yet' => 'ჯერ დაარეგისტრირეთ მრიცხველის პირველი მაჩვენებელი.',
+    'generation' => 'თაობა',
+    'cumulative_usage' => 'დაგროვილი გამოყენება',
 ];

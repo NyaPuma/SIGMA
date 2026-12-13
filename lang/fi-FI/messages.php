@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'Yhteys muodostettu onnistuneesti',
     'service_verification' => 'Palvelun tarkistus',
     'meter_reading_recorded_successfully' => 'Mittarilukema tallennettiin.',
+    'meter_reset_recorded_successfully' => 'Mittarin nollaus tallennettiin.',
 ];

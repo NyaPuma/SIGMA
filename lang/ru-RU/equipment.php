@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Коды для сообщений об авариях — разместите рядом с каждым образцом оборудования.',
     'usage_meters' => 'Счетчики наработки',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Новое показание не может быть меньше предыдущего.',
+    'meter_reason_replacement' => 'Замена счетчика',
+    'meter_reason_hardware_reset' => 'Сброс оборудования',
+    'meter_reason_counter_rollover' => 'Переполнение счетчика',
+    'reset_or_replace_meter' => 'Сбросить или заменить счетчик',
+    'confirm_reset' => 'Подтвердить сброс',
+    'new_meter_baseline' => 'Начальное значение нового счетчика',
+    'the_meter_has_no_baseline_reading_yet' => 'Сначала запишите первое показание счетчика.',
+    'generation' => 'Поколение',
+    'cumulative_usage' => 'Накопленная наработка',
 ];

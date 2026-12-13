@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'Připojení úspěšně navázáno',
     'service_verification' => 'Ověření služby',
     'meter_reading_recorded_successfully' => 'Odečet byl úspěšně zaznamenán.',
+    'meter_reset_recorded_successfully' => 'Reset počítadla zaznamenán.',
 ];

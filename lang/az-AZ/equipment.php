@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Nasazlıqların bildirilməsi üçün kodlar — hər avadanlığın yanında asın.',
     'usage_meters' => 'İstifadə sayğacları',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Yeni göstərici əvvəlkindən kiçik ola bilməz.',
+    'meter_reason_replacement' => 'Sayğacın dəyişdirilməsi',
+    'meter_reason_hardware_reset' => 'Avadanlığın sıfırlanması',
+    'meter_reason_counter_rollover' => 'Sayğacın daşması',
+    'reset_or_replace_meter' => 'Sayğacı sıfırlayın və ya dəyişdirin',
+    'confirm_reset' => 'Sıfırlamanı təsdiqləyin',
+    'new_meter_baseline' => 'Yeni sayğacın başlanğıc dəyəri',
+    'the_meter_has_no_baseline_reading_yet' => 'Sayğacı sıfırlamazdan əvvəl ilk göstəricini qeyd edin.',
+    'generation' => 'Nəsil',
+    'cumulative_usage' => 'Yığılmış istifadə',
 ];

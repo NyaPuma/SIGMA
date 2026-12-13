@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Codis per reportar avaries — cal fixar-los junts a cada equipament.',
     'usage_meters' => 'Comptadors d\'ús',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'La nova lectura no pot ser inferior a l\'anterior.',
+    'meter_reason_replacement' => 'Substitució del comptador',
+    'meter_reason_hardware_reset' => 'Reinici del maquinari',
+    'meter_reason_counter_rollover' => 'Desbordament del comptador',
+    'reset_or_replace_meter' => 'Reinicia o substitueix el comptador',
+    'confirm_reset' => 'Confirma el reinici',
+    'new_meter_baseline' => 'Valor inicial del nou comptador',
+    'the_meter_has_no_baseline_reading_yet' => 'Registreu la primera lectura abans de reiniciar el comptador.',
+    'generation' => 'Generació',
+    'cumulative_usage' => 'Ús acumulat',
 ];

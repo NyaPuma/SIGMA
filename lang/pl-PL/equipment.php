@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Kody do zgłaszania awarii — umieść przy każdym urządzeniu.',
     'usage_meters' => 'Liczniki eksploatacji',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Nowy odczyt nie może być niższy od poprzedniego.',
+    'meter_reason_replacement' => 'Wymiana licznika',
+    'meter_reason_hardware_reset' => 'Reset sprzętowy',
+    'meter_reason_counter_rollover' => 'Przepełnienie licznika',
+    'reset_or_replace_meter' => 'Zresetuj lub wymień licznik',
+    'confirm_reset' => 'Potwierdź reset',
+    'new_meter_baseline' => 'Wartość początkowa nowego licznika',
+    'the_meter_has_no_baseline_reading_yet' => 'Zarejestruj pierwszy odczyt licznika przed jego zresetowaniem.',
+    'generation' => 'Generacja',
+    'cumulative_usage' => 'Skumulowane zużycie',
 ];

@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Code fir Pannen ze mellen — nieft all Equipement ophänken.',
     'usage_meters' => 'Benotzungszieler',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Den neie Stand däerf net méi kleng si wéi deen virdrun.',
+    'meter_reason_replacement' => 'Ziler austauschen',
+    'meter_reason_hardware_reset' => 'Hardware-Reset',
+    'meter_reason_counter_rollover' => 'Ziler-Iwwerlaf',
+    'reset_or_replace_meter' => 'Ziler zrécksetzen oder austauschen',
+    'confirm_reset' => 'Zrécksetze bestätegen',
+    'new_meter_baseline' => 'Startwäert vum neien Ziler',
+    'the_meter_has_no_baseline_reading_yet' => 'Erfaasst e Stand, ier den Ziler zréckgesat gëtt.',
+    'generation' => 'Generatioun',
+    'cumulative_usage' => 'Kumuléiert Notzung',
 ];

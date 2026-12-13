@@ -91,7 +91,9 @@ final readonly class MaintenancePlanActions
             ->orderByDesc('id')
             ->first();
 
-        return $reading instanceof EquipmentMeterReading ? (string) $reading->value : null;
+        return $reading instanceof EquipmentMeterReading
+            ? (string) ($reading->cumulative_value ?? $reading->value)
+            : null;
     }
 
     private function initialNextDueValue(int $equipmentId, MaintenancePlanIntervalTypeEnum $intervalType, int $intervalValue): ?string

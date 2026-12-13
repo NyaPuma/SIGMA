@@ -19,6 +19,8 @@ use Illuminate\Support\Carbon;
  * @property string $meter_type
  * @property string $due_value
  * @property string $triggered_value
+ * @property string|null $triggered_cumulative_value
+ * @property int|null $meter_generation
  * @property int|null $triggering_reading_id
  * @property int|null $ticket_id
  * @property Carbon $generated_at
@@ -32,6 +34,8 @@ final class MaintenancePlanMeterOccurrence extends Model
         'meter_type',
         'due_value',
         'triggered_value',
+        'triggered_cumulative_value',
+        'meter_generation',
         'triggering_reading_id',
         'ticket_id',
         'generated_at',
@@ -42,6 +46,8 @@ final class MaintenancePlanMeterOccurrence extends Model
         return [
             'due_value' => 'decimal:2',
             'triggered_value' => 'decimal:2',
+            'triggered_cumulative_value' => 'decimal:2',
+            'meter_generation' => 'integer',
             'generated_at' => 'datetime',
         ];
     }

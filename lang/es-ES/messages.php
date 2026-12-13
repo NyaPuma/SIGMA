@@ -119,4 +119,5 @@ Protegido globalmente mediante middleware y verificado mediante Policy.',
     'connection_established_successfully' => 'Conexión establecida con éxito',
     'service_verification' => 'Verificación de servicio',
     'meter_reading_recorded_successfully' => 'Lectura del medidor registrada correctamente.',
+    'meter_reset_recorded_successfully' => 'Reinicio del medidor registrado correctamente.',
 ];

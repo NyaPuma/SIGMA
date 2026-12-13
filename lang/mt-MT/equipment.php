@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Kodiċijiet biex tirrapporta ħsarat — waħħal maġenb kull tagħmir.',
     'usage_meters' => 'Meters tal-użu',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Il-qari l-ġdid ma jistax ikun inqas mill-preċedenti.',
+    'meter_reason_replacement' => 'Sostituzzjoni tal-meter',
+    'meter_reason_hardware_reset' => 'Reset tal-ħardwer',
+    'meter_reason_counter_rollover' => 'Qbiż tal-meter',
+    'reset_or_replace_meter' => 'Irrisetja jew ibdel il-meter',
+    'confirm_reset' => 'Ikkonferma r-reset',
+    'new_meter_baseline' => 'Valur inizjali tal-meter il-ġdid',
+    'the_meter_has_no_baseline_reading_yet' => 'Irreġistra l-ewwel qari qabel ma tirrisetja l-meter.',
+    'generation' => 'Ġenerazzjoni',
+    'cumulative_usage' => 'Użu akkumulat',
 ];

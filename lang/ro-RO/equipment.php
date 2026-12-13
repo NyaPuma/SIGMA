@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Coduri pentru raportarea defecțiunilor — de fixat lângă fiecare echipament.',
     'usage_meters' => 'Contoare de utilizare',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Noua citire nu poate fi mai mică decât cea anterioară.',
+    'meter_reason_replacement' => 'Înlocuire contor',
+    'meter_reason_hardware_reset' => 'Resetare hardware',
+    'meter_reason_counter_rollover' => 'Depășire contor',
+    'reset_or_replace_meter' => 'Resetează sau înlocuiește contorul',
+    'confirm_reset' => 'Confirmă resetarea',
+    'new_meter_baseline' => 'Valoarea inițială a noului contor',
+    'the_meter_has_no_baseline_reading_yet' => 'Înregistrați prima citire a contorului înainte de a-l reseta.',
+    'generation' => 'Generație',
+    'cumulative_usage' => 'Utilizare cumulată',
 ];

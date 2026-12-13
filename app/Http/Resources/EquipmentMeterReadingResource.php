@@ -24,6 +24,8 @@ final class EquipmentMeterReadingResource extends JsonResource
             'meter_type_label' => $meterType?->label(),
             'unit' => $meterType?->unit(),
             'value' => $this->value,
+            'meter_generation' => $this->meter_generation,
+            'cumulative_value' => $this->cumulative_value,
             'recorded_at' => $this->recorded_at->toIso8601String(),
             'recorded_by' => $this->recorded_by,
             // Filled by the controller from one batched core lookup.

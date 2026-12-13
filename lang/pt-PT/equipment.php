@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Códigos para reportar avarias — afixar junto de cada equipamento.',
     'usage_meters' => 'Contadores de utilização',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'A nova leitura não pode ser inferior à anterior.',
+    'meter_reason_replacement' => 'Substituição do contador',
+    'meter_reason_hardware_reset' => 'Reinício do hardware',
+    'meter_reason_counter_rollover' => 'Reinício do contador',
+    'reset_or_replace_meter' => 'Reiniciar ou substituir o contador',
+    'confirm_reset' => 'Confirmar reinício',
+    'new_meter_baseline' => 'Valor inicial do novo contador',
+    'the_meter_has_no_baseline_reading_yet' => 'Registe a primeira leitura do contador antes de o reiniciar.',
+    'generation' => 'Geração',
+    'cumulative_usage' => 'Utilização acumulada',
 ];

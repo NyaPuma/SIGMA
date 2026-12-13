@@ -119,4 +119,5 @@ return [
     'connection_established_successfully' => 'कनेक्शन सफलतापूर्वक स्थापित किया गया',
     'service_verification' => 'सेवा सत्यापन',
     'meter_reading_recorded_successfully' => 'रीडिंग दर्ज हो गई।',
+    'meter_reset_recorded_successfully' => 'मीटर रीसेट दर्ज हो गया।',
 ];

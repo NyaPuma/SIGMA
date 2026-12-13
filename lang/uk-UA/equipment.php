@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Коди для повідомлень про аварії — розмістіть біля одиниці обладнання.',
     'usage_meters' => 'Лічильники напрацювання',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Новий показник не може бути меншим за попередній.',
+    'meter_reason_replacement' => 'Заміна лічильника',
+    'meter_reason_hardware_reset' => 'Скидання обладнання',
+    'meter_reason_counter_rollover' => 'Переповнення лічильника',
+    'reset_or_replace_meter' => 'Скинути або замінити лічильник',
+    'confirm_reset' => 'Підтвердити скидання',
+    'new_meter_baseline' => 'Початкове значення нового лічильника',
+    'the_meter_has_no_baseline_reading_yet' => 'Спершу запишіть перший показник лічильника.',
+    'generation' => 'Покоління',
+    'cumulative_usage' => 'Накопичене напрацювання',
 ];

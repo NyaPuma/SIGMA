@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'رموز للإبلاغ عن الأعطال — تُلصق بجانب كل معدّة.',
     'usage_meters' => 'عدادات الاستخدام',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'لا يمكن أن تكون القراءة الجديدة أقل من القراءة السابقة.',
+    'meter_reason_replacement' => 'استبدال العداد',
+    'meter_reason_hardware_reset' => 'إعادة ضبط العتاد',
+    'meter_reason_counter_rollover' => 'تجاوز العداد',
+    'reset_or_replace_meter' => 'إعادة ضبط العداد أو استبداله',
+    'confirm_reset' => 'تأكيد إعادة الضبط',
+    'new_meter_baseline' => 'القيمة الابتدائية للعداد الجديد',
+    'the_meter_has_no_baseline_reading_yet' => 'سجّل القراءة الأولى للعداد قبل إعادة ضبطه.',
+    'generation' => 'الجيل',
+    'cumulative_usage' => 'الاستخدام التراكمي',
 ];

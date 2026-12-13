@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Codes for reporting faults — post next to each piece of equipment.',
     'usage_meters' => 'Usage meters',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'The new reading cannot be lower than the previous one.',
+    'meter_reason_replacement' => 'Meter replacement',
+    'meter_reason_hardware_reset' => 'Hardware reset',
+    'meter_reason_counter_rollover' => 'Counter rollover',
+    'reset_or_replace_meter' => 'Reset or replace meter',
+    'confirm_reset' => 'Confirm reset',
+    'new_meter_baseline' => 'New meter baseline',
+    'the_meter_has_no_baseline_reading_yet' => 'Record the first meter reading before resetting this meter.',
+    'generation' => 'Generation',
+    'cumulative_usage' => 'Accumulated usage',
 ];

@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'Կապը հաջողությամբ հաստատվեց',
     'service_verification' => 'Ծառայության ստուգում',
     'meter_reading_recorded_successfully' => 'Ցուցմունքը գրանցվեց։',
+    'meter_reset_recorded_successfully' => 'Հաշվիչի վերակայումը գրանցվեց։',
 ];

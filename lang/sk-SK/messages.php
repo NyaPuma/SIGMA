@@ -119,4 +119,5 @@ Globálne chránené cez middleware a overované cez Policy.',
     'connection_established_successfully' => 'Pripojenie úspešne nadviazané',
     'service_verification' => 'Overenie služby',
     'meter_reading_recorded_successfully' => 'Odpočet bol uložený.',
+    'meter_reset_recorded_successfully' => 'Reset počítadla bol uložený.',
 ];

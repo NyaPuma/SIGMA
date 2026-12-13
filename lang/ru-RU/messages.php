@@ -119,4 +119,5 @@ return [
     'connection_established_successfully' => 'Соединение успешно установлено',
     'service_verification' => 'Проверка сервиса',
     'meter_reading_recorded_successfully' => 'Показание счетчика сохранено.',
+    'meter_reset_recorded_successfully' => 'Сброс счетчика сохранён.',
 ];

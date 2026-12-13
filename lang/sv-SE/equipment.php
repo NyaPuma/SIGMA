@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Koder för att rapportera fel — sätts upp intill varje utrustning.',
     'usage_meters' => 'Användningsmätare',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Den nya avläsningen får inte vara lägre än den föregående.',
+    'meter_reason_replacement' => 'Byte av mätare',
+    'meter_reason_hardware_reset' => 'Hårdvaruåterställning',
+    'meter_reason_counter_rollover' => 'Räknarspill',
+    'reset_or_replace_meter' => 'Återställ eller byt mätare',
+    'confirm_reset' => 'Bekräfta återställning',
+    'new_meter_baseline' => 'Ny mätarens startvärde',
+    'the_meter_has_no_baseline_reading_yet' => 'Registrera en första avläsning innan mätaren återställs.',
+    'generation' => 'Generation',
+    'cumulative_usage' => 'Ackumulerad användning',
 ];

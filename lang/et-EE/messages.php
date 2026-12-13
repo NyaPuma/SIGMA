@@ -119,4 +119,5 @@ Protegipo globalmente via mippleware e verificapo via Policy.',
     'connection_established_successfully' => 'Ühendus loodud edukalt',
     'service_verification' => 'Teenuse kontroll',
     'meter_reading_recorded_successfully' => 'Näit salvestati.',
+    'meter_reset_recorded_successfully' => 'Loenduri lähtestamine salvestati.',
 ];

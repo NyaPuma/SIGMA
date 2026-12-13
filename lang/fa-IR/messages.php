@@ -119,4 +119,5 @@ return [
     'connection_established_successfully' => 'اتصال با موفقیت برقرار شد',
     'service_verification' => 'اعتبارسنجی سرویس',
     'meter_reading_recorded_successfully' => 'خوانش ثبت شد.',
+    'meter_reset_recorded_successfully' => 'بازنشانی شمارنده ثبت شد.',
 ];

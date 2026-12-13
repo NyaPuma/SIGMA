@@ -119,4 +119,5 @@ Dilindungi secara global melalui middleware dan disahkan melalui Policy.',
     'connection_established_successfully' => 'Sambungan berjaya diwujudkan',
     'service_verification' => 'Pengesahan Perkhidmatan',
     'meter_reading_recorded_successfully' => 'Bacaan direkodkan.',
+    'meter_reset_recorded_successfully' => 'Set semula meter direkodkan.',
 ];

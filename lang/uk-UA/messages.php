@@ -119,4 +119,5 @@ return [
     'connection_established_successfully' => 'З’єднання успішно встановлено',
     'service_verification' => 'Перевірка сервісу',
     'meter_reading_recorded_successfully' => 'Показник лічильника збережено.',
+    'meter_reset_recorded_successfully' => 'Скидання лічильника збережено.',
 ];

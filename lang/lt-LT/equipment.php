@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Kodai pranešti apie gedimus – iškabinkite prie kiekvienos įrangos.',
     'usage_meters' => 'Naudojimo skaitliukai',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Naujas rodmuo negali būti mažesnis už ankstesnį.',
+    'meter_reason_replacement' => 'Skaitliuko keitimas',
+    'meter_reason_hardware_reset' => 'Aparatūros atstatymas',
+    'meter_reason_counter_rollover' => 'Skaitliuko perpildymas',
+    'reset_or_replace_meter' => 'Atstatyti arba pakeisti skaitliuką',
+    'confirm_reset' => 'Patvirtinti atstatymą',
+    'new_meter_baseline' => 'Naujo skaitliuko pradinė vertė',
+    'the_meter_has_no_baseline_reading_yet' => 'Prieš atstatydami užregistruokite pirmą rodmenį.',
+    'generation' => 'Karta',
+    'cumulative_usage' => 'Sukauptas naudojimas',
 ];

@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'รหัสสำหรับแจ้งความเสียหาย — ติดไว้ข้างแต่ละอุปกรณ์',
     'usage_meters' => 'มิเตอร์การใช้งาน',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'ค่าที่อ่านใหม่ต้องไม่น้อยกว่าค่าครั้งก่อน',
+    'meter_reason_replacement' => 'เปลี่ยนมิเตอร์',
+    'meter_reason_hardware_reset' => 'รีเซ็ตฮาร์ดแวร์',
+    'meter_reason_counter_rollover' => 'ตัวนับเกินขีด',
+    'reset_or_replace_meter' => 'รีเซ็ตหรือเปลี่ยนมิเตอร์',
+    'confirm_reset' => 'ยืนยันการรีเซ็ต',
+    'new_meter_baseline' => 'ค่าเริ่มต้นมิเตอร์ใหม่',
+    'the_meter_has_no_baseline_reading_yet' => 'บันทึกค่ามิเตอร์ครั้งแรกก่อนรีเซ็ต.',
+    'generation' => 'รุ่น',
+    'cumulative_usage' => 'การใช้งานสะสม',
 ];

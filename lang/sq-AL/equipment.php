@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Kodet për raportimin e defekteve — vendos pranë çdo pajisjeje.',
     'usage_meters' => 'Matësat e përdorimit',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Leximi i ri nuk mund të jetë më i vogël se ai i mëparshmi.',
+    'meter_reason_replacement' => 'Zëvendësim i matësit',
+    'meter_reason_hardware_reset' => 'Rivendosje e harduerit',
+    'meter_reason_counter_rollover' => 'Tejkalim i matësit',
+    'reset_or_replace_meter' => 'Rivendos ose zëvendëso matësin',
+    'confirm_reset' => 'Konfirmo rivendosjen',
+    'new_meter_baseline' => 'Vlera fillestare e matësit të ri',
+    'the_meter_has_no_baseline_reading_yet' => 'Regjistroni leximin e parë përpara rivendosjes.',
+    'generation' => 'Gjeneratë',
+    'cumulative_usage' => 'Përdorimi i akumuluar',
 ];

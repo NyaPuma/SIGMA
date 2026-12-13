@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => '用于报告故障的代码 — 请张贴在每台设备旁。',
     'usage_meters' => '使用计量',
     'the_reading_cannot_be_lower_than_the_previous_one' => '新读数不能小于上一次读数。',
+    'meter_reason_replacement' => '仪表更换',
+    'meter_reason_hardware_reset' => '硬件重置',
+    'meter_reason_counter_rollover' => '计数器溢出',
+    'reset_or_replace_meter' => '重置或更换仪表',
+    'confirm_reset' => '确认重置',
+    'new_meter_baseline' => '新仪表初始值',
+    'the_meter_has_no_baseline_reading_yet' => '请先记录第一次仪表读数，再重置该仪表。',
+    'generation' => '代次',
+    'cumulative_usage' => '累计使用量',
 ];

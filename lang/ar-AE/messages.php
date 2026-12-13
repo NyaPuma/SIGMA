@@ -119,4 +119,5 @@ return [
     'connection_established_successfully' => 'تم إنشاء الاتصال بنجاح',
     'service_verification' => 'التحقق من الخدمة',
     'meter_reading_recorded_successfully' => 'تم تسجيل القراءة.',
+    'meter_reset_recorded_successfully' => 'تم تسجيل إعادة ضبط العداد.',
 ];

@@ -389,6 +389,41 @@
             </form>
         @endcan
 
+        @can('resetMeter', $equipment)
+            <details id="meterResetSection" class="mt-4 rounded-xl border border-warning/30 bg-warning/5 p-3">
+                <summary class="cursor-pointer text-[10px] font-bold uppercase tracking-wider text-warning">{{ __('equipment.reset_or_replace_meter') }}</summary>
+                <form id="meterResetForm" class="mt-2 grid gap-2 md:grid-cols-4" novalidate>
+                    <div>
+                        <label for="meterResetType" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.type') }}</label>
+                        <select id="meterResetType" name="meter_type" class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs text-[var(--text)] outline-none">
+                            <option value="usage_hours">{{ __('common.usage_hours') }}</option>
+                            <option value="cycles">{{ __('common.cycles') }}</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="meterResetBaseline" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('equipment.new_meter_baseline') }}</label>
+                        <input id="meterResetBaseline" name="baseline_value" type="text" inputmode="decimal" autocomplete="off" class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs font-mono text-[var(--text)] outline-none">
+                    </div>
+                    <div>
+                        <label for="meterResetReason" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.reason') }}</label>
+                        <select id="meterResetReason" name="reason" class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs text-[var(--text)] outline-none">
+                            <option value="replacement">{{ __('equipment.meter_reason_replacement') }}</option>
+                            <option value="hardware_reset">{{ __('equipment.meter_reason_hardware_reset') }}</option>
+                            <option value="counter_rollover">{{ __('equipment.meter_reason_counter_rollover') }}</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="meterResetNotes" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.notes') }}</label>
+                        <input id="meterResetNotes" name="notes" type="text" maxlength="500" autocomplete="off" class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs text-[var(--text)] outline-none">
+                    </div>
+                    <div class="flex items-center gap-3 md:col-span-4">
+                        <button type="submit" id="meterResetSubmit" class="rounded-xl border border-warning/40 bg-warning/10 px-4 py-2 text-xs font-black uppercase tracking-wider text-warning transition hover:bg-warning/20 disabled:opacity-50">{{ __('equipment.confirm_reset') }}</button>
+                        <p id="meterResetFeedback" class="text-xs font-medium" role="status" aria-live="polite"></p>
+                    </div>
+                </form>
+            </details>
+        @endcan
+
         <div class="mt-5">
             <h3 class="mb-2 text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.history') }}</h3>
             <div id="meterHistory" class="space-y-1"></div>

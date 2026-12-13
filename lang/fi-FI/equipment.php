@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Koodit vikailmoitusten tekemiseen — kiinnitetään jokaisen laitteen viereen.',
     'usage_meters' => 'Käyttömittarit',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Uusi lukema ei voi olla pienempi kuin edellinen.',
+    'meter_reason_replacement' => 'Mittarin vaihto',
+    'meter_reason_hardware_reset' => 'Laitteiston nollaus',
+    'meter_reason_counter_rollover' => 'Laskurin ylivuoto',
+    'reset_or_replace_meter' => 'Nollaa tai vaihda mittari',
+    'confirm_reset' => 'Vahvista nollaus',
+    'new_meter_baseline' => 'Uuden mittarin aloitusarvo',
+    'the_meter_has_no_baseline_reading_yet' => 'Tallenna ensimmäinen lukema ennen mittarin nollausta.',
+    'generation' => 'Sukupolvi',
+    'cumulative_usage' => 'Kertynyt käyttö',
 ];

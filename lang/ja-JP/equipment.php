@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => '故障報告用のコード — 各設備の見える場所に掲示してください。',
     'usage_meters' => '使用量メーター',
     'the_reading_cannot_be_lower_than_the_previous_one' => '新しい測定値は前回より小さくできません。',
+    'meter_reason_replacement' => 'メーター交換',
+    'meter_reason_hardware_reset' => 'ハードウェアリセット',
+    'meter_reason_counter_rollover' => 'カウンタオーバーフロー',
+    'reset_or_replace_meter' => 'メーターをリセットまたは交換',
+    'confirm_reset' => 'リセットを確認',
+    'new_meter_baseline' => '新しいメーターの初期値',
+    'the_meter_has_no_baseline_reading_yet' => 'リセットする前に最初のメーター値を記録してください。',
+    'generation' => '世代',
+    'cumulative_usage' => '累積使用量',
 ];

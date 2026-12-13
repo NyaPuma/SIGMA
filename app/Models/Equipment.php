@@ -116,6 +116,16 @@ final class Equipment extends Model
     }
 
     /**
+     * Immutable physical-meter reset/replacement events, newest first.
+     *
+     * @return HasMany<EquipmentMeterReset, $this>
+     */
+    public function meterResets(): HasMany
+    {
+        return $this->hasMany(EquipmentMeterReset::class)->latest('recorded_at')->latest('id');
+    }
+
+    /**
      * Scope to filter active equipment records.
      */
     /** @param Builder<Equipment> $query

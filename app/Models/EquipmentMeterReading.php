@@ -20,7 +20,9 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property int $equipment_id
  * @property string $meter_type
+ * @property int $meter_generation
  * @property string $value
+ * @property string|null $cumulative_value
  * @property Carbon $recorded_at
  * @property int|null $recorded_by
  * @property string|null $notes
@@ -34,7 +36,9 @@ final class EquipmentMeterReading extends Model
     protected $fillable = [
         'equipment_id',
         'meter_type',
+        'meter_generation',
         'value',
+        'cumulative_value',
         'recorded_at',
         'recorded_by',
         'notes',
@@ -43,7 +47,9 @@ final class EquipmentMeterReading extends Model
     protected function casts(): array
     {
         return [
+            'meter_generation' => 'integer',
             'value' => 'decimal:2',
+            'cumulative_value' => 'decimal:2',
             'recorded_at' => 'datetime',
         ];
     }

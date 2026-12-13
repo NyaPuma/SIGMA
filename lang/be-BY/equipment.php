@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Коды для паведамленняў аб аварыях — размесціце ля кожнай адзінкі абсталявання.',
     'usage_meters' => 'Лічыльнікі напрацоўкі',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Новы паказчык не можа быць меншым за папярэдні.',
+    'meter_reason_replacement' => 'Замена лічыльніка',
+    'meter_reason_hardware_reset' => 'Скід абсталявання',
+    'meter_reason_counter_rollover' => 'Перапаўненне лічыльніка',
+    'reset_or_replace_meter' => 'Скінуць або замяніць лічыльнік',
+    'confirm_reset' => 'Пацвердзіць скід',
+    'new_meter_baseline' => 'Пачатковае значэнне новага лічыльніка',
+    'the_meter_has_no_baseline_reading_yet' => 'Спачатку запішыце першае паказанне лічыльніка.',
+    'generation' => 'Пакаленне',
+    'cumulative_usage' => 'Накопленае выкарыстанне',
 ];

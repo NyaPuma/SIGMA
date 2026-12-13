@@ -118,4 +118,5 @@ return [
     'connection_established_successfully' => 'Forbindelse etableret',
     'service_verification' => 'Verificering af tjenesten',
     'meter_reading_recorded_successfully' => 'Måleraflæsningen blev registreret.',
+    'meter_reset_recorded_successfully' => 'Målerens nulstilling blev registreret.',
 ];

@@ -119,4 +119,5 @@ Beskyttet globalt via mellomvare og kontrollert via Policy.',
     'connection_established_successfully' => 'Tilkobling vellykket',
     'service_verification' => 'Verifisering av tjenesten',
     'meter_reading_recorded_successfully' => 'Avlesningen ble registrert.',
+    'meter_reset_recorded_successfully' => 'Tilbakestillingen ble registrert.',
 ];

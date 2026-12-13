@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Kódy pro hlášení poruch — umístěte je u každého zařízení.',
     'usage_meters' => 'Počítadla použití',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Nový odečet nesmí být nižší než předchozí.',
+    'meter_reason_replacement' => 'Výměna počítadla',
+    'meter_reason_hardware_reset' => 'Reset hardwaru',
+    'meter_reason_counter_rollover' => 'Přetečení počítadla',
+    'reset_or_replace_meter' => 'Resetovat nebo vyměnit počítadlo',
+    'confirm_reset' => 'Potvrdit reset',
+    'new_meter_baseline' => 'Počáteční hodnota nového počítadla',
+    'the_meter_has_no_baseline_reading_yet' => 'Před resetem zaznamenejte první odečet.',
+    'generation' => 'Generace',
+    'cumulative_usage' => 'Kumulované použití',
 ];

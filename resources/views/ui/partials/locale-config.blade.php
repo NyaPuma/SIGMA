@@ -64,6 +64,8 @@
         'unreadLabel' => __('ui.unread'),
         'moreLabel' => __('ui.more'),
         'noNotifications' => __('ui.no_notifications'),
+        'generation' => __('equipment.generation'),
+        'cumulativeUsage' => __('equipment.cumulative_usage'),
         'loadListError' => __('ui.error_loading'),
         'passwordWeak' => __('common.weak'),
         'passwordMedium' => __('common.medium'),

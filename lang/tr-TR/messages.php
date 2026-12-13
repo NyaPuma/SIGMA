@@ -119,4 +119,5 @@ Middleware üzerinden genel olarak korunur ve Policy üzerinden doğrulanır.',
     'connection_established_successfully' => 'Bağlantı Başarıyla Kuruldu',
     'service_verification' => 'Hizmet Doğrulaması',
     'meter_reading_recorded_successfully' => 'Sayaç değeri kaydedildi.',
+    'meter_reset_recorded_successfully' => 'Sayaç sıfırlama kaydedildi.',
 ];

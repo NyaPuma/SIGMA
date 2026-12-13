@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => '用於回報故障的代碼 — 請張貼在每部設備旁。',
     'usage_meters' => '使用計量',
     'the_reading_cannot_be_lower_than_the_previous_one' => '新讀數不能小於上一次讀數。',
+    'meter_reason_replacement' => '儀表更換',
+    'meter_reason_hardware_reset' => '硬體重置',
+    'meter_reason_counter_rollover' => '計數器溢位',
+    'reset_or_replace_meter' => '重置或更換儀表',
+    'confirm_reset' => '確認重置',
+    'new_meter_baseline' => '新儀表初始值',
+    'the_meter_has_no_baseline_reading_yet' => '請先記錄第一次儀表讀數，再重置該儀表。',
+    'generation' => '代次',
+    'cumulative_usage' => '累計使用量',
 ];

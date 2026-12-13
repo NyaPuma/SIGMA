@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => 'Սխալների մասին հաղորդելու կոդեր: Տեղադրեք դրանք յուրաքանչյուր սարքավորման կողքին:',
     'usage_meters' => 'Օգտագործման հաշվիչներ',
     'the_reading_cannot_be_lower_than_the_previous_one' => 'Նոր ցուցմունքը չի կարող փոքր լինել նախորդից։',
+    'meter_reason_replacement' => 'Հաշվիչի փոխարինում',
+    'meter_reason_hardware_reset' => 'Սարքավորումների վերակայում',
+    'meter_reason_counter_rollover' => 'Հաշվիչի գերբեռնում',
+    'reset_or_replace_meter' => 'Վերակայեք կամ փոխարինեք հաշվիչը',
+    'confirm_reset' => 'Հաստատել վերակայումը',
+    'new_meter_baseline' => 'Նոր հաշվիչի սկզբնական արժեքը',
+    'the_meter_has_no_baseline_reading_yet' => 'Նախ գրանցեք հաշվիչի առաջին ցուցմունքը։',
+    'generation' => 'Սերունդ',
+    'cumulative_usage' => 'Կուտակված օգտագործում',
 ];

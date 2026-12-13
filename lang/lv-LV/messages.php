@@ -119,4 +119,5 @@ Globāli aizsargāts, izmantojot middleware, un pārbaudīts, izmantojot Policy.
     'connection_established_successfully' => 'Savienojums veiksmīgi izveidots',
     'service_verification' => 'Servisa pārbaude',
     'meter_reading_recorded_successfully' => 'Rādījums saglabāts.',
+    'meter_reset_recorded_successfully' => 'Skaitītāja atiestatīšana saglabāta.',
 ];

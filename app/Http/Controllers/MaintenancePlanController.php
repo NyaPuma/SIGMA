@@ -123,7 +123,8 @@ final class MaintenancePlanController extends Controller
                     continue;
                 }
 
-                $current = (string) $reading->value;
+                // Logical cumulative usage: continuous across meter replacements.
+                $current = (string) ($reading->cumulative_value ?? $reading->value);
                 $due = $plan->next_due_value;
                 $plan->setAttribute('current_meter_value', $current);
 

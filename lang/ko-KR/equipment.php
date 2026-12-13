@@ -97,4 +97,13 @@ return [
     'codes_for_reporting_faults_post_next_to_each_piece_of_equipm' => '고장 보고용 코드 — 각 장비 근처에 부착하세요.',
     'usage_meters' => '사용량 계량기',
     'the_reading_cannot_be_lower_than_the_previous_one' => '새 측정값은 이전 값보다 작을 수 없습니다.',
+    'meter_reason_replacement' => '계량기 교체',
+    'meter_reason_hardware_reset' => '하드웨어 재설정',
+    'meter_reason_counter_rollover' => '카운터 오버플로',
+    'reset_or_replace_meter' => '계량기 재설정 또는 교체',
+    'confirm_reset' => '재설정 확인',
+    'new_meter_baseline' => '새 계량기 초기값',
+    'the_meter_has_no_baseline_reading_yet' => '재설정하기 전에 첫 계량기 값을 기록하세요.',
+    'generation' => '세대',
+    'cumulative_usage' => '누적 사용량',
 ];

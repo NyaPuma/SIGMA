@@ -119,4 +119,5 @@ return [
     'connection_established_successfully' => '連線已成功建立',
     'service_verification' => '服務驗證',
     'meter_reading_recorded_successfully' => '讀數已記錄。',
+    'meter_reset_recorded_successfully' => '儀表重置已記錄。',
 ];
