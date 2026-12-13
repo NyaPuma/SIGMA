@@ -55,6 +55,9 @@ return [
     'analytics' => [
         'sla_target_minutes' => (int) env('SLA_TARGET_MINUTES', 480),
         'pdf_export_limit' => (int) env('ANALYTICS_PDF_EXPORT_LIMIT', 2000),
+        // A failure-time meter snapshot whose source reading is older than this
+        // is reported as stale (default 168 h = 7 days).
+        'snapshot_max_age_hours' => (int) env('ANALYTICS_SNAPSHOT_MAX_AGE_HOURS', 168),
     ],
 
     'stock' => [

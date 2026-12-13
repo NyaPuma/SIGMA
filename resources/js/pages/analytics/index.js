@@ -5,6 +5,8 @@
 
 import { fetchAnalytics, showMessage, clearMessage } from './helpers.js';
 import { initExportActions } from './export.js';
+import { subscribeToDashboard, startDashboardFallbackPolling } from '../../realtime/dashboard-channel.js';
+import { createDebounced } from '../../realtime/realtime-logic.js';
 import {
     renderStatusChart,
     renderTrendChart,
@@ -154,11 +156,23 @@ class AnalyticsDashboard {
 
     startAutoRefresh() {
         this.stopAutoRefresh();
-        this.refreshTimer = setInterval(() => this.refresh(), 60000);
+
+        // The dashboard event only says "something changed": the page then
+        // re-fetches the authorized payload. Polling remains the fallback while
+        // the socket is unavailable, and nothing runs while the tab is hidden.
+        const refresh = createDebounced(() => {
+            if (!document.hidden) this.refresh();
+        }, 500);
+
+        this.stopRealtime = subscribeToDashboard({ onUpdate: refresh });
+        this.stopFallback = startDashboardFallbackPolling(refresh);
     }
 
     stopAutoRefresh() {
-        if (this.refreshTimer) clearInterval(this.refreshTimer);
+        if (typeof this.stopRealtime === 'function') this.stopRealtime();
+        if (typeof this.stopFallback === 'function') this.stopFallback();
+        this.stopRealtime = null;
+        this.stopFallback = null;
     }
 }
 

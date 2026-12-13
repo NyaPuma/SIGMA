@@ -129,3 +129,16 @@ At most one occurrence per plan per run and at most `limit` tickets per run, old
 - Authorized: administrators and technicians (equipment policy `resetMeter`); operators cannot record or reset. The reset event is audited after commit.
 - A reset never generates a preventive ticket and never changes `next_due_value`; the next threshold is reached after the remaining usage.
 
+---
+
+## Maintenance reliability KPIs (analytics)
+
+- **MTTR (Mean Time to Repair)** = the average of `tickets.minutes_spent` over closed, equipment-associated, non-preventive, non-cancelled/rejected, non-deleted tickets with recorded repair minutes. It measures **reported technician repair effort**, not machine downtime and not ticket lead time. It is `null` (rendered as unavailable, never 0) when no valid observation exists, and the sample count is always exposed.
+- **Average Resolution Lead Time** = the average of `closed_at - opened_at` (the existing `average_resolution_minutes`). It is the complete elapsed time from creation to closure, including waiting and budget pauses - they are not reconstructed. It is never labelled MTTR.
+- **MTBF (Mean Operating Hours Between Failures)** = estimated mean operating hours between reported equipment failures. Per equipment, consecutive corrective failure snapshots are ordered by ticket time; each interval is `current cumulative hours - previous cumulative hours` (exact decimal arithmetic on cumulative usage, never raw meter values, continuous across meter generations); the result is `sum(intervals) / count(intervals)`. Different equipment items are never mixed, and it is `null` with fewer than two valid observations. It cannot represent true machine uptime more accurately than the manual readings allow.
+- **MCBF (Mean Cycles Between Failures)** = the same method on cumulative cycle readings. Never combined with hours.
+- **Failure-time snapshots** = when a corrective ticket is created (web or QR), the latest available meter reading of its equipment is copied into `ticket_meter_snapshots` on the `maintenance` connection (raw, cumulative, generation, source reading id/time, capture time). No reading is fabricated and no historical ticket is backfilled: a reading taken today cannot establish the meter value at a failure reported months ago. Preventive tickets are never captured.
+- **Measurement coverage** = corrective tickets with equipment, with a usage snapshot, without any reading, stale snapshots (source reading older than `ANALYTICS_SNAPSHOT_MAX_AGE_HOURS`, default 168 h) and the oldest source age. A ticket without a reading is an insufficient-data observation, never an error.
+
+Actual equipment downtime requires explicit failure/restoration events, which SIGMA does not record yet.
+

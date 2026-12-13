@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\Database;
 
+use App\Actions\CaptureTicketMeterSnapshots;
 use App\Actions\RecordEquipmentMeterReadingAction;
 use App\Actions\ResetEquipmentMeterAction;
 use App\Enums\EquipmentMeterResetReasonEnum;
@@ -18,6 +19,7 @@ use App\Models\MaintenancePlan;
 use App\Models\MaintenancePlanMeterOccurrence;
 use App\Models\MaintenancePlanOccurrence;
 use App\Models\Part;
+use App\Models\TicketMeterSnapshot;
 use App\Models\Room;
 use App\Models\Ticket;
 use App\Models\User;
@@ -319,6 +321,21 @@ final class MySqlSplitIntegrationTest extends TestCase
 
         $this->assertTrue(Schema::connection('assets')->hasTable('equipment_meter_resets'));
         $this->assertTrue(Schema::connection('assets')->hasColumns('equipment_meter_readings', ['meter_generation', 'cumulative_value']));
+    }
+
+    public function test_ticket_meter_snapshots_on_mysql(): void
+    {
+        $equipment = Equipment::factory()->create();
+        $user = User::factory()->create();
+
+        app(RecordEquipmentMeterReadingAction::class)->execute($equipment, EquipmentMeterTypeEnum::UsageHours, '100', $user);
+
+        $ticket = Ticket::factory()->create(['equipment_id' => $equipment->id, 'source' => 'web']);
+
+        app(CaptureTicketMeterSnapshots::class)->execute($ticket);
+
+        $this->assertSame(1, TicketMeterSnapshot::where('ticket_id', $ticket->id)->count());
+        $this->assertSame('maintenance', (new TicketMeterSnapshot)->getConnectionName());
     }
 
     public function test_queue_storage_lives_on_the_infrastructure_connection(): void

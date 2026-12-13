@@ -7,7 +7,6 @@ use App\DTOs\CreateTicketData;
 use App\Enums\TicketPriorityEnum;
 use App\Enums\TicketStatusEnum;
 use App\Models\User;
-use App\Services\TicketStatusService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -18,7 +17,7 @@ final class CreateTicketActionTest extends TestCase
     public function test_it_creates_a_ticket(): void
     {
         $user = User::factory()->create();
-        $action = new CreateTicketAction(app(TicketStatusService::class));
+        $action = app(CreateTicketAction::class);
 
         $data = new CreateTicketData(
             title: '  Test Ticket  ',
@@ -46,7 +45,7 @@ final class CreateTicketActionTest extends TestCase
     public function test_generated_reference_fits_the_thirty_character_column(): void
     {
         $user = User::factory()->create();
-        $action = new CreateTicketAction(app(TicketStatusService::class));
+        $action = app(CreateTicketAction::class);
 
         $ticket = $action->execute($user, new CreateTicketData(
             title: 'Long reference',
