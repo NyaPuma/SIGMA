@@ -398,6 +398,43 @@ export function renderSlaChart(canvas, data, existingChart) {
 /**
  * MTTR mensal (minutos).
  */
+export function renderLeadTimeChart(canvas, data, existingChart) {
+    if (!canvas) return null;
+    if (existingChart) existingChart.destroy();
+
+    const lead = data.monthly_resolution_lead_time || { labels: [], data: [] };
+
+    if (isEmpty(lead.data)) {
+        drawEmptyMessage(canvas);
+        return null;
+    }
+
+    const label = window.SGM_ANALYTICS_I18N?.resolutionLeadTime || 'Resolution lead time';
+
+    return new Chart(canvas, {
+        type: 'line',
+        data: {
+            labels: lead.labels,
+            datasets: [{
+                label,
+                data: lead.data,
+                borderColor: 'rgba(59, 130, 246, 0.9)',
+                borderWidth: 3,
+                backgroundColor: 'rgba(59, 130, 246, 0.08)',
+                fill: true,
+                tension: 0.4,
+                pointBackgroundColor: 'rgba(59, 130, 246, 1)',
+                pointRadius: 3,
+            }],
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true } },
+        },
+    });
+}
+
 export function renderMttrChart(canvas, data, existingChart) {
     if (!canvas) return null;
     if (existingChart) existingChart.destroy();

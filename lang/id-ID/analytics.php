@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Sedang memproses...',
     'export_start_error' => 'Gagal memulai ekspor.',
     'export_network_error' => 'Kesalahan jaringan saat memulai ekspor. Silakan coba lagi.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Tidak tersedia',
+    'intervals' => 'Interval valid',
+    'samples' => 'Sampel',
+    'failures' => 'Kegagalan',
+    'measurement_coverage' => 'Cakupan pengukuran',
+    'reliability' => 'Keandalan peralatan',
+    'resolution_lead_time' => 'Waktu penyelesaian',
 ];

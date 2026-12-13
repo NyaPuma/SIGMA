@@ -19,4 +19,13 @@ return [
     'export_processing' => 'กำลังสร้างไฟล์...',
     'export_start_error' => 'เริ่มการส่งออกไม่สำเร็จ',
     'export_network_error' => 'เกิดข้อผิดพลาดของเครือข่ายขณะเริ่มส่งออก กรุณาลองอีกครั้ง',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'ไม่พร้อมใช้งาน',
+    'intervals' => 'ช่วงที่ใช้ได้',
+    'samples' => 'ตัวอย่าง',
+    'failures' => 'ความล้มเหลว',
+    'measurement_coverage' => 'ความครอบคลุมการวัด',
+    'reliability' => 'ความน่าเชื่อถือของอุปกรณ์',
+    'resolution_lead_time' => 'เวลาการแก้ไข',
 ];

@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Đang tạo...',
     'export_start_error' => 'Không bắt đầu được quá trình xuất.',
     'export_network_error' => 'Lỗi mạng khi bắt đầu xuất. Vui lòng thử lại.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Không có dữ liệu',
+    'intervals' => 'Khoảng hợp lệ',
+    'samples' => 'Mẫu',
+    'failures' => 'Hư hỏng',
+    'measurement_coverage' => 'Độ phủ đo lường',
+    'reliability' => 'Độ tin cậy thiết bị',
+    'resolution_lead_time' => 'Thời gian xử lý',
 ];

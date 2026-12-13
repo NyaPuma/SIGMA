@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Ustvarjanje ...',
     'export_start_error' => 'Izvoza ni bilo mogoče zagnati.',
     'export_network_error' => 'Omrežna napaka pri zagonu izvoza. Poskusite znova.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Ni na voljo',
+    'intervals' => 'Veljavni intervali',
+    'samples' => 'Vzorci',
+    'failures' => 'Okvare',
+    'measurement_coverage' => 'Pokritost meritev',
+    'reliability' => 'Zanesljivost opreme',
+    'resolution_lead_time' => 'Čas rešitve',
 ];

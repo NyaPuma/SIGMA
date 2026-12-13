@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Генерацыя...',
     'export_start_error' => 'Не ўдалося пачаць экспарт.',
     'export_network_error' => 'Памылка сеткі падчас запуску экспарту. Паўтарыце спробу.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Недаступна',
+    'intervals' => 'Сапраўдныя інтэрвалы',
+    'samples' => 'Выбаркі',
+    'failures' => 'Адмовы',
+    'measurement_coverage' => 'Пакрыццё вымярэннямі',
+    'reliability' => 'Надзейнасць абсталявання',
+    'resolution_lead_time' => 'Час да рашэння',
 ];

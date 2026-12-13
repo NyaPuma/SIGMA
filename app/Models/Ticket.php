@@ -208,6 +208,26 @@ final class Ticket extends Model
         return $query->where('assigned_to', $technicianId);
     }
 
+    /**
+     * The single definition of an eligible corrective failure observation:
+     * equipment associated, not preventive, not cancelled/rejected (soft
+     * deletes are handled by the model scope). Every reliability query uses it.
+     *
+     * @param  Builder<Ticket>  $query
+     * @return Builder<Ticket>
+     */
+    public function scopeCorrectiveFailures(Builder $query): Builder
+    {
+        return $query
+            ->whereNotNull('tickets.equipment_id')
+            ->where(function (Builder $inner): void {
+                $inner->whereNull('tickets.source')->orWhere('tickets.source', '!=', 'preventive');
+            })
+            ->whereHas('status', function (Builder $inner): void {
+                $inner->whereNotIn('name', [TicketStatusEnum::Cancelled->value, TicketStatusEnum::Rejected->value]);
+            });
+    }
+
     // --- ACCESSORS & HELPER METHODS ---
 
     /**

@@ -5,6 +5,7 @@
 
 import { fetchAnalytics, showMessage, clearMessage } from './helpers.js';
 import { initExportActions } from './export.js';
+import { coveragePercent, equipmentRowHtml, metricText, translations as reliabilityTranslations } from './reliability.js';
 import { subscribeToDashboard, startDashboardFallbackPolling } from '../../realtime/dashboard-channel.js';
 import { createDebounced } from '../../realtime/realtime-logic.js';
 import {
@@ -14,6 +15,7 @@ import {
     renderEquipmentChart,
     renderSlaChart,
     renderMttrChart,
+    renderLeadTimeChart,
     renderUrgencyChart,
     renderRoomChart,
     renderBudgetChart,
@@ -59,6 +61,7 @@ class AnalyticsDashboard {
             equipmentTotal: document.getElementById("equipmentTotal"),
             slaChart: document.getElementById("slaChart"),
             mttrChart: document.getElementById("mttrChart"),
+            leadTimeChart: document.getElementById("leadTimeChart"),
             urgencyChart: document.getElementById("urgencyChart"),
             roomChart: document.getElementById("roomChart"),
             budgetChart: document.getElementById("budgetChart"),
@@ -136,6 +139,8 @@ class AnalyticsDashboard {
 
         this.charts.sla = renderSlaChart(this.elements.slaChart, data, this.charts.sla);
         this.charts.mttr = renderMttrChart(this.elements.mttrChart, data, this.charts.mttr);
+        this.charts.leadTime = renderLeadTimeChart(this.elements.leadTimeChart, data, this.charts.leadTime);
+        this.renderReliability(data);
         this.charts.urgency = renderUrgencyChart(this.elements.urgencyChart, data, this.charts.urgency);
         this.charts.room = renderRoomChart(this.elements.roomChart, data, this.charts.room);
         this.charts.budget = renderBudgetChart(this.elements.budgetChart, data, this.charts.budget);
@@ -145,6 +150,37 @@ class AnalyticsDashboard {
         this.charts.lowStock = renderLowStockChart(this.elements.lowStockChart, data, this.charts.lowStock);
         this.charts.notifications = renderNotificationsChart(this.elements.notificationsChart, data, this.charts.notifications);
         this.charts.usersByRole = renderUsersByRoleChart(this.elements.usersByRoleChart, data, this.charts.usersByRole);
+    }
+
+    renderReliability(data) {
+        const panel = document.getElementById('reliabilityPanel');
+        const tbody = document.getElementById('equipmentReliabilityBody');
+        if (!panel) return;
+
+        const text = reliabilityTranslations();
+        const coverage = data.failure_measurement_coverage || {};
+        const percent = coveragePercent(coverage.with_usage_snapshot, coverage.corrective_with_equipment);
+        const value = (metric, format) => metricText(metric, format, text.unavailable);
+
+        const cards = [
+            { title: text.mtbf, value: value(data.mtbf_operating_hours, (v) => `${formatNumber(v)} h`), note: `${data.mtbf_interval_count ?? 0} ${text.intervals}` },
+            { title: text.mcbf, value: value(data.mcbf_cycles, (v) => formatNumber(v)), note: `${data.mcbf_interval_count ?? 0} ${text.intervals}` },
+            { title: text.coverage, value: percent === null ? text.unavailable : `${percent}%`, note: `${coverage.with_usage_snapshot ?? 0} / ${coverage.corrective_with_equipment ?? 0}` },
+        ];
+
+        panel.innerHTML = cards.map((card) => `
+            <article class="rounded-3xl border border-(--border) bg-(--surface) p-5">
+                <p class="text-xs font-bold uppercase tracking-widest text-(--text-soft)">${escapeHtml(card.title)}</p>
+                <h3 class="mt-3 text-2xl font-black text-(--text)">${escapeHtml(String(card.value))}</h3>
+                <p class="mt-1 text-xs text-(--text-soft)">${escapeHtml(card.note)}</p>
+            </article>
+        `).join('');
+
+        if (!tbody) return;
+
+        const rows = Array.isArray(data.equipment_reliability) ? data.equipment_reliability : [];
+        tbody.innerHTML = rows.map((row) => equipmentRowHtml(row, text)).join('');
+        document.getElementById('equipmentReliabilityEmpty')?.classList.toggle('hidden', rows.length > 0);
     }
 
     cleanup() {

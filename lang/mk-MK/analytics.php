@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Се генерира...',
     'export_start_error' => 'Не успеа да се стартува извозот.',
     'export_network_error' => 'Грешка во мрежата при стартување на извозот. Обидете се повторно.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Недостапно',
+    'intervals' => 'Важечки интервали',
+    'samples' => 'Примероци',
+    'failures' => 'Дефекти',
+    'measurement_coverage' => 'Покриеност на мерења',
+    'reliability' => 'Сигурност на опремата',
+    'resolution_lead_time' => 'Време на решавање',
 ];

@@ -19,4 +19,13 @@ return [
     'export_processing' => 'جارٍ الإنشاء...',
     'export_start_error' => 'تعذّر بدء التصدير.',
     'export_network_error' => 'حدث خطأ في الشبكة أثناء بدء التصدير. حاول مرة أخرى.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'غير متاح',
+    'intervals' => 'فترات صالحة',
+    'samples' => 'العينات',
+    'failures' => 'الأعطال',
+    'measurement_coverage' => 'تغطية القياس',
+    'reliability' => 'موثوقية المعدات',
+    'resolution_lead_time' => 'زمن الحل',
 ];

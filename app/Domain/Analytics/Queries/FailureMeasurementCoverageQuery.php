@@ -11,11 +11,15 @@ use App\Models\TicketMeterSnapshot;
 /**
  * How much of the corrective history can actually be measured.
  *
- * A ticket without a meter snapshot is not an error - it is an
- * insufficient-data observation. Staleness is reported, never hidden: a
- * snapshot is "stale" when its source reading was older than the configured
- * threshold at capture time (default 168 h / 7 days, because a week-old
- * manual reading cannot pin an exact failure-time meter value).
+ * The eligible population is exactly the one of the failure queries
+ * (`Ticket::correctiveFailures()`): equipment associated, not preventive,
+ * not cancelled/rejected, not soft-deleted. Tickets without a meter snapshot
+ * are insufficient-data observations, not errors.
+ *
+ * Staleness is judged at capture time: a snapshot is stale when its source
+ * reading was already older than the threshold when it was captured
+ * (`meter_reading_recorded_at < captured_at - threshold`), never because the
+ * dashboard is viewed later. Default threshold: 168 h (7 days).
  */
 final readonly class FailureMeasurementCoverageQuery
 {
@@ -28,13 +32,7 @@ final readonly class FailureMeasurementCoverageQuery
      */
     public function execute(): array
     {
-        $corrective = Ticket::query()
-            ->whereNull('tickets.deleted_at')
-            ->whereNotNull('tickets.equipment_id')
-            ->where(function ($query): void {
-                $query->whereNull('tickets.source')->orWhere('tickets.source', '!=', 'preventive');
-            });
-
+        $corrective = Ticket::query()->correctiveFailures();
         $total = $corrective->count();
 
         $snapshots = TicketMeterSnapshot::query()
@@ -43,16 +41,30 @@ final readonly class FailureMeasurementCoverageQuery
 
         $withSnapshot = (clone $snapshots)->count();
 
-        $threshold = now()->subHours($this->staleThresholdHours);
-        $stale = (clone $snapshots)->whereNotNull('meter_reading_recorded_at')->where('meter_reading_recorded_at', '<', $threshold)->count();
+        $stale = 0;
+        $oldestAgeMinutes = null;
+        $thresholdMinutes = $this->staleThresholdHours * 60;
 
-        $oldestAge = null;
+        foreach ((clone $snapshots)
+            ->whereNotNull('meter_reading_recorded_at')
+            ->select(['meter_reading_recorded_at', 'captured_at'])
+            ->cursor() as $snapshot) {
+            $recordedAt = $snapshot->meter_reading_recorded_at;
+            $capturedAt = $snapshot->captured_at;
 
-        foreach ((clone $snapshots)->whereNotNull('meter_reading_recorded_at')->select(['meter_reading_recorded_at', 'captured_at'])->cursor() as $snapshot) {
-            $age = $snapshot->meter_reading_recorded_at?->diffInMinutes($snapshot->captured_at);
+            if ($recordedAt === null) {
+                continue;
+            }
 
-            if ($age !== null && ($oldestAge === null || $age > $oldestAge)) {
-                $oldestAge = $age;
+            // Age of the source reading when the failure was captured.
+            $ageMinutes = (int) round(abs($recordedAt->diffInMinutes($capturedAt)));
+
+            if ($ageMinutes > $thresholdMinutes) {
+                $stale++;
+            }
+
+            if ($oldestAgeMinutes === null || $ageMinutes > $oldestAgeMinutes) {
+                $oldestAgeMinutes = $ageMinutes;
             }
         }
 
@@ -61,7 +73,7 @@ final readonly class FailureMeasurementCoverageQuery
             'with_usage_snapshot' => $withSnapshot,
             'without_reading' => max($total - $withSnapshot, 0),
             'stale_snapshots' => $stale,
-            'oldest_source_age_hours' => $oldestAge !== null ? (int) round($oldestAge / 60) : null,
+            'oldest_source_age_hours' => $oldestAgeMinutes !== null ? (int) round($oldestAgeMinutes / 60) : null,
             'stale_threshold_hours' => $this->staleThresholdHours,
         ];
     }

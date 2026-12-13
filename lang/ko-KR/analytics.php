@@ -19,4 +19,13 @@ return [
     'export_processing' => '생성 중...',
     'export_start_error' => '내보내기를 시작할 수 없습니다.',
     'export_network_error' => '내보내기를 시작하는 동안 네트워크 오류가 발생했습니다. 다시 시도해 주세요.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => '사용 불가',
+    'intervals' => '유효 구간',
+    'samples' => '표본',
+    'failures' => '고장',
+    'measurement_coverage' => '측정 커버리지',
+    'reliability' => '설비 신뢰성',
+    'resolution_lead_time' => '해결 소요 시간',
 ];

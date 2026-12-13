@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Oluşturuluyor...',
     'export_start_error' => 'Dışa aktarma başlatılamadı.',
     'export_network_error' => 'Dışa aktarma başlatılırken ağ hatası oluştu. Lütfen tekrar deneyin.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Kullanılamıyor',
+    'intervals' => 'Geçerli aralıklar',
+    'samples' => 'Örnekler',
+    'failures' => 'Arızalar',
+    'measurement_coverage' => 'Ölçüm kapsamı',
+    'reliability' => 'Ekipman güvenilirliği',
+    'resolution_lead_time' => 'Çözüm süresi',
 ];

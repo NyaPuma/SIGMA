@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Qed jiġi ġġenerat...',
     'export_start_error' => 'Il-bidu tal-esportazzjoni falla.',
     'export_network_error' => 'Żball tan-netwerk fil-bidu tal-esportazzjoni. Erġa\' pprova.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Mhux disponibbli',
+    'intervals' => 'Intervalli validi',
+    'samples' => 'Kampjuni',
+    'failures' => 'Ħsarat',
+    'measurement_coverage' => 'Kopertura tal-kejl',
+    'reliability' => 'Affidabilità tat-tagħmir',
+    'resolution_lead_time' => 'Ħin ta\' soluzzjoni',
 ];

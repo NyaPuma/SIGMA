@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Izvoz se priprema...',
     'export_start_error' => 'Nije moguće započeti izvoz.',
     'export_network_error' => 'Mrežna greška dok se izvoz pokretao. Pokušajte ponovo.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Nedostupno',
+    'intervals' => 'Valjani intervali',
+    'samples' => 'Uzorci',
+    'failures' => 'Kvarovi',
+    'measurement_coverage' => 'Pokrivenost mjerenja',
+    'reliability' => 'Pouzdanost opreme',
+    'resolution_lead_time' => 'Vrijeme rješavanja',
 ];

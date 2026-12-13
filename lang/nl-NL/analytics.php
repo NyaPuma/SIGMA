@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Genereren...',
     'export_start_error' => 'De export kon niet worden gestart.',
     'export_network_error' => 'Netwerkfout bij het starten van de export. Probeer het opnieuw.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Niet beschikbaar',
+    'intervals' => 'Geldige intervallen',
+    'samples' => 'Steekproeven',
+    'failures' => 'Storingen',
+    'measurement_coverage' => 'Meetdekking',
+    'reliability' => 'Betrouwbaarheid apparatuur',
+    'resolution_lead_time' => 'Doorlooptijd oplossing',
 ];

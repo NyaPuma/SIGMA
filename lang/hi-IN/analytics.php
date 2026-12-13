@@ -19,4 +19,13 @@ return [
     'export_processing' => 'तैयार किया जा रहा...',
     'export_start_error' => 'निर्यात शुरू नहीं हो सका।',
     'export_network_error' => 'निर्यात शुरू करते समय नेटवर्क त्रुटि। कृपया पुनः प्रयास करें।',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'उपलब्ध नहीं',
+    'intervals' => 'मान्य अंतराल',
+    'samples' => 'नमूने',
+    'failures' => 'विफलताएँ',
+    'measurement_coverage' => 'मापन कवरेज',
+    'reliability' => 'उपकरण विश्वसनीयता',
+    'resolution_lead_time' => 'समाधान समय',
 ];

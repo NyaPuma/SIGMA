@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Generating...',
     'export_start_error' => 'Failed to start the export.',
     'export_network_error' => 'Network error while starting the export. Please try again.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Unavailable',
+    'intervals' => 'Valid intervals',
+    'samples' => 'Samples',
+    'failures' => 'Failures',
+    'measurement_coverage' => 'Measurement coverage',
+    'reliability' => 'Equipment reliability',
+    'resolution_lead_time' => 'Resolution lead time',
 ];

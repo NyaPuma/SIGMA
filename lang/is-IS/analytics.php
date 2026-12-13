@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Bý til...',
     'export_start_error' => 'Ekki tókst að hefja útflutning.',
     'export_network_error' => 'Netvilla við að hefja útflutning. Reyndu aftur.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Ekki tiltækt',
+    'intervals' => 'Gild bil',
+    'samples' => 'Sýni',
+    'failures' => 'Bilanir',
+    'measurement_coverage' => 'Mælingarþekja',
+    'reliability' => 'Áreiðanleiki búnaðar',
+    'resolution_lead_time' => 'Lausnartími',
 ];

@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Genererer...',
     'export_start_error' => 'Eksporten kunne ikke startes.',
     'export_network_error' => 'Netværksfejl under start af eksporten. Prøv igen.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Utilgængelig',
+    'intervals' => 'Gyldige intervaller',
+    'samples' => 'Prøver',
+    'failures' => 'Fejl',
+    'measurement_coverage' => 'Måledækning',
+    'reliability' => 'Udstyrets pålidelighed',
+    'resolution_lead_time' => 'Løsningstid',
 ];

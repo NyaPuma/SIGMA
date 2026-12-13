@@ -19,4 +19,13 @@ return [
     'export_processing' => '生成中...',
     'export_start_error' => 'エクスポートを開始できませんでした。',
     'export_network_error' => 'エクスポートの開始時にネットワークエラーが発生しました。もう一度お試しください。',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => '利用不可',
+    'intervals' => '有効区間',
+    'samples' => 'サンプル',
+    'failures' => '故障',
+    'measurement_coverage' => '測定カバレッジ',
+    'reliability' => '設備信頼性',
+    'resolution_lead_time' => '解決までの時間',
 ];

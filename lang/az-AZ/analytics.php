@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Yaradılır...',
     'export_start_error' => 'İxracı başlatmaq mümkün olmadı.',
     'export_network_error' => 'İxrac başlayarkən şəbəkə xətası. Yenidən cəhd edin.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Əlçatan deyil',
+    'intervals' => 'Etibarlı intervallar',
+    'samples' => 'Nümunələr',
+    'failures' => 'Nasazlıqlar',
+    'measurement_coverage' => 'Ölçmə əhatəsi',
+    'reliability' => 'Avadanlığın etibarlılığı',
+    'resolution_lead_time' => 'Həll müddəti',
 ];

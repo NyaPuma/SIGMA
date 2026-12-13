@@ -366,4 +366,7 @@ return [
     'ui.save_room' => [
         'es-ES' => 'Reviewed: correct Spanish wording that coincides with the Portuguese source',
     ],
+    'analytics.intervals' => [
+        'es-ES' => '“Intervalos válidos” is correct Spanish',
+    ],
 ];

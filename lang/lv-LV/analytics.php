@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Notiek ģenerēšana...',
     'export_start_error' => 'Neizdevās sākt eksportēšanu.',
     'export_network_error' => 'Tīkla kļūda, sākot eksportēšanu. Mēģiniet vēlreiz.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Nav pieejams',
+    'intervals' => 'Derīgi intervāli',
+    'samples' => 'Paraugi',
+    'failures' => 'Bojājumi',
+    'measurement_coverage' => 'Mērījumu pārklājums',
+    'reliability' => 'Iekārtu uzticamība',
+    'resolution_lead_time' => 'Risinājuma laiks',
 ];

@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Генериране...',
     'export_start_error' => 'Неуспешно стартиране на експорта.',
     'export_network_error' => 'Мрежова грешка при стартиране на експорта. Опитайте отново.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Недостъпно',
+    'intervals' => 'Валидни интервали',
+    'samples' => 'Наблюдения',
+    'failures' => 'Откази',
+    'measurement_coverage' => 'Покритие на измерванията',
+    'reliability' => 'Надеждност на оборудването',
+    'resolution_lead_time' => 'Време за решаване',
 ];

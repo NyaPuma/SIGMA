@@ -298,6 +298,117 @@ final class ReliabilityAnalyticsTest extends FeatureTestCase
         $this->assertSame(20280.0, (float) $payload['monthly_resolution_lead_time']['data'][$index]);
     }
 
+    // --- eligibility consistency -----------------------------------------
+
+    public function test_cancelled_rejected_and_deleted_tickets_are_excluded_everywhere(): void
+    {
+        $cancelled = TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Cancelled->value], ['code' => 'CANCELLED']);
+        $rejected = TicketStatus::firstOrCreate(['name' => TicketStatusEnum::Rejected->value], ['code' => 'REJECTED']);
+
+        $this->reading('1000');
+        $first = $this->correctiveTicketThroughAction();
+        $this->reading('1500');
+        $second = $this->correctiveTicketThroughAction();
+        $this->reading('1800');
+        $badCancelled = $this->correctiveTicketThroughAction();
+        $this->reading('2100');
+        $badRejected = $this->correctiveTicketThroughAction();
+        $this->reading('2400');
+        $badDeleted = $this->correctiveTicketThroughAction();
+
+        $badCancelled->update(['status_id' => $cancelled->id]);
+        $badRejected->update(['status_id' => $rejected->id]);
+        $badDeleted->delete();
+
+        $payload = $this->payload();
+
+        // Only the two eligible failures remain: 1000 -> 1500.
+        $this->assertSame(500.0, (float) $payload['mtbf_operating_hours']);
+        $this->assertSame(1, $payload['mtbf_interval_count']);
+        $this->assertSame(2, $payload['failure_measurement_coverage']['corrective_with_equipment']);
+        $this->assertSame(2, $payload['failure_measurement_coverage']['with_usage_snapshot']);
+        $this->assertSame(0, $payload['failure_measurement_coverage']['without_reading']);
+
+        $row = collect($payload['equipment_reliability'])->firstWhere('equipment_id', $this->equipment->id);
+        $this->assertSame(2, $row['failures']);
+        $this->assertSame(1, $row['intervals']);
+        $this->assertSame(500.0, (float) $row['mtbf']);
+        $this->assertNotNull($first->opened_at);
+        $this->assertSame($second->opened_at?->toDateTimeString(), $row['last_failure_at']);
+    }
+
+    public function test_per_equipment_and_global_mtbf_agree(): void
+    {
+        $this->reading('1000');
+        $this->correctiveTicketThroughAction();
+        $this->reading('1400');
+        $this->correctiveTicketThroughAction();
+        $this->reading('1900');
+        $this->correctiveTicketThroughAction();
+
+        $payload = $this->payload();
+
+        $row = collect($payload['equipment_reliability'])->firstWhere('equipment_id', $this->equipment->id);
+
+        $this->assertSame($payload['mtbf_interval_count'], $row['intervals']);
+        $this->assertSame((float) $payload['mtbf_operating_hours'], (float) $row['mtbf']);
+    }
+
+    public function test_staleness_is_measured_at_capture_time_not_at_view_time(): void
+    {
+        $ticket = $this->correctiveTicketThroughAction();
+
+        // Captured 30 days ago with a 1-hour-old reading: fresh when captured.
+        TicketMeterSnapshot::create([
+            'ticket_id' => $ticket->id,
+            'equipment_id' => $this->equipment->id,
+            'meter_type' => 'cycles',
+            'raw_value' => '1.00',
+            'cumulative_value' => '1.00',
+            'meter_generation' => 1,
+            'meter_reading_recorded_at' => now()->subDays(30)->subHour(),
+            'captured_at' => now()->subDays(30),
+        ]);
+
+        // Captured now from a 300-hour-old reading: stale at capture.
+        TicketMeterSnapshot::create([
+            'ticket_id' => $ticket->id,
+            'equipment_id' => $this->equipment->id,
+            'meter_type' => 'usage_hours',
+            'raw_value' => '10.00',
+            'cumulative_value' => '10.00',
+            'meter_generation' => 1,
+            'meter_reading_recorded_at' => now()->subHours(300),
+            'captured_at' => now(),
+        ]);
+
+        $coverage = $this->payload()['failure_measurement_coverage'];
+
+        $this->assertSame(1, $coverage['stale_snapshots']);
+        $this->assertSame(300, $coverage['oldest_source_age_hours']);
+    }
+
+    public function test_a_snapshot_without_reading_timestamp_is_handled_safely(): void
+    {
+        $ticket = $this->correctiveTicketThroughAction();
+
+        TicketMeterSnapshot::create([
+            'ticket_id' => $ticket->id,
+            'equipment_id' => $this->equipment->id,
+            'meter_type' => 'usage_hours',
+            'raw_value' => '5.00',
+            'cumulative_value' => '5.00',
+            'meter_generation' => 1,
+            'meter_reading_recorded_at' => null,
+            'captured_at' => now(),
+        ]);
+
+        $coverage = $this->payload()['failure_measurement_coverage'];
+
+        $this->assertSame(0, $coverage['stale_snapshots']);
+        $this->assertNull($coverage['oldest_source_age_hours']);
+    }
+
     // --- authorization ----------------------------------------------------
 
     public function test_analytics_authorization_is_unchanged(): void

@@ -42,7 +42,31 @@
             </div>
         </section>
 
-        <section class="grid gap-8 2xl:grid-cols-[1.2fr_0.8fr]">
+        <div id="reliabilityPanel" class="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4"></div>
+
+<section class="mt-8 rounded-3xl border border-(--border) bg-(--surface) p-6">
+    <h2 class="text-xs font-black uppercase tracking-wider text-(--text)">{{ __('analytics.reliability') }}</h2>
+    <p class="mt-1 text-xs text-(--text-soft)">{{ __('analytics.measurement_coverage') }}</p>
+    <div class="mt-4 overflow-x-auto">
+        <table class="min-w-full text-xs">
+            <thead class="text-[10px] uppercase tracking-wider text-(--text-soft)">
+                <tr>
+                    <th scope="col" class="px-3 py-2 text-left">{{ __('equipment.equipment') }}</th>
+                    <th scope="col" class="px-3 py-2 text-left">{{ __('equipment.serial') }}</th>
+                    <th scope="col" class="px-3 py-2 text-right">{{ __('analytics.failures') }}</th>
+                    <th scope="col" class="px-3 py-2 text-right">{{ __('analytics.intervals') }}</th>
+                    <th scope="col" class="px-3 py-2 text-right">{{ __('analytics.mtbf') }}</th>
+                    <th scope="col" class="px-3 py-2 text-right">{{ __('analytics.measurement_coverage') }}</th>
+                    <th scope="col" class="px-3 py-2 text-right">{{ __('common.date') }}</th>
+                </tr>
+            </thead>
+            <tbody id="equipmentReliabilityBody"></tbody>
+        </table>
+        <p id="equipmentReliabilityEmpty" class="hidden px-3 py-4 text-center text-xs italic text-(--text-soft)">{{ __('ui.no_results') }}</p>
+    </div>
+</section>
+
+<section class="grid gap-8 2xl:grid-cols-[1.2fr_0.8fr]">
             <x-ui.analytics.chart-card
                 :eyebrow="__('common.performance')"
                 :title="__('tickets.tickets_by_state')"
@@ -84,9 +108,16 @@
 
             <x-ui.analytics.chart-card
                 :eyebrow="__('common.MTTR')"
+                :title="__('common.MTTR')"
+                :description="__('common.MTTR')"
+                canvas_id="mttrChart"
+            />
+
+            <x-ui.analytics.chart-card
+                :eyebrow="__('analytics.resolution_lead_time')"
                 :title="__('common.average_resolution_time')"
                 :description="__('tickets.evolution_of_the_average_time_in_minutes_to_resolve_each_inc')"
-                canvas_id="mttrChart"
+                canvas_id="leadTimeChart"
             />
         </section>
 

@@ -19,4 +19,13 @@ return [
     'export_processing' => 'יוצר...',
     'export_start_error' => 'שגיאה בהתחלת הייצוא.',
     'export_network_error' => 'שגיאת רשת בהתחלת הייצוא. נסה שוב.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'לא זמין',
+    'intervals' => 'מרווחים תקפים',
+    'samples' => 'דגימות',
+    'failures' => 'כשלים',
+    'measurement_coverage' => 'כיסוי מדידה',
+    'reliability' => 'אמינות ציוד',
+    'resolution_lead_time' => 'זמן פתרון',
 ];

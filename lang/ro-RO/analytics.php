@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Se generează...',
     'export_start_error' => 'Nu s-a putut porni exportul.',
     'export_network_error' => 'Eroare de rețea la pornirea exportului. Încercați din nou.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Indisponibil',
+    'intervals' => 'Intervale valide',
+    'samples' => 'Eșantioane',
+    'failures' => 'Defecțiuni',
+    'measurement_coverage' => 'Acoperirea măsurătorilor',
+    'reliability' => 'Fiabilitatea echipamentelor',
+    'resolution_lead_time' => 'Durata de soluționare',
 ];

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Analytics\Queries;
 
 use App\Enums\EquipmentMeterTypeEnum;
-use App\Enums\TicketStatusEnum;
+use App\Models\Ticket;
 use App\Models\TicketMeterSnapshot;
 
 /**
@@ -40,14 +40,10 @@ final readonly class MeanTimeBetweenFailuresQuery
 
         $rows = TicketMeterSnapshot::query()
             ->join('tickets', 'tickets.id', '=', 'ticket_meter_snapshots.ticket_id')
-            ->join('ticket_statuses', 'ticket_statuses.id', '=', 'tickets.status_id')
             ->where('ticket_meter_snapshots.meter_type', $this->meterType->value)
-            ->whereNull('tickets.deleted_at')
+            // Exactly the eligibility of the coverage and per-equipment queries.
+            ->whereIn('ticket_meter_snapshots.ticket_id', Ticket::query()->correctiveFailures()->select('tickets.id'))
             ->whereNotNull('tickets.opened_at')
-            ->whereNotIn('ticket_statuses.name', [TicketStatusEnum::Cancelled->value, TicketStatusEnum::Rejected->value])
-            ->where(function ($query): void {
-                $query->whereNull('tickets.source')->orWhere('tickets.source', '!=', 'preventive');
-            })
             ->orderBy('ticket_meter_snapshots.equipment_id')
             ->orderBy('tickets.opened_at')
             ->orderBy('tickets.id')

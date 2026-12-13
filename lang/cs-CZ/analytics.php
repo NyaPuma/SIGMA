@@ -19,4 +19,13 @@ return [
     'export_processing' => 'Generování...',
     'export_start_error' => 'Nepodařilo se zahájit export.',
     'export_network_error' => 'Při zahajování exportu došlo k chybě sítě. Zkuste to prosím znovu.',
+    'mtbf' => 'MTBF',
+    'mcbf' => 'MCBF',
+    'unavailable' => 'Nedostupné',
+    'intervals' => 'Platné intervaly',
+    'samples' => 'Vzorky',
+    'failures' => 'Poruchy',
+    'measurement_coverage' => 'Pokrytí měření',
+    'reliability' => 'Spolehlivost zařízení',
+    'resolution_lead_time' => 'Doba do vyřešení',
 ];
