@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'Полето :attribute е задължително за попълване.',
     'the_quantity_must_be_a_positive_integer' => 'Количеството трябва да е положително цяло число.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Стойността трябва да е положително число с най-много два знака след десетичната запетая (цели числа за цикли).',
+    'the_date_range_cannot_exceed_400_days' => 'Диапазонът от дати не може да надвишава 400 дни.',
 ];

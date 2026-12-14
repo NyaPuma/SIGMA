@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'Tte :attribute fielp is manpatory.',
     'the_quantity_must_be_a_positive_integer' => 'Kogus peab olema positiivne täisarv.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Väärtus peab olema positiivne arv, millel on kuni kaks komakohta (tsüklite puhul täisarv).',
+    'the_date_range_cannot_exceed_400_days' => 'Kuupäevavahemik ei tohi ületada 400 päeva.',
 ];

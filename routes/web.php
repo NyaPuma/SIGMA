@@ -8,10 +8,13 @@ use App\Http\Controllers\AuditController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\EquipmentMeterReadingController;
+use App\Http\Controllers\EquipmentOperatingCalendarController;
+use App\Http\Controllers\EquipmentOperatingScheduleController;
 use App\Http\Controllers\ExportDownloadController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\MaintenancePlanController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\OperatingCalendarController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PartCategoryController;
 use App\Http\Controllers\PartController;
@@ -268,6 +271,24 @@ Route::middleware(['custom.auth'])->group(function () {
         ->name('tickets.parts.return')
         ->withoutMiddleware([PreventRequestForgery::class])
         ->middleware('rate.limit:30,1');
+
+    // --- Equipment: operating calendar assignments and planned operating time ---
+    Route::get('/equipments/{equipment}/operating-calendar', [EquipmentOperatingCalendarController::class, 'show'])
+        ->name('equipments.operating-calendar.show');
+    Route::post('/equipments/{equipment}/operating-calendar', [EquipmentOperatingCalendarController::class, 'assign'])
+        ->name('equipments.operating-calendar.assign')
+        ->middleware('rate.limit:30,1');
+    Route::get('/equipments/{equipment}/operating-schedule', [EquipmentOperatingScheduleController::class, 'preview'])
+        ->name('equipments.operating-schedule.preview');
+
+    // --- Operating calendars (administrative management) ---
+    Route::get('/admin/operating-calendars', [OperatingCalendarController::class, 'index'])->name('admin.operating-calendars.index');
+    Route::post('/admin/operating-calendars', [OperatingCalendarController::class, 'store'])
+        ->name('admin.operating-calendars.store')->middleware('rate.limit:30,1');
+    Route::get('/admin/operating-calendars/{operatingCalendar}', [OperatingCalendarController::class, 'show'])->name('admin.operating-calendars.show');
+    Route::patch('/admin/operating-calendars/{operatingCalendar}', [OperatingCalendarController::class, 'update'])->name('admin.operating-calendars.update');
+    Route::patch('/admin/operating-calendars/{operatingCalendar}/active', [OperatingCalendarController::class, 'toggleActive'])->name('admin.operating-calendars.active');
+    Route::post('/admin/operating-calendars/{operatingCalendar}/revisions', [OperatingCalendarController::class, 'storeRevision'])->name('admin.operating-calendars.revisions.store');
 
     // --- Tickets: Equipment downtime ---
     Route::get('/tickets/{ticket}/downtime', [TicketDowntimeController::class, 'index'])->name('tickets.downtime.index');

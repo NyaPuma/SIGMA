@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'El camp :attribute és d\'emplenament obligatori.',
     'the_quantity_must_be_a_positive_integer' => 'La quantitat ha de ser un enter positiu.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'El valor ha de ser un nombre positiu amb com a màxim dos decimals (nombres enters per als cicles).',
+    'the_date_range_cannot_exceed_400_days' => 'L\'interval de dates no pot superar els 400 dies.',
 ];

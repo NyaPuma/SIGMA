@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'Il-qasam :attribute irid jiġi mimli.',
     'the_quantity_must_be_a_positive_integer' => 'Il-kwantità trid tkun numru sħiħ pożittiv.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Il-valur irid ikun numru pożittiv b\'mhux aktar minn żewġ deċimali (numri sħaħ għaċ-ċikli).',
+    'the_date_range_cannot_exceed_400_days' => 'Il-firxa tad-dati ma tistax taqbeż 400 jum.',
 ];

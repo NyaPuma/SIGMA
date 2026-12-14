@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'A(z) :attribute mező kitöltése kötelező.',
     'the_quantity_must_be_a_positive_integer' => 'A mennyiségnek pozitív egész számnak kell lennie.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Az értéknek pozitív számnak kell lennie legfeljebb két tizedesjeggyel (ciklusoknál egész szám).',
+    'the_date_range_cannot_exceed_400_days' => 'A dátumtartomány nem haladhatja meg a 400 napot.',
 ];

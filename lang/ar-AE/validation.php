@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'الحقل :attribute مطلوب.',
     'the_quantity_must_be_a_positive_integer' => 'يجب أن تكون الكمية عددًا صحيحًا موجبًا.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'يجب أن تكون القيمة رقمًا موجبًا بحد أقصى منزلتين عشريتين (أعداد صحيحة للدورات).',
+    'the_date_range_cannot_exceed_400_days' => 'لا يمكن أن يتجاوز نطاق التاريخ 400 يوم.',
 ];

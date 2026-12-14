@@ -41,7 +41,7 @@ final readonly class EquipmentOperatingScheduleResolver
         $toUtc = CarbonImmutable::instance($to)->utc();
 
         if ($toUtc->lessThanOrEqualTo($fromUtc)) {
-            return $this->result(false, [], $fromUtc, $toUtc);
+            return $this->result(false, [], [], $fromUtc, $toUtc);
         }
 
         if ($fromUtc->diffInDays($toUtc) > self::MAX_DAYS) {
@@ -58,16 +58,17 @@ final readonly class EquipmentOperatingScheduleResolver
             ->get();
 
         if ($assignments->isEmpty()) {
-            return $this->result(false, [], $fromUtc, $toUtc);
+            return $this->result(false, [], [], $fromUtc, $toUtc);
         }
 
         $revisions = $this->loadRevisions($assignments);
 
         if ($revisions->isEmpty()) {
-            return $this->result(false, [], $fromUtc, $toUtc);
+            return $this->result(false, [], [], $fromUtc, $toUtc);
         }
 
         $intervals = [];
+        $configuredSpans = [];
         $configured = false;
 
         // Walk local dates in the first applicable timezone; each date is resolved
@@ -86,6 +87,12 @@ final readonly class EquipmentOperatingScheduleResolver
                 $configured = true;
                 $timezone = $revision->timezone;
 
+                // The whole local day is covered by a calendar, even when it has
+                // no operating interval: that is "configured, zero minutes",
+                // never "unconfigured".
+                $localStart = $cursor->setTimezone($timezone)->startOfDay();
+                $configuredSpans[] = [$localStart->utc(), $localStart->addDay()->utc()];
+
                 foreach ($this->localIntervalsForDate($revision, $date) as [$start, $end]) {
                     [$startUtc, $endUtc] = $this->toUtc($start, $end, $timezone, $date);
 
@@ -101,7 +108,7 @@ final readonly class EquipmentOperatingScheduleResolver
             $cursor = $cursor->setTimezone($timezone)->addDay()->startOfDay();
         }
 
-        return $this->result($configured, $intervals, $fromUtc, $toUtc);
+        return $this->result($configured, $intervals, $configuredSpans, $fromUtc, $toUtc);
     }
 
     /**
@@ -200,13 +207,15 @@ final readonly class EquipmentOperatingScheduleResolver
     /**
      * Builds the public result: planned minutes plus explicit coverage.
      *
-     * @param  list<array{start: CarbonImmutable, end: CarbonImmutable}>  $intervals
+     * @param  array<int, array{start: CarbonImmutable, end: CarbonImmutable}>  $intervals
+     * @param  array<int, array{0: CarbonImmutable, 1: CarbonImmutable}>  $configuredSpans
      * @return array{configured: bool, fully_configured: bool, minutes: int, intervals: list<array{start: string, end: string}>, unconfigured_intervals: list<array{start: string, end: string}>}
      */
-    private function result(bool $configured, array $intervals, CarbonImmutable $fromUtc, CarbonImmutable $toUtc): array
+    private function result(bool $configured, array $intervals, array $configuredSpans, CarbonImmutable $fromUtc, CarbonImmutable $toUtc): array
     {
         $summary = $this->summarise($intervals);
-        $gaps = $this->gaps($fromUtc, $toUtc, $summary['ranges']);
+        // Coverage comes from the configured days, not from the shifts.
+        $gaps = $this->gaps($fromUtc, $toUtc, $this->mergeSpans($configuredSpans));
 
         return [
             'configured' => $configured,
@@ -219,9 +228,39 @@ final readonly class EquipmentOperatingScheduleResolver
     }
 
     /**
+     * Merges [start, end) spans, dropping the overlaps.
+     *
+     * @param  array<int, array{0: CarbonImmutable, 1: CarbonImmutable}>  $spans
+     * @return array<int, array{0: CarbonImmutable, 1: CarbonImmutable}>
+     */
+    private function mergeSpans(array $spans): array
+    {
+        usort($spans, static fn (array $a, array $b): int => $a[0] <=> $b[0]);
+
+        $merged = [];
+
+        foreach ($spans as [$start, $end]) {
+            $last = count($merged) - 1;
+
+            if ($last >= 0 && $start->lessThanOrEqualTo($merged[$last][1])) {
+                if ($end->greaterThan($merged[$last][1])) {
+                    // Full reassignment keeps both keys typed.
+                    $merged[$last] = [$merged[$last][0], $end];
+                }
+
+                continue;
+            }
+
+            $merged[] = [$start, $end];
+        }
+
+        return $merged;
+    }
+
+    /**
      * The parts of [from, to) not covered by the merged operating ranges.
      *
-     * @param  list<array{0: CarbonImmutable, 1: CarbonImmutable}>  $ranges
+     * @param  array<int, array{0: CarbonImmutable, 1: CarbonImmutable}>  $ranges
      * @return list<array{start: string, end: string}>
      */
     private function gaps(CarbonImmutable $from, CarbonImmutable $to, array $ranges): array
@@ -249,7 +288,7 @@ final readonly class EquipmentOperatingScheduleResolver
     /**
      * Sorts, merges overlapping/adjacent half-open intervals and sums minutes.
      *
-     * @param  list<array{start: CarbonImmutable, end: CarbonImmutable}>  $intervals
+     * @param  array<int, array{start: CarbonImmutable, end: CarbonImmutable}>  $intervals
      * @return array{minutes: int, intervals: list<array{start: string, end: string}>, ranges: list<array{0: CarbonImmutable, 1: CarbonImmutable}>}
      */
     private function summarise(array $intervals): array

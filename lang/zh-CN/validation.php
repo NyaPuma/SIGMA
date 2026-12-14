@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => ':attribute 字段为必填项。',
     'the_quantity_must_be_a_positive_integer' => '数量必须是正整数。',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => '数值必须为正数，最多两位小数（循环次数为整数）。',
+    'the_date_range_cannot_exceed_400_days' => '日期范围不能超过 400 天。',
 ];

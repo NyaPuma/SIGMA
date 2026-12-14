@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => ':attribute դաշտի լրացումը պարտադիր է։',
     'the_quantity_must_be_a_positive_integer' => 'Քանակը պետք է լինի դրական ամբողջ թիվ։',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Արժեքը պետք է լինի դրական թիվ՝ առավելագույնը երկու տասնորդականով (ցիկլերի համար՝ ամբողջ թիվ)։',
+    'the_date_range_cannot_exceed_400_days' => 'Ամսաթվերի միջակայքը չի կարող գերազանցել 400 օրը։',
 ];

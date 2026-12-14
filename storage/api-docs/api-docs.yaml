@@ -608,6 +608,92 @@ paths:
           X-Auth-Token: []
         -
           BearerAuth: []
+  '/equipments/{equipment}/operating-calendar':
+    get:
+      tags:
+        - Equipment
+      summary: 'Current operating calendar assignment and history'
+      operationId: be4e4564875d6b2caf0f16e2e202880c
+      parameters:
+        -
+          name: equipment
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: 'Current assignment, history and whether the user may manage'
+        403:
+          description: Forbidden
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+    post:
+      tags:
+        - Equipment
+      summary: 'Assign an operating calendar (now or future-effective)'
+      operationId: 3ac516cc1f57bb10bac24102554fa217
+      parameters:
+        -
+          name: equipment
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        201:
+          description: 'Assignment created'
+        403:
+          description: Forbidden
+        422:
+          description: 'Validation error or overlapping assignment'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+  '/equipments/{equipment}/operating-schedule':
+    get:
+      tags:
+        - Equipment
+      summary: 'Resolve planned operating intervals for a date range'
+      operationId: 9b80347b1a9088e9221f32685252612c
+      parameters:
+        -
+          name: equipment
+          in: path
+          required: true
+          schema:
+            type: integer
+        -
+          name: from
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+        -
+          name: to
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+      responses:
+        200:
+          description: 'Configuration state, planned minutes, intervals and unconfigured intervals'
+        403:
+          description: Forbidden
+        422:
+          description: 'Invalid or too large range'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
   /admin/maintenance-plans:
     get:
       tags:
@@ -840,6 +926,153 @@ paths:
       responses:
         200:
           description: 'Test email sent'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+  /admin/operating-calendars:
+    get:
+      tags:
+        - Admin
+      summary: 'List operating calendars'
+      operationId: a47beeaa6ec8546148bc4293ea78760e
+      parameters:
+        -
+          name: q
+          in: query
+          required: false
+          schema:
+            type: string
+        -
+          name: active
+          in: query
+          required: false
+          schema:
+            type: boolean
+        -
+          name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        200:
+          description: 'Paginated calendars'
+        403:
+          description: Forbidden
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+    post:
+      tags:
+        - Admin
+      summary: 'Create an operating calendar (first revision)'
+      operationId: 9aadaf74a8b8144c4df614b92ea0df92
+      responses:
+        201:
+          description: 'Calendar created'
+        403:
+          description: Forbidden
+        422:
+          description: 'Validation error'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+  '/admin/operating-calendars/{operatingCalendar}':
+    get:
+      tags:
+        - Admin
+      summary: 'Operating calendar detail with revisions and assignments'
+      operationId: 1512fe0c8f6dad41e042cb7a1bcedb69
+      parameters:
+        -
+          name: operatingCalendar
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: 'Calendar detail'
+        403:
+          description: Forbidden
+        404:
+          description: 'Not found'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+    patch:
+      tags:
+        - Admin
+      summary: 'Update calendar metadata (name, description)'
+      operationId: 898fd904d1558ccb1d3859c9f198fd77
+      parameters:
+        -
+          name: operatingCalendar
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: 'Metadata updated'
+        403:
+          description: Forbidden
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+  '/admin/operating-calendars/{operatingCalendar}/active':
+    patch:
+      tags:
+        - Admin
+      summary: 'Activate or deactivate a calendar'
+      operationId: c853c607d961219dbabe6109c6ec4bf2
+      parameters:
+        -
+          name: operatingCalendar
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: 'State updated'
+        403:
+          description: Forbidden
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+  '/admin/operating-calendars/{operatingCalendar}/revisions':
+    post:
+      tags:
+        - Admin
+      summary: 'Create an immutable revision effective from a date'
+      operationId: 8ff9a08d255fa6b1e9827543560c539c
+      parameters:
+        -
+          name: operatingCalendar
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        201:
+          description: 'Revision created'
+        403:
+          description: Forbidden
+        422:
+          description: 'Validation error'
       security:
         -
           X-Auth-Token: []

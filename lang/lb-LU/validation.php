@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'D’Feld :attribute ass obligatoresch auszefëllen.',
     'the_quantity_must_be_a_positive_integer' => 'D\'Quantitéit muss eng positiv ganz Zuel sinn.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'De Wäert muss eng positiv Zuel mat héchstens zwou Dezimalstelle sinn (ganz Zuelen fir Zyklen).',
+    'the_date_range_cannot_exceed_400_days' => 'Den Datumsberäich däerf 400 Deeg net iwwerschreiden.',
 ];

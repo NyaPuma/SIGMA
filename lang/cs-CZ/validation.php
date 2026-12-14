@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'Pole :attribute je povinné.',
     'the_quantity_must_be_a_positive_integer' => 'Množství musí být kladné celé číslo.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Hodnota musí být kladné číslo s nejvýše dvěma desetinnými místy (celá čísla pro cykly).',
+    'the_date_range_cannot_exceed_400_days' => 'Rozsah dat nesmí přesáhnout 400 dní.',
 ];

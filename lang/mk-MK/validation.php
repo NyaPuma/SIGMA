@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'Полето :attribute мора да се пополни.',
     'the_quantity_must_be_a_positive_integer' => 'Количината мора да биде позитивен цел број.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Вредноста мора да биде позитивен број со најмногу две децимали (цели броеви за циклуси).',
+    'the_date_range_cannot_exceed_400_days' => 'Опсегот на датуми не може да надмине 400 дена.',
 ];

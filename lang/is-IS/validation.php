@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'Reiturinn :attribute þarf að fylla út.',
     'the_quantity_must_be_a_positive_integer' => 'Magnið verður að vera jákvæð heiltala.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Gildið verður að vera jákvæð tala með að hámarki tveimur aukastöfum (heiltölur fyrir lotur).',
+    'the_date_range_cannot_exceed_400_days' => 'Dagabil verður ekki lengra en 400 dagar.',
 ];

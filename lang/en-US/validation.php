@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'The :attribute field is mandatory.',
     'the_quantity_must_be_a_positive_integer' => 'The quantity must be a positive integer.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'The value must be a positive number with at most two decimals (whole numbers for cycles).',
+    'the_date_range_cannot_exceed_400_days' => 'The date range cannot exceed 400 days.',
 ];

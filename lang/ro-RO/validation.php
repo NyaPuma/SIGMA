@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'Câmpul :attribute este obligatoriu.',
     'the_quantity_must_be_a_positive_integer' => 'Cantitatea trebuie să fie un număr întreg pozitiv.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Valoarea trebuie să fie un număr pozitiv cu cel mult două zecimale (numere întregi pentru cicluri).',
+    'the_date_range_cannot_exceed_400_days' => 'Intervalul de date nu poate depăși 400 de zile.',
 ];
