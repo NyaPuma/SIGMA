@@ -9,4 +9,12 @@ return [
     'assign_calendar' => 'Назначи календар',
     'search' => 'Търсене',
     'clear' => 'Изчисти',
+    'calendar' => 'Календар',
+    'select_calendar' => 'Изберете календар',
+    'select_calendar_required' => 'Изберете календар и дата на влизане в сила.',
+    'effective_from' => 'В сила от',
+    'assign' => 'Задай',
+    'assigned_successfully' => 'Работният календар е зададен успешно.',
+    'no_active_calendars' => 'Няма налични активни работни календари.',
+    'manage_calendars' => 'Управление на календари',
 ];

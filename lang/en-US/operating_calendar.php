@@ -9,4 +9,12 @@ return [
     'assign_calendar' => 'Assign calendar',
     'search' => 'Search',
     'clear' => 'Clear',
+    'calendar' => 'Calendar',
+    'select_calendar' => 'Select a calendar',
+    'select_calendar_required' => 'Select a calendar and an effective date.',
+    'effective_from' => 'Effective from',
+    'assign' => 'Assign',
+    'assigned_successfully' => 'Operating calendar assigned successfully.',
+    'no_active_calendars' => 'No active operating calendars are available.',
+    'manage_calendars' => 'Manage calendars',
 ];

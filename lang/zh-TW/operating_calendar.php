@@ -9,4 +9,12 @@ return [
     'assign_calendar' => '分配日曆',
     'search' => '搜尋',
     'clear' => '清除',
+    'calendar' => '行事曆',
+    'select_calendar' => '選擇行事曆',
+    'select_calendar_required' => '請選擇行事曆和生效日期。',
+    'effective_from' => '生效日期',
+    'assign' => '指派',
+    'assigned_successfully' => '運作行事曆已成功指派。',
+    'no_active_calendars' => '沒有可用的啟用中運作行事曆。',
+    'manage_calendars' => '管理行事曆',
 ];

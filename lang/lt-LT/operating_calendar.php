@@ -9,4 +9,12 @@ return [
     'assign_calendar' => 'Priskirti kalendorių',
     'search' => 'Ieškoti',
     'clear' => 'Išvalyti',
+    'calendar' => 'Kalendorius',
+    'select_calendar' => 'Pasirinkite kalendorių',
+    'select_calendar_required' => 'Pasirinkite kalendorių ir įsigaliojimo datą.',
+    'effective_from' => 'Įsigalioja nuo',
+    'assign' => 'Priskirti',
+    'assigned_successfully' => 'Darbo kalendorius sėkmingai priskirtas.',
+    'no_active_calendars' => 'Nėra prieinamų aktyvių darbo kalendorių.',
+    'manage_calendars' => 'Tvarkyti kalendorius',
 ];

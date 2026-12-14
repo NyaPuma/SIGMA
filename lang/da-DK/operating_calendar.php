@@ -9,4 +9,12 @@ return [
     'assign_calendar' => 'Tildel kalender',
     'search' => 'Søg',
     'clear' => 'Ryd',
+    'calendar' => 'Kalender',
+    'select_calendar' => 'Vælg en kalender',
+    'select_calendar_required' => 'Vælg en kalender og en ikrafttrædelsesdato.',
+    'effective_from' => 'Gældende fra',
+    'assign' => 'Tildel',
+    'assigned_successfully' => 'Driftskalenderen blev tildelt.',
+    'no_active_calendars' => 'Ingen aktive driftskalendere er tilgængelige.',
+    'manage_calendars' => 'Administrer kalendere',
 ];

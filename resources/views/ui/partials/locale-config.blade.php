@@ -70,6 +70,8 @@
         'plannedOperatingMinutes' => __('equipment.planned_operating_minutes'),
         'operatingIntervals' => __('equipment.intervals'),
         'unconfiguredIntervals' => __('equipment.unconfigured_intervals'),
+        'assignCalendarRequired' => __('operating_calendar.select_calendar_required'),
+        'assignCalendarSaved' => __('operating_calendar.assigned_successfully'),
         'loadListError' => __('ui.error_loading'),
         'passwordWeak' => __('common.weak'),
         'passwordMedium' => __('common.medium'),

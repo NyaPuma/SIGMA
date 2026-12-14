@@ -9,4 +9,12 @@ return [
     'assign_calendar' => 'Asignar calendario',
     'search' => 'Buscar',
     'clear' => 'Limpiar',
+    'calendar' => 'Calendario',
+    'select_calendar' => 'Seleccionar un calendario',
+    'select_calendar_required' => 'Seleccione un calendario y una fecha de inicio.',
+    'effective_from' => 'Efectivo desde',
+    'assign' => 'Asignar',
+    'assigned_successfully' => 'Calendario de funcionamiento asignado correctamente.',
+    'no_active_calendars' => 'No hay calendarios de funcionamiento activos disponibles.',
+    'manage_calendars' => 'Gestionar calendarios',
 ];

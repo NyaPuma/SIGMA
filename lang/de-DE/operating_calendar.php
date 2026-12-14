@@ -9,4 +9,12 @@ return [
     'assign_calendar' => 'Kalender zuweisen',
     'search' => 'Suchen',
     'clear' => 'Zurücksetzen',
+    'calendar' => 'Kalender',
+    'select_calendar' => 'Kalender auswählen',
+    'select_calendar_required' => 'Wählen Sie einen Kalender und ein Gültigkeitsdatum aus.',
+    'effective_from' => 'Gültig ab',
+    'assign' => 'Zuweisen',
+    'assigned_successfully' => 'Betriebskalender erfolgreich zugewiesen.',
+    'no_active_calendars' => 'Keine aktiven Betriebskalender verfügbar.',
+    'manage_calendars' => 'Kalender verwalten',
 ];

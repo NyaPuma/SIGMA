@@ -9,4 +9,12 @@ return [
     'assign_calendar' => 'שיוך לוח',
     'search' => 'חיפוש',
     'clear' => 'נקה',
+    'calendar' => 'לוח שנה',
+    'select_calendar' => 'בחר לוח שנה',
+    'select_calendar_required' => 'בחר לוח שנה ותאריך תחילה.',
+    'effective_from' => 'בתוקף מתאריך',
+    'assign' => 'הקצה',
+    'assigned_successfully' => 'לוח ההפעלה הוקצה בהצלחה.',
+    'no_active_calendars' => 'אין לוחות הפעלה פעילים זמינים.',
+    'manage_calendars' => 'ניהול לוחות שנה',
 ];

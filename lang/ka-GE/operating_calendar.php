@@ -9,4 +9,12 @@ return [
     'assign_calendar' => 'კალენდრის მიბმა',
     'search' => 'ძებნა',
     'clear' => 'გასუფთავება',
+    'calendar' => 'კალენდარი',
+    'select_calendar' => 'აირჩიეთ კალენდარი',
+    'select_calendar_required' => 'აირჩიეთ კალენდარი და მოქმედების დაწყების თარიღი.',
+    'effective_from' => 'მოქმედებს თარიღიდან',
+    'assign' => 'მინიჭება',
+    'assigned_successfully' => 'საოპერაციო კალენდარი წარმატებით მიენიჭა.',
+    'no_active_calendars' => 'აქტიური საოპერაციო კალენდრები არ არის ხელმისაწვდომი.',
+    'manage_calendars' => 'კალენდრების მართვა',
 ];

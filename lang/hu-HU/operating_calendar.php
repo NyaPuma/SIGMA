@@ -9,4 +9,12 @@ return [
     'assign_calendar' => 'Naptár hozzárendelése',
     'search' => 'Keresés',
     'clear' => 'Törlés',
+    'calendar' => 'Naptár',
+    'select_calendar' => 'Válasszon naptárat',
+    'select_calendar_required' => 'Válasszon naptárat és hatályba lépési dátumot.',
+    'effective_from' => 'Hatályos ettől',
+    'assign' => 'Hozzárendelés',
+    'assigned_successfully' => 'Az üzemeltetési naptár sikeresen hozzárendelve.',
+    'no_active_calendars' => 'Nincs elérhető aktív üzemeltetési naptár.',
+    'manage_calendars' => 'Naptárak kezelése',
 ];

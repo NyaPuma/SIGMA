@@ -9,4 +9,12 @@ return [
     'assign_calendar' => 'Dodeli koledar',
     'search' => 'Iskanje',
     'clear' => 'Počisti',
+    'calendar' => 'Koledar',
+    'select_calendar' => 'Izberite koledar',
+    'select_calendar_required' => 'Izberite koledar in datum začetka veljavnosti.',
+    'effective_from' => 'Velja od',
+    'assign' => 'Dodeli',
+    'assigned_successfully' => 'Obratovalni koledar je bil uspešno dodeljen.',
+    'no_active_calendars' => 'Na voljo ni aktivnih obratovalnih koledarjev.',
+    'manage_calendars' => 'Upravljaj koledarje',
 ];

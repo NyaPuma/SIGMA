@@ -9,4 +9,12 @@ return [
     'assign_calendar' => 'Tetapkan kalendar',
     'search' => 'Cari',
     'clear' => 'Kosongkan',
+    'calendar' => 'Kalendar',
+    'select_calendar' => 'Pilih kalendar',
+    'select_calendar_required' => 'Pilih kalendar dan tarikh berkuat kuasa.',
+    'effective_from' => 'Berkuat kuasa mulai',
+    'assign' => 'Tetapkan',
+    'assigned_successfully' => 'Kalendar operasi berjaya ditetapkan.',
+    'no_active_calendars' => 'Tiada kalendar operasi aktif tersedia.',
+    'manage_calendars' => 'Urus kalendar',
 ];
