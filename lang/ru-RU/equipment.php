@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Сначала запишите первое показание счетчика.',
     'generation' => 'Поколение',
     'cumulative_usage' => 'Накопленная наработка',
+    'operating_schedule' => 'График работы',
+    'not_configured' => 'Не настроено',
+    'planned_operating_minutes' => 'Планируемые минуты работы',
+    'preview' => 'Предпросмотр',
+    'intervals' => 'Интервалы работы',
+    'unconfigured_intervals' => 'Ненастроенные интервалы',
 ];

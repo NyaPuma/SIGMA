@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'ჯერ დაარეგისტრირეთ მრიცხველის პირველი მაჩვენებელი.',
     'generation' => 'თაობა',
     'cumulative_usage' => 'დაგროვილი გამოყენება',
+    'operating_schedule' => 'მუშაობის გრაფიკი',
+    'not_configured' => 'არ არის კონფიგურირებული',
+    'planned_operating_minutes' => 'დაგეგმილი სამუშაო წუთები',
+    'preview' => 'გადახედვა',
+    'intervals' => 'სამუშაო ინტერვალები',
+    'unconfigured_intervals' => 'არაკონფიგურირებული ინტერვალები',
 ];

@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Registreu la primera lectura abans de reiniciar el comptador.',
     'generation' => 'Generació',
     'cumulative_usage' => 'Ús acumulat',
+    'operating_schedule' => 'Horari de funcionament',
+    'not_configured' => 'No configurat',
+    'planned_operating_minutes' => 'Minuts de funcionament previstos',
+    'preview' => 'Previsualitza',
+    'intervals' => 'Intervals de funcionament',
+    'unconfigured_intervals' => 'Intervals no configurats',
 ];

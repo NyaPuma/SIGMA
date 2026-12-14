@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Erfassen Sie zuerst einen Zählerstand, bevor Sie diesen Zähler zurücksetzen.',
     'generation' => 'Generation',
     'cumulative_usage' => 'Kumulierte Nutzung',
+    'operating_schedule' => 'Betriebsplan',
+    'not_configured' => 'Nicht konfiguriert',
+    'planned_operating_minutes' => 'Geplante Betriebsminuten',
+    'preview' => 'Vorschau',
+    'intervals' => 'Betriebsintervalle',
+    'unconfigured_intervals' => 'Nicht konfigurierte Intervalle',
 ];

@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => '请先记录第一次仪表读数，再重置该仪表。',
     'generation' => '代次',
     'cumulative_usage' => '累计使用量',
+    'operating_schedule' => '运行时间表',
+    'not_configured' => '未配置',
+    'planned_operating_minutes' => '计划运行分钟数',
+    'preview' => '预览',
+    'intervals' => '运行区间',
+    'unconfigured_intervals' => '未配置区间',
 ];

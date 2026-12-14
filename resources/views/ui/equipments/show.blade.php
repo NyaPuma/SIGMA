@@ -430,5 +430,92 @@
             <button type="button" id="meterLoadMore" class="mt-2 hidden rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-bold text-[var(--text-soft)] transition hover:text-[var(--text)]">{{ __('ui.next') }}</button>
         </div>
     </div>
+
+    <div id="operatingSchedule"
+         class="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+         data-url-preview="{{ route('equipments.operating-schedule.preview', $equipment) }}">
+        <div class="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-3">
+            <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('equipment.operating_schedule') }}</h2>
+            @if($operatingAssignment)
+                <span class="rounded-lg bg-success/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-success">{{ $operatingAssignment->calendar?->name }}</span>
+            @else
+                <span class="rounded-lg bg-[var(--surface-2)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('equipment.not_configured') }}</span>
+            @endif
+        </div>
+
+        @if($operatingAssignment && $operatingRevision)
+            <div class="grid gap-4 lg:grid-cols-2">
+                <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.time_zone') }}</p>
+                    <p class="mt-1 font-mono text-xs text-[var(--text)]">{{ $operatingRevision->timezone }}</p>
+                    <p class="mt-2 text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.date') }}</p>
+                    <p class="mt-1 font-mono text-xs text-[var(--text)]">{{ $operatingAssignment->effective_from->toDateString() }} &rarr; {{ $operatingAssignment->effective_to?->toDateString() ?? '∞' }}</p>
+                </div>
+
+                <div class="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                    <p class="mb-2 text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.periodicity') }}</p>
+                    <ul class="space-y-1 text-xs">
+                        @foreach($operatingWeek as $day)
+                            <li class="flex items-center justify-between gap-2">
+                                <span class="font-semibold text-[var(--text)]">{{ $day['label'] }}</span>
+                                <span class="font-mono text-[var(--text-soft)]">{{ $day['shifts'] === [] ? '—' : implode(', ', $day['shifts']) }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            </div>
+
+            @if($operatingRevision->exceptions->isNotEmpty())
+                <div class="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                    <p class="mb-2 text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.history') }}</p>
+                    <ul class="space-y-1 text-xs">
+                        @foreach($operatingRevision->exceptions->take(6) as $exception)
+                            <li class="flex items-center justify-between gap-2">
+                                <span class="font-mono text-[var(--text)]">{{ $exception->date->toDateString() }}</span>
+                                <span class="text-[var(--text-soft)]">
+                                    @if($exception->is_closed)
+                                        {{ __('common.inactive') }}
+                                    @else
+                                        {{ $exception->intervals->map(fn ($i) => substr((string) $i->start_time, 0, 5).'-'.substr((string) $i->end_time, 0, 5))->implode(', ') }}
+                                    @endif
+                                </span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+        @endif
+
+        @if($operatingAssignments->isNotEmpty())
+            <div class="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                <p class="mb-2 text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.history') }}</p>
+                <ul class="space-y-1 text-xs">
+                    @foreach($operatingAssignments as $assignment)
+                        <li class="flex items-center justify-between gap-2">
+                            <span class="font-semibold text-[var(--text)]">{{ $assignment->calendar?->name }}</span>
+                            <span class="font-mono text-[var(--text-soft)]">{{ $assignment->effective_from->toDateString() }} &rarr; {{ $assignment->effective_to?->toDateString() ?? '∞' }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form id="operatingSchedulePreviewForm" class="mt-4 grid gap-3 md:grid-cols-4" novalidate>
+            <div>
+                <label for="operatingPreviewFrom" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.date') }}</label>
+                <input id="operatingPreviewFrom" name="from" type="date" value="{{ today()->toDateString() }}" class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs text-[var(--text)] outline-none">
+            </div>
+            <div>
+                <label for="operatingPreviewTo" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.date') }}</label>
+                <input id="operatingPreviewTo" name="to" type="date" value="{{ today()->addDays(7)->toDateString() }}" class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs text-[var(--text)] outline-none">
+            </div>
+            <div class="flex items-end">
+                <button type="submit" id="operatingPreviewSubmit" class="w-full rounded-xl border border-primary/40 bg-primary/10 px-3 py-2 text-xs font-bold text-primary transition hover:bg-primary/20 disabled:opacity-50">{{ __('equipment.preview') }}</button>
+            </div>
+            <p id="operatingPreviewFeedback" class="self-end text-xs font-medium" role="status" aria-live="polite"></p>
+        </form>
+
+        <div id="operatingPreviewResult" class="mt-3 space-y-2 text-xs text-[var(--text)]"></div>
+    </div>
 </x-ui.partials.page-header>
 @endsection

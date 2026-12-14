@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Skráið fyrsta lestur áður en mælirinn er endurstilltur.',
     'generation' => 'Kynslóð',
     'cumulative_usage' => 'Uppsöfnuð notkun',
+    'operating_schedule' => 'Vinnutími',
+    'not_configured' => 'Ekki stillt',
+    'planned_operating_minutes' => 'Áætlaðar vinnumínútur',
+    'preview' => 'Forskoða',
+    'intervals' => 'Vinnutímabil',
+    'unconfigured_intervals' => 'Óstillt tímabil',
 ];

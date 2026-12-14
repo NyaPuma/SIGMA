@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Rögzítsen egy első mérőállást a visszaállítás előtt.',
     'generation' => 'Generáció',
     'cumulative_usage' => 'Halmozott használat',
+    'operating_schedule' => 'Üzemelési ütemterv',
+    'not_configured' => 'Nincs beállítva',
+    'planned_operating_minutes' => 'Tervezett üzemminuták',
+    'preview' => 'Előnézet',
+    'intervals' => 'Üzemelési intervallumok',
+    'unconfigured_intervals' => 'Beállítatlan intervallumok',
 ];

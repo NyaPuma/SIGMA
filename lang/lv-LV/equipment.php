@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Pirms atiestatīšanas reģistrējiet pirmo rādījumu.',
     'generation' => 'Paaudze',
     'cumulative_usage' => 'Uzkrātais lietojums',
+    'operating_schedule' => 'Darba grafiks',
+    'not_configured' => 'Nav konfigurēts',
+    'planned_operating_minutes' => 'Plānotās darba minūtes',
+    'preview' => 'Priekšskatījums',
+    'intervals' => 'Darba intervāli',
+    'unconfigured_intervals' => 'Nekonfigurētie intervāli',
 ];

@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Նախ գրանցեք հաշվիչի առաջին ցուցմունքը։',
     'generation' => 'Սերունդ',
     'cumulative_usage' => 'Կուտակված օգտագործում',
+    'operating_schedule' => 'Աշխատանքային գրաֆիկ',
+    'not_configured' => 'Կարգավորված չէ',
+    'planned_operating_minutes' => 'Պլանավորված աշխատանքային րոպեներ',
+    'preview' => 'Նախադիտում',
+    'intervals' => 'Աշխատանքային միջակայքեր',
+    'unconfigured_intervals' => 'Չկարգավորված միջակայքեր',
 ];

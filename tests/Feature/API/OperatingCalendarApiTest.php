@@ -216,6 +216,18 @@ final class OperatingCalendarApiTest extends FeatureTestCase
             ])->assertUnprocessable();
     }
 
+    public function test_the_equipment_page_renders_the_operating_schedule_section(): void
+    {
+        $technician = $this->createTechnician();
+
+        $this->as($technician)
+            ->get("/ui/equipments/{$this->equipment->id}")
+            ->assertOk()
+            ->assertSee('id="operatingSchedule"', false)
+            ->assertSee('id="operatingSchedulePreviewForm"', false)
+            ->assertSee(__('equipment.not_configured'));
+    }
+
     // --- planned operating time preview -----------------------------------
 
     public function test_the_preview_reports_a_fully_configured_range(): void

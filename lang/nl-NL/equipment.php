@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Leg eerst een meterstand vast voordat u deze meter reset.',
     'generation' => 'Generatie',
     'cumulative_usage' => 'Gecumuleerd gebruik',
+    'operating_schedule' => 'Bedrijfsschema',
+    'not_configured' => 'Niet geconfigureerd',
+    'planned_operating_minutes' => 'Geplande bedrijfsminuten',
+    'preview' => 'Voorbeeld',
+    'intervals' => 'Bedrijfsintervallen',
+    'unconfigured_intervals' => 'Niet-geconfigureerde intervallen',
 ];

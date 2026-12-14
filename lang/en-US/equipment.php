@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Record the first meter reading before resetting this meter.',
     'generation' => 'Generation',
     'cumulative_usage' => 'Accumulated usage',
+    'operating_schedule' => 'Operating schedule',
+    'not_configured' => 'Not configured',
+    'planned_operating_minutes' => 'Planned operating minutes',
+    'preview' => 'Preview',
+    'intervals' => 'Operating intervals',
+    'unconfigured_intervals' => 'Unconfigured intervals',
 ];

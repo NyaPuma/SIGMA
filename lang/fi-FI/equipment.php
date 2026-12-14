@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Tallenna ensimmäinen lukema ennen mittarin nollausta.',
     'generation' => 'Sukupolvi',
     'cumulative_usage' => 'Kertynyt käyttö',
+    'operating_schedule' => 'Käyntiaikataulu',
+    'not_configured' => 'Ei määritetty',
+    'planned_operating_minutes' => 'Suunnitellut käyttöminuutit',
+    'preview' => 'Esikatsele',
+    'intervals' => 'Käyntijaksot',
+    'unconfigured_intervals' => 'Määrittämättömät jaksot',
 ];

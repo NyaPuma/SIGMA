@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Enne lähtestamist salvestage esimene näit.',
     'generation' => 'Põlvkond',
     'cumulative_usage' => 'Kogunenud kasutus',
+    'operating_schedule' => 'Töögraafik',
+    'not_configured' => 'Pole seadistatud',
+    'planned_operating_minutes' => 'Kavandatud tööminutid',
+    'preview' => 'Eelvaade',
+    'intervals' => 'Tööintervallid',
+    'unconfigured_intervals' => 'Seadistamata intervallid',
 ];

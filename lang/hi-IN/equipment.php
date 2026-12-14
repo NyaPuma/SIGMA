@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'इस मीटर को रीसेट करने से पहले पहली रीडिंग दर्ज करें।',
     'generation' => 'पीढ़ी',
     'cumulative_usage' => 'संचित उपयोग',
+    'operating_schedule' => 'परिचालन अनुसूची',
+    'not_configured' => 'कॉन्फ़िगर नहीं किया गया',
+    'planned_operating_minutes' => 'नियोजित परिचालन मिनट',
+    'preview' => 'पूर्वावलोकन',
+    'intervals' => 'परिचालन अंतराल',
+    'unconfigured_intervals' => 'अनकॉन्फ़िगर किए गए अंतराल',
 ];

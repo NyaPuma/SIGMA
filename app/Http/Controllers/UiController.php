@@ -136,6 +136,59 @@ final class UiController extends Controller
             ->limit(12)
             ->get();
 
+        // 4. Operating schedule of the asset (assets connection): the current
+        // effective assignment and the revision applicable today.
+        $operatingAssignments = $equipment->operatingCalendarAssignments()
+            ->with('calendar')
+            ->orderByDesc('effective_from')
+            ->limit(10)
+            ->get();
+        $operatingAssignment = $operatingAssignments->first(
+            fn ($assignment): bool => $assignment->effective_from->toDateString() <= today()->toDateString()
+                && ($assignment->effective_to === null || $assignment->effective_to->toDateString() >= today()->toDateString())
+        );
+        $operatingRevision = $operatingAssignment?->calendar?->revisionForDate(today());
+
+        // Localized weekday labels come from intl, so no extra translation keys
+        // are needed for Monday..Sunday.
+        $operatingWeek = [];
+        if ($operatingRevision !== null) {
+            $formatter = new \IntlDateFormatter(
+                app()->getLocale(),
+                \IntlDateFormatter::NONE,
+                \IntlDateFormatter::NONE,
+                'UTC',
+                \IntlDateFormatter::GREGORIAN,
+                'EEEE',
+            );
+            $shiftsByDay = $operatingRevision->shifts->groupBy('weekday');
+            $monday = today()->startOfWeek();
+
+            for ($day = 1; $day <= 7; $day++) {
+                $operatingWeek[] = [
+                    'label' => ucfirst((string) $formatter->format($monday->copy()->addDays($day - 1)->timestamp)),
+                    'shifts' => $shiftsByDay->get($day, collect())
+                        ->map(static function (mixed $shift): string {
+                            if (! is_object($shift)) {
+                                return '';
+                            }
+
+                            $start = $shift->start_time ?? null;
+                            $end = $shift->end_time ?? null;
+
+                            if (! is_scalar($start) || ! is_scalar($end)) {
+                                return '';
+                            }
+
+                            return substr((string) $start, 0, 5).' - '.substr((string) $end, 0, 5);
+                        })
+                        ->filter()
+                        ->values()
+                        ->all(),
+                ];
+            }
+        }
+
         return view('ui.equipments.show', [
             'user' => $user,
             'equipment' => $equipment,
@@ -143,6 +196,10 @@ final class UiController extends Controller
             'audits' => $audits,
             'openTicketsCount' => $tickets->where('status_id', $openStatusId)->count(),
             'inProgressTicketsCount' => $tickets->where('status_id', $inProgressStatusId)->count(),
+            'operatingAssignment' => $operatingAssignment,
+            'operatingAssignments' => $operatingAssignments,
+            'operatingRevision' => $operatingRevision,
+            'operatingWeek' => $operatingWeek,
         ]);
     }
 

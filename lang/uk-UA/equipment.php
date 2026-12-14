@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Спершу запишіть перший показник лічильника.',
     'generation' => 'Покоління',
     'cumulative_usage' => 'Накопичене напрацювання',
+    'operating_schedule' => 'Графік роботи',
+    'not_configured' => 'Не налаштовано',
+    'planned_operating_minutes' => 'Заплановані хвилини роботи',
+    'preview' => 'Попередній перегляд',
+    'intervals' => 'Інтервали роботи',
+    'unconfigured_intervals' => 'Неналаштовані інтервали',
 ];

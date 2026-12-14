@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Sayacı sıfırlamadan önce ilk değeri kaydedin.',
     'generation' => 'Nesil',
     'cumulative_usage' => 'Birikimli kullanım',
+    'operating_schedule' => 'Çalışma programı',
+    'not_configured' => 'Yapılandırılmadı',
+    'planned_operating_minutes' => 'Planlanan çalışma dakikaları',
+    'preview' => 'Önizleme',
+    'intervals' => 'Çalışma aralıkları',
+    'unconfigured_intervals' => 'Yapılandırılmamış aralıklar',
 ];
