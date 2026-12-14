@@ -33,13 +33,41 @@ function shiftRow(weekday, start = '', end = '') {
     row.dataset.shiftRow = '';
     row.dataset.weekday = String(weekday);
     row.className = 'flex flex-wrap items-center gap-2';
-    row.innerHTML = `
-        <input type="time" data-shift-start class="${inputClass}" aria-label="start" value="${start}">
-        <span class="text-xs text-(--text-soft)">&rarr;</span>
-        <input type="time" data-shift-end class="${inputClass}" aria-label="end" value="${end}">
-        <span data-shift-kind class="text-[10px] font-bold uppercase text-(--text-soft)"></span>
-        <button type="button" data-remove-shift class="text-xs font-bold text-danger" aria-label="remove">&times;</button>
-    `;
+
+    const startInput = document.createElement('input');
+    startInput.type = 'time';
+    startInput.dataset.shiftStart = '';
+    startInput.className = inputClass;
+    startInput.setAttribute('aria-label', 'start');
+    startInput.value = start;
+
+    const arrow = document.createElement('span');
+    arrow.className = 'text-xs text-(--text-soft)';
+    arrow.textContent = '→';
+
+    const endInput = document.createElement('input');
+    endInput.type = 'time';
+    endInput.dataset.shiftEnd = '';
+    endInput.className = inputClass;
+    endInput.setAttribute('aria-label', 'end');
+    endInput.value = end;
+
+    const kindBadge = document.createElement('span');
+    kindBadge.dataset.shiftKind = '';
+    kindBadge.className = 'text-[10px] font-bold uppercase text-(--text-soft)';
+
+    const removeButton = document.createElement('button');
+    removeButton.type = 'button';
+    removeButton.dataset.removeShift = '';
+    removeButton.className = 'text-xs font-bold text-danger';
+    removeButton.setAttribute('aria-label', 'remove');
+    removeButton.textContent = '×';
+
+    row.appendChild(startInput);
+    row.appendChild(arrow);
+    row.appendChild(endInput);
+    row.appendChild(kindBadge);
+    row.appendChild(removeButton);
 
     const updateKind = () => {
         const kind = shiftKind(row.querySelector('[data-shift-start]').value, row.querySelector('[data-shift-end]').value);
