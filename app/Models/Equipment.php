@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\EquipmentMeterTypeEnum;
+use App\Models\Operating\EquipmentOperatingCalendarAssignment;
 use App\Traits\Auditable;
 use Database\Factories\EquipmentFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -123,6 +124,32 @@ final class Equipment extends Model
     public function meterResets(): HasMany
     {
         return $this->hasMany(EquipmentMeterReset::class)->latest('recorded_at')->latest('id');
+    }
+
+    /**
+     * Effective-dated operating calendar assignments, oldest first.
+     *
+     * @return HasMany<EquipmentOperatingCalendarAssignment, $this>
+     */
+    public function operatingCalendarAssignments(): HasMany
+    {
+        return $this->hasMany(EquipmentOperatingCalendarAssignment::class)->orderBy('effective_from');
+    }
+
+    /**
+     * The assignment effective on a given local date, if any.
+     */
+    public function operatingCalendarAssignmentOn(string $date): ?EquipmentOperatingCalendarAssignment
+    {
+        $day = substr($date, 0, 10);
+
+        return $this->operatingCalendarAssignments()
+            ->whereDate('effective_from', '<=', $day)
+            ->where(function ($query) use ($day): void {
+                $query->whereNull('effective_to')->orWhereDate('effective_to', '>=', $day);
+            })
+            ->orderByDesc('effective_from')
+            ->first();
     }
 
     /**

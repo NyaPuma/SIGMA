@@ -1,0 +1,249 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Services;
+
+use App\Models\Equipment;
+use App\Models\Operating\EquipmentOperatingCalendarAssignment;
+use App\Models\Operating\OperatingCalendarException;
+use App\Models\Operating\OperatingCalendarRevision;
+use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
+use DateTimeZone;
+use Illuminate\Support\Collection;
+use InvalidArgumentException;
+
+/**
+ * Resolves the planned operating intervals of one equipment item in a range.
+ *
+ * Method: the range is walked one local date at a time in the calendar's IANA
+ * timezone. For each date the effective assignment and calendar revision are
+ * resolved (latest effective_from wins), then the dated exception overrides the
+ * weekly pattern (closure, special hours, otherwise the weekday shifts).
+ * Overnight shifts start on their weekday and end the next local day. Local
+ * wall-clock times are converted to UTC through the timezone database, so DST
+ * is applied by PHP: a nonexistent local time moves forward past the gap and
+ * an ambiguous one resolves to its first occurrence. Intervals are half-open
+ * [start, end), clipped to the request range, merged and summed, so adjacent
+ * shifts never double-count a boundary.
+ */
+final readonly class EquipmentOperatingScheduleResolver
+{
+    public const MAX_DAYS = 400;
+
+    /**
+     * @return array{configured: bool, minutes: int, intervals: list<array{start: string, end: string}>}
+     */
+    public function resolve(Equipment $equipment, CarbonInterface $from, CarbonInterface $to): array
+    {
+        $fromUtc = CarbonImmutable::instance($from)->utc();
+        $toUtc = CarbonImmutable::instance($to)->utc();
+
+        if ($toUtc->lessThanOrEqualTo($fromUtc)) {
+            return ['configured' => false, 'minutes' => 0, 'intervals' => []];
+        }
+
+        if ($fromUtc->diffInDays($toUtc) > self::MAX_DAYS) {
+            throw new InvalidArgumentException('The requested range is too large to resolve.');
+        }
+
+        $assignments = EquipmentOperatingCalendarAssignment::query()
+            ->where('equipment_id', $equipment->id)
+            ->whereDate('effective_from', '<=', $toUtc->addDay()->toDateString())
+            ->where(function ($query) use ($fromUtc): void {
+                $query->whereNull('effective_to')->orWhereDate('effective_to', '>=', $fromUtc->subDay()->toDateString());
+            })
+            ->orderBy('effective_from')
+            ->get();
+
+        if ($assignments->isEmpty()) {
+            return ['configured' => false, 'minutes' => 0, 'intervals' => []];
+        }
+
+        $revisions = $this->loadRevisions($assignments);
+
+        if ($revisions->isEmpty()) {
+            return ['configured' => false, 'minutes' => 0, 'intervals' => []];
+        }
+
+        $intervals = [];
+        $configured = false;
+
+        // Walk local dates in the first applicable timezone; each date is resolved
+        // independently so a revision or assignment change mid-range is honoured.
+        $timezone = $revisions->first()->timezone;
+        $cursor = $fromUtc->setTimezone($timezone)->startOfDay();
+        $lastLocal = $toUtc->setTimezone($timezone)->endOfDay();
+
+        while ($cursor->lessThanOrEqualTo($lastLocal) && $fromUtc->diffInDays($cursor) <= self::MAX_DAYS + 1) {
+            $date = $cursor->toDateString();
+
+            $assignment = $this->assignmentOn($assignments, $date);
+            $revision = $assignment !== null ? $this->revisionOn($revisions, $assignment->operating_calendar_id, $date) : null;
+
+            if ($revision !== null) {
+                $configured = true;
+                $timezone = $revision->timezone;
+
+                foreach ($this->localIntervalsForDate($revision, $date) as [$start, $end]) {
+                    [$startUtc, $endUtc] = $this->toUtc($start, $end, $timezone, $date);
+
+                    $startUtc = $startUtc->greaterThan($fromUtc) ? $startUtc : $fromUtc;
+                    $endUtc = $endUtc->lessThan($toUtc) ? $endUtc : $toUtc;
+
+                    if ($startUtc->lessThan($endUtc)) {
+                        $intervals[] = ['start' => $startUtc, 'end' => $endUtc];
+                    }
+                }
+            }
+
+            $cursor = $cursor->setTimezone($timezone)->addDay()->startOfDay();
+        }
+
+        return [
+            'configured' => $configured,
+            ...$this->summarise($intervals),
+        ];
+    }
+
+    /**
+     * @param  Collection<int, EquipmentOperatingCalendarAssignment>  $assignments
+     * @return Collection<int, OperatingCalendarRevision>
+     */
+    private function loadRevisions(Collection $assignments): Collection
+    {
+        return OperatingCalendarRevision::query()
+            ->whereIn('operating_calendar_id', $assignments->pluck('operating_calendar_id')->unique()->values())
+            ->with(['shifts', 'exceptions.intervals'])
+            ->orderBy('operating_calendar_id')
+            ->orderBy('effective_from')
+            ->get();
+    }
+
+    /**
+     * @param  Collection<int, EquipmentOperatingCalendarAssignment>  $assignments
+     */
+    private function assignmentOn(Collection $assignments, string $date): ?EquipmentOperatingCalendarAssignment
+    {
+        return $assignments
+            ->filter(fn (EquipmentOperatingCalendarAssignment $assignment): bool => $assignment->effective_from->toDateString() <= $date
+                && ($assignment->effective_to === null || $assignment->effective_to->toDateString() >= $date))
+            ->sortByDesc(fn (EquipmentOperatingCalendarAssignment $assignment): string => $assignment->effective_from->toDateString())
+            ->first();
+    }
+
+    /**
+     * @param  Collection<int, OperatingCalendarRevision>  $revisions
+     */
+    private function revisionOn(Collection $revisions, int $calendarId, string $date): ?OperatingCalendarRevision
+    {
+        $calendarId = (int) $calendarId;
+
+        return $revisions
+            ->filter(fn (OperatingCalendarRevision $revision): bool => (int) $revision->operating_calendar_id === $calendarId
+                && $revision->effective_from->toDateString() <= $date)
+            ->sortByDesc(fn (OperatingCalendarRevision $revision): string => $revision->effective_from->toDateString())
+            ->first();
+    }
+
+    /**
+     * Local wall-clock intervals [start, end) for one date; end may be "24:00"
+     * for an interval that runs to the next day.
+     *
+     * @return array<int, array{0: string, 1: string}>
+     */
+    private function localIntervalsForDate(OperatingCalendarRevision $revision, string $date): array
+    {
+        /** @var OperatingCalendarException|null $exception */
+        $exception = $revision->exceptions->first(
+            fn (OperatingCalendarException $candidate): bool => $candidate->date->toDateString() === $date
+        );
+
+        if ($exception instanceof OperatingCalendarException) {
+            if ($exception->is_closed) {
+                return [];
+            }
+
+            return $exception->intervals
+                ->map(fn ($interval): array => [substr((string) $interval->start_time, 0, 5), substr((string) $interval->end_time, 0, 5)])
+                ->values()
+                ->all();
+        }
+
+        $weekday = (int) CarbonImmutable::parse($date)->isoWeekday();
+
+        return array_values($revision->shifts
+            ->where('weekday', $weekday)
+            ->map(fn ($shift): array => [substr((string) $shift->start_time, 0, 5), substr((string) $shift->end_time, 0, 5)])
+            ->all());
+    }
+
+    /**
+     * Converts a local [start, end) interval to UTC; end <= start crosses midnight.
+     *
+     * @return array{0: CarbonImmutable, 1: CarbonImmutable}
+     */
+    private function toUtc(string $start, string $end, string $timezone, string $date): array
+    {
+        $startAt = CarbonImmutable::createFromFormat('Y-m-d H:i', "{$date} {$start}", $timezone);
+        if (! $startAt instanceof CarbonImmutable) {
+            $startAt = CarbonImmutable::parse("{$date} {$start}", $timezone);
+        }
+
+        $endDate = $end <= $start ? CarbonImmutable::parse($date)->addDay()->toDateString() : $date;
+        $endAt = CarbonImmutable::createFromFormat('Y-m-d H:i', "{$endDate} {$end}", $timezone);
+        if (! $endAt instanceof CarbonImmutable) {
+            $endAt = CarbonImmutable::parse("{$endDate} {$end}", $timezone);
+        }
+
+        return [$startAt->setTimezone(new DateTimeZone('UTC')), $endAt->setTimezone(new DateTimeZone('UTC'))];
+    }
+
+    /**
+     * Sorts, merges overlapping/adjacent half-open intervals and sums minutes.
+     *
+     * @param  list<array{start: CarbonImmutable, end: CarbonImmutable}>  $intervals
+     * @return array{minutes: int, intervals: list<array{start: string, end: string}>}
+     */
+    private function summarise(array $intervals): array
+    {
+        usort($intervals, static fn (array $a, array $b): int => $a['start'] <=> $b['start']);
+
+        $first = $intervals[0] ?? null;
+
+        if ($first === null) {
+            return ['minutes' => 0, 'intervals' => []];
+        }
+
+        $currentStart = $first['start'];
+        $currentEnd = $first['end'];
+        $ranges = [];
+
+        foreach (array_slice($intervals, 1) as $interval) {
+            if ($interval['start']->lessThanOrEqualTo($currentEnd)) {
+                if ($interval['end']->greaterThan($currentEnd)) {
+                    $currentEnd = $interval['end'];
+                }
+
+                continue;
+            }
+
+            $ranges[] = [$currentStart, $currentEnd];
+            $currentStart = $interval['start'];
+            $currentEnd = $interval['end'];
+        }
+
+        $ranges[] = [$currentStart, $currentEnd];
+
+        $minutes = 0;
+        $output = [];
+
+        foreach ($ranges as [$start, $end]) {
+            $minutes += (int) round($start->diffInMinutes($end));
+            $output[] = ['start' => $start->toIso8601String(), 'end' => $end->toIso8601String()];
+        }
+
+        return ['minutes' => $minutes, 'intervals' => $output];
+    }
+}
