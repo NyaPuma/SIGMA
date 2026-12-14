@@ -1901,6 +1901,106 @@ paths:
           X-Auth-Token: []
         -
           BearerAuth: []
+  '/tickets/{ticket}/downtime':
+    get:
+      tags:
+        - Tickets
+      summary: 'List the downtime periods of a ticket'
+      operationId: 93e70853bedf8d6d9bd61cde7e3891ae
+      parameters:
+        -
+          name: ticket
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: 'Downtime periods (active first) and the equipment name'
+        403:
+          description: Forbidden
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+    post:
+      tags:
+        - Tickets
+      summary: 'Register the start of equipment downtime'
+      operationId: 303ae294fdda1c858d027ed540889fdf
+      parameters:
+        -
+          name: ticket
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              properties:
+                started_at:
+                  description: 'Actual failure time (defaults to now)'
+                  type: string
+                  format: date-time
+                notes:
+                  type: string
+                  maxLength: 1000
+              type: object
+      responses:
+        201:
+          description: 'Downtime started'
+        403:
+          description: Forbidden
+        422:
+          description: 'Validation error or an active downtime already exists'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
+  '/tickets/{ticket}/downtime/restore':
+    post:
+      tags:
+        - Tickets
+      summary: 'Register the restoration of service'
+      operationId: 413c21636cf75f704865708411f71f75
+      parameters:
+        -
+          name: ticket
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              properties:
+                restored_at:
+                  description: 'Actual restoration time (defaults to now)'
+                  type: string
+                  format: date-time
+                notes:
+                  type: string
+                  maxLength: 1000
+              type: object
+      responses:
+        200:
+          description: 'Service restored'
+        403:
+          description: Forbidden
+        422:
+          description: 'Validation error or no active downtime'
+      security:
+        -
+          X-Auth-Token: []
+        -
+          BearerAuth: []
   '/tickets/{ticket}/parts':
     get:
       tags:

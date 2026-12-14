@@ -195,6 +195,23 @@ final class TicketPolicy
     }
 
     /**
+     * Whether the user may read the downtime history of this ticket.
+     */
+    public function viewDowntime(User $user, Ticket $ticket): bool
+    {
+        return $this->canAccessTicket($user, $ticket);
+    }
+
+    /**
+     * Whether the user may start or restore downtime: administrators or the
+     * technician assigned to the ticket.
+     */
+    public function manageDowntime(User $user, Ticket $ticket): bool
+    {
+        return $user->isAdmin() || ($user->isTechnician() && $this->isAssignedTo($user, $ticket));
+    }
+
+    /**
      * Determines whether the user can access analytics.
      */
     public function viewAnalytics(User $user): bool

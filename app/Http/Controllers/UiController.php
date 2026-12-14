@@ -293,6 +293,8 @@ final class UiController extends Controller
 
         return view('ui.ticket-detail', [
             'ticketId' => $id,
+            // The downtime card authorizes against the ticket itself.
+            'ticket' => Ticket::query()->find($id),
             'user' => $user,
         ]);
     }

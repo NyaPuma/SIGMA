@@ -10,6 +10,7 @@ import { finishTicket, handleBudgetAction, submitBudget } from './ticket-detail/
 import { bindRepairStartActions } from './ticket-detail/start-actions.js';
 import { bindPriorityModalActions } from './ticket-detail/priority-modal.js';
 import { fetchParts, initParts } from './ticket-detail/parts.js';
+import { fetchDowntime, initDowntime } from './ticket-detail/downtime.js';
 import { startTicketFallbackPolling, subscribeToTicket } from '../realtime/ticket-channel.js';
 
 function currentUserIsAdmin() {
@@ -135,6 +136,8 @@ export function init() {
             if (payload.activity === 'parts_consumption' || payload.activity === 'assignment') {
                 fetchParts();
             }
+
+            fetchDowntime();
         },
     });
     startTicketFallbackPolling(fetchTicket);
@@ -143,6 +146,7 @@ export function init() {
     bindCommentForm();
     bindPhotoForm();
     initParts();
+    initDowntime();
     bindAssignmentActions(fetchTicket);
     bindPriorityModalActions(fetchTicket);
     setupEventDelegation();

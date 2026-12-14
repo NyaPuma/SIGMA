@@ -59,6 +59,7 @@ The focus of this profile is repair efficiency, stock control and workflow updat
 * **What you see:** the latest operating-hours and cycles values, with unit, recording date and who recorded them.
 * **Recording a reading:** choose the meter type, enter the new cumulative value (up to two decimals for hours, whole numbers for cycles) and an optional note. Readings can never decrease - a lower value is rejected because a meter reset needs a separate audited process. Equal values are accepted (idle equipment).
 * **History:** the readings are listed newest first with the user and notes; the list is paginated (bounded response).
+* **Downtime:** on a ticket, the Downtime card lets the assigned technician (or an administrator) register when the equipment actually stopped working and, separately, when service was restored - with the real date and time, not the ticket dates. A ticket cannot be closed or cancelled while its equipment is still down; restore the service first.
 * **Reliability:** the Analytics dashboard separates the indicators clearly:
     * **MTTR** - average recorded repair minutes (`minutes_spent`) with the number of observations. It is repair effort, **not** machine downtime.
     * **Resolution lead time** - average elapsed time from opening to closure, including waiting; it is not repair time.

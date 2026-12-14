@@ -7,6 +7,8 @@ namespace Tests\Integration\Database;
 use App\Actions\CaptureTicketMeterSnapshots;
 use App\Actions\RecordEquipmentMeterReadingAction;
 use App\Actions\ResetEquipmentMeterAction;
+use App\Actions\RestoreEquipmentServiceAction;
+use App\Actions\StartEquipmentDowntimeAction;
 use App\Enums\EquipmentMeterResetReasonEnum;
 use App\Enums\EquipmentMeterTypeEnum;
 use App\Events\DashboardUpdated;
@@ -14,6 +16,7 @@ use App\Events\TicketActivityBroadcast;
 use App\Models\Audit;
 use App\Models\Equipment;
 use App\Models\EquipmentCategory;
+use App\Models\EquipmentDowntimePeriod;
 use App\Models\EquipmentMeterReading;
 use App\Models\MaintenancePlan;
 use App\Models\MaintenancePlanMeterOccurrence;
@@ -336,6 +339,29 @@ final class MySqlSplitIntegrationTest extends TestCase
 
         $this->assertSame(1, TicketMeterSnapshot::where('ticket_id', $ticket->id)->count());
         $this->assertSame('maintenance', (new TicketMeterSnapshot)->getConnectionName());
+    }
+
+    public function test_equipment_downtime_invariant_on_mysql(): void
+    {
+        $equipment = Equipment::factory()->create();
+        $user = User::factory()->create();
+        $first = Ticket::factory()->create(['equipment_id' => $equipment->id, 'source' => 'web']);
+        $second = Ticket::factory()->create(['equipment_id' => $equipment->id, 'source' => 'web']);
+
+        $period = app(StartEquipmentDowntimeAction::class)->execute($first, '2026-12-01 08:00:00', $user, 'Seized');
+        $this->assertSame($equipment->id, $period->active_equipment_id);
+
+        try {
+            app(StartEquipmentDowntimeAction::class)->execute($second, null, $user);
+            $this->fail('A second active downtime must be rejected.');
+        } catch (ValidationException) {
+            // expected
+        }
+
+        $restored = app(RestoreEquipmentServiceAction::class)->execute($first, '2026-12-01 10:00:00', $user);
+        $this->assertNull($restored->active_equipment_id);
+        $this->assertSame(120, $restored->durationMinutes());
+        $this->assertSame(1, EquipmentDowntimePeriod::where('ticket_id', $first->id)->count());
     }
 
     public function test_queue_storage_lives_on_the_infrastructure_connection(): void
