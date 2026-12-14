@@ -142,3 +142,17 @@ At most one occurrence per plan per run and at most `limit` tickets per run, old
 
 Actual equipment downtime requires explicit failure/restoration events, which SIGMA does not record yet.
 
+---
+
+## Equipment downtime and service restoration
+
+Downtime is tracked explicitly and separately from the ticket lifecycle:
+
+- **Ticket lifecycle** (`opened_at`, `in_progress_at`, `closed_at`, `resolved_at`) and **technician repair effort** (`minutes_spent`) keep their own meaning. Neither is machine downtime.
+- **Actual downtime** lives in `equipment_downtime_periods` (maintenance connection, equipment id as a scalar assets reference): `started_at`/`restored_at` are the actual physical times, while `created_at`/`updated_at` are when they were registered - a technician may record an event after it happened.
+- `equipment_downtime_events` is append-only (`started`, `restored`) and keeps both `occurred_at` and `recorded_at`.
+- **One active period per equipment**: `active_equipment_id` is unique while active and NULL after restoration, which is portable to SQLite and MySQL and safe under concurrency (the ticket row is locked and the unique index is the final guarantee).
+- **Starting** requires a corrective ticket with equipment (preventive, cancelled and rejected tickets are refused), a non-future time, and records the authenticated user. **Restoring** is its own explicit operation - closing a ticket never restores service, and a ticket cannot be closed or cancelled while its equipment has an active downtime.
+- Authorization: administrators, or the technician assigned to the ticket (`TicketPolicy::manageDowntime`); reading follows normal ticket access.
+- This phase provides the downtime data source; availability percentages and OEE are not calculated.
+

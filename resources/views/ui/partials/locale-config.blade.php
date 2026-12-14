@@ -215,6 +215,11 @@
         'saveError' => __('ui.save_error'),
         'networkError' => __('ui.offline_mode'),
         'invalidQuantity' => __('validation.the_quantity_must_be_a_positive_integer'),
+        'active' => __('common.active'),
+        'operational' => __('equipment.operational'),
+        'ongoing' => __('common.in_progress'),
+        'registeredBy' => __('common.registered_by'),
+        'noDowntime' => __('ui.no_results'),
     ];
     $roomTranslations = [
         'equipmentCount' => __('room.equipment_count'),

@@ -31,6 +31,7 @@ use App\Http\Controllers\TaxRateController;
 use App\Http\Controllers\ThemeController;
 use App\Http\Controllers\Ticket\TicketAssignmentController;
 use App\Http\Controllers\Ticket\TicketCloseController;
+use App\Http\Controllers\Ticket\TicketDowntimeController;
 use App\Http\Controllers\Ticket\TicketLifecycleController;
 use App\Http\Controllers\Ticket\TicketPartsController;
 use App\Http\Controllers\Ticket\TicketScheduleController;
@@ -266,6 +267,15 @@ Route::middleware(['custom.auth'])->group(function () {
     Route::post('/tickets/{ticket}/parts/return', [TicketPartsController::class, 'returnPart'])
         ->name('tickets.parts.return')
         ->withoutMiddleware([PreventRequestForgery::class])
+        ->middleware('rate.limit:30,1');
+
+    // --- Tickets: Equipment downtime ---
+    Route::get('/tickets/{ticket}/downtime', [TicketDowntimeController::class, 'index'])->name('tickets.downtime.index');
+    Route::post('/tickets/{ticket}/downtime', [TicketDowntimeController::class, 'store'])
+        ->name('tickets.downtime.store')
+        ->middleware('rate.limit:30,1');
+    Route::post('/tickets/{ticket}/downtime/restore', [TicketDowntimeController::class, 'restore'])
+        ->name('tickets.downtime.restore')
         ->middleware('rate.limit:30,1');
 
     // --- Tickets: Status Workflow ---

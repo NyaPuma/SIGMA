@@ -213,6 +213,38 @@
             </div>
             @endif
 
+            <div id="downtimeCard" class="rounded-2xl border border-(--border) bg-(--surface) p-4 shadow-sm space-y-3">
+                <div class="flex items-center justify-between border-b border-(--border) pb-2">
+                    <span class="text-xs font-bold uppercase tracking-widest text-warning bg-warning/10 px-2 py-0.5 rounded-lg">{{ __('downtime.title') }}</span>
+                    <span id="downtimeState" class="text-xs font-bold text-(--text-soft)">--</span>
+                </div>
+
+                <div id="downtimeActive" class="hidden rounded-xl border border-warning/40 bg-warning/5 p-3 text-xs text-(--text)"></div>
+
+                @if(isset($ticket) && $ticket)
+                @can('manageDowntime', $ticket)
+                    <form id="downtimeStartForm" class="hidden grid gap-2 md:grid-cols-3" novalidate>
+                        <input id="downtimeStartAt" type="datetime-local" aria-label="{{ __('downtime.started_at') }}" class="rounded-xl border border-(--border) bg-(--surface-2) px-3 py-2 text-xs text-(--text) outline-none">
+                        <input id="downtimeStartNotes" type="text" maxlength="1000" placeholder="{{ __('common.notes') }}" class="rounded-xl border border-(--border) bg-(--surface-2) px-3 py-2 text-xs text-(--text) outline-none">
+                        <button type="submit" class="rounded-xl border border-warning/40 bg-warning/10 px-3 py-2 text-xs font-bold text-warning transition hover:bg-warning/20">{{ __('downtime.start_downtime') }}</button>
+                    </form>
+
+                    <form id="downtimeRestoreForm" class="hidden grid gap-2 md:grid-cols-3" novalidate>
+                        <input id="downtimeRestoreAt" type="datetime-local" aria-label="{{ __('downtime.restored_at') }}" class="rounded-xl border border-(--border) bg-(--surface-2) px-3 py-2 text-xs text-(--text) outline-none">
+                        <input id="downtimeRestoreNotes" type="text" maxlength="1000" placeholder="{{ __('common.notes') }}" class="rounded-xl border border-(--border) bg-(--surface-2) px-3 py-2 text-xs text-(--text) outline-none">
+                        <button type="submit" class="rounded-xl border border-success/40 bg-success/10 px-3 py-2 text-xs font-bold text-success transition hover:bg-success/20">{{ __('downtime.restore_service') }}</button>
+                    </form>
+                @endcan
+                @endif
+
+                <p id="downtimeFeedback" class="text-xs font-medium" role="status" aria-live="polite"></p>
+
+                <div>
+                    <h3 class="mb-2 text-[10px] font-bold uppercase tracking-wider text-(--text-soft)">{{ __('common.history') }}</h3>
+                    <div id="downtimeHistory" class="space-y-1"></div>
+                </div>
+            </div>
+
             <div id="partsCard" class="hidden rounded-2xl border border-(--border) bg-(--surface) p-4 shadow-sm space-y-3">
                 <div class="flex items-center justify-between border-b border-(--border) pb-2">
                     <span class="text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-2 py-0.5 rounded-lg">{{ __('stock.parts') }}</span>

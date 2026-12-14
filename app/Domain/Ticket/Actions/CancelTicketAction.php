@@ -4,9 +4,11 @@ namespace App\Domain\Ticket\Actions;
 
 use App\Domain\Ticket\Concerns\LocksTicketRow;
 use App\Enums\TicketStatusEnum;
+use App\Models\EquipmentDowntimePeriod;
 use App\Models\Ticket;
 use App\Services\TicketStatusService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 final readonly class CancelTicketAction
 {
@@ -28,6 +30,18 @@ final readonly class CancelTicketAction
 
             if ($ticket->status_id === $cancelledStatusId) {
                 return true;
+            }
+
+            $active = $ticket->equipment_id !== null
+                && EquipmentDowntimePeriod::query()
+                    ->where('active_equipment_id', $ticket->equipment_id)
+                    ->lockForUpdate()
+                    ->exists();
+
+            if ($active) {
+                throw ValidationException::withMessages([
+                    'downtime' => __('downtime.restore_service_first'),
+                ]);
             }
 
             $ticket->status_id = $cancelledStatusId;
