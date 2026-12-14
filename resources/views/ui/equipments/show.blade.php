@@ -434,6 +434,9 @@
     <div id="operatingSchedule"
          class="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
          data-url-preview="{{ route('equipments.operating-schedule.preview', $equipment) }}"
+         @if($canManageOperatingCalendar)
+         data-url-assign="{{ route('equipments.operating-calendar.assign', $equipment) }}"
+         @endif
          data-timezone="{{ $operatingRevision?->timezone }}"
          data-effective-from="{{ $operatingAssignment?->effective_from?->toDateString() }}"
          data-effective-to="{{ $operatingAssignment?->effective_to?->toDateString() }}">
@@ -445,6 +448,38 @@
                 <span class="rounded-lg bg-[var(--surface-2)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('equipment.not_configured') }}</span>
             @endif
         </div>
+
+        @if($canManageOperatingCalendar)
+            <div class="mb-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                <p class="mb-3 text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('operating_calendar.assign_calendar') }}</p>
+                @if($operatingCalendars->isEmpty())
+                    <p class="text-xs text-[var(--text-soft)]">
+                        {{ __('operating_calendar.no_active_calendars') }}
+                        <a href="{{ route('ui.operating-calendars.index') }}" class="font-bold text-primary underline">{{ __('operating_calendar.manage_calendars') }}</a>
+                    </p>
+                @else
+                    <form id="operatingCalendarAssignForm" class="grid gap-3 md:grid-cols-4" novalidate>
+                        <div class="md:col-span-2">
+                            <label for="operatingCalendarId" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('operating_calendar.calendar') }}</label>
+                            <select id="operatingCalendarId" name="operating_calendar_id" required class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--text)] outline-none">
+                                <option value="">{{ __('operating_calendar.select_calendar') }}</option>
+                                @foreach($operatingCalendars as $calendar)
+                                    <option value="{{ $calendar->id }}">{{ $calendar->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label for="operatingCalendarEffectiveFrom" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('operating_calendar.effective_from') }}</label>
+                            <input id="operatingCalendarEffectiveFrom" name="effective_from" type="date" value="{{ today()->toDateString() }}" required class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--text)] outline-none">
+                        </div>
+                        <div class="flex items-end">
+                            <button type="submit" id="operatingCalendarAssignSubmit" class="w-full rounded-xl bg-primary px-3 py-2 text-xs font-bold text-[var(--on-primary)] transition hover:opacity-90 disabled:opacity-50">{{ __('operating_calendar.assign') }}</button>
+                        </div>
+                        <p id="operatingCalendarAssignFeedback" class="text-xs font-medium md:col-span-4" role="status" aria-live="polite"></p>
+                    </form>
+                @endif
+            </div>
+        @endif
 
         @if($operatingAssignment && $operatingRevision)
             <div class="grid gap-4 lg:grid-cols-2">

@@ -9,4 +9,12 @@ return [
     'assign_calendar' => 'Kalender toewijzen',
     'search' => 'Zoeken',
     'clear' => 'Wissen',
+    'calendar' => 'Kalender',
+    'select_calendar' => 'Selecteer een kalender',
+    'select_calendar_required' => 'Selecteer een kalender en een ingangsdatum.',
+    'effective_from' => 'Geldig vanaf',
+    'assign' => 'Toewijzen',
+    'assigned_successfully' => 'Bedrijfskalender succesvol toegewezen.',
+    'no_active_calendars' => 'Er zijn geen actieve bedrijfskalenders beschikbaar.',
+    'manage_calendars' => 'Kalenders beheren',
 ];

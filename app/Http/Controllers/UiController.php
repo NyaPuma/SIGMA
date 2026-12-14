@@ -10,6 +10,7 @@ use App\Http\Resources\TicketResource;
 use App\Models\Audit;
 use App\Models\Equipment;
 use App\Models\EquipmentCategory;
+use App\Models\Operating\OperatingCalendar;
 use App\Models\Room;
 use App\Models\Ticket;
 use App\Models\User;
@@ -191,6 +192,11 @@ final class UiController extends Controller
             }
         }
 
+        $canManageOperatingCalendar = $user?->can('manage', OperatingCalendar::class) ?? false;
+        $operatingCalendars = $canManageOperatingCalendar
+            ? OperatingCalendar::query()->active()->orderBy('name')->get(['id', 'name'])
+            : collect();
+
         return view('ui.equipments.show', [
             'user' => $user,
             'equipment' => $equipment,
@@ -203,6 +209,8 @@ final class UiController extends Controller
             'operatingAssignmentsTotal' => $operatingAssignmentsTotal,
             'operatingRevision' => $operatingRevision,
             'operatingWeek' => $operatingWeek,
+            'operatingCalendars' => $operatingCalendars,
+            'canManageOperatingCalendar' => $canManageOperatingCalendar,
         ]);
     }
 

@@ -9,4 +9,12 @@ return [
     'assign_calendar' => 'Piešķirt kalendāru',
     'search' => 'Meklēt',
     'clear' => 'Notīrīt',
+    'calendar' => 'Kalendārs',
+    'select_calendar' => 'Atlasiet kalendāru',
+    'select_calendar_required' => 'Atlasiet kalendāru un spēkā stāšanās datumu.',
+    'effective_from' => 'Spēkā no',
+    'assign' => 'Piešķirt',
+    'assigned_successfully' => 'Darbības kalendārs veiksmīgi piešķirts.',
+    'no_active_calendars' => 'Nav pieejamu aktīvu darbības kalendāru.',
+    'manage_calendars' => 'Pārvaldīt kalendārus',
 ];

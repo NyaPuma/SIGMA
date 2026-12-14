@@ -9,4 +9,12 @@ return [
     'assign_calendar' => 'Təqvimi təyin et',
     'search' => 'Axtar',
     'clear' => 'Təmizlə',
+    'calendar' => 'Təqvim',
+    'select_calendar' => 'Təqvim seçin',
+    'select_calendar_required' => 'Təqvim və qüvvəyə minmə tarixini seçin.',
+    'effective_from' => 'Qüvvəyə minmə tarixi',
+    'assign' => 'Təyin et',
+    'assigned_successfully' => 'İş təqvimi uğurla təyin edildi.',
+    'no_active_calendars' => 'Əlçatan aktiv iş təqvimi yoxdur.',
+    'manage_calendars' => 'Təqvimləri idarə et',
 ];

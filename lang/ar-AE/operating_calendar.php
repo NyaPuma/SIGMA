@@ -9,4 +9,12 @@ return [
     'assign_calendar' => 'تعيين التقويم',
     'search' => 'بحث',
     'clear' => 'مسح',
+    'calendar' => 'التقويم',
+    'select_calendar' => 'اختر تقويمًا',
+    'select_calendar_required' => 'اختر تقويمًا وتاريخ السريان.',
+    'effective_from' => 'ساري من',
+    'assign' => 'تعيين',
+    'assigned_successfully' => 'تم تعيين تقويم التشغيل بنجاح.',
+    'no_active_calendars' => 'لا توجد تقاويم تشغيل نشطة متاحة.',
+    'manage_calendars' => 'إدارة التقاويم',
 ];

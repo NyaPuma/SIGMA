@@ -9,4 +9,12 @@ return [
     'assign_calendar' => 'カレンダーを割り当て',
     'search' => '検索',
     'clear' => 'クリア',
+    'calendar' => 'カレンダー',
+    'select_calendar' => 'カレンダーを選択',
+    'select_calendar_required' => 'カレンダーと適用開始日を選択してください。',
+    'effective_from' => '適用開始日',
+    'assign' => '割り当て',
+    'assigned_successfully' => '稼働カレンダーが正常に割り当てられました。',
+    'no_active_calendars' => '利用可能な有効な稼働カレンダーがありません。',
+    'manage_calendars' => 'カレンダーを管理',
 ];

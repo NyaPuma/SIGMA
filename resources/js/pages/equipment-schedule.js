@@ -9,6 +9,13 @@ import { escapeHtml } from '../utils/escape.js';
 
 const translations = () => window.SGM_UI_I18N || {};
 
+export function buildAssignmentPayload(calendarId, effectiveFrom) {
+    return {
+        operating_calendar_id: Number(calendarId),
+        effective_from: String(effectiveFrom || ''),
+    };
+}
+
 /**
  * Formats an interval timestamp for display.
  *
@@ -70,6 +77,15 @@ export function initOperatingSchedule() {
     const result = () => document.getElementById('operatingPreviewResult');
     const submit = document.getElementById('operatingPreviewSubmit');
 
+    const assignForm = document.getElementById('operatingCalendarAssignForm');
+    if (assignForm && !assignForm.dataset.bound) {
+        assignForm.dataset.bound = '1';
+        assignForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            await submitAssignment(root, assignForm);
+        });
+    }
+
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
 
@@ -115,6 +131,67 @@ export function initOperatingSchedule() {
             if (submit) submit.disabled = false;
         }
     });
+}
+
+async function submitAssignment(root, form) {
+    const url = root.dataset.urlAssign;
+    const button = document.getElementById('operatingCalendarAssignSubmit');
+    const feedback = document.getElementById('operatingCalendarAssignFeedback');
+    const calendarId = document.getElementById('operatingCalendarId')?.value;
+    const effectiveFrom = document.getElementById('operatingCalendarEffectiveFrom')?.value;
+    const text = translations();
+
+    if (!url || !calendarId || !effectiveFrom) {
+        if (feedback) {
+            feedback.textContent = text.assignCalendarRequired || text.genericError || 'An error occurred.';
+            feedback.className = 'text-xs font-medium text-danger md:col-span-4';
+        }
+        return;
+    }
+
+    if (button) button.disabled = true;
+    if (feedback) {
+        feedback.textContent = text.saving || 'Saving...';
+        feedback.className = 'text-xs font-medium text-[var(--text-soft)] md:col-span-4';
+    }
+
+    try {
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+                ...(localStorage.getItem('auth_token') ? { 'X-Auth-Token': localStorage.getItem('auth_token') } : {}),
+            },
+            body: JSON.stringify(buildAssignmentPayload(calendarId, effectiveFrom)),
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            const firstError = Object.values(data.errors || {})?.[0]?.[0];
+            if (feedback) {
+                feedback.textContent = firstError || data.message || text.genericError || 'An error occurred.';
+                feedback.className = 'text-xs font-medium text-danger md:col-span-4';
+            }
+            return;
+        }
+
+        if (feedback) {
+            feedback.textContent = data.message || text.assignCalendarSaved || text.savedSuccess || 'Saved successfully!';
+            feedback.className = 'text-xs font-medium text-success md:col-span-4';
+        }
+        window.location.reload();
+    } catch (e) {
+        if (feedback) {
+            feedback.textContent = text.offlineMode || 'No connection to the server.';
+            feedback.className = 'text-xs font-medium text-danger md:col-span-4';
+        }
+    } finally {
+        if (button) button.disabled = false;
+    }
 }
 
 function render(root, data) {
