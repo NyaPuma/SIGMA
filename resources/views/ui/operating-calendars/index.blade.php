@@ -5,7 +5,9 @@
     <x-slot:actions>
         <x-ui.page-actions.group>
             <x-ui.page-actions.back-button href="/ui" :label="__('dashboard.return_to_dashboard')" />
-            <x-ui.page-actions.create-link :href="route('ui.operating-calendars.create')" :label="__('operating_calendar.new_calendar')" />
+            @if($canManage)
+                <x-ui.page-actions.create-link :href="route('ui.operating-calendars.create')" :label="__('operating_calendar.new_calendar')" />
+            @endif
         </x-ui.page-actions.group>
     </x-slot:actions>
 

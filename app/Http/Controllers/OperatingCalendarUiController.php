@@ -40,6 +40,8 @@ final class OperatingCalendarUiController extends Controller
             'calendars' => $query->orderBy('name')->paginate(15)->withQueryString(),
             'search' => is_string($search) ? $search : '',
             'activeFilter' => is_string($active) ? $active : '',
+            // Technicians can inspect calendars but not manage them.
+            'canManage' => request()->user()?->can('manage', OperatingCalendar::class) ?? false,
         ]);
     }
 
