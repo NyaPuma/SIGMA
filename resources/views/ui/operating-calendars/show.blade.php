@@ -116,10 +116,16 @@
             </div>
 
             @if($canManage)
-                <form id="assignCalendarForm" class="mt-4 grid gap-2 md:grid-cols-3" novalidate>
+                <form id="assignCalendarForm" class="mt-4 grid gap-2 md:grid-cols-3" novalidate
+                      data-msg-required="{{ __('common.this_field_is_required') }}"
+                      data-msg-saving="{{ __('ui.saving') }}">
                     <div>
-                        <label for="assignEquipmentId" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-(--text-soft)">{{ __('equipment.equipment') }}</label>
-                        <input id="assignEquipmentId" name="equipment_id" type="number" min="1" required class="w-full rounded-xl border border-(--border) bg-(--surface-2) px-3 py-2 text-xs text-(--text) outline-none">
+                        <label for="assignEquipmentSearch" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-(--text-soft)">{{ __('equipment.equipment') }}</label>
+                        <input id="assignEquipmentSearch" type="text" readonly autocomplete="off" aria-haspopup="dialog" aria-required="true"
+                               placeholder="{{ __('equipment.click_to_select_equipment') }}"
+                               class="w-full cursor-pointer rounded-xl border border-(--border) bg-(--surface-2) px-3 py-2 text-xs text-(--text) outline-none">
+                        <input id="assignEquipmentId" name="equipment_id" type="hidden">
+                        <p id="assignEquipmentMeta" class="mt-1 hidden truncate font-mono text-[10px] text-(--text-soft)"></p>
                     </div>
                     <div>
                         <label for="assignEffectiveFrom" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-(--text-soft)">{{ __('common.date') }}</label>

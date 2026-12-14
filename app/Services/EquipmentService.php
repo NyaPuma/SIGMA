@@ -15,7 +15,7 @@ final class EquipmentService
      *
      * @return LengthAwarePaginator<int, Equipment>
      */
-    public function listPaginated(?string $search = null, ?string $status = null): LengthAwarePaginator
+    public function listPaginated(?string $search = null, ?string $status = null, int $perPage = 15): LengthAwarePaginator
     {
         $query = Equipment::with('room');
 
@@ -28,6 +28,8 @@ final class EquipmentService
             $query->where('status', $status);
         }
 
-        return $query->orderBy('name')->paginate(15);
+        // The shared item selector asks for larger pages; cap it so one
+        // authenticated request cannot pull the whole inventory.
+        return $query->orderBy('name')->paginate(max(1, min($perPage, 100)));
     }
 }

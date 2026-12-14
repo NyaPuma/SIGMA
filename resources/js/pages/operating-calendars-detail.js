@@ -5,6 +5,9 @@
  * rule (activation, effective dates, overlap, inactive calendars).
  */
 
+import { openItemSelectorModal } from '../components/item-selector-modal.js';
+import { assignmentError, assignmentUrl, equipmentSelectionDetails, mergeEquipmentSelection } from './operating-calendars/assignment.js';
+
 const root = () => document.getElementById('operatingCalendarDetail');
 
 function csrf() {
@@ -28,7 +31,7 @@ async function request(url, method, payload) {
 
     if (!response.ok) {
         const firstError = Object.values(data.errors || {})?.[0]?.[0];
-        throw new Error(firstError || data.message || 'Unable to save.');
+        throw new Error(firstError || data.message || window.SGM_UI_I18N?.saveError || 'Unable to save.');
     }
 
     return data;
@@ -55,27 +58,67 @@ export function initOperatingCalendarDetail() {
     });
 
     const form = document.getElementById('assignCalendarForm');
+    const equipmentSearch = document.getElementById('assignEquipmentSearch');
+    const equipmentId = document.getElementById('assignEquipmentId');
+    const equipmentMeta = document.getElementById('assignEquipmentMeta');
+    const effectiveFrom = document.getElementById('assignEffectiveFrom');
+    const submit = document.getElementById('assignCalendarSubmit');
+    const feedback = document.getElementById('assignCalendarFeedback');
+
+    let selectedEquipment = null;
+
+    function renderSelection() {
+        if (equipmentId) equipmentId.value = selectedEquipment ? String(selectedEquipment.id) : '';
+        if (equipmentSearch) equipmentSearch.value = selectedEquipment?.name || '';
+
+        if (equipmentMeta) {
+            const details = equipmentSelectionDetails(selectedEquipment);
+            equipmentMeta.textContent = details;
+            equipmentMeta.classList.toggle('hidden', details === '');
+        }
+    }
+
+    equipmentSearch?.addEventListener('click', () => {
+        openItemSelectorModal({
+            itemType: 'equipment',
+            multiSelect: false,
+            triggerInput: equipmentSearch,
+            onConfirm: (selected) => {
+                selectedEquipment = mergeEquipmentSelection(selectedEquipment, selected);
+                renderSelection();
+            },
+        });
+    });
 
     form?.addEventListener('submit', async (event) => {
         event.preventDefault();
 
-        const submit = document.getElementById('assignCalendarSubmit');
-        const feedback = document.getElementById('assignCalendarFeedback');
-        const equipmentId = Number(document.getElementById('assignEquipmentId')?.value);
-        const effectiveFrom = document.getElementById('assignEffectiveFrom')?.value;
+        const missing = assignmentError({
+            equipmentId: equipmentId?.value,
+            effectiveFrom: effectiveFrom?.value,
+        });
+
+        if (missing) {
+            if (feedback) feedback.textContent = form.dataset.msgRequired || '';
+            (missing === 'equipment' ? equipmentSearch : effectiveFrom)?.focus();
+            return;
+        }
 
         if (submit) submit.disabled = true;
+        if (equipmentSearch) equipmentSearch.disabled = true;
+        if (feedback) feedback.textContent = form.dataset.msgSaving || '';
 
         try {
-            await request(element.dataset.urlEquipments.replace('__ID__', String(equipmentId)), 'POST', {
+            await request(assignmentUrl(element.dataset.urlEquipments, equipmentId.value), 'POST', {
                 operating_calendar_id: Number(element.dataset.calendarId),
-                effective_from: effectiveFrom,
+                effective_from: effectiveFrom.value,
             });
             window.location.reload();
         } catch (error) {
             if (feedback) feedback.textContent = error.message;
         } finally {
             if (submit) submit.disabled = false;
+            if (equipmentSearch) equipmentSearch.disabled = false;
         }
     });
 }

@@ -1258,8 +1258,8 @@ Below is every controller grouped by the area it powers, with a plain-English de
 - **Method:** `audits(Request $request): View` — renders `ui.audits`. (admin route)
 - **Method:** `ticketDetail(Request $request, int $id): View` — renders `ui.ticket-detail`, passing only the ticket `id` and the user.
 - **Method:** `getEquipments(Request $request): JsonResponse`
-  - **What it does:** JSON helper for paginated equipment listing within the UI.
-  - **When it runs / how it works:** `EquipmentService::listPaginated($request->query('q'), $request->query('status'))`; returns `{ equipments }`.
+  - **What it does:** JSON helper for paginated equipment listing within the UI, also consumed by the shared item selector.
+  - **When it runs / how it works:** `EquipmentService::listPaginated($request->query('q'), $request->query('status'), (int) ($request->query('per_page') ?? 15))`; search covers name, serial, brand and model; `per_page` is clamped to 1–100 by the service; returns `{ equipments }` (a paginator with `data`, `current_page`, `last_page` and `total`).
 - **Method:** `getTechnicalPicket(Request $request): JsonResponse`
   - **What it does:** Returns the active "technical picket" — active technicians with their number of in-progress tickets.
   - **When it runs / how it works:** queries active users whose profile name is `Technician`, `withCount` of assigned tickets currently in `InProgress` status; maps to `[{ id, name, in_progress_tickets }]`; returns `{ picket }`.

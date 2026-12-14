@@ -376,6 +376,7 @@ final class UiController extends Controller
         $equipments = $this->equipmentService->listPaginated(
             $request->query('q'),
             $request->query('status'),
+            (int) ($request->query('per_page') ?? 15),
         );
 
         // The endpoint also serves the equipment selector of the fault report,

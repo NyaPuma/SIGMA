@@ -128,6 +128,32 @@ final class OperatingCalendarUiTest extends FeatureTestCase
         $this->get('/ui/admin/operating-calendars')->assertRedirect('/ui/login');
     }
 
+    public function test_the_assignment_form_uses_a_searchable_equipment_selector(): void
+    {
+        $calendar = $this->calendar();
+
+        $this->as($this->admin)->get("/ui/admin/operating-calendars/{$calendar->id}")
+            ->assertOk()
+            ->assertSee('id="assignEquipmentSearch"', false)
+            ->assertSee('id="assignEquipmentId"', false)
+            ->assertSee('name="equipment_id" type="hidden"', false)
+            ->assertSee('id="assignEffectiveFrom"', false)
+            ->assertSee('value="'.today()->toDateString().'"', false)
+            ->assertSee('/equipments/__ID__/operating-calendar', false)
+            ->assertDontSee('name="equipment_id" type="number"', false);
+    }
+
+    public function test_technicians_do_not_see_the_assignment_controls(): void
+    {
+        $technician = $this->createTechnician();
+        $calendar = $this->calendar();
+
+        $this->as($technician)->get("/ui/admin/operating-calendars/{$calendar->id}")
+            ->assertOk()
+            ->assertDontSee('id="assignCalendarForm"', false)
+            ->assertDontSee('id="assignEquipmentSearch"', false);
+    }
+
     public function test_assignments_render_with_equipment_names(): void
     {
         $calendar = $this->calendar();
