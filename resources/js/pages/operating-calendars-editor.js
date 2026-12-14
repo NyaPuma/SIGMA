@@ -92,16 +92,31 @@ function exceptionBlock(exception = {}) {
 
     block.innerHTML = `
         <div class="flex flex-wrap items-center gap-2">
-            <input type="date" data-exception-date class="${inputClass}" value="${exception.date || ''}">
+            <input type="date" data-exception-date class="${inputClass}">
             <label class="inline-flex items-center gap-1 text-xs text-(--text)">
-                <input type="checkbox" data-exception-closed ${exception.is_closed ? 'checked' : ''}> closed
+                <input type="checkbox" data-exception-closed> closed
             </label>
-            <input type="text" data-exception-notes class="${inputClass} flex-1" maxlength="500" placeholder="notes" value="${exception.notes || ''}">
+            <input type="text" data-exception-notes class="${inputClass} flex-1" maxlength="500" placeholder="notes">
             <button type="button" data-remove-exception class="text-xs font-bold text-danger" aria-label="remove">&times;</button>
         </div>
-        <div data-exception-intervals class="space-y-1 ${exception.is_closed ? 'hidden' : ''}"></div>
-        <button type="button" data-add-interval class="${exception.is_closed ? 'hidden' : ''} text-[10px] font-bold text-primary">+ interval</button>
+        <div data-exception-intervals class="space-y-1"></div>
+        <button type="button" data-add-interval class="text-[10px] font-bold text-primary">+ interval</button>
     `;
+
+    const dateInput = block.querySelector('[data-exception-date]');
+    const closedInput = block.querySelector('[data-exception-closed]');
+    const notesInput = block.querySelector('[data-exception-notes]');
+    const intervalsContainer = block.querySelector('[data-exception-intervals]');
+    const addIntervalButton = block.querySelector('[data-add-interval]');
+
+    if (dateInput) dateInput.value = exception.date || '';
+    if (closedInput) closedInput.checked = Boolean(exception.is_closed);
+    if (notesInput) notesInput.value = exception.notes || '';
+
+    if (Boolean(exception.is_closed)) {
+        intervalsContainer?.classList.add('hidden');
+        addIntervalButton?.classList.add('hidden');
+    }
 
     const intervalsContainer = block.querySelector('[data-exception-intervals]');
 
