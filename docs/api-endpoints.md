@@ -42,6 +42,15 @@ All listing endpoints (`GET`) support **search and advanced filter parameters** 
 | **GET** | `/api/admin/audits` | `role:admin` | **Audit Logs:** Returns the immutable and JSON-structured audit trail with changes (`old_values` and `new_values`) made in the system. |
 | **CRUD** | `/api/admin/rooms/*` | `role:admin` | **Infrastructure Management:** Creates, updates, and deactivates the tree of rooms, buildings, and physical factory locations. |
 | **CRUD** | `/api/admin/equipment/*` | `role:admin` | **Inventory Management:** Complete control over asset registration, serial numbers, brands, and equipment categories. |
+| **GET** | `/admin/operating-calendars` | `custom.auth` + `OperatingCalendarPolicy` | **Operating Calendars:** paginated list with `q` name search and `active` filter (admin/technician). |
+| **POST** | `/admin/operating-calendars` | `modify` admin-only | **Create Calendar:** metadata + first immutable revision (timezone, weekly shifts, exceptions). |
+| **GET** | `/admin/operating-calendars/{id}` | `custom.auth` + policy | **Calendar Detail:** revisions with shifts/exceptions and equipment assignments. |
+| **PATCH** | `/admin/operating-calendars/{id}` | admin-only | **Metadata:** name/description only. |
+| **PATCH** | `/admin/operating-calendars/{id}/active` | admin-only | **Activation:** active/inactive (existing assignments are preserved). |
+| **POST** | `/admin/operating-calendars/{id}/revisions` | admin-only | **New Revision:** complete immutable snapshot effective from a date. |
+| **GET** | `/equipments/{equipment}/operating-calendar` | `custom.auth` + policy | **Assignment:** current, historical and future-effective operating calendar assignments. |
+| **POST** | `/equipments/{equipment}/operating-calendar` | admin-only | **Assign Calendar:** `operating_calendar_id` + `effective_from` (future-effective supported). |
+| **GET** | `/equipments/{equipment}/operating-schedule?from&to` | `custom.auth` + policy | **Planned Time:** resolver result (`configured`, `fully_configured`, `minutes`, `intervals`, `unconfigured_intervals`), max 400 days. |
 | **GET** | `/equipments/{equipment}/meter-readings` | `custom.auth` + `EquipmentPolicy::viewMeterReadings` | **Usage Meters:** latest operating-hours and cycles values plus the paginated reading history (admin/technician). |
 | **POST** | `/equipments/{equipment}/meter-readings` | `custom.auth` + `EquipmentPolicy::recordMeterReading` | **Record Reading:** cumulative value per meter type, append-only; rejects lower values and fractional cycles (admin/technician). |
 | **GET** | `/api/analytics/*` | `role:technician,admin`| **Analytics Module:** Consumes aggregated statistics and data buses for KPI and MTTR chart rendering. |

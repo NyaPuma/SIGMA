@@ -71,6 +71,18 @@ The focus of this profile is repair efficiency, stock control and workflow updat
 
 ---
 
+## 2.3 Operating calendars (administrator; technicians read)
+
+* **Where:** `Operating calendars` in the admin area (`/ui/admin/operating-calendars`), and the **Operating schedule** section of each equipment page.
+* **Calendar:** a name, optional description, an IANA timezone and a weekly schedule. Each weekday can have several shifts: `08:00-17:00` is a normal shift, `22:00-06:00` is an overnight shift ending the following local day, and `00:00-00:00` is a deliberate 24-hour shift. No shift means the equipment is planned to be off that day.
+* **Exceptions:** a date can be a full closure or a special operating day with one or more intervals and a note. Exceptions override the weekly pattern for that date only.
+* **Revisions are immutable:** changing a schedule creates a new revision effective from a date; previous revisions are never rewritten and stay visible in the history.
+* **Assignment:** an administrator assigns a calendar to equipment from a calendar page or the equipment page, with an effective date. A future-effective assignment closes the previous one the day before it starts; historical assignments are kept.
+* **Planned time:** the equipment page previews a date range and shows planned operating minutes, intervals and unconfigured intervals. "Not configured" is different from a configured schedule with zero planned minutes.
+* **Availability percentages are not calculated yet** - planned time here plus actual downtime from the ticket downtime is future work.
+
+---
+
 ## 3. Administrator Profile (Operations Director)
 The focus of this profile is access management, intelligent dispatching, analytical control and strategic decision-making.
 

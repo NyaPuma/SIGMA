@@ -82,6 +82,15 @@ Tickets are system-generated with no reporter (the schema allows it, like public
 
 ---
 
+## Operating calendars and planned operating time
+
+- `operating_calendars` (assets) hold metadata; their pattern lives in immutable `operating_calendar_revisions` (effective-from date, IANA timezone, weekly shifts, dated exceptions). Editing a schedule creates a new revision; history is never rewritten.
+- Weekly shifts are local wall-clock intervals (multiple per weekday, overnight when end <= start, 24 h when start == end). Dated exceptions override the week for that date (closure or special hours).
+- `equipment_operating_calendar_assignments` are effective-dated: a new assignment closes the previous one the day before it starts; no two assignments overlap.
+- `EquipmentOperatingScheduleResolver` returns planned minutes, merged half-open intervals and explicit unconfigured gaps for a bounded range (400 days), converting local times to UTC through the IANA database (DST aware).
+- Equipment without an assignment is **unconfigured**, never 0 minutes and never 24/7.
+- Availability percentages are not calculated: they require combining this planned time with the actual downtime events.
+
 ## Usage-based preventive maintenance (operating hours / cycles)
 
 `php artisan maintenance:generate-meter-due [--dry-run] [--limit=N]` runs every 15 minutes (`withoutOverlapping`) and is independent from the day-based `maintenance:generate-due`.

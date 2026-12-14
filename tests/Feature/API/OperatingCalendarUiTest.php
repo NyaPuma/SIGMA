@@ -1,0 +1,104 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature\API;
+
+use App\Actions\AssignOperatingCalendarAction;
+use App\Actions\SaveOperatingCalendarAction;
+use App\Models\Equipment;
+use App\Models\Operating\OperatingCalendar;
+use App\Models\User;
+use Tests\Base\FeatureTestCase;
+
+/**
+ * Administrative Blade pages for operating calendars.
+ */
+final class OperatingCalendarUiTest extends FeatureTestCase
+{
+    private User $admin;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->admin = $this->createAdmin();
+    }
+
+    private function calendar(string $name = 'Plant schedule'): OperatingCalendar
+    {
+        return app(SaveOperatingCalendarAction::class)->create(
+            $name,
+            'Europe/Lisbon',
+            [['weekday' => 1, 'start_time' => '08:00', 'end_time' => '17:00']],
+            [['date' => '2026-12-25', 'is_closed' => true, 'notes' => 'Christmas']],
+            $this->admin,
+            null,
+            '2026-01-01',
+        );
+    }
+
+    private function as(User $user): self
+    {
+        $this->withHeader('X-Auth-Token', (string) $user->api_token);
+
+        return $this;
+    }
+
+    public function test_an_administrator_can_open_the_calendar_pages(): void
+    {
+        $calendar = $this->calendar();
+
+        $this->as($this->admin)->get('/ui/admin/operating-calendars')->assertOk()->assertSee('Plant schedule');
+        $this->as($this->admin)->get('/ui/admin/operating-calendars/create')->assertOk()->assertSee('id="operatingCalendarEditorForm"', false);
+        $this->as($this->admin)->get("/ui/admin/operating-calendars/{$calendar->id}")->assertOk()
+            ->assertSee('Europe/Lisbon')
+            ->assertSee('Christmas');
+        $this->as($this->admin)->get("/ui/admin/operating-calendars/{$calendar->id}/revisions/create")->assertOk()
+            ->assertSee('08:00');
+    }
+
+    public function test_search_and_active_filter_apply(): void
+    {
+        $this->calendar('Alpha calendar');
+        $this->calendar('Beta calendar')->update(['active' => false]);
+
+        $this->as($this->admin)->get('/ui/admin/operating-calendars?q=Alpha')
+            ->assertOk()->assertSee('Alpha calendar')->assertDontSee('Beta calendar');
+
+        $this->as($this->admin)->get('/ui/admin/operating-calendars?active=0')
+            ->assertOk()->assertSee('Beta calendar')->assertDontSee('Alpha calendar');
+    }
+
+    public function test_a_technician_can_read_but_not_manage(): void
+    {
+        $technician = $this->createTechnician();
+        $calendar = $this->calendar();
+
+        $this->as($technician)->get('/ui/admin/operating-calendars')->assertOk();
+        $this->as($technician)->get("/ui/admin/operating-calendars/{$calendar->id}")->assertOk();
+        $this->as($technician)->get('/ui/admin/operating-calendars/create')->assertForbidden();
+        $this->as($technician)->get("/ui/admin/operating-calendars/{$calendar->id}/revisions/create")->assertForbidden();
+    }
+
+    public function test_operators_and_guests_are_restricted(): void
+    {
+        $operator = $this->createRegularUser();
+
+        $this->as($operator)->get('/ui/admin/operating-calendars')->assertForbidden();
+        $this->flushHeaders();
+        $this->get('/ui/admin/operating-calendars')->assertRedirect('/ui/login');
+    }
+
+    public function test_assignments_render_with_equipment_names(): void
+    {
+        $calendar = $this->calendar();
+        $equipment = Equipment::factory()->create(['name' => 'Hydraulic press']);
+
+        app(AssignOperatingCalendarAction::class)->execute($equipment, $calendar, '2026-01-01', $this->admin);
+
+        $this->as($this->admin)->get("/ui/admin/operating-calendars/{$calendar->id}")
+            ->assertOk()
+            ->assertSee('Hydraulic press');
+    }
+}
