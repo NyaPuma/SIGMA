@@ -4,6 +4,7 @@ namespace Tests\Feature\Web\Controllers;
 
 use App\Enums\TicketStatusEnum;
 use App\Enums\UserRoleEnum;
+use App\Models\Equipment;
 use App\Models\Room;
 use App\Models\Ticket;
 use App\Models\TicketStatus;
@@ -128,6 +129,30 @@ class UiControllerTest extends TestCase
             ->getJson('/equipments')
             ->assertOk()
             ->assertJsonStructure(['equipments' => ['data' => []]]);
+    }
+
+    public function test_equipments_json_endpoint_honours_page_size_and_server_side_search(): void
+    {
+        $admin = $this->createUserWithToken(UserRoleEnum::Admin->value);
+        Equipment::factory()->count(20)->create(['name' => 'Selector unit']);
+        Equipment::factory()->create([
+            'name' => 'Hydraulic press',
+            'asset_tag' => 'AT-9',
+            'serial' => 'SN-9',
+        ]);
+
+        $this->withHeader('X-Auth-Token', $admin->api_token)
+            ->getJson('/equipments?per_page=100')
+            ->assertOk()
+            ->assertJsonCount(21, 'equipments.data');
+
+        $this->withHeader('X-Auth-Token', $admin->api_token)
+            ->getJson('/equipments?q=Hydraulic&per_page=100')
+            ->assertOk()
+            ->assertJsonCount(1, 'equipments.data')
+            ->assertJsonPath('equipments.data.0.name', 'Hydraulic press')
+            ->assertJsonPath('equipments.data.0.asset_tag', 'AT-9')
+            ->assertJsonPath('equipments.data.0.serial', 'SN-9');
     }
 
     public function test_technical_picket_returns_technicians_with_in_progress_counts(): void

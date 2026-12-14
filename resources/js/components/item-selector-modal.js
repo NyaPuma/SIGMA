@@ -1,6 +1,7 @@
 import { authHeader } from '../utils/api.js';
 import { formatCurrency } from '../utils/locale.js';
 import { escapeHtml } from '../utils/escape.js';
+import { buildItemsQuery, equipmentIdentifier, equipmentLocation, extractItems, itemsEndpoint } from './item-selector-logic.js';
 
 function uiLabels() {
     return window.SGM_UI_I18N || {};
@@ -21,26 +22,16 @@ async function fetchItems(query = '', itemType = 'part', pageSize = 100) {
     if (abortController) abortController.abort();
     abortController = new AbortController();
 
-    const params = new URLSearchParams({ per_page: String(pageSize) });
-    if (query.trim()) params.set('q', query.trim());
-
-    const endpoint = itemType === 'part' ? '/stock/parts' : '/equipments';
-    
-    const response = await fetch(`${endpoint}?${params.toString()}`, {
+    const response = await fetch(`${itemsEndpoint(itemType)}?${buildItemsQuery(query, pageSize)}`, {
         headers: authHeader(),
         signal: abortController.signal,
     });
-    
-    if (!response.ok) return [];
+
+    // Throwing surfaces the error state instead of pretending the inventory is empty.
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json().catch(() => ({}));
 
-    const items = Array.isArray(data[itemType === 'part' ? 'parts' : 'equipments'])
-        ? data[itemType === 'part' ? 'parts' : 'equipments']
-        : Array.isArray(data[itemType === 'part' ? 'parts' : 'equipments']?.data) 
-            ? data[itemType === 'part' ? 'parts' : 'equipments'].data 
-            : [];
-
-    return items.map((item) => item?.data ?? item);
+    return extractItems(data, itemType);
 }
 
 function renderItemRow(item, itemType) {
@@ -53,7 +44,7 @@ function renderItemRow(item, itemType) {
         const stock = item.current_stock ?? 0;
         const unit = item.unit_of_measure || 'un';
         return `
-            <div data-is-item="${id}" class="flex items-center gap-3 p-2.5 rounded-xl border ${selectedClass} hover:bg-(--surface-2) transition cursor-pointer">
+            <div data-is-item="${id}" role="option" aria-selected="${isSelected}" tabindex="0" class="flex items-center gap-3 p-2.5 rounded-xl border ${selectedClass} hover:bg-(--surface-2) transition cursor-pointer">
                 <span class="min-w-0 flex-1">
                     <span class="block truncate text-xs font-semibold text-(--text)">${escapeHtml(item.name)}</span>
                     <span class="block truncate text-[11px] text-(--text-soft)">${escapeHtml(item.sku || item.code)}</span>
@@ -65,15 +56,15 @@ function renderItemRow(item, itemType) {
             </div>
         `;
     } else {
-        // Equipment
+        // Equipment: the API exposes name, asset_tag, serial and room.name.
         return `
-            <div data-is-item="${id}" class="flex items-center gap-3 p-2.5 rounded-xl border ${selectedClass} hover:bg-(--surface-2) transition cursor-pointer">
+            <div data-is-item="${id}" role="option" aria-selected="${isSelected}" tabindex="0" class="flex items-center gap-3 p-2.5 rounded-xl border ${selectedClass} hover:bg-(--surface-2) transition cursor-pointer">
                 <span class="min-w-0 flex-1">
                     <span class="block truncate text-xs font-semibold text-(--text)">${escapeHtml(item.name)}</span>
-                    <span class="block truncate text-[11px] text-(--text-soft)">${escapeHtml(item.code || item.serial_number)}</span>
+                    <span class="block truncate text-[11px] text-(--text-soft)">${escapeHtml(equipmentIdentifier(item)) || '—'}</span>
                 </span>
                 <span class="shrink-0 text-right">
-                    <span class="block text-[11px] text-(--text-soft)">${escapeHtml(item.location || item.room?.name) || '—'}</span>
+                    <span class="block text-[11px] text-(--text-soft)">${escapeHtml(equipmentLocation(item)) || '—'}</span>
                 </span>
             </div>
         `;
@@ -99,7 +90,8 @@ function updateItemRowState() {
         const id = row.dataset.isItem;
         const isSelected = modal.selectedItems.has(id);
         
-        // Update visual state
+        // Update visual and accessible state
+        row.setAttribute('aria-selected', String(isSelected));
         row.classList.remove('border-primary', 'bg-primary/10', 'border-(--border)', 'bg-(--surface-2)/60');
         if (isSelected) {
             row.classList.add('border-primary', 'bg-primary/10');
@@ -156,13 +148,9 @@ function updateCount() {
 
 function updateInputDisplay() {
     const input = modal.triggerInput;
-    if (!input) return;
-    
-    if (modal.selectedItems.size === 0) {
-        input.value = '';
-        return;
-    }
-    
+    // An empty confirm must not erase an existing selection.
+    if (!input || modal.selectedItems.size === 0) return;
+
     const firstItem = modal.selectedItems.values().next().value;
     if (firstItem) {
         input.value = firstItem.name || '';
@@ -203,8 +191,14 @@ function renderItemSelectorModal() {
     const overlay = document.createElement('div');
     overlay.id = 'itemSelectorModal';
     overlay.className = 'fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'itemSelectorTitle');
     overlay.addEventListener('click', (e) => {
         if (e.target === overlay) closeItemSelectorModal();
+    });
+    overlay.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeItemSelectorModal();
     });
 
     const labels = uiLabels();
@@ -216,7 +210,7 @@ function renderItemSelectorModal() {
     overlay.innerHTML = `
         <div class="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-(--border) bg-(--surface) shadow-2xl">
             <div class="flex items-center justify-between border-b border-(--border) px-4 py-3">
-                <h3 class="text-sm font-bold uppercase tracking-wider text-(--text)">${title}</h3>
+                <h3 id="itemSelectorTitle" class="text-sm font-bold uppercase tracking-wider text-(--text)">${title}</h3>
                 <button type="button" data-is-close class="p-1 text-(--text-soft) transition-all hover:text-danger cursor-pointer">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
@@ -228,7 +222,7 @@ function renderItemSelectorModal() {
                         <span class="rounded-md bg-(--surface-2) px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-(--text-soft)">${badgeText}</span>
                     </div>
                     <input type="text" data-is-search class="w-full rounded-lg border border-(--border) bg-(--surface-2) px-3 py-2 text-xs text-(--text) outline-none transition-all focus:border-primary" placeholder="${placeholder}">
-                    <div data-is-list class="mt-2 space-y-1 max-h-64 overflow-y-auto">
+                    <div data-is-list role="listbox" aria-label="${title}" class="mt-2 space-y-1 max-h-64 overflow-y-auto">
                         ${renderItemsList(modal.items, modal.itemType)}
                     </div>
                 </div>
@@ -246,6 +240,7 @@ function renderItemSelectorModal() {
 
     document.body.appendChild(overlay);
     modal.overlay = overlay;
+    overlay.querySelector('[data-is-search]')?.focus();
 
     overlay.querySelector('[data-is-close]').addEventListener('click', closeItemSelectorModal);
     overlay.querySelector('[data-is-cancel]').addEventListener('click', closeItemSelectorModal);
@@ -260,13 +255,21 @@ function renderItemSelectorModal() {
         const item = modal.items.find((p) => String(p.id) === row.dataset.isItem);
         if (!item) return;
         
-        // Single select: clear others and select this one
+        // shortcut: multi-select is not implemented; every consumer currently passes multiSelect: false.
         modal.selectedItems.clear();
         modal.selectedItems.set(String(item.id), item);
-        
+
         updateItemRowState();
         updateCount();
-        updateInputDisplay();
+    });
+
+    // Rows are focusable, so Enter/Space must select like a click.
+    overlay.querySelector('[data-is-list]').addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        const row = event.target.closest('[data-is-item]');
+        if (!row) return;
+        event.preventDefault();
+        row.click();
     });
 
     updateCount();
@@ -274,11 +277,13 @@ function renderItemSelectorModal() {
 
 function confirmSelection() {
     const selected = Array.from(modal.selectedItems.values());
-    
+
+    updateInputDisplay();
+
     if (modal.onConfirm) {
         modal.onConfirm(selected);
     }
-    
+
     closeItemSelectorModal();
 }
 

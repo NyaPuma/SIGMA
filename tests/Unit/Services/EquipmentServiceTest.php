@@ -48,6 +48,33 @@ class EquipmentServiceTest extends FeatureTestCase
     }
 
     #[Test]
+    public function it_uses_the_requested_page_size_up_to_a_cap(): void
+    {
+        $room = Room::factory()->create();
+        Equipment::factory()->count(120)->create(['room_id' => $room->id]);
+
+        $requested = $this->service->listPaginated(perPage: 50);
+        $capped = $this->service->listPaginated(perPage: 1000);
+        $invalid = $this->service->listPaginated(perPage: 0);
+
+        $this->assertEquals(50, $requested->perPage());
+        $this->assertCount(50, $requested->items());
+        $this->assertEquals(100, $capped->perPage());
+        $this->assertCount(100, $capped->items());
+        $this->assertEquals(15, $invalid->perPage());
+    }
+
+    #[Test]
+    public function it_filters_equipment_by_brand_and_model(): void
+    {
+        Equipment::factory()->create(['name' => 'Item A', 'brand' => 'Siemens', 'model' => 'S7-1200']);
+        Equipment::factory()->create(['name' => 'Item B', 'brand' => 'ABB', 'model' => 'AC500']);
+
+        $this->assertEquals(1, $this->service->listPaginated('Siemens')->total());
+        $this->assertEquals(1, $this->service->listPaginated('AC500')->total());
+    }
+
+    #[Test]
     public function it_filters_equipment_by_serial(): void
     {
         Equipment::factory()->create(['name' => 'Item A', 'serial' => 'LAP-2026']);

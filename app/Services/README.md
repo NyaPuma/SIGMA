@@ -713,10 +713,10 @@ Services are grouped by functional area. Where a method has no in-production cal
 - **What it is:** Returns a searchable, filterable, paginated list of equipment.
 - **Dependencies (constructor):** None.
 
-#### `listPaginated(?string $search = null, ?string $status = null): LengthAwarePaginator`
-- **What it does:** Paginated equipment listing (15 per page, by name).
-- **How it works / steps:** Loads `room`; wildcard-safe search via `App\Support\SqlPattern::whereContains()` (`LIKE ? ESCAPE '!'`) across `name`, `serial`, `brand`, `model`; optional exact `status` filter; `orderBy('name')->paginate(15)` (`app/Services/EquipmentService.php:18-32`).
-- **Who calls it / when:** `app/Http/Controllers/UiController.php:294`.
+#### `listPaginated(?string $search = null, ?string $status = null, int $perPage = 15): LengthAwarePaginator`
+- **What it does:** Paginated equipment listing (15 per page by default, by name), used by the UI listing and the shared item selector.
+- **How it works / steps:** Loads `room`; wildcard-safe search via `App\Support\SqlPattern::whereContains()` (`LIKE ? ESCAPE '!'`) across `name`, `serial`, `brand`, `model`; optional exact `status` filter; `orderBy('name')->paginate()` with `perPage` capped at 100 (non-positive values fall back to 15) so a single request cannot pull the whole inventory (`app/Services/EquipmentService.php:18-38`).
+- **Who calls it / when:** `app/Http/Controllers/UiController.php` (`getEquipments`, JSON listing behind `/equipments`).
 
 ---
 
