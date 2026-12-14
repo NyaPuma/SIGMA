@@ -6,7 +6,7 @@
 @php
     $weekdays = [1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday', 7 => 'Sunday'];
     $formatter = new \IntlDateFormatter(app()->getLocale(), \IntlDateFormatter::NONE, \IntlDateFormatter::NONE, 'UTC', \IntlDateFormatter::GREGORIAN, 'EEEE');
-    $monday = today()->startOfWeek();
+    $monday = today()->startOfWeek(\Carbon\CarbonInterface::MONDAY);
 @endphp
 
 <x-ui.partials.page-header :title="$calendar->name" :subtitle="$calendar->description ?? ''" :badge="$calendar->timezone">

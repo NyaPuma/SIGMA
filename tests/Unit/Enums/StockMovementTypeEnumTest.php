@@ -43,7 +43,7 @@ class StockMovementTypeEnumTest extends TestCase
     #[Test]
     public function it_returns_correct_labels(): void
     {
-        $this->assertEquals('Prohibited', StockMovementTypeEnum::In->label());
+        $this->assertEquals('Entry', StockMovementTypeEnum::In->label());
         $this->assertEquals('Exit', StockMovementTypeEnum::Out->label());
         $this->assertEquals('Adjustment', StockMovementTypeEnum::Adjust->label());
         $this->assertEquals('Return', StockMovementTypeEnum::Return->label());

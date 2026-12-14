@@ -2,6 +2,20 @@
 
 @section('page_key', 'users-edit')
 
+@php
+    // Local avatar only: the CSP allows img-src 'self' data:, so a remote
+    // placeholder service would never load.
+    $avatarUrl = null;
+    try {
+        $avatarDisk = $targetUser->avatar_disk ?: 'public';
+        $hasAvatar = ! empty($targetUser->avatar_path)
+            && \Illuminate\Support\Facades\Storage::disk($avatarDisk)->exists($targetUser->avatar_path);
+        $avatarUrl = $hasAvatar ? \Illuminate\Support\Facades\Storage::url($targetUser->avatar_path) : null;
+    } catch (\Throwable $e) {
+        $avatarUrl = null;
+    }
+@endphp
+
 @section('content')
 <x-ui.partials.page-header
     :title="__('ui.edit_user')"
@@ -13,10 +27,14 @@
             {{-- Avatar / Profile Picture Visual Section --}}
             <div class="flex flex-col sm:flex-row items-center gap-6 p-4 bg-[var(--surface-2)] rounded-2xl border border-[var(--border)]">
                 <div class="relative w-24 h-24 rounded-2xl overflow-hidden border-2 border-primary/30 shadow-md bg-[var(--surface)] flex-shrink-0 flex items-center justify-center">
-                    <img id="avatarPreview" 
-                         src="{{ $targetUser->avatar_url ?? 'https://ui-avatars.com/api/?name=' . urlencode($targetUser->name) . '&background=f97316&color=ffffff&bold=true' }}" 
-                         alt="{{ __('ticket_media.user_photo') }}" 
-                         class="w-full h-full object-cover">
+                    @if($avatarUrl)
+                        <img id="avatarPreview"
+                             src="{{ $avatarUrl }}"
+                             alt="{{ __('ticket_media.user_photo') }}"
+                             class="w-full h-full object-cover">
+                    @else
+                        <span class="text-2xl font-bold text-primary" aria-hidden="true">{{ mb_strtoupper(mb_substr($targetUser->name, 0, 1)) }}</span>
+                    @endif
                 </div>
 
                 <div class="space-y-2 text-center sm:text-left">

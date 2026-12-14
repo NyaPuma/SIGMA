@@ -52,7 +52,7 @@
                             <span class="text-xs font-bold text-[var(--text)]">{{ $ticket->equipment?->name ?? __('common.entry') }}</span>
                         </div>
                         <div class="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/50 px-4 py-3">
-                            <span class="text-xs font-semibold text-[var(--text-soft)]">{{ __('common.type_of_problem') }}</span>
+                            <span class="text-xs font-semibold text-[var(--text-soft)]">{{ __('common.priority') }}</span>
                             <span class="text-xs font-bold text-[var(--text)]">{{ \App\Enums\TicketPriorityEnum::normalize((string) $ticket->priority)?->label() ?? ucfirst((string) $ticket->priority) }}</span>
                         </div>
                     </div>

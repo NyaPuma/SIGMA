@@ -66,6 +66,24 @@ final class OperatingCalendarUiTest extends FeatureTestCase
         $this->as($this->admin)->get('/ui')->assertOk()->assertSee(__('operating_calendar.title'));
         $this->as($technician)->get('/ui')->assertOk()->assertSee(__('operating_calendar.title'));
         $this->as($operator)->get('/ui')->assertOk()->assertDontSee(__('operating_calendar.title'));
+
+        // These pages do not pass $user to the layout; the sidebar must still
+        // resolve the role from the request (regression: it silently lost the
+        // admin entries).
+        $this->as($this->admin)->get('/ui/admin/operating-calendars')->assertOk()
+            ->assertSee(__('common.users'))
+            ->assertSee(__('common.Analytics'));
+    }
+
+    public function test_the_revision_history_labels_shifts_with_iso_weekdays(): void
+    {
+        $calendar = $this->calendar();
+
+        // Weekday 1 is Monday. With a locale-aware startOfWeek() the labels
+        // started on Sunday while the shifts stayed keyed 1..7.
+        $this->as($this->admin)->get("/ui/admin/operating-calendars/{$calendar->id}")
+            ->assertOk()
+            ->assertSeeInOrder(['Monday', '08:00-17:00']);
     }
 
     public function test_the_create_action_is_administrator_only(): void

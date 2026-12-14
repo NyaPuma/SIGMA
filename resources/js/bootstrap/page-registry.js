@@ -51,12 +51,15 @@ export function bootPageModules(root = document) {
     initPublicTicketForm();
 
     const page = root.body?.dataset.page;
+    const loader = page ? pageRegistry[page] : undefined;
 
-    if (!page || !pageRegistry[page]) {
+    if (!loader) {
         return;
     }
 
-    pageRegistry[page]().then((module) => {
+    // Some pages are registered with no module (() => null); Promise.resolve
+    // keeps this safe instead of calling .then on null.
+    Promise.resolve(loader()).then((module) => {
         if (module?.init) {
             module.init();
         }

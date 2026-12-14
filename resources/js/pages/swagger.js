@@ -74,7 +74,10 @@ export function init() {
         const translate = (node) => {
             if (node.nodeType === Node.TEXT_NODE) {
                 const source = node.nodeValue.trim();
-                if (source && translations[source]) {
+                // A translation whose value equals the source (e.g. 'Schemas' in en-US)
+                // would rewrite the node with the same text; the characterData
+                // mutation re-triggers this observer forever and freezes the page.
+                if (source && translations[source] && translations[source] !== source) {
                     node.nodeValue = node.nodeValue.replace(source, translations[source]);
                 }
                 return;

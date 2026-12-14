@@ -17,6 +17,7 @@ use App\Models\User;
 use App\Services\EquipmentService;
 use App\Services\ThemePresetService;
 use App\Services\TicketStatusService;
+use Carbon\CarbonInterface;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -165,7 +166,7 @@ final class UiController extends Controller
                 'EEEE',
             );
             $shiftsByDay = $operatingRevision->shifts->groupBy('weekday');
-            $monday = today()->startOfWeek();
+            $monday = today()->startOfWeek(CarbonInterface::MONDAY);
 
             for ($day = 1; $day <= 7; $day++) {
                 $operatingWeek[] = [
