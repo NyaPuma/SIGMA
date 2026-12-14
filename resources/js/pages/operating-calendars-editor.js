@@ -125,11 +125,13 @@ function exceptionBlock(exception = {}) {
         row.dataset.intervalRow = '';
         row.className = 'flex items-center gap-2';
         row.innerHTML = `
-            <input type="time" data-interval-start class="${inputClass}" aria-label="start" value="${start}">
+            <input type="time" data-interval-start class="${inputClass}" aria-label="start" value="">
             <span class="text-xs text-(--text-soft)">&rarr;</span>
-            <input type="time" data-interval-end class="${inputClass}" aria-label="end" value="${end}">
+            <input type="time" data-interval-end class="${inputClass}" aria-label="end" value="">
             <button type="button" data-remove-interval class="text-xs font-bold text-danger" aria-label="remove">&times;</button>
         `;
+        row.querySelector('[data-interval-start]').value = String(start ?? '');
+        row.querySelector('[data-interval-end]').value = String(end ?? '');
         row.querySelector('[data-remove-interval]').addEventListener('click', () => row.remove());
 
         return row;
