@@ -15,6 +15,7 @@ use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\MaintenancePlanController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OperatingCalendarController;
+use App\Http\Controllers\OperatingCalendarUiController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PartCategoryController;
 use App\Http\Controllers\PartController;
@@ -280,6 +281,12 @@ Route::middleware(['custom.auth'])->group(function () {
         ->middleware('rate.limit:30,1');
     Route::get('/equipments/{equipment}/operating-schedule', [EquipmentOperatingScheduleController::class, 'preview'])
         ->name('equipments.operating-schedule.preview');
+
+    // --- Operating calendars (administrative pages) ---
+    Route::get('/ui/admin/operating-calendars', [OperatingCalendarUiController::class, 'index'])->name('ui.operating-calendars.index');
+    Route::get('/ui/admin/operating-calendars/create', [OperatingCalendarUiController::class, 'create'])->name('ui.operating-calendars.create');
+    Route::get('/ui/admin/operating-calendars/{operatingCalendar}', [OperatingCalendarUiController::class, 'show'])->name('ui.operating-calendars.show');
+    Route::get('/ui/admin/operating-calendars/{operatingCalendar}/revisions/create', [OperatingCalendarUiController::class, 'createRevision'])->name('ui.operating-calendars.revisions.create');
 
     // --- Operating calendars (administrative management) ---
     Route::get('/admin/operating-calendars', [OperatingCalendarController::class, 'index'])->name('admin.operating-calendars.index');
