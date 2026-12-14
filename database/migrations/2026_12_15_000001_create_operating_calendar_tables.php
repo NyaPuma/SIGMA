@@ -42,8 +42,9 @@ return new class extends Migration
             $table->unsignedBigInteger('created_by')->nullable();
             $table->timestamps();
 
-            $table->unique(['operating_calendar_id', 'revision']);
-            $table->unique(['operating_calendar_id', 'effective_from']);
+            // Explicit short names: MySQL caps identifiers at 64 characters.
+            $table->unique(['operating_calendar_id', 'revision'], 'ocr_revision_unique');
+            $table->unique(['operating_calendar_id', 'effective_from'], 'ocr_effective_unique');
         });
 
         Schema::connection('assets')->create('operating_calendar_shifts', function (Blueprint $table) {
@@ -87,19 +88,18 @@ return new class extends Migration
 
         Schema::connection('assets')->create('equipment_operating_calendar_assignments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('equipment_id')
-                ->constrained('equipments')
-                ->cascadeOnDelete();
-            $table->foreignId('operating_calendar_id')
-                ->constrained('operating_calendars');
+            $table->foreignId('equipment_id');
+            $table->foreign('equipment_id', 'eq_ocal_equipment_foreign')->references('id')->on('equipments')->cascadeOnDelete();
+            $table->foreignId('operating_calendar_id');
+            $table->foreign('operating_calendar_id', 'eq_ocal_calendar_foreign')->references('id')->on('operating_calendars');
             // Effective-dated: the previous assignment ends the day before.
             $table->date('effective_from');
             $table->date('effective_to')->nullable();
             $table->unsignedBigInteger('assigned_by')->nullable();
             $table->timestamps();
 
-            $table->unique(['equipment_id', 'effective_from']);
-            $table->index(['equipment_id', 'effective_from', 'effective_to']);
+            $table->unique(['equipment_id', 'effective_from'], 'eq_ocal_assign_unique');
+            $table->index(['equipment_id', 'effective_from', 'effective_to'], 'eq_ocal_assign_index');
         });
     }
 
