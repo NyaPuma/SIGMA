@@ -433,7 +433,10 @@
 
     <div id="operatingSchedule"
          class="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
-         data-url-preview="{{ route('equipments.operating-schedule.preview', $equipment) }}">
+         data-url-preview="{{ route('equipments.operating-schedule.preview', $equipment) }}"
+         data-timezone="{{ $operatingRevision?->timezone }}"
+         data-effective-from="{{ $operatingAssignment?->effective_from?->toDateString() }}"
+         data-effective-to="{{ $operatingAssignment?->effective_to?->toDateString() }}">
         <div class="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-3">
             <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('equipment.operating_schedule') }}</h2>
             @if($operatingAssignment)
@@ -466,30 +469,33 @@
             </div>
 
             @if($operatingRevision->exceptions->isNotEmpty())
-                <div class="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
-                    <p class="mb-2 text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.history') }}</p>
-                    <ul class="space-y-1 text-xs">
-                        @foreach($operatingRevision->exceptions->take(6) as $exception)
+                <details class="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                    <summary class="cursor-pointer text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.history') }} ({{ $operatingRevision->exceptions->count() }})</summary>
+                    <ul class="mt-2 space-y-1 text-xs">
+                        @foreach($operatingRevision->exceptions as $exception)
                             <li class="flex items-center justify-between gap-2">
                                 <span class="font-mono text-[var(--text)]">{{ $exception->date->toDateString() }}</span>
-                                <span class="text-[var(--text-soft)]">
+                                <span class="text-right text-[var(--text-soft)]">
                                     @if($exception->is_closed)
                                         {{ __('common.inactive') }}
                                     @else
                                         {{ $exception->intervals->map(fn ($i) => substr((string) $i->start_time, 0, 5).'-'.substr((string) $i->end_time, 0, 5))->implode(', ') }}
                                     @endif
+                                    @if($exception->notes)
+                                        · {{ $exception->notes }}
+                                    @endif
                                 </span>
                             </li>
                         @endforeach
                     </ul>
-                </div>
+                </details>
             @endif
         @endif
 
         @if($operatingAssignments->isNotEmpty())
-            <div class="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
-                <p class="mb-2 text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.history') }}</p>
-                <ul class="space-y-1 text-xs">
+            <details class="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
+                <summary class="cursor-pointer text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.history') }} ({{ $operatingAssignmentsTotal }})</summary>
+                <ul class="mt-2 space-y-1 text-xs">
                     @foreach($operatingAssignments as $assignment)
                         <li class="flex items-center justify-between gap-2">
                             <span class="font-semibold text-[var(--text)]">{{ $assignment->calendar?->name }}</span>
@@ -497,7 +503,10 @@
                         </li>
                     @endforeach
                 </ul>
-            </div>
+                @if($operatingAssignmentsTotal > $operatingAssignments->count())
+                    <p class="mt-2 text-[10px] italic text-[var(--text-soft)]">{{ $operatingAssignments->count() }} / {{ $operatingAssignmentsTotal }}</p>
+                @endif
+            </details>
         @endif
 
         <form id="operatingSchedulePreviewForm" class="mt-4 grid gap-3 md:grid-cols-4" novalidate>

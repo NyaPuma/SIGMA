@@ -138,10 +138,12 @@ final class UiController extends Controller
 
         // 4. Operating schedule of the asset (assets connection): the current
         // effective assignment and the revision applicable today.
+        $operatingAssignmentsTotal = $equipment->operatingCalendarAssignments()->count();
         $operatingAssignments = $equipment->operatingCalendarAssignments()
             ->with('calendar')
             ->orderByDesc('effective_from')
-            ->limit(10)
+            // Bounded page; the count above tells the user when it is partial.
+            ->limit(25)
             ->get();
         $operatingAssignment = $operatingAssignments->first(
             fn ($assignment): bool => $assignment->effective_from->toDateString() <= today()->toDateString()
@@ -198,6 +200,7 @@ final class UiController extends Controller
             'inProgressTicketsCount' => $tickets->where('status_id', $inProgressStatusId)->count(),
             'operatingAssignment' => $operatingAssignment,
             'operatingAssignments' => $operatingAssignments,
+            'operatingAssignmentsTotal' => $operatingAssignmentsTotal,
             'operatingRevision' => $operatingRevision,
             'operatingWeek' => $operatingWeek,
         ]);

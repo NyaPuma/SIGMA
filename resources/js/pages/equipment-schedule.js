@@ -9,6 +9,57 @@ import { escapeHtml } from '../utils/escape.js';
 
 const translations = () => window.SGM_UI_I18N || {};
 
+/**
+ * Formats an interval timestamp for display.
+ *
+ * The resolver always returns UTC. The calendar timezone is only applied when
+ * the timestamp belongs to the current assignment's effective range - a preview
+ * may span assignments in different timezones. Anything else is shown
+ * explicitly as UTC instead of a misleading local time.
+ *
+ * @param {string} iso
+ * @param {{timezone?: string|null, effectiveFrom?: string|null, effectiveTo?: string|null, locale?: string}} context
+ */
+export function formatIntervalTimestamp(iso, context = {}) {
+    const date = new Date(iso);
+
+    if (Number.isNaN(date.getTime())) {
+        return String(iso);
+    }
+
+    const utc = `${date.toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+    const { timezone = null, effectiveFrom = null, effectiveTo = null, locale = 'en-US' } = context;
+    const day = String(iso).slice(0, 10);
+    const inRange = Boolean(timezone)
+        && (!effectiveFrom || day >= effectiveFrom)
+        && (!effectiveTo || day <= effectiveTo);
+
+    if (!inRange) {
+        return utc;
+    }
+
+    try {
+        const formatted = new Intl.DateTimeFormat(locale, {
+            timeZone: timezone,
+            dateStyle: 'short',
+            timeStyle: 'short',
+        }).format(date);
+
+        return `${formatted} ${timezone}`;
+    } catch (e) {
+        return utc;
+    }
+}
+
+function previewContext(root) {
+    return {
+        timezone: root.dataset.timezone || null,
+        effectiveFrom: root.dataset.effectiveFrom || null,
+        effectiveTo: root.dataset.effectiveTo || null,
+        locale: document.documentElement.lang || 'en-US',
+    };
+}
+
 export function initOperatingSchedule() {
     const root = document.getElementById('operatingSchedule');
     const form = document.getElementById('operatingSchedulePreviewForm');
@@ -81,8 +132,10 @@ function render(root, data) {
     const intervals = Array.isArray(data.intervals) ? data.intervals : [];
     const gaps = Array.isArray(data.unconfigured_intervals) ? data.unconfigured_intervals : [];
 
-    const rows = intervals.map((interval) => `<li class="font-mono">${escapeHtml(String(interval.start).replace('T', ' ').replace('Z', ' UTC'))} &rarr; ${escapeHtml(String(interval.end).replace('T', ' ').replace('Z', ' UTC'))}</li>`).join('');
-    const gapRows = gaps.map((gap) => `<li class="font-mono text-warning">${escapeHtml(String(gap.start).replace('T', ' ').replace('Z', ' UTC'))} &rarr; ${escapeHtml(String(gap.end).replace('T', ' ').replace('Z', ' UTC'))}</li>`).join('');
+    const context = previewContext(root);
+    const label = (interval) => `${formatIntervalTimestamp(interval.start, context)} &rarr; ${formatIntervalTimestamp(interval.end, context)}`;
+    const rows = intervals.map((interval) => `<li class="font-mono">${escapeHtml(label(interval))}</li>`).join('');
+    const gapRows = gaps.map((gap) => `<li class="font-mono text-warning">${escapeHtml(label(gap))}</li>`).join('');
 
     container.innerHTML = `
         <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-3">
