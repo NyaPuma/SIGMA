@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Registrera en första avläsning innan mätaren återställs.',
     'generation' => 'Generation',
     'cumulative_usage' => 'Ackumulerad användning',
+    'operating_schedule' => 'Driftschema',
+    'not_configured' => 'Inte konfigurerad',
+    'planned_operating_minutes' => 'Planerade driftsminuter',
+    'preview' => 'Förhandsgranska',
+    'intervals' => 'Driftsintervall',
+    'unconfigured_intervals' => 'Okonfigurerade intervall',
 ];

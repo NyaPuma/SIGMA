@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'پیش از بازنشانی، اولین خوانش را ثبت کنید.',
     'generation' => 'نسل',
     'cumulative_usage' => 'مصرف تجمعی',
+    'operating_schedule' => 'برنامه عملیاتی',
+    'not_configured' => 'پیکربندی نشده',
+    'planned_operating_minutes' => 'دقیقه‌های کار برنامه‌ریزی‌شده',
+    'preview' => 'پیش‌نمایش',
+    'intervals' => 'بازه‌های کار',
+    'unconfigured_intervals' => 'بازه‌های پیکربندی‌نشده',
 ];

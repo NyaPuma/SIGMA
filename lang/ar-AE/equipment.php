@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'سجّل القراءة الأولى للعداد قبل إعادة ضبطه.',
     'generation' => 'الجيل',
     'cumulative_usage' => 'الاستخدام التراكمي',
+    'operating_schedule' => 'جدول التشغيل',
+    'not_configured' => 'غير مهيأ',
+    'planned_operating_minutes' => 'دقائق التشغيل المخططة',
+    'preview' => 'معاينة',
+    'intervals' => 'فترات التشغيل',
+    'unconfigured_intervals' => 'فترات غير مهيأة',
 ];

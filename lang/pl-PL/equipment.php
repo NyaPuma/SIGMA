@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Zarejestruj pierwszy odczyt licznika przed jego zresetowaniem.',
     'generation' => 'Generacja',
     'cumulative_usage' => 'Skumulowane zużycie',
+    'operating_schedule' => 'Harmonogram pracy',
+    'not_configured' => 'Nieskonfigurowane',
+    'planned_operating_minutes' => 'Planowane minuty pracy',
+    'preview' => 'Podgląd',
+    'intervals' => 'Przedziały pracy',
+    'unconfigured_intervals' => 'Nieskonfigurowane przedziały',
 ];

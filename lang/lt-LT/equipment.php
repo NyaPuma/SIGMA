@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Prieš atstatydami užregistruokite pirmą rodmenį.',
     'generation' => 'Karta',
     'cumulative_usage' => 'Sukauptas naudojimas',
+    'operating_schedule' => 'Darbo grafikas',
+    'not_configured' => 'Nesukonfigūruota',
+    'planned_operating_minutes' => 'Suplanuotos darbo minutės',
+    'preview' => 'Peržiūra',
+    'intervals' => 'Darbo intervalai',
+    'unconfigured_intervals' => 'Nesukonfigūruoti intervalai',
 ];

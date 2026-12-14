@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Catat pembacaan pertama sebelum mereset meter ini.',
     'generation' => 'Generasi',
     'cumulative_usage' => 'Pemakaian terakumulasi',
+    'operating_schedule' => 'Jadwal operasi',
+    'not_configured' => 'Belum dikonfigurasi',
+    'planned_operating_minutes' => 'Menit operasi terencana',
+    'preview' => 'Pratinjau',
+    'intervals' => 'Interval operasi',
+    'unconfigured_intervals' => 'Interval yang belum dikonfigurasi',
 ];

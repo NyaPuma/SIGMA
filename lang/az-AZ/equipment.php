@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Sayğacı sıfırlamazdan əvvəl ilk göstəricini qeyd edin.',
     'generation' => 'Nəsil',
     'cumulative_usage' => 'Yığılmış istifadə',
+    'operating_schedule' => 'İş qrafiki',
+    'not_configured' => 'Konfiqurasiya edilməyib',
+    'planned_operating_minutes' => 'Planlaşdırılmış iş dəqiqələri',
+    'preview' => 'Önizləmə',
+    'intervals' => 'İş intervalları',
+    'unconfigured_intervals' => 'Konfiqurasiya edilməmiş intervallar',
 ];

@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Καταχωρίστε την πρώτη μέτρηση πριν από την επαναφορά.',
     'generation' => 'Γενιά',
     'cumulative_usage' => 'Σωρευτική χρήση',
+    'operating_schedule' => 'Πρόγραμμα λειτουργίας',
+    'not_configured' => 'Μη ρυθμισμένο',
+    'planned_operating_minutes' => 'Προγραμματισμένα λεπτά λειτουργίας',
+    'preview' => 'Προεπισκόπηση',
+    'intervals' => 'Διαστήματα λειτουργίας',
+    'unconfigured_intervals' => 'Μη ρυθμισμένα διαστήματα',
 ];

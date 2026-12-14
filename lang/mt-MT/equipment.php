@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Irreġistra l-ewwel qari qabel ma tirrisetja l-meter.',
     'generation' => 'Ġenerazzjoni',
     'cumulative_usage' => 'Użu akkumulat',
+    'operating_schedule' => 'Skeda operattiva',
+    'not_configured' => 'Mhux ikkonfigurat',
+    'planned_operating_minutes' => 'Minuti operattivi ppjanati',
+    'preview' => 'Dehha',
+    'intervals' => 'Intervalli operattivi',
+    'unconfigured_intervals' => 'Intervalli mhux ikkonfigurati',
 ];

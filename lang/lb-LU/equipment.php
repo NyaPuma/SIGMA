@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Erfaasst e Stand, ier den Ziler zréckgesat gëtt.',
     'generation' => 'Generatioun',
     'cumulative_usage' => 'Kumuléiert Notzung',
+    'operating_schedule' => 'Betriebsplang',
+    'not_configured' => 'Net konfiguréiert',
+    'planned_operating_minutes' => 'Geplangte Betribsminutten',
+    'preview' => 'Virschau',
+    'intervals' => 'Betribsintervaller',
+    'unconfigured_intervals' => 'Net konfiguréiert Intervaller',
 ];

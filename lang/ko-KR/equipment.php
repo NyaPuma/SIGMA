@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => '재설정하기 전에 첫 계량기 값을 기록하세요.',
     'generation' => '세대',
     'cumulative_usage' => '누적 사용량',
+    'operating_schedule' => '운영 일정',
+    'not_configured' => '구성되지 않음',
+    'planned_operating_minutes' => '계획 운영 분',
+    'preview' => '미리보기',
+    'intervals' => '운영 구간',
+    'unconfigured_intervals' => '구성되지 않은 구간',
 ];

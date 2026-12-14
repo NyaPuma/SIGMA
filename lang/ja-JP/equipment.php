@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'リセットする前に最初のメーター値を記録してください。',
     'generation' => '世代',
     'cumulative_usage' => '累積使用量',
+    'operating_schedule' => '稼働スケジュール',
+    'not_configured' => '未設定',
+    'planned_operating_minutes' => '予定稼働時間（分）',
+    'preview' => 'プレビュー',
+    'intervals' => '稼働時間帯',
+    'unconfigured_intervals' => '未設定の時間帯',
 ];

@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Pred resetom zaznamenajte prvý odpočet.',
     'generation' => 'Generácia',
     'cumulative_usage' => 'Kumulované použitie',
+    'operating_schedule' => 'Prevádzkový rozvrh',
+    'not_configured' => 'Nenastavené',
+    'planned_operating_minutes' => 'Plánované prevádzkové minúty',
+    'preview' => 'Náhľad',
+    'intervals' => 'Prevádzkové intervaly',
+    'unconfigured_intervals' => 'Nenastavené intervaly',
 ];

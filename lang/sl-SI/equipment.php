@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Pred ponastavitvijo zabeležite prvi odčitek.',
     'generation' => 'Generacija',
     'cumulative_usage' => 'Kumulativna uporaba',
+    'operating_schedule' => 'Urnik obratovanja',
+    'not_configured' => 'Ni nastavljeno',
+    'planned_operating_minutes' => 'Načrtovane obratovalne minute',
+    'preview' => 'Predogled',
+    'intervals' => 'Obratovalni intervali',
+    'unconfigured_intervals' => 'Ne-nastavljeni intervali',
 ];

@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Regjistroni leximin e parë përpara rivendosjes.',
     'generation' => 'Gjeneratë',
     'cumulative_usage' => 'Përdorimi i akumuluar',
+    'operating_schedule' => 'Orari i funksionimit',
+    'not_configured' => 'Nuk është konfiguruar',
+    'planned_operating_minutes' => 'Minuta të planifikuara pune',
+    'preview' => 'Pamje paraprake',
+    'intervals' => 'Intervalet e punës',
+    'unconfigured_intervals' => 'Intervale të pakonfiguruara',
 ];

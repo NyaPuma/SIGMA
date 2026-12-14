@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Înregistrați prima citire a contorului înainte de a-l reseta.',
     'generation' => 'Generație',
     'cumulative_usage' => 'Utilizare cumulată',
+    'operating_schedule' => 'Program de funcționare',
+    'not_configured' => 'Neconfigurat',
+    'planned_operating_minutes' => 'Minute de funcționare planificate',
+    'preview' => 'Previzualizare',
+    'intervals' => 'Intervale de funcționare',
+    'unconfigured_intervals' => 'Intervale neconfigurate',
 ];

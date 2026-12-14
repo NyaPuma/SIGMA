@@ -3,6 +3,7 @@ import { bindPagination, clearEquipmentFilters, renderLoadingState } from './equ
 import { renderEmptyState, renderEquipments, renderErrorState, renderPagination, renderResultsCount, showFeedback } from './equipments-management/render.js';
 import { equipmentsState, setCurrentPage } from './equipments-management/state.js';
 import { initEquipmentMeters } from './equipment-meters.js';
+import { initOperatingSchedule } from './equipment-schedule.js';
 
 async function loadEquipments(page = 1) {
     setCurrentPage(page);
@@ -52,6 +53,7 @@ function init() {
     loadEquipments(equipmentsState.currentPage);
     // Only acts on the equipment detail page (the section renders there).
     initEquipmentMeters();
+    initOperatingSchedule();
 }
 
 export { init };

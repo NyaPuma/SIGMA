@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => '請先記錄第一次儀表讀數，再重置該儀表。',
     'generation' => '代次',
     'cumulative_usage' => '累計使用量',
+    'operating_schedule' => '運行時間表',
+    'not_configured' => '未配置',
+    'planned_operating_minutes' => '計畫運行分鐘數',
+    'preview' => '預覽',
+    'intervals' => '運行區間',
+    'unconfigured_intervals' => '未配置區間',
 ];

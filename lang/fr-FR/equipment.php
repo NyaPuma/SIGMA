@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Enregistrez un premier relevé avant de réinitialiser ce compteur.',
     'generation' => 'Génération',
     'cumulative_usage' => 'Utilisation cumulée',
+    'operating_schedule' => 'Horaire de fonctionnement',
+    'not_configured' => 'Non configuré',
+    'planned_operating_minutes' => 'Minutes de fonctionnement prévues',
+    'preview' => 'Aperçu',
+    'intervals' => 'Intervalles de fonctionnement',
+    'unconfigured_intervals' => 'Intervalles non configurés',
 ];

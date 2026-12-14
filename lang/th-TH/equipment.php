@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'บันทึกค่ามิเตอร์ครั้งแรกก่อนรีเซ็ต.',
     'generation' => 'รุ่น',
     'cumulative_usage' => 'การใช้งานสะสม',
+    'operating_schedule' => 'ตารางการทำงาน',
+    'not_configured' => 'ยังไม่ได้กำหนดค่า',
+    'planned_operating_minutes' => 'นาทีการทำงานที่วางแผนไว้',
+    'preview' => 'ตัวอย่าง',
+    'intervals' => 'ช่วงเวลาทำงาน',
+    'unconfigured_intervals' => 'ช่วงที่ยังไม่ได้กำหนดค่า',
 ];

@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Ghi chỉ số đầu tiên trước khi đặt lại đồng hồ.',
     'generation' => 'Thế hệ',
     'cumulative_usage' => 'Mức sử dụng tích lũy',
+    'operating_schedule' => 'Lịch vận hành',
+    'not_configured' => 'Chưa cấu hình',
+    'planned_operating_minutes' => 'Số phút vận hành dự kiến',
+    'preview' => 'Xem trước',
+    'intervals' => 'Khoảng vận hành',
+    'unconfigured_intervals' => 'Khoảng chưa cấu hình',
 ];

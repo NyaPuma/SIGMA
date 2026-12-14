@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'Спачатку запішыце першае паказанне лічыльніка.',
     'generation' => 'Пакаленне',
     'cumulative_usage' => 'Накопленае выкарыстанне',
+    'operating_schedule' => 'Графік працы',
+    'not_configured' => 'Не наладжана',
+    'planned_operating_minutes' => 'Запланаваныя хвіліны працы',
+    'preview' => 'Прадпрагляд',
+    'intervals' => 'Інтэрвалы працы',
+    'unconfigured_intervals' => 'Неканфігураваныя інтэрвалы',
 ];

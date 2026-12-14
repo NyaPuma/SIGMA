@@ -106,4 +106,10 @@ return [
     'the_meter_has_no_baseline_reading_yet' => 'רשום קריאה ראשונה לפני איפוס המונה.',
     'generation' => 'דור',
     'cumulative_usage' => 'שימוש מצטבר',
+    'operating_schedule' => 'לוח פעילות',
+    'not_configured' => 'לא מוגדר',
+    'planned_operating_minutes' => 'דקות פעילות מתוכננות',
+    'preview' => 'תצוגה מקדימה',
+    'intervals' => 'מרווחי פעילות',
+    'unconfigured_intervals' => 'מרווחים לא מוגדרים',
 ];
