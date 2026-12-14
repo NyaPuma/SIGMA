@@ -43,7 +43,12 @@ return [
             'table' => env('DB_QUEUE_TABLE', 'jobs'),
             'queue' => env('DB_QUEUE', 'default'),
             'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 90),
-            'after_commit' => false,
+            // Same reason as the redis connection below: listeners dispatched inside a
+            // ticket transaction (SendTicketCreatedNotification) must not insert their
+            // job row while that transaction still holds the write lock. On a single
+            // SQLite file shared by the app and queue connections that insert deadlocks
+            // until the busy timeout and the request fails with 500.
+            'after_commit' => true,
         ],
 
         'beanstalkd' => [

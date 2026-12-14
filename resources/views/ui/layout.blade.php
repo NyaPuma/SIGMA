@@ -102,7 +102,9 @@
       class="app-shell ui-shell{{ \App\Services\LocaleService::isRtl(app()->getLocale()) ? ' rtl' : '' }}">
 
     @php
-        $userRole = $user?->profile?->name ?? null;
+        // Pages that do not hand the layout a $user (operating calendars) still need
+        // the role to build the admin sections of the sidebar.
+        $userRole = ($user ?? request()->user())?->profile?->name ?? null;
 
         // --- Inline icons (Heroicons outline — consistent with the existing convention) ---
         $icon = [

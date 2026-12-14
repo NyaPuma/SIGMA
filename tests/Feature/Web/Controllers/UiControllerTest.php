@@ -103,7 +103,10 @@ class UiControllerTest extends TestCase
         $this->withHeader('X-Auth-Token', $admin->api_token)
             ->get("/ui/users/{$target->id}/edit")
             ->assertOk()
-            ->assertViewIs('ui.users-edit');
+            ->assertViewIs('ui.users-edit')
+            // The remote placeholder service is blocked by the CSP; the page
+            // must fall back to the local initial instead.
+            ->assertDontSee('ui-avatars.com');
     }
 
     public function test_non_admin_cannot_access_admin_ui_pages(): void

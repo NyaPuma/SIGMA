@@ -43,6 +43,10 @@
         </exclude>
     </source>
     <php>
+        <!-- The whole suite in one process exceeds the CLI default of 128M (the
+             Excel export performance tests are the peak); artisan test runs
+             phpunit as a subprocess, so a shell -d flag does not reach it. -->
+        <ini name="memory_limit" value="512M"/>
         <env name="APP_ENV" value="testing"/>
         <env name="APP_KEY" value="base64:2CK4nP+T1v4NFYQWc4TXQ79OW1zZp6eqKNsN2sANVHQ="/>
         <env name="APP_LOCALE" value="en-US"/>

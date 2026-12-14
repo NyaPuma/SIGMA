@@ -177,7 +177,7 @@ return [
     'test_email_sent' => 'Test email sent',
     'email_address' => 'Email Address',
     'understood' => 'Understood',
-    'prohibited' => 'Prohibited',
+    'prohibited' => 'Entry',
     'to_send' => 'To send',
     'send_intervention_request' => 'Send Intervention Request',
     'send_test_email_via_mailgun' => 'Send test email via Mailgun',
