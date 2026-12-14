@@ -255,7 +255,7 @@ function renderItemSelectorModal() {
         const item = modal.items.find((p) => String(p.id) === row.dataset.isItem);
         if (!item) return;
         
-        // Single select: clear others and select this one
+        // shortcut: multi-select is not implemented; every consumer currently passes multiSelect: false.
         modal.selectedItems.clear();
         modal.selectedItems.set(String(item.id), item);
 

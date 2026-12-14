@@ -6,7 +6,7 @@
  */
 
 import { openItemSelectorModal } from '../components/item-selector-modal.js';
-import { assignmentError, assignmentUrl, equipmentSelectionDetails, mergeEquipmentSelection } from './operating-calendars/assignment.js';
+import { assignmentError, assignmentUrl, mergeEquipmentSelection, selectionState } from './operating-calendars/assignment.js';
 
 const root = () => document.getElementById('operatingCalendarDetail');
 
@@ -68,17 +68,20 @@ export function initOperatingCalendarDetail() {
     let selectedEquipment = null;
 
     function renderSelection() {
-        if (equipmentId) equipmentId.value = selectedEquipment ? String(selectedEquipment.id) : '';
-        if (equipmentSearch) equipmentSearch.value = selectedEquipment?.name || '';
+        const state = selectionState(selectedEquipment);
+
+        if (equipmentId) equipmentId.value = state.hiddenId;
+        if (equipmentSearch) equipmentSearch.value = state.search;
 
         if (equipmentMeta) {
-            const details = equipmentSelectionDetails(selectedEquipment);
-            equipmentMeta.textContent = details;
-            equipmentMeta.classList.toggle('hidden', details === '');
+            equipmentMeta.textContent = state.meta;
+            equipmentMeta.classList.toggle('hidden', state.meta === '');
         }
+
+        if (feedback) feedback.textContent = '';
     }
 
-    equipmentSearch?.addEventListener('click', () => {
+    function openEquipmentSelector() {
         openItemSelectorModal({
             itemType: 'equipment',
             multiSelect: false,
@@ -88,6 +91,15 @@ export function initOperatingCalendarDetail() {
                 renderSelection();
             },
         });
+    }
+
+    equipmentSearch?.addEventListener('click', openEquipmentSelector);
+
+    // A readonly input still gets key events; Enter would submit the form.
+    equipmentSearch?.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        openEquipmentSelector();
     });
 
     form?.addEventListener('submit', async (event) => {

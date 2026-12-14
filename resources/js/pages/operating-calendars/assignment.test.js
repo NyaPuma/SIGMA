@@ -5,6 +5,7 @@ import {
     assignmentUrl,
     equipmentSelectionDetails,
     mergeEquipmentSelection,
+    selectionState,
 } from './assignment.js';
 
 const press = { id: 7, name: 'Hydraulic press', asset_tag: 'AT-7', serial: 'SN-7', room: { name: 'Sala A' } };
@@ -39,4 +40,13 @@ test('the assignment URL keeps the existing endpoint template', () => {
 test('the secondary line joins only the identifiers that exist', () => {
     assert.equal(equipmentSelectionDetails(press), 'AT-7 · SN-7 · Sala A');
     assert.equal(equipmentSelectionDetails({ name: 'No details' }), '');
+});
+
+test('the selection state fills the visible name, hidden id and secondary line', () => {
+    assert.deepEqual(selectionState(press), {
+        search: 'Hydraulic press',
+        hiddenId: '7',
+        meta: 'AT-7 · SN-7 · Sala A',
+    });
+    assert.deepEqual(selectionState(null), { search: '', hiddenId: '', meta: '' });
 });

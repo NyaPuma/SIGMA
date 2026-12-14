@@ -55,11 +55,13 @@ class EquipmentServiceTest extends FeatureTestCase
 
         $requested = $this->service->listPaginated(perPage: 50);
         $capped = $this->service->listPaginated(perPage: 1000);
+        $invalid = $this->service->listPaginated(perPage: 0);
 
         $this->assertEquals(50, $requested->perPage());
         $this->assertCount(50, $requested->items());
         $this->assertEquals(100, $capped->perPage());
         $this->assertCount(100, $capped->items());
+        $this->assertEquals(15, $invalid->perPage());
     }
 
     #[Test]

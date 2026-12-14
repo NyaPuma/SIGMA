@@ -30,6 +30,8 @@ final class EquipmentService
 
         // The shared item selector asks for larger pages; cap it so one
         // authenticated request cannot pull the whole inventory.
-        return $query->orderBy('name')->paginate(max(1, min($perPage, 100)));
+        $perPage = $perPage > 0 ? min($perPage, 100) : 15;
+
+        return $query->orderBy('name')->paginate($perPage);
     }
 }

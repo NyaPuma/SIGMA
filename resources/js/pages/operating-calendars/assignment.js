@@ -18,6 +18,15 @@ export function equipmentSelectionDetails(item) {
     return [item?.asset_tag, item?.serial, item?.room?.name].filter(Boolean).join(' · ');
 }
 
+/** Visible form state of a selection. A null item clears every field. */
+export function selectionState(item) {
+    return {
+        search: item?.name || '',
+        hiddenId: item ? String(item.id) : '',
+        meta: equipmentSelectionDetails(item),
+    };
+}
+
 /**
  * Which field blocks submission, if any. The backend still validates the
  * assignment; this only avoids a request with an obviously missing value.
