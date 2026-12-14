@@ -285,6 +285,45 @@ final class OperatingCalendarTest extends FeatureTestCase
         $this->assertSame(2 * 24 * 60, $this->resolve('2026-01-01 00:00', '2026-01-05 00:00')['minutes']);
     }
 
+    // --- configuration coverage ------------------------------------------
+
+    public function test_a_fully_configured_range_has_no_unconfigured_intervals(): void
+    {
+        $shifts = array_map(fn (int $d): array => ['weekday' => $d, 'start_time' => '00:00', 'end_time' => '00:00'], range(1, 7));
+        $this->assign($this->calendar($shifts));
+
+        $result = $this->resolve('2026-01-05 00:00', '2026-01-08 00:00');
+
+        $this->assertTrue($result['configured']);
+        $this->assertTrue($result['fully_configured']);
+        $this->assertSame([], $result['unconfigured_intervals']);
+    }
+
+    public function test_a_partially_configured_range_reports_its_gaps(): void
+    {
+        $shifts = array_map(fn (int $d): array => ['weekday' => $d, 'start_time' => '00:00', 'end_time' => '00:00'], range(1, 7));
+        $this->assign($this->calendar($shifts), '2026-01-03');
+
+        $result = $this->resolve('2026-01-01 00:00', '2026-01-05 00:00');
+
+        $this->assertTrue($result['configured']);
+        $this->assertFalse($result['fully_configured']);
+        $this->assertSame(2 * 24 * 60, $result['minutes']);
+        $this->assertCount(1, $result['unconfigured_intervals']);
+        $this->assertSame('2026-01-01T00:00:00+00:00', $result['unconfigured_intervals'][0]['start']);
+        $this->assertSame('2026-01-03T00:00:00+00:00', $result['unconfigured_intervals'][0]['end']);
+    }
+
+    public function test_unconfigured_equipment_reports_the_whole_range_as_unconfigured(): void
+    {
+        $result = $this->resolve('2026-01-05 00:00', '2026-01-06 00:00');
+
+        $this->assertFalse($result['configured']);
+        $this->assertFalse($result['fully_configured']);
+        $this->assertSame(0, $result['minutes']);
+        $this->assertCount(1, $result['unconfigured_intervals']);
+    }
+
     // --- DST --------------------------------------------------------------
 
     public function test_spring_forward_loses_one_hour(): void
