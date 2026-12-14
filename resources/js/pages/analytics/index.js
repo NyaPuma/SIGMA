@@ -6,6 +6,7 @@
 import { fetchAnalytics, showMessage, clearMessage } from './helpers.js';
 import { initExportActions } from './export.js';
 import { coveragePercent, equipmentRowHtml, metricText, translations as reliabilityTranslations } from './reliability.js';
+import { escapeHtml } from '../../utils/escape.js';
 import { subscribeToDashboard, startDashboardFallbackPolling } from '../../realtime/dashboard-channel.js';
 import { createDebounced } from '../../realtime/realtime-logic.js';
 import {
