@@ -118,8 +118,6 @@ function exceptionBlock(exception = {}) {
         addIntervalButton?.classList.add('hidden');
     }
 
-    const intervalsContainer = block.querySelector('[data-exception-intervals]');
-
     const intervalRow = (start = '', end = '') => {
         const row = document.createElement('div');
         row.dataset.intervalRow = '';
@@ -173,7 +171,15 @@ function populateTimezones(select, current) {
     const zones = typeof Intl.supportedValuesOf === 'function' ? Intl.supportedValuesOf('timeZone') : [current];
     const values = zones.includes(current) ? zones : [current, ...zones];
 
-    select.innerHTML = values.map((zone) => `<option value="${zone}" ${zone === current ? 'selected' : ''}>${zone}</option>`).join('');
+    // Built with the DOM API: no dynamic value is parsed as HTML.
+    select.replaceChildren(...values.map((zone) => {
+        const option = document.createElement('option');
+        option.value = zone;
+        option.textContent = zone;
+        option.selected = zone === current;
+
+        return option;
+    }));
 }
 
 async function submit(form) {

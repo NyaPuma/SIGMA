@@ -144,6 +144,15 @@
                 'icon' => $icon['box'],
                 'exact' => false,
             ];
+
+            // OperatingCalendarPolicy: technicians read, administrators manage.
+            $navItems[] = [
+                'href' => 'ui/admin/operating-calendars',
+                'active' => 'ui/admin/operating-calendars*',
+                'label' => __('operating_calendar.title'),
+                'icon' => $icon['calendar'],
+                'exact' => false,
+            ];
         }
 
         $navItems[] = [

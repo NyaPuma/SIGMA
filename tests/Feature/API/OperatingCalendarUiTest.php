@@ -58,6 +58,26 @@ final class OperatingCalendarUiTest extends FeatureTestCase
             ->assertSee('08:00');
     }
 
+    public function test_the_navigation_entry_is_visible_to_admins_and_technicians_only(): void
+    {
+        $technician = $this->createTechnician();
+        $operator = $this->createRegularUser();
+
+        $this->as($this->admin)->get('/ui')->assertOk()->assertSee(__('operating_calendar.title'));
+        $this->as($technician)->get('/ui')->assertOk()->assertSee(__('operating_calendar.title'));
+        $this->as($operator)->get('/ui')->assertOk()->assertDontSee(__('operating_calendar.title'));
+    }
+
+    public function test_the_create_action_is_administrator_only(): void
+    {
+        $technician = $this->createTechnician();
+
+        $this->as($this->admin)->get('/ui/admin/operating-calendars')->assertOk()
+            ->assertSee(route('ui.operating-calendars.create'));
+        $this->as($technician)->get('/ui/admin/operating-calendars')->assertOk()
+            ->assertDontSee(route('ui.operating-calendars.create'));
+    }
+
     public function test_search_and_active_filter_apply(): void
     {
         $this->calendar('Alpha calendar');
