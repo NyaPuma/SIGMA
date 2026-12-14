@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'Medan :attribute wajib diisi.',
     'the_quantity_must_be_a_positive_integer' => 'Kuantiti mesti integer positif.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Nilai mesti nombor positif dengan paling banyak dua perpuluhan (integer untuk kitaran).',
+    'the_date_range_cannot_exceed_400_days' => 'Julat tarikh tidak boleh melebihi 400 hari.',
 ];

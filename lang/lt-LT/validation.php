@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'Laukas :attribute yra privalomas.',
     'the_quantity_must_be_a_positive_integer' => 'Kiekis turi būti teigiamas sveikasis skaičius.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Reikšmė turi būti teigiamas skaičius, turintis ne daugiau kaip du dešimtainius skaitmenis (ciklams - sveikasis skaičius).',
+    'the_date_range_cannot_exceed_400_days' => 'Datų intervalas negali viršyti 400 dienų.',
 ];

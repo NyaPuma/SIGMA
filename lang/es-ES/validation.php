@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'El campo :attribute es obligatorio.',
     'the_quantity_must_be_a_positive_integer' => 'La cantidad debe ser un número entero positivo.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'El valor debe ser un número positivo con como máximo dos decimales (números enteros para ciclos).',
+    'the_date_range_cannot_exceed_400_days' => 'El intervalo de fechas no puede superar 400 días.',
 ];

@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'فیلد :attribute الزامی است.',
     'the_quantity_must_be_a_positive_integer' => 'مقدار باید یک عدد صحیح مثبت باشد.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'مقدار باید عددی مثبت با حداکثر دو رقم اعشار باشد (برای چرخه‌ها عدد صحیح).',
+    'the_date_range_cannot_exceed_400_days' => 'بازه تاریخ نمی‌تواند از ۴۰۰ روز بیشتر باشد.',
 ];

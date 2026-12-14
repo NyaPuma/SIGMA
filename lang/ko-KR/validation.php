@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => ':attribute 필드는 필수 항목입니다.',
     'the_quantity_must_be_a_positive_integer' => '수량은 양의 정수여야 합니다.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => '값은 양수여야 하며 소수점 이하 최대 두 자리까지 허용됩니다(사이클은 정수).',
+    'the_date_range_cannot_exceed_400_days' => '날짜 범위는 400일을 초과할 수 없습니다.',
 ];

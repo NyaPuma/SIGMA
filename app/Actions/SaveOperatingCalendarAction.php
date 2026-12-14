@@ -22,8 +22,8 @@ use Illuminate\Validation\ValidationException;
 final readonly class SaveOperatingCalendarAction
 {
     /**
-     * @param  list<array{weekday: mixed, start_time: mixed, end_time: mixed}>  $shifts
-     * @param  list<array{date: mixed, is_closed?: mixed, intervals?: mixed, notes?: mixed}>  $exceptions
+     * @param  array<int, mixed>  $shifts  validated user input, checked below
+     * @param  array<int, mixed>  $exceptions  validated user input, checked below
      */
     public function create(
         string $name,
@@ -57,8 +57,8 @@ final readonly class SaveOperatingCalendarAction
     }
 
     /**
-     * @param  list<array{weekday: mixed, start_time: mixed, end_time: mixed}>  $shifts
-     * @param  list<array{date: mixed, is_closed?: mixed, intervals?: mixed, notes?: mixed}>  $exceptions
+     * @param  array<int, mixed>  $shifts  validated user input, checked below
+     * @param  array<int, mixed>  $exceptions  validated user input, checked below
      */
     public function createRevision(
         OperatingCalendar $calendar,
@@ -149,7 +149,7 @@ final readonly class SaveOperatingCalendarAction
     }
 
     /**
-     * @param  list<array{weekday: mixed, start_time: mixed, end_time: mixed}>  $shifts
+     * @param  array<int, mixed>  $shifts
      * @return list<array{0: string, 1: string, 2: int}>
      */
     private function normalizeShifts(array $shifts): array
@@ -157,6 +157,10 @@ final readonly class SaveOperatingCalendarAction
         $normalized = [];
 
         foreach ($shifts as $shift) {
+            if (! is_array($shift)) {
+                continue;
+            }
+
             $weekday = is_numeric($shift['weekday'] ?? null) ? (int) $shift['weekday'] : 0;
 
             if ($weekday < 1 || $weekday > 7) {
@@ -221,7 +225,7 @@ final readonly class SaveOperatingCalendarAction
     }
 
     /**
-     * @param  list<array{date: mixed, is_closed?: mixed, intervals?: mixed, notes?: mixed}>  $exceptions
+     * @param  array<int, mixed>  $exceptions
      * @return array<string, array{is_closed: bool, intervals: list<array{0: string, 1: string}>, notes: string|null}>
      */
     private function normalizeExceptions(array $exceptions): array
@@ -229,6 +233,10 @@ final readonly class SaveOperatingCalendarAction
         $normalized = [];
 
         foreach ($exceptions as $exception) {
+            if (! is_array($exception)) {
+                continue;
+            }
+
             $date = is_string($exception['date'] ?? null) ? Carbon::parse($exception['date'])->toDateString() : null;
 
             if ($date === null || isset($normalized[$date])) {

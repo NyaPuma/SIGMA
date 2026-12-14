@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'שדה :attribute הוא חובה.',
     'the_quantity_must_be_a_positive_integer' => 'הכמות חייבת להיות מספר שלם חיובי.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'הערך חייב להיות מספר חיובי עם עד שתי ספרות אחרי הנקודה (מספרים שלמים עבור מחזורים).',
+    'the_date_range_cannot_exceed_400_days' => 'טווח התאריכים לא יכול לעלות על 400 ימים.',
 ];

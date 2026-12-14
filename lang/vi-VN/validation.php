@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'Trường :attribute là bắt buộc.',
     'the_quantity_must_be_a_positive_integer' => 'Số lượng phải là số nguyên dương.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Giá trị phải là số dương với tối đa hai chữ số thập phân (số nguyên cho chu kỳ).',
+    'the_date_range_cannot_exceed_400_days' => 'Phạm vi ngày không được vượt quá 400 ngày.',
 ];

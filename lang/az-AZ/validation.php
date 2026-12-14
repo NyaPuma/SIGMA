@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => ':attribute sahəsinin doldurulması mütləqdir.',
     'the_quantity_must_be_a_positive_integer' => 'Miqdar müsbət tam ədəd olmalıdır.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Dəyər ən çoxu iki onluq rəqəmli müsbət ədəd olmalıdır (dövrlər üçün tam ədəd).',
+    'the_date_range_cannot_exceed_400_days' => 'Tarix aralığı 400 günü keçə bilməz.',
 ];

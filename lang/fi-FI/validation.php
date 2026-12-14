@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'Kenttä :attribute on pakollinen.',
     'the_quantity_must_be_a_positive_integer' => 'Määrän on oltava positiivinen kokonaisluku.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Arvon on oltava positiivinen luku, jossa on enintään kaksi desimaalia (kokonaislukuja jaksoille).',
+    'the_date_range_cannot_exceed_400_days' => 'Päivämääräväli ei voi ylittää 400 päivää.',
 ];

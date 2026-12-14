@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'Pole :attribute jest wymagane.',
     'the_quantity_must_be_a_positive_integer' => 'Ilość musi być dodatnią liczbą całkowitą.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Wartość musi być liczbą dodatnią z maksymalnie dwoma miejscami po przecinku (liczby całkowite dla cykli).',
+    'the_date_range_cannot_exceed_400_days' => 'Zakres dat nie może przekraczać 400 dni.',
 ];

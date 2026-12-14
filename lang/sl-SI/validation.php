@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'Polje :attribute je obvezno.',
     'the_quantity_must_be_a_positive_integer' => 'Količina mora biti pozitivno celo število.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Vrednost mora biti pozitivno število z največ dvema decimalkama (cela števila za cikle).',
+    'the_date_range_cannot_exceed_400_days' => 'Razpon datumov ne sme presegati 400 dni.',
 ];

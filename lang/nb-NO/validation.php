@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => ':attribute-feltet er obligatorisk.',
     'the_quantity_must_be_a_positive_integer' => 'Antallet må være et positivt heltall.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Verdien må være et positivt tall med maksimalt to desimaler (hele tall for sykluser).',
+    'the_date_range_cannot_exceed_400_days' => 'Datointervallet kan ikke overstige 400 dager.',
 ];

@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'Het veld :attribute is verplicht.',
     'the_quantity_must_be_a_positive_integer' => 'De hoeveelheid moet een positief geheel getal zijn.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'De waarde moet een positief getal zijn met maximaal twee decimalen (hele getallen voor cycli).',
+    'the_date_range_cannot_exceed_400_days' => 'De periode mag niet langer zijn dan 400 dagen.',
 ];

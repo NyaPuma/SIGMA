@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'Tste :attribute field is mandatory.',
     'the_quantity_must_be_a_positive_integer' => 'Daudzumam jābūt pozitīvam veselam skaitlim.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Vērtībai jābūt pozitīvam skaitlim ar ne vairāk kā divām decimāldaļām (cikliem - vesels skaitlis).',
+    'the_date_range_cannot_exceed_400_days' => 'Datumu diapazons nedrīkst pārsniegt 400 dienas.',
 ];

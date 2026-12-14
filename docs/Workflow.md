@@ -140,7 +140,7 @@ At most one occurrence per plan per run and at most `limit` tickets per run, old
 - **Failure-time snapshots** = when a corrective ticket is created (web or QR), the latest available meter reading of its equipment is copied into `ticket_meter_snapshots` on the `maintenance` connection (raw, cumulative, generation, source reading id/time, capture time). No reading is fabricated and no historical ticket is backfilled: a reading taken today cannot establish the meter value at a failure reported months ago. Preventive tickets are never captured.
 - **Measurement coverage** = corrective tickets with equipment, with a usage snapshot, without any reading, stale snapshots (source reading older than `ANALYTICS_SNAPSHOT_MAX_AGE_HOURS`, default 168 h) and the oldest source age. A ticket without a reading is an insufficient-data observation, never an error.
 
-Actual equipment downtime requires explicit failure/restoration events, which SIGMA does not record yet.
+Actual equipment downtime is recorded explicitly since Phase 18 (see "Equipment downtime and service restoration" below); these reliability KPIs still do not represent it.
 
 ---
 

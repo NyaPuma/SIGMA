@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => ':attribute alanının doldurulması zorunludur.',
     'the_quantity_must_be_a_positive_integer' => 'Miktar pozitif bir tam sayı olmalıdır.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Değer en fazla iki ondalık basamaklı pozitif bir sayı olmalıdır (döngüler için tam sayı).',
+    'the_date_range_cannot_exceed_400_days' => 'Tarih aralığı 400 günü aşamaz.',
 ];

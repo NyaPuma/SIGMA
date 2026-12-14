@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => ':attribute ველის შევლება აუცილებელია.',
     'the_quantity_must_be_a_positive_integer' => 'რაოდენობა უნდა იყოს დადებითი მთელი რიცხვი.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'მნიშვნელობა უნდა იყოს დადებითი რიცხვი მაქსიმუმ ორი ათობითი ნიშნით (ციკლებისთვის - მთელი რიცხვი).',
+    'the_date_range_cannot_exceed_400_days' => 'თარიღების დიაპაზონი არ უნდა აღემატებოდეს 400 დღეს.',
 ];

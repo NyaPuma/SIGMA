@@ -37,4 +37,5 @@ return [
     'the_attribute_field_is_mandatory' => 'Το πεδίο :attribute είναι υποχρεωτικό.',
     'the_quantity_must_be_a_positive_integer' => 'Η ποσότητα πρέπει να είναι θετικός ακέραιος.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Η τιμή πρέπει να είναι θετικός αριθμός με έως δύο δεκαδικά ψηφία (ακέραιοι για κύκλους).',
+    'the_date_range_cannot_exceed_400_days' => 'Το εύρος ημερομηνιών δεν μπορεί να υπερβαίνει τις 400 ημέρες.',
 ];
