@@ -33,7 +33,7 @@ final readonly class EquipmentOperatingScheduleResolver
     public const MAX_DAYS = 400;
 
     /**
-     * @return array{configured: bool, minutes: int, intervals: list<array{start: string, end: string}>}
+     * @return array{configured: bool, fully_configured: bool, minutes: int, intervals: list<array{start: string, end: string}>, unconfigured_intervals: list<array{start: string, end: string}>}
      */
     public function resolve(Equipment $equipment, CarbonInterface $from, CarbonInterface $to): array
     {
@@ -41,7 +41,7 @@ final readonly class EquipmentOperatingScheduleResolver
         $toUtc = CarbonImmutable::instance($to)->utc();
 
         if ($toUtc->lessThanOrEqualTo($fromUtc)) {
-            return ['configured' => false, 'minutes' => 0, 'intervals' => []];
+            return $this->result(false, [], $fromUtc, $toUtc);
         }
 
         if ($fromUtc->diffInDays($toUtc) > self::MAX_DAYS) {
@@ -58,13 +58,13 @@ final readonly class EquipmentOperatingScheduleResolver
             ->get();
 
         if ($assignments->isEmpty()) {
-            return ['configured' => false, 'minutes' => 0, 'intervals' => []];
+            return $this->result(false, [], $fromUtc, $toUtc);
         }
 
         $revisions = $this->loadRevisions($assignments);
 
         if ($revisions->isEmpty()) {
-            return ['configured' => false, 'minutes' => 0, 'intervals' => []];
+            return $this->result(false, [], $fromUtc, $toUtc);
         }
 
         $intervals = [];
@@ -101,10 +101,7 @@ final readonly class EquipmentOperatingScheduleResolver
             $cursor = $cursor->setTimezone($timezone)->addDay()->startOfDay();
         }
 
-        return [
-            'configured' => $configured,
-            ...$this->summarise($intervals),
-        ];
+        return $this->result($configured, $intervals, $fromUtc, $toUtc);
     }
 
     /**
@@ -201,10 +198,59 @@ final readonly class EquipmentOperatingScheduleResolver
     }
 
     /**
+     * Builds the public result: planned minutes plus explicit coverage.
+     *
+     * @param  list<array{start: CarbonImmutable, end: CarbonImmutable}>  $intervals
+     * @return array{configured: bool, fully_configured: bool, minutes: int, intervals: list<array{start: string, end: string}>, unconfigured_intervals: list<array{start: string, end: string}>}
+     */
+    private function result(bool $configured, array $intervals, CarbonImmutable $fromUtc, CarbonImmutable $toUtc): array
+    {
+        $summary = $this->summarise($intervals);
+        $gaps = $this->gaps($fromUtc, $toUtc, $summary['ranges']);
+
+        return [
+            'configured' => $configured,
+            // A range with any uncovered time is not fully configured.
+            'fully_configured' => $configured && $gaps === [],
+            'minutes' => $summary['minutes'],
+            'intervals' => $summary['intervals'],
+            'unconfigured_intervals' => $gaps,
+        ];
+    }
+
+    /**
+     * The parts of [from, to) not covered by the merged operating ranges.
+     *
+     * @param  list<array{0: CarbonImmutable, 1: CarbonImmutable}>  $ranges
+     * @return list<array{start: string, end: string}>
+     */
+    private function gaps(CarbonImmutable $from, CarbonImmutable $to, array $ranges): array
+    {
+        $gaps = [];
+        $cursor = $from;
+
+        foreach ($ranges as [$start, $end]) {
+            if ($start->greaterThan($cursor)) {
+                $gaps[] = ['start' => $cursor->toIso8601String(), 'end' => $start->toIso8601String()];
+            }
+
+            if ($end->greaterThan($cursor)) {
+                $cursor = $end;
+            }
+        }
+
+        if ($cursor->lessThan($to)) {
+            $gaps[] = ['start' => $cursor->toIso8601String(), 'end' => $to->toIso8601String()];
+        }
+
+        return $gaps;
+    }
+
+    /**
      * Sorts, merges overlapping/adjacent half-open intervals and sums minutes.
      *
      * @param  list<array{start: CarbonImmutable, end: CarbonImmutable}>  $intervals
-     * @return array{minutes: int, intervals: list<array{start: string, end: string}>}
+     * @return array{minutes: int, intervals: list<array{start: string, end: string}>, ranges: list<array{0: CarbonImmutable, 1: CarbonImmutable}>}
      */
     private function summarise(array $intervals): array
     {
@@ -213,7 +259,7 @@ final readonly class EquipmentOperatingScheduleResolver
         $first = $intervals[0] ?? null;
 
         if ($first === null) {
-            return ['minutes' => 0, 'intervals' => []];
+            return ['minutes' => 0, 'intervals' => [], 'ranges' => []];
         }
 
         $currentStart = $first['start'];
@@ -244,6 +290,6 @@ final readonly class EquipmentOperatingScheduleResolver
             $output[] = ['start' => $start->toIso8601String(), 'end' => $end->toIso8601String()];
         }
 
-        return ['minutes' => $minutes, 'intervals' => $output];
+        return ['minutes' => $minutes, 'intervals' => $output, 'ranges' => $ranges];
     }
 }

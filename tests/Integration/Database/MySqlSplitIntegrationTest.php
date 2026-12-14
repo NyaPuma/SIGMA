@@ -11,6 +11,7 @@ use App\Actions\RestoreEquipmentServiceAction;
 use App\Actions\StartEquipmentDowntimeAction;
 use App\Enums\EquipmentMeterResetReasonEnum;
 use App\Enums\EquipmentMeterTypeEnum;
+use App\Enums\TicketStatusEnum;
 use App\Events\DashboardUpdated;
 use App\Events\TicketActivityBroadcast;
 use App\Models\Audit;
@@ -25,6 +26,7 @@ use App\Models\Part;
 use App\Models\Room;
 use App\Models\Ticket;
 use App\Models\TicketMeterSnapshot;
+use App\Models\TicketStatus;
 use App\Models\User;
 use App\Services\StockMovementService;
 use Database\Seeders\TicketLookupSeeder;
@@ -345,8 +347,14 @@ final class MySqlSplitIntegrationTest extends TestCase
     {
         $equipment = Equipment::factory()->create();
         $user = User::factory()->create();
-        $first = Ticket::factory()->create(['equipment_id' => $equipment->id, 'source' => 'web']);
-        $second = Ticket::factory()->create(['equipment_id' => $equipment->id, 'source' => 'web']);
+        // The action rejects cancelled/rejected tickets, and the factory picks a
+        // random status: pin an explicitly eligible one so the test is deterministic.
+        $openStatus = TicketStatus::firstOrCreate(
+            ['name' => TicketStatusEnum::Open->value],
+            ['code' => 'OPEN', 'description' => 'Open'],
+        );
+        $first = Ticket::factory()->create(['equipment_id' => $equipment->id, 'source' => 'web', 'status_id' => $openStatus->id]);
+        $second = Ticket::factory()->create(['equipment_id' => $equipment->id, 'source' => 'web', 'status_id' => $openStatus->id]);
 
         $period = app(StartEquipmentDowntimeAction::class)->execute($first, '2026-12-01 08:00:00', $user, 'Seized');
         $this->assertSame($equipment->id, $period->active_equipment_id);
