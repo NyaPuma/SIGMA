@@ -25,7 +25,7 @@ interface UserRepositoryInterface
      * @param  array<int, string>  $relations
      * @return LengthAwarePaginator<int, User>
      */
-    public function getAll(array $relations = [], ?string $search = null, ?string $role = null, ?string $status = null): LengthAwarePaginator;
+    public function getAll(array $relations = [], ?string $search = null, ?string $role = null, ?string $status = null, int $perPage = 15): LengthAwarePaginator;
 
     /**
      * Return all active technicians as id/name rows.

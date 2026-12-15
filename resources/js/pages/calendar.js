@@ -82,13 +82,13 @@ async function loadScheduleFormData() {
     const techSelect = document.getElementById('sched_technician_id');
 
     try {
-        const eqRes = await fetch('/equipments', { headers: authHeader() });
+        const eqRes = await fetch('/equipments?per_page=100', { headers: authHeader() });
         if (eqRes.ok) {
             const eqData = await eqRes.json();
             equipmentList = eqData.equipments?.data ?? eqData.equipments ?? [];
         }
 
-        const techRes = await fetch('/admin/users', { headers: authHeader() });
+        const techRes = await fetch('/admin/users?per_page=100', { headers: authHeader() });
         if (techRes.ok) {
             const techData = await techRes.json();
             const allUsers = techData.users?.data ?? techData.users ?? [];

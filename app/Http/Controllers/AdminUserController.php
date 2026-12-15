@@ -58,7 +58,8 @@ final class AdminUserController extends Controller
         $status = is_string($status) ? $status : null;
 
         // 3. Search for users with eager loading of profile and applied filters
-        $users = $this->userRepository->getAll(['profile'], $search, $role, $status);
+        $perPage = max(1, min(100, (int) ($request->query('per_page') ?? 15)));
+        $users = $this->userRepository->getAll(['profile'], $search, $role, $status, $perPage);
 
         // 4. Standardized paginated response (preserves data/links/meta structure)
         return response()->json([

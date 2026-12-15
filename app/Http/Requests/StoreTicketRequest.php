@@ -7,8 +7,10 @@ namespace App\Http\Requests;
 use App\Enums\TicketPriorityEnum;
 use App\Models\Equipment;
 use App\Models\Room;
+use App\Support\PhotoUploadPolicy;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\File;
 
 final class StoreTicketRequest extends FormRequest
 {
@@ -40,6 +42,17 @@ final class StoreTicketRequest extends FormRequest
             'priority' => ['required', Rule::in(TicketPriorityEnum::acceptedValues())],
             'equipment_id' => ['nullable', 'integer', Rule::exists(Equipment::class, 'id')],
             'room_id' => ['nullable', 'integer', Rule::exists(Room::class, 'id')],
+            'image' => [
+                'nullable',
+                File::image()
+                    ->types(PhotoUploadPolicy::allowedTypes())
+                    ->max(PhotoUploadPolicy::maxSizeKb())
+                    ->dimensions(
+                        Rule::dimensions()
+                            ->maxWidth(PhotoUploadPolicy::maxWidth())
+                            ->maxHeight(PhotoUploadPolicy::maxHeight())
+                    ),
+            ],
         ];
     }
 
@@ -54,6 +67,7 @@ final class StoreTicketRequest extends FormRequest
             'priority' => 'priority',
             'equipment_id' => 'equipment',
             'room_id' => 'room',
+            'image' => 'image',
         ];
     }
 }

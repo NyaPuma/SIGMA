@@ -11,11 +11,16 @@ use App\Http\Requests\StoreTicketRequest;
 use App\Http\Resources\TicketResource;
 use App\Jobs\GenerateAiRecommendationJob;
 use App\Models\Ticket;
+use App\Models\TicketAttachment;
+use App\Models\User;
 use App\Repositories\Contracts\TicketRepositoryInterface;
 use App\Services\TechnicianAssignmentService;
 use App\Services\TicketSearchService;
+use App\Support\PhotoUploadPolicy;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 final class TicketController extends Controller
@@ -65,6 +70,13 @@ final class TicketController extends Controller
 
         $ticket = $this->createTicketAction->execute($user, $data);
 
+        // The create form offers an optional photo (sent as `image`); persist
+        // it exactly like the ticket-detail photo upload instead of dropping it.
+        $image = $request->file('image');
+        if ($image instanceof UploadedFile) {
+            $this->storeTicketPhoto($ticket, $user, $image);
+        }
+
         // AI technician recommendation processed in the background
         // (GenerateAiRecommendationJob persists the result on the ticket itself).
         GenerateAiRecommendationJob::dispatch($ticket)->afterCommit();
@@ -75,6 +87,30 @@ final class TicketController extends Controller
             'message' => __('messages.ticket_created_successfully'),
             'ticket' => new TicketResource($ticket),
         ], 201);
+    }
+
+    /**
+     * Persists the create-form photo as a ticket attachment, mirroring
+     * TicketAttachmentController::store (MIME-derived extension, uuid name).
+     */
+    private function storeTicketPhoto(Ticket $ticket, User $user, UploadedFile $file): void
+    {
+        $realMime = $file->getMimeType();
+        $extension = PhotoUploadPolicy::extensionFor($realMime);
+        $safeFilename = Str::uuid().'.'.$extension;
+        $path = $file->storeAs('ticket_photos', $safeFilename, 'public');
+
+        TicketAttachment::create([
+            'ticket_id' => $ticket->id,
+            'user_id' => $user->id,
+            'original_name' => $file->getClientOriginalName(),
+            'file_name' => $safeFilename,
+            'path' => $path,
+            'disk' => 'public',
+            'extension' => $extension,
+            'mime_type' => $realMime,
+            'size' => $file->getSize(),
+        ]);
     }
 
     /**

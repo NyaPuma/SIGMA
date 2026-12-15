@@ -246,6 +246,67 @@ class TicketOperationsTest extends TestCase
         $response3->assertStatus(422);
     }
 
+    public function test_user_can_create_ticket_with_photo_attachment(): void
+    {
+        Storage::fake('public');
+        Queue::fake();
+
+        $userProfile = UserProfile::where('name', UserRoleEnum::User->value)->firstOrFail();
+        $user = User::factory()->create([
+            'profile_id' => $userProfile->id,
+            'api_token' => Str::random(60),
+            'active' => true,
+        ]);
+        $equipment = Equipment::create([
+            'name' => 'CNC Machine',
+            'serial' => 'CNC-PHOTO-001',
+            'active' => true,
+        ]);
+
+        $response = $this->withHeader('X-Auth-Token', $user->api_token)
+            ->post('/api/tickets', [
+                'title' => 'Machine with abnormal noise',
+                'description' => 'Metallic noise while turning.',
+                'priority' => 'high',
+                'equipment_id' => $equipment->id,
+                'image' => UploadedFile::fake()->image('noise.jpg', 640, 480),
+            ]);
+
+        $response->assertStatus(201);
+
+        $ticket = Ticket::where('title', 'Machine with abnormal noise')->firstOrFail();
+        $this->assertDatabaseHas('ticket_attachments', [
+            'ticket_id' => $ticket->id,
+            'user_id' => $user->id,
+            'original_name' => 'noise.jpg',
+        ]);
+        $attachment = $ticket->attachments()->firstOrFail();
+        Storage::disk('public')->assertExists($attachment->path);
+    }
+
+    public function test_ticket_creation_rejects_non_image_upload(): void
+    {
+        Queue::fake();
+
+        $userProfile = UserProfile::where('name', UserRoleEnum::User->value)->firstOrFail();
+        $user = User::factory()->create([
+            'profile_id' => $userProfile->id,
+            'api_token' => Str::random(60),
+            'active' => true,
+        ]);
+
+        $this->withHeader('X-Auth-Token', $user->api_token)
+            ->withHeader('Accept', 'application/json')
+            ->post('/api/tickets', [
+                'title' => 'Suspicious upload',
+                'description' => 'Trying to attach a script.',
+                'priority' => 'low',
+                'image' => UploadedFile::fake()->create('shell.php', 10, 'application/x-php'),
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['image']);
+    }
+
     public function test_ticket_creation_validation_errors(): void
     {
         $userProfile = UserProfile::where('name', UserRoleEnum::User->value)->firstOrFail();
