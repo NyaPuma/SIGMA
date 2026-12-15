@@ -410,7 +410,7 @@ paths:
       tags:
         - Analytics
       summary: 'Portfolio equipment availability aggregation'
-      description: 'Weighted portfolio availability over active equipment. Only fully calculated equipment contributes to the percentage; coverage and per-status counts report the full active scope. Null percentage means no valid denominator.'
+      description: 'Weighted portfolio availability over active equipment. Only fully calculated equipment contributes to the percentage; coverage and per-status counts report the full active scope. Null percentage means no valid denominator. Also returns lowest_availability_equipment: at most ten calculated equipment items ordered by availability percentage ascending (equipment id ascending breaks ties), each with one-based rank, equipment_id, name, serial (nullable), availability_percentage and planned/downtime/available minutes; empty array when no equipment could be calculated.'
       operationId: ec28ebe30da63772c9742d79d3966694
       parameters:
         -
@@ -429,7 +429,7 @@ paths:
             format: date
       responses:
         200:
-          description: 'Status counts, coverage, total planned/downtime/available minutes and weighted availability percentage (null unless calculated equipment exists)'
+          description: 'Status counts, coverage, total planned/downtime/available minutes, weighted availability percentage (null unless calculated equipment exists) and lowest_availability_equipment (max ten entries, calculated status only, percentage ascending with equipment id tie-break, empty when nothing could be calculated)'
         401:
           description: Unauthenticated
         403:

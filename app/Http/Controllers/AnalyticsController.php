@@ -55,19 +55,28 @@ final class AnalyticsController extends Controller
      * not_configured, partially_configured or without planned time, so the
      * measured subset is never confused with the full active portfolio. The
      * percentage is null when no equipment could be calculated.
+     *
+     * `lowest_availability_equipment` contains at most ten `calculated`
+     * equipment items (including legitimate 0% and 100% results) ordered by
+     * availability percentage ascending, with equipment id ascending as the
+     * stable tie-break. Each entry carries rank (one-based), equipment_id,
+     * name, serial (null when the stored value is null), the individual
+     * availability_percentage, and planned, downtime-within-planned and
+     * available minutes. It is an empty array when no equipment could be
+     * calculated; non-calculated statuses never enter the ranking.
      */
     #[OA\Get(
         path: '/analytics/equipment-availability',
         tags: ['Analytics'],
         summary: 'Portfolio equipment availability aggregation',
-        description: 'Weighted portfolio availability over active equipment. Only fully calculated equipment contributes to the percentage; coverage and per-status counts report the full active scope. Null percentage means no valid denominator.',
+        description: 'Weighted portfolio availability over active equipment. Only fully calculated equipment contributes to the percentage; coverage and per-status counts report the full active scope. Null percentage means no valid denominator. Also returns lowest_availability_equipment: at most ten calculated equipment items ordered by availability percentage ascending (equipment id ascending breaks ties), each with one-based rank, equipment_id, name, serial (nullable), availability_percentage and planned/downtime/available minutes; empty array when no equipment could be calculated.',
         security: [['X-Auth-Token' => []], ['BearerAuth' => []]],
         parameters: [
             new OA\Parameter(name: 'from', in: 'query', required: true, schema: new OA\Schema(type: 'string', format: 'date')),
             new OA\Parameter(name: 'to', in: 'query', required: true, schema: new OA\Schema(type: 'string', format: 'date')),
         ],
         responses: [
-            new OA\Response(response: 200, description: 'Status counts, coverage, total planned/downtime/available minutes and weighted availability percentage (null unless calculated equipment exists)'),
+            new OA\Response(response: 200, description: 'Status counts, coverage, total planned/downtime/available minutes, weighted availability percentage (null unless calculated equipment exists) and lowest_availability_equipment (max ten entries, calculated status only, percentage ascending with equipment id tie-break, empty when nothing could be calculated)'),
             new OA\Response(response: 401, description: 'Unauthenticated'),
             new OA\Response(response: 403, description: 'Forbidden'),
             new OA\Response(response: 422, description: 'Invalid or too large range'),
