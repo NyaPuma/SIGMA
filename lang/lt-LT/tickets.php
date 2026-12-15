@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Generuota automatiškai',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Eksploatavimo būsenų, sprendimo laikų ir sąnaudų analizė.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Pasirinktais parametrais paraiškų įrašų nėra.',
+    'reopen' => 'Atidaryti iš naujo',
 ];

@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Automatically generated',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Analysis of operational states, resolution times and costs.',
     'report_limited_to_the_total_most_recent_records' => 'Report limited to the :total most recent records.',
+    'reopen' => 'Reopen',
 ];

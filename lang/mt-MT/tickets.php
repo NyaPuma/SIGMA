@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Ġenerat awtomatikament',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Analiżi tal-istati operattivi, ħinijiet ta\' riżoluzzjoni u spejjeż.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Ebda reġistru ta\' tickets għall-parametri magħżula.',
+    'reopen' => 'Iftaħ mill-ġdid',
 ];

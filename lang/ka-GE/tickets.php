@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'ავტომატურად გენერირებული',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'საოპერაციო მდგომარეობების ანალიზი, გადაწყვეტის დრო და ხარჯები.',
     'no_ticket_records_found_for_the_selected_parameters' => 'არჩეული პარამეტრებისთვის ბილეთის ჩანაწერები ვერ მოიძებნა.',
+    'reopen' => 'ხელახლა გახსნა',
 ];

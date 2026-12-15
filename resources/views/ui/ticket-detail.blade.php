@@ -213,6 +213,26 @@
             </div>
             @endif
 
+            @canany(['reopen', 'cancel'], $ticket)
+            <div id="ticketLifecycleCard" class="hidden rounded-2xl border border-(--border) bg-(--surface) p-4 shadow-sm space-y-3">
+                <div class="flex items-center justify-between border-b border-(--border) pb-2">
+                    <span class="text-xs font-bold uppercase tracking-widest text-(--text-soft)">{{ __('tickets.ticket_status') }}</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    @can('reopen', $ticket)
+                    <button type="button" id="btnReopenTicket" class="hidden py-2 px-3 bg-primary/10 text-primary border border-primary/30 hover:bg-primary/20 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                        {{ __('tickets.reopen') }}
+                    </button>
+                    @endcan
+                    @can('cancel', $ticket)
+                    <button type="button" id="btnCancelTicket" class="hidden py-2 px-3 bg-danger/10 text-danger border border-danger/30 hover:bg-danger/20 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                        {{ __('ui.cancel') }}
+                    </button>
+                    @endcan
+                </div>
+            </div>
+            @endcanany
+
             <div id="downtimeCard" class="rounded-2xl border border-(--border) bg-(--surface) p-4 shadow-sm space-y-3">
                 <div class="flex items-center justify-between border-b border-(--border) pb-2">
                     <span class="text-xs font-bold uppercase tracking-widest text-warning bg-warning/10 px-2 py-0.5 rounded-lg">{{ __('downtime.title') }}</span>

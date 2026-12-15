@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Loodud automaatselt',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Kasutusolekute, lahendamisaegade ja kulude analüüs.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Valitud parameetritega abipalvete kirjeid pole.',
+    'reopen' => 'Ava uuesti',
 ];

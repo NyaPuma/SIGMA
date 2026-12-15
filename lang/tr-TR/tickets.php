@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Otomatik olarak oluşturuldu',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Operasyonel durumların, çözüm sürelerinin ve maliyetlerin analizi.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Seçilen parametrelere ait ticket kaydı yok.',
+    'reopen' => 'Yeniden aç',
 ];

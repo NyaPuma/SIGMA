@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Automatesch erstallt',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Analys vun de Betriibszoustänn, de Léisungszäiten an de Käschten.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Keng Ticketregistréierungen fir déi ausgewielten Parameter.',
+    'reopen' => 'Erëm opmaachen',
 ];

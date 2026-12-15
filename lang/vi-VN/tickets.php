@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Được tạo tự động',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Phân tích trạng thái vận hành, thời gian xử lý và chi phí.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Không có bản ghi yêu cầu nào với các tham số đã chọn.',
+    'reopen' => 'Mở lại',
 ];

@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Automatisk genereret',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Analyse af driftsstatus, svartider og omkostninger.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Ingen sagsregistreringer for de valgte parametre.',
+    'reopen' => 'Genåbn',
 ];

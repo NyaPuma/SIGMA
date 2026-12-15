@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Generert automatisk',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Analyse av driftstatus, tid til utbedring og kostnader.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Ingen registrerte billetter for de valgte parameterne.',
+    'reopen' => 'Gjenåpne',
 ];

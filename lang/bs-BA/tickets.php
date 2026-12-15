@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Automatski izrađeno',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Analiza operativnih stanja, vremena rješavanja i troškova.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Nema zapisa tiketa za odabrane parametre.',
+    'reopen' => 'Ponovo otvori',
 ];

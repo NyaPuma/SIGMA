@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Generat automàticament',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Anàlisi dels estats operatius, els temps de resolució i els costos.',
     'no_ticket_records_found_for_the_selected_parameters' => 'No hi ha registres de tickets per als paràmetres seleccionats.',
+    'reopen' => 'Torna a obrir',
 ];

@@ -34,6 +34,7 @@ return [
     'distribution_of_tickets_by_response_and_intervention_priorit' => 'Distribution of tickets by response and intervention priority.',
     'openapi_documentation_of_the_ticket_equipment_audit_and_repo' => 'OpenAPI documentation of the ticket, equipment, audit and reporting management application.',
     'ticket_status' => 'Ticket status',
+    'reopen' => 'Reopen',
     'this_ticket_is_free_if_available_take_on_the_repair' => 'This ticket is free. If available, take on the repair.',
     'this_ticket_is_not_scheduled' => 'This ticket is not scheduled.',
     'evolution_of_the_average_time_in_minutes_to_resolve_each_inc' => 'Evolution of the average time (in minutes) to resolve each incident.',

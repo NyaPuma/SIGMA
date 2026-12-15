@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Dijana secara automatik',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Analisis status operasi, masa penyelesaian dan kos.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Tiada rekod tiket untuk parameter yang dipilih.',
+    'reopen' => 'Buka semula',
 ];

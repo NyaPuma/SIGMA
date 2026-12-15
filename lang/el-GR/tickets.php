@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Δημιουργήθηκε αυτόματα',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Ανάλυση των λειτουργικών καταστάσεων, των χρόνων επίλυσης και των κόστων.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Δεν υπάρχουν εγγραφές δελτίων για τις επιλεγμένες παραμέτρους.',
+    'reopen' => 'Ξανάνοιγμα',
 ];

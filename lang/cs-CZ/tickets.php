@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Vygenerováno automaticky',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Analýza provozních stavů, dob řešení a nákladů.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Žádné záznamy tiketů pro vybrané parametry.',
+    'reopen' => 'Znovu otevřít',
 ];
