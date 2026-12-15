@@ -141,6 +141,7 @@ export function initOperatingSchedule() {
 
         if (!from || !to) {
             if (feedback()) feedback().textContent = translations().genericError || 'An error occurred.';
+            clearResults();
             return;
         }
 
