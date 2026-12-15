@@ -44,6 +44,36 @@
 
         <div id="reliabilityPanel" class="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4"></div>
 
+        <section id="equipmentAvailability" class="mt-8 rounded-3xl border border-(--border) bg-(--surface) p-6" aria-labelledby="equipmentAvailabilityTitle">
+            <h2 id="equipmentAvailabilityTitle" class="text-xs font-black uppercase tracking-wider text-(--text)">{{ __('analytics.equipment_availability_title') }}</h2>
+            <p class="mt-1 text-xs text-(--text-soft)">{{ __('analytics.equipment_availability_description') }}</p>
+
+            <form id="equipmentAvailabilityForm" class="mt-4 flex flex-wrap items-end gap-4" novalidate>
+                <div>
+                    <label for="equipmentAvailabilityFrom" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-(--text-soft)">{{ __('analytics.equipment_availability_from') }}</label>
+                    <input id="equipmentAvailabilityFrom" name="from" type="date" required value="{{ today()->subDays(30)->toDateString() }}" aria-describedby="equipmentAvailabilityError" class="rounded-xl border border-(--border) bg-(--surface-2) px-3 py-2 text-xs text-(--text) outline-none focus-visible:ring-2 focus-visible:ring-primary/50 aria-[invalid=true]:border-danger">
+                </div>
+                <div>
+                    <label for="equipmentAvailabilityTo" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-(--text-soft)">{{ __('analytics.equipment_availability_to') }}</label>
+                    <input id="equipmentAvailabilityTo" name="to" type="date" required value="{{ today()->toDateString() }}" aria-describedby="equipmentAvailabilityError" class="rounded-xl border border-(--border) bg-(--surface-2) px-3 py-2 text-xs text-(--text) outline-none focus-visible:ring-2 focus-visible:ring-primary/50 aria-[invalid=true]:border-danger">
+                </div>
+                <button type="submit" id="equipmentAvailabilitySubmit" class="rounded-xl border border-primary/40 bg-primary/10 px-3 py-2 text-xs font-bold text-primary transition hover:bg-primary/20 disabled:opacity-50">{{ __('analytics.equipment_availability_apply') }}</button>
+            </form>
+
+            <p id="equipmentAvailabilityFeedback" role="status" class="mt-3 min-h-5 text-sm font-medium text-(--text-soft)"></p>
+            <p id="equipmentAvailabilityError" role="alert" class="text-sm font-medium text-danger"></p>
+
+            <div id="equipmentAvailabilityResult" class="mt-4" aria-busy="true">
+                <div aria-hidden="true">
+                    <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+                        @for ($i = 0; $i < 4; $i++)
+                            <div class="h-28 animate-pulse rounded-3xl bg-(--surface-2)"></div>
+                        @endfor
+                    </div>
+                </div>
+            </div>
+        </section>
+
 <section class="mt-8 rounded-3xl border border-(--border) bg-(--surface) p-6">
     <h2 class="text-xs font-black uppercase tracking-wider text-(--text)">{{ __('analytics.reliability') }}</h2>
     <p class="mt-1 text-xs text-(--text-soft)">{{ __('analytics.measurement_coverage') }}</p>

@@ -29,6 +29,7 @@ import {
     destroyChart
 } from './charts.js';
 import { renderKPIs, renderOperationalMetrics } from './kpi.js';
+import { initEquipmentAvailability } from './equipment-availability.js';
 import { renderActivity, renderSummary } from './activity.js';
 
 class AnalyticsDashboard {
@@ -216,6 +217,9 @@ class AnalyticsDashboard {
 // Initialization
 export function init() {
     initExportActions();
+    // Independent of the dashboard statistics flow: loads once with the
+    // default range and reloads only on explicit submit (never on polling).
+    initEquipmentAvailability();
     if (document.getElementById("kpiPanel")) {
         new AnalyticsDashboard();
     }
