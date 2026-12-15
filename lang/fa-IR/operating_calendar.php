@@ -10,6 +10,7 @@ return [
     'search' => 'جستجو',
     'clear' => 'پاک کردن',
     'calendar' => 'تقویم',
+    'edit_details' => 'ویرایش جزئیات',
     'select_calendar' => 'یک تقویم انتخاب کنید',
     'select_calendar_required' => 'یک تقویم و تاریخ شروع اعتبار انتخاب کنید.',
     'effective_from' => 'معتبر از',

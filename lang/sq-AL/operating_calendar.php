@@ -10,6 +10,7 @@ return [
     'search' => 'Kërko',
     'clear' => 'Pastro',
     'calendar' => 'Kalendari',
+    'edit_details' => 'Ndrysho detajet',
     'select_calendar' => 'Zgjidhni një kalendar',
     'select_calendar_required' => 'Zgjidhni një kalendar dhe një datë efektive.',
     'effective_from' => 'Në fuqi nga',

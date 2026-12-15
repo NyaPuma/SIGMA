@@ -10,6 +10,7 @@ return [
     'search' => 'Axtar',
     'clear' => 'Təmizlə',
     'calendar' => 'Təqvim',
+    'edit_details' => 'Detalları redaktə et',
     'select_calendar' => 'Təqvim seçin',
     'select_calendar_required' => 'Təqvim və qüvvəyə minmə tarixini seçin.',
     'effective_from' => 'Qüvvəyə minmə tarixi',

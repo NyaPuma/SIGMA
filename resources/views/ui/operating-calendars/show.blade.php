@@ -9,7 +9,7 @@
     $monday = today()->startOfWeek(\Carbon\CarbonInterface::MONDAY);
 @endphp
 
-<x-ui.partials.page-header :title="$calendar->name" :subtitle="$calendar->description ?? ''" :badge="$calendar->timezone">
+<x-ui.partials.page-header :title="$calendar->name" :subtitle="$calendar->description ?? ''" :badge="$calendar->timezone" data-calendar-heading>
     <x-slot:actions>
         <x-ui.page-actions.group>
             <x-ui.page-actions.back-button :href="route('ui.operating-calendars.index')" :label="__('operating_calendar.title')" />
@@ -23,6 +23,7 @@
          class="space-y-6"
          data-calendar-id="{{ $calendar->id }}"
          data-url-active="{{ route('admin.operating-calendars.active', $calendar) }}"
+         data-url-metadata="{{ route('admin.operating-calendars.update', $calendar) }}"
          data-url-equipments="{{ url('/equipments') }}/__ID__/operating-calendar"
          data-active="{{ $calendar->active ? '1' : '0' }}"
          data-can-manage="{{ $canManage ? '1' : '0' }}">
@@ -40,6 +41,56 @@
                 </button>
             @endif
         </div>
+
+        {{-- Metadata: editable; the operating pattern stays in immutable revisions --}}
+        @if($canManage)
+            <div id="calendarMetadataSection" class="rounded-2xl border border-(--border) bg-(--surface) p-4 shadow-sm">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-(--text-soft)">{{ __('operating_calendar.calendar') }}</p>
+                        <p id="calendarMetadataName" class="mt-1 truncate text-sm font-bold text-(--text)">{{ $calendar->name }}</p>
+                        <p id="calendarMetadataDescription" class="mt-1 text-xs text-(--text-soft)">{{ $calendar->description ?: '—' }}</p>
+                    </div>
+                    <button type="button" id="btnEditCalendarMetadata"
+                            aria-expanded="false" aria-controls="calendarMetadataForm"
+                            class="rounded-xl border border-(--border) px-3 py-2 text-xs font-bold text-(--text) transition hover:bg-(--surface-2)">
+                        {{ __('operating_calendar.edit_details') }}
+                    </button>
+                </div>
+
+                <form id="calendarMetadataForm" class="mt-4 hidden space-y-3" novalidate
+                      data-msg-required="{{ __('common.this_field_is_required') }}"
+                      data-msg-saving="{{ __('ui.saving') }}"
+                      data-msg-saved="{{ __('ui.saved_success') }}"
+                      data-msg-error="{{ __('ui.save_error') }}">
+                    <div>
+                        <label for="calendarMetadataNameInput" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-(--text-soft)">{{ __('common.name') }}</label>
+                        <input id="calendarMetadataNameInput" name="name" type="text" required maxlength="120"
+                               value="{{ $calendar->name }}" aria-describedby="calendarMetadataNameError"
+                               class="w-full rounded-xl border border-(--border) bg-(--surface-2) px-3 py-2 text-xs text-(--text) outline-none focus:border-primary">
+                        <p id="calendarMetadataNameError" class="mt-1 hidden text-xs font-medium text-danger" role="alert"></p>
+                    </div>
+                    <div>
+                        <label for="calendarMetadataDescriptionInput" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-(--text-soft)">{{ __('common.description') }}</label>
+                        <textarea id="calendarMetadataDescriptionInput" name="description" rows="3" maxlength="1000"
+                                  aria-describedby="calendarMetadataDescriptionError"
+                                  class="w-full rounded-xl border border-(--border) bg-(--surface-2) px-3 py-2 text-xs text-(--text) outline-none focus:border-primary">{{ $calendar->description }}</textarea>
+                        <p id="calendarMetadataDescriptionError" class="mt-1 hidden text-xs font-medium text-danger" role="alert"></p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="submit" id="calendarMetadataSubmit"
+                                class="rounded-xl bg-primary px-4 py-2 text-xs font-black uppercase tracking-wider text-[var(--on-primary)] transition hover:opacity-90 disabled:opacity-50">
+                            {{ __('ui.save_changes') }}
+                        </button>
+                        <button type="button" id="calendarMetadataCancel"
+                                class="rounded-xl border border-(--border) px-4 py-2 text-xs font-bold text-(--text) transition hover:bg-(--surface-2)">
+                            {{ __('ui.cancel_edit') }}
+                        </button>
+                    </div>
+                </form>
+                <p id="calendarMetadataFeedback" class="mt-2 text-xs font-medium" role="status" aria-live="polite"></p>
+            </div>
+        @endif
 
         {{-- Revisions --}}
         <div class="rounded-2xl border border-(--border) bg-(--surface) p-4 shadow-sm">

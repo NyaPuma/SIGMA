@@ -10,6 +10,7 @@ return [
     'search' => 'Suchen',
     'clear' => 'Zurücksetzen',
     'calendar' => 'Kalender',
+    'edit_details' => 'Details bearbeiten',
     'select_calendar' => 'Kalender auswählen',
     'select_calendar_required' => 'Wählen Sie einen Kalender und ein Gültigkeitsdatum aus.',
     'effective_from' => 'Gültig ab',

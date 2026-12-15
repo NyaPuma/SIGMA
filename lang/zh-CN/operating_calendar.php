@@ -10,6 +10,7 @@ return [
     'search' => '搜索',
     'clear' => '清除',
     'calendar' => '日历',
+    'edit_details' => '编辑详情',
     'select_calendar' => '选择日历',
     'select_calendar_required' => '请选择日历和生效日期。',
     'effective_from' => '生效日期',

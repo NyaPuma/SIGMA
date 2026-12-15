@@ -10,6 +10,7 @@ return [
     'search' => 'Hae',
     'clear' => 'Tyhjennä',
     'calendar' => 'Kalenteri',
+    'edit_details' => 'Muokkaa tietoja',
     'select_calendar' => 'Valitse kalenteri',
     'select_calendar_required' => 'Valitse kalenteri ja voimaantulopäivä.',
     'effective_from' => 'Voimassa alkaen',

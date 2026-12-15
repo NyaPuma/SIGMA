@@ -10,6 +10,7 @@ return [
     'search' => 'חיפוש',
     'clear' => 'נקה',
     'calendar' => 'לוח שנה',
+    'edit_details' => 'עריכת הפרטים',
     'select_calendar' => 'בחר לוח שנה',
     'select_calendar_required' => 'בחר לוח שנה ותאריך תחילה.',
     'effective_from' => 'בתוקף מתאריך',

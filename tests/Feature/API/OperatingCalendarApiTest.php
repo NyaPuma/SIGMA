@@ -132,6 +132,111 @@ final class OperatingCalendarApiTest extends FeatureTestCase
             ->assertUnprocessable()->assertJsonValidationErrors('shifts');
     }
 
+    // --- metadata ---------------------------------------------------------
+
+    public function test_metadata_updates_do_not_touch_revisions_or_assignments(): void
+    {
+        $calendar = $this->calendar();
+        app(AssignOperatingCalendarAction::class)->execute($this->equipment, $calendar, '2026-01-01', $this->admin);
+
+        $calendar->load(['revisions.shifts', 'revisions.exceptions', 'assignments']);
+        $revision = $calendar->revisions->sole();
+        $assignment = $calendar->assignments->sole();
+        $revisionSnapshot = [
+            'id' => $revision->id,
+            'revision' => $revision->revision,
+            'timezone' => $revision->timezone,
+            'effective_from' => $revision->effective_from->toDateString(),
+            'shifts' => $revision->shifts->map(fn ($shift): array => [$shift->weekday, $shift->start_time, $shift->end_time])->all(),
+            'exceptions' => $revision->exceptions->count(),
+        ];
+        $assignmentSnapshot = [$assignment->id, $assignment->equipment_id, $assignment->effective_from->toDateString()];
+
+        $this->as($this->admin)
+            ->patchJson("/admin/operating-calendars/{$calendar->id}", [
+                'name' => 'Factory Operating Schedule',
+                'description' => 'Standard operating hours for the main production facility.',
+            ])
+            ->assertOk()
+            ->assertJsonPath('calendar.name', 'Factory Operating Schedule')
+            ->assertJsonPath('calendar.description', 'Standard operating hours for the main production facility.');
+
+        $fresh = $calendar->fresh();
+        $this->assertSame('Factory Operating Schedule', $fresh->name);
+        $this->assertSame('Standard operating hours for the main production facility.', $fresh->description);
+        $this->assertSame('UTC', $fresh->timezone);
+        $this->assertSame($calendar->current_revision, $fresh->current_revision);
+        $this->assertSame(1, $fresh->revisions()->count());
+
+        $reloaded = $fresh->load(['revisions.shifts', 'revisions.exceptions', 'assignments']);
+        $this->assertSame($revisionSnapshot, [
+            'id' => $reloaded->revisions->sole()->id,
+            'revision' => $reloaded->revisions->sole()->revision,
+            'timezone' => $reloaded->revisions->sole()->timezone,
+            'effective_from' => $reloaded->revisions->sole()->effective_from->toDateString(),
+            'shifts' => $reloaded->revisions->sole()->shifts->map(fn ($shift): array => [$shift->weekday, $shift->start_time, $shift->end_time])->all(),
+            'exceptions' => $reloaded->revisions->sole()->exceptions->count(),
+        ]);
+        $this->assertSame($assignmentSnapshot, [
+            $reloaded->assignments->sole()->id,
+            $reloaded->assignments->sole()->equipment_id,
+            $reloaded->assignments->sole()->effective_from->toDateString(),
+        ]);
+    }
+
+    public function test_an_empty_description_is_cleared_to_null(): void
+    {
+        $calendar = $this->calendar();
+        $calendar->update(['description' => 'Temporary']);
+
+        $this->as($this->admin)
+            ->patchJson("/admin/operating-calendars/{$calendar->id}", ['description' => ''])
+            ->assertOk()
+            ->assertJsonPath('calendar.description', null);
+
+        $this->assertNull($calendar->fresh()->description);
+
+        $this->as($this->admin)
+            ->patchJson("/admin/operating-calendars/{$calendar->id}", ['description' => '   '])
+            ->assertOk()
+            ->assertJsonPath('calendar.description', null);
+
+        $this->assertNull($calendar->fresh()->description);
+    }
+
+    public function test_invalid_metadata_is_rejected(): void
+    {
+        $calendar = $this->calendar();
+
+        $this->as($this->admin)
+            ->patchJson("/admin/operating-calendars/{$calendar->id}", ['name' => ['array']])
+            ->assertUnprocessable()->assertJsonValidationErrors('name');
+
+        $this->as($this->admin)
+            ->patchJson("/admin/operating-calendars/{$calendar->id}", ['name' => str_repeat('a', 121)])
+            ->assertUnprocessable()->assertJsonValidationErrors('name');
+
+        $this->as($this->admin)
+            ->patchJson("/admin/operating-calendars/{$calendar->id}", ['description' => str_repeat('a', 1001)])
+            ->assertUnprocessable()->assertJsonValidationErrors('description');
+
+        $this->assertSame('Plant', $calendar->fresh()->name);
+    }
+
+    public function test_metadata_updates_are_restricted_to_administrators(): void
+    {
+        $technician = $this->createTechnician();
+        $operator = $this->createRegularUser();
+        $calendar = $this->calendar();
+
+        $this->as($technician)->patchJson("/admin/operating-calendars/{$calendar->id}", ['name' => 'Nope'])->assertForbidden();
+        $this->as($operator)->patchJson("/admin/operating-calendars/{$calendar->id}", ['name' => 'Nope'])->assertForbidden();
+        $this->flushHeaders();
+        $this->patchJson("/admin/operating-calendars/{$calendar->id}", ['name' => 'Nope'])->assertUnauthorized();
+
+        $this->assertSame('Plant', $calendar->fresh()->name);
+    }
+
     // --- authorization ----------------------------------------------------
 
     public function test_a_technician_can_read_but_not_manage(): void

@@ -165,4 +165,51 @@ final class OperatingCalendarUiTest extends FeatureTestCase
             ->assertOk()
             ->assertSee('Hydraulic press');
     }
+
+    public function test_an_administrator_sees_prefilled_metadata_editing_controls(): void
+    {
+        $calendar = $this->calendar();
+        $calendar->update(['description' => 'Standard operating hours']);
+
+        $this->as($this->admin)->get("/ui/admin/operating-calendars/{$calendar->id}")
+            ->assertOk()
+            ->assertSee('id="calendarMetadataSection"', false)
+            ->assertSee('id="btnEditCalendarMetadata"', false)
+            ->assertSee('id="calendarMetadataForm"', false)
+            ->assertSee('id="calendarMetadataSubmit"', false)
+            ->assertSee('id="calendarMetadataCancel"', false)
+            ->assertSee('id="calendarMetadataFeedback"', false)
+            ->assertSee('id="calendarMetadataName"', false)
+            ->assertSee('id="calendarMetadataDescription"', false)
+            ->assertSee('data-calendar-heading', false)
+            ->assertSee('id="calendarMetadataNameInput"', false)
+            ->assertSee('value="Plant schedule"', false)
+            ->assertSee('id="calendarMetadataDescriptionInput"', false)
+            ->assertSee('Standard operating hours')
+            ->assertSee('data-url-metadata="'.route('admin.operating-calendars.update', $calendar).'"', false);
+    }
+
+    public function test_technicians_see_metadata_read_only(): void
+    {
+        $technician = $this->createTechnician();
+        $calendar = $this->calendar();
+        $calendar->update(['description' => 'Standard operating hours']);
+
+        $this->as($technician)->get("/ui/admin/operating-calendars/{$calendar->id}")
+            ->assertOk()
+            ->assertSee('Plant schedule')
+            ->assertSee('Standard operating hours')
+            ->assertDontSee('id="btnEditCalendarMetadata"', false)
+            ->assertDontSee('id="calendarMetadataForm"', false);
+    }
+
+    public function test_operators_and_guests_cannot_open_the_detail_page(): void
+    {
+        $operator = $this->createRegularUser();
+        $calendar = $this->calendar();
+
+        $this->as($operator)->get("/ui/admin/operating-calendars/{$calendar->id}")->assertForbidden();
+        $this->flushHeaders();
+        $this->get("/ui/admin/operating-calendars/{$calendar->id}")->assertRedirect('/ui/login');
+    }
 }

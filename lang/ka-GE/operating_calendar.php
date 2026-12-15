@@ -10,6 +10,7 @@ return [
     'search' => 'ძებნა',
     'clear' => 'გასუფთავება',
     'calendar' => 'კალენდარი',
+    'edit_details' => 'დეტალების რედაქტირება',
     'select_calendar' => 'აირჩიეთ კალენდარი',
     'select_calendar_required' => 'აირჩიეთ კალენდარი და მოქმედების დაწყების თარიღი.',
     'effective_from' => 'მოქმედებს თარიღიდან',

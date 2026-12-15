@@ -10,6 +10,7 @@ return [
     'search' => 'Ieškoti',
     'clear' => 'Išvalyti',
     'calendar' => 'Kalendorius',
+    'edit_details' => 'Redaguoti informaciją',
     'select_calendar' => 'Pasirinkite kalendorių',
     'select_calendar_required' => 'Pasirinkite kalendorių ir įsigaliojimo datą.',
     'effective_from' => 'Įsigalioja nuo',

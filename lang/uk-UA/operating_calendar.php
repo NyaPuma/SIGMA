@@ -10,6 +10,7 @@ return [
     'search' => 'Пошук',
     'clear' => 'Очистити',
     'calendar' => 'Календар',
+    'edit_details' => 'Редагувати відомості',
     'select_calendar' => 'Виберіть календар',
     'select_calendar_required' => 'Виберіть календар і дату набрання чинності.',
     'effective_from' => 'Діє з',

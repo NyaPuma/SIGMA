@@ -10,6 +10,7 @@ return [
     'search' => 'Sichen',
     'clear' => 'Läschen',
     'calendar' => 'Kalenner',
+    'edit_details' => 'Detailer änneren',
     'select_calendar' => 'Wielt e Kalenner',
     'select_calendar_required' => 'Wielt e Kalenner an en Gültegkeetsdatum.',
     'effective_from' => 'Gülteg ab',

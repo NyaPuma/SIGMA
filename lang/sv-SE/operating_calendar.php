@@ -10,6 +10,7 @@ return [
     'search' => 'Sök',
     'clear' => 'Rensa',
     'calendar' => 'Kalender',
+    'edit_details' => 'Redigera uppgifter',
     'select_calendar' => 'Välj en kalender',
     'select_calendar_required' => 'Välj en kalender och ett ikraftträdandedatum.',
     'effective_from' => 'Gäller från',

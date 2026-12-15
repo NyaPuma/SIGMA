@@ -10,6 +10,7 @@ return [
     'search' => 'Leita',
     'clear' => 'Hreinsa',
     'calendar' => 'Dagatal',
+    'edit_details' => 'Breyta upplýsingum',
     'select_calendar' => 'Veldu dagatal',
     'select_calendar_required' => 'Veldu dagatal og gildistökudag.',
     'effective_from' => 'Gildir frá',

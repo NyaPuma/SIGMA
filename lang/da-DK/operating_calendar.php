@@ -10,6 +10,7 @@ return [
     'search' => 'Søg',
     'clear' => 'Ryd',
     'calendar' => 'Kalender',
+    'edit_details' => 'Rediger detaljer',
     'select_calendar' => 'Vælg en kalender',
     'select_calendar_required' => 'Vælg en kalender og en ikrafttrædelsesdato.',
     'effective_from' => 'Gældende fra',
