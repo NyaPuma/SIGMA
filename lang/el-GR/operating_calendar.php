@@ -10,6 +10,7 @@ return [
     'search' => 'Αναζήτηση',
     'clear' => 'Καθαρισμός',
     'calendar' => 'Ημερολόγιο',
+    'edit_details' => 'Επεξεργασία λεπτομερειών',
     'select_calendar' => 'Επιλέξτε ημερολόγιο',
     'select_calendar_required' => 'Επιλέξτε ημερολόγιο και ημερομηνία έναρξης ισχύος.',
     'effective_from' => 'Ισχύει από',

@@ -10,6 +10,7 @@ return [
     'search' => 'Tìm kiếm',
     'clear' => 'Xóa',
     'calendar' => 'Lịch',
+    'edit_details' => 'Chỉnh sửa chi tiết',
     'select_calendar' => 'Chọn lịch',
     'select_calendar_required' => 'Chọn lịch và ngày có hiệu lực.',
     'effective_from' => 'Có hiệu lực từ',

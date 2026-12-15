@@ -10,6 +10,7 @@ return [
     'search' => 'Cari',
     'clear' => 'Kosongkan',
     'calendar' => 'Kalendar',
+    'edit_details' => 'Sunting butiran',
     'select_calendar' => 'Pilih kalendar',
     'select_calendar_required' => 'Pilih kalendar dan tarikh berkuat kuasa.',
     'effective_from' => 'Berkuat kuasa mulai',

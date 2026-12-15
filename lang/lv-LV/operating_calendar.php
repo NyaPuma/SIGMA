@@ -10,6 +10,7 @@ return [
     'search' => 'Meklēt',
     'clear' => 'Notīrīt',
     'calendar' => 'Kalendārs',
+    'edit_details' => 'Rediģēt informāciju',
     'select_calendar' => 'Atlasiet kalendāru',
     'select_calendar_required' => 'Atlasiet kalendāru un spēkā stāšanās datumu.',
     'effective_from' => 'Spēkā no',

@@ -10,6 +10,7 @@ return [
     'search' => 'Փնտրել',
     'clear' => 'Մաքրել',
     'calendar' => 'Օրացույց',
+    'edit_details' => 'Խմբագրել մանրամասները',
     'select_calendar' => 'Ընտրեք օրացույց',
     'select_calendar_required' => 'Ընտրեք օրացույց և ուժի մեջ մտնելու ամսաթիվ։',
     'effective_from' => 'Ուժի մեջ է՝',

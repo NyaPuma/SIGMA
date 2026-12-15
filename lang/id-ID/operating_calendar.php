@@ -10,6 +10,7 @@ return [
     'search' => 'Cari',
     'clear' => 'Bersihkan',
     'calendar' => 'Kalender',
+    'edit_details' => 'Edit detail',
     'select_calendar' => 'Pilih kalender',
     'select_calendar_required' => 'Pilih kalender dan tanggal mulai berlaku.',
     'effective_from' => 'Berlaku mulai',

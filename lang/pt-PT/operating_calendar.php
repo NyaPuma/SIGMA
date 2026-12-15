@@ -10,6 +10,7 @@ return [
     'search' => 'Pesquisar',
     'clear' => 'Limpar',
     'calendar' => 'Calendário',
+    'edit_details' => 'Editar detalhes',
     'select_calendar' => 'Selecionar um calendário',
     'select_calendar_required' => 'Selecione um calendário e uma data de início.',
     'effective_from' => 'Efetivo a partir de',

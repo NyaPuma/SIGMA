@@ -10,6 +10,7 @@ return [
     'search' => 'ค้นหา',
     'clear' => 'ล้าง',
     'calendar' => 'ปฏิทิน',
+    'edit_details' => 'แก้ไขรายละเอียด',
     'select_calendar' => 'เลือกปฏิทิน',
     'select_calendar_required' => 'เลือกปฏิทินและวันที่มีผลบังคับใช้',
     'effective_from' => 'มีผลตั้งแต่',

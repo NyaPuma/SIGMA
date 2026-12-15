@@ -10,6 +10,7 @@ return [
     'search' => 'Ara',
     'clear' => 'Temizle',
     'calendar' => 'Takvim',
+    'edit_details' => 'Ayrıntıları düzenle',
     'select_calendar' => 'Bir takvim seçin',
     'select_calendar_required' => 'Bir takvim ve geçerlilik tarihi seçin.',
     'effective_from' => 'Geçerlilik başlangıcı',

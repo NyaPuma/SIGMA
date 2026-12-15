@@ -10,6 +10,7 @@ return [
     'search' => 'Pretraži',
     'clear' => 'Očisti',
     'calendar' => 'Kalendar',
+    'edit_details' => 'Uredi pojedinosti',
     'select_calendar' => 'Odaberite kalendar',
     'select_calendar_required' => 'Odaberite kalendar i datum stupanja na snagu.',
     'effective_from' => 'Vrijedi od',

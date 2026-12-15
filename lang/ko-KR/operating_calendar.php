@@ -10,6 +10,7 @@ return [
     'search' => '검색',
     'clear' => '지우기',
     'calendar' => '캘린더',
+    'edit_details' => '세부 정보 수정',
     'select_calendar' => '캘린더 선택',
     'select_calendar_required' => '캘린더와 적용 시작일을 선택하세요.',
     'effective_from' => '적용 시작일',

@@ -10,6 +10,7 @@ return [
     'search' => 'Søk',
     'clear' => 'Tøm',
     'calendar' => 'Kalender',
+    'edit_details' => 'Rediger detaljer',
     'select_calendar' => 'Velg en kalender',
     'select_calendar_required' => 'Velg en kalender og en ikrafttredelsesdato.',
     'effective_from' => 'Gyldig fra',

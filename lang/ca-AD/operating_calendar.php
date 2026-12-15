@@ -10,6 +10,7 @@ return [
     'search' => 'Cerca',
     'clear' => 'Neteja',
     'calendar' => 'Calendari',
+    'edit_details' => 'Edita els detalls',
     'select_calendar' => 'Seleccioneu un calendari',
     'select_calendar_required' => 'Seleccioneu un calendari i una data d\'entrada en vigor.',
     'effective_from' => 'En vigor des de',

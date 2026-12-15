@@ -10,6 +10,7 @@ return [
     'search' => 'Keresés',
     'clear' => 'Törlés',
     'calendar' => 'Naptár',
+    'edit_details' => 'Részletek szerkesztése',
     'select_calendar' => 'Válasszon naptárat',
     'select_calendar_required' => 'Válasszon naptárat és hatályba lépési dátumot.',
     'effective_from' => 'Hatályos ettől',

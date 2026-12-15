@@ -10,6 +10,7 @@ return [
     'search' => 'بحث',
     'clear' => 'مسح',
     'calendar' => 'التقويم',
+    'edit_details' => 'تعديل التفاصيل',
     'select_calendar' => 'اختر تقويمًا',
     'select_calendar_required' => 'اختر تقويمًا وتاريخ السريان.',
     'effective_from' => 'ساري من',

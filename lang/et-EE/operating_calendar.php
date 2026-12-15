@@ -10,6 +10,7 @@ return [
     'search' => 'Otsi',
     'clear' => 'Tühjenda',
     'calendar' => 'Kalender',
+    'edit_details' => 'Muuda üksikasju',
     'select_calendar' => 'Valige kalender',
     'select_calendar_required' => 'Valige kalender ja jõustumiskuupäev.',
     'effective_from' => 'Kehtib alates',

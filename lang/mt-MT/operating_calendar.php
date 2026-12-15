@@ -10,6 +10,7 @@ return [
     'search' => 'Fittex',
     'clear' => 'Ħassar',
     'calendar' => 'Kalendarju',
+    'edit_details' => 'Editja d-dettalji',
     'select_calendar' => 'Agħżel kalendarju',
     'select_calendar_required' => 'Agħżel kalendarju u data effettiva.',
     'effective_from' => 'Effettiv minn',

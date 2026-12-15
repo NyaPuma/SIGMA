@@ -10,6 +10,7 @@ return [
     'search' => 'Hledat',
     'clear' => 'Vymazat',
     'calendar' => 'Kalendář',
+    'edit_details' => 'Upravit podrobnosti',
     'select_calendar' => 'Vyberte kalendář',
     'select_calendar_required' => 'Vyberte kalendář a datum účinnosti.',
     'effective_from' => 'Platné od',

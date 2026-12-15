@@ -10,6 +10,7 @@ return [
     'search' => '検索',
     'clear' => 'クリア',
     'calendar' => 'カレンダー',
+    'edit_details' => '詳細を編集',
     'select_calendar' => 'カレンダーを選択',
     'select_calendar_required' => 'カレンダーと適用開始日を選択してください。',
     'effective_from' => '適用開始日',

@@ -10,6 +10,7 @@ return [
     'search' => 'Caută',
     'clear' => 'Golește',
     'calendar' => 'Calendar',
+    'edit_details' => 'Editează detaliile',
     'select_calendar' => 'Selectați un calendar',
     'select_calendar_required' => 'Selectați un calendar și o dată de intrare în vigoare.',
     'effective_from' => 'În vigoare de la',

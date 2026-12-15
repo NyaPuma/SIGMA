@@ -10,6 +10,7 @@ return [
     'search' => 'Search',
     'clear' => 'Clear',
     'calendar' => 'Calendar',
+    'edit_details' => 'Edit details',
     'select_calendar' => 'Select a calendar',
     'select_calendar_required' => 'Select a calendar and an effective date.',
     'effective_from' => 'Effective from',

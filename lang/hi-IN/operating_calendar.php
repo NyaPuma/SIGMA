@@ -10,6 +10,7 @@ return [
     'search' => 'खोजें',
     'clear' => 'साफ़ करें',
     'calendar' => 'कैलेंडर',
+    'edit_details' => 'विवरण संपादित करें',
     'select_calendar' => 'एक कैलेंडर चुनें',
     'select_calendar_required' => 'एक कैलेंडर और प्रभावी तिथि चुनें।',
     'effective_from' => 'प्रभावी तिथि',
