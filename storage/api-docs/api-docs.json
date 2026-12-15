@@ -695,6 +695,62 @@
                 ]
             }
         },
+        "/equipments/{equipment}/availability": {
+            "get": {
+                "tags": [
+                    "Equipment"
+                ],
+                "summary": "Calculate equipment availability for a date range",
+                "operationId": "2354aca7439c54a76cd714f23df14725",
+                "parameters": [
+                    {
+                        "name": "equipment",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "from",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "to",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Availability status, planned/downtime/available minutes, percentage (null unless calculated) and intervals"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "422": {
+                        "description": "Invalid or too large range"
+                    }
+                },
+                "security": [
+                    {
+                        "X-Auth-Token": []
+                    },
+                    {
+                        "BearerAuth": []
+                    }
+                ]
+            }
+        },
         "/equipments/{equipment}/meter-readings": {
             "get": {
                 "tags": [

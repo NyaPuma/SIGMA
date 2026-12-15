@@ -89,7 +89,7 @@ Tickets are system-generated with no reporter (the schema allows it, like public
 - `equipment_operating_calendar_assignments` are effective-dated: a new assignment closes the previous one the day before it starts; no two assignments overlap.
 - `EquipmentOperatingScheduleResolver` returns planned minutes, merged half-open intervals and explicit unconfigured gaps for a bounded range (400 days), converting local times to UTC through the IANA database (DST aware).
 - Equipment without an assignment is **unconfigured**, never 0 minutes and never 24/7.
-- Availability percentages are not calculated: they require combining this planned time with the actual downtime events.
+- Availability percentages combine this planned time with actual downtime in `equipment_downtime_periods` (see "Equipment availability calculation" below).
 
 ## Usage-based preventive maintenance (operating hours / cycles)
 
@@ -163,5 +163,21 @@ Downtime is tracked explicitly and separately from the ticket lifecycle:
 - **One active period per equipment**: `active_equipment_id` is unique while active and NULL after restoration, which is portable to SQLite and MySQL and safe under concurrency (the ticket row is locked and the unique index is the final guarantee).
 - **Starting** requires a corrective ticket with equipment (preventive, cancelled and rejected tickets are refused), a non-future time, and records the authenticated user. **Restoring** is its own explicit operation - closing a ticket never restores service, and a ticket cannot be closed or cancelled while its equipment has an active downtime.
 - Authorization: administrators, or the technician assigned to the ticket (`TicketPolicy::manageDowntime`); reading follows normal ticket access.
-- This phase provides the downtime data source; availability percentages and OEE are not calculated.
+- This phase provides the downtime data source; OEE is not calculated (availability is calculated below).
+
+---
+
+## Equipment availability calculation
+
+- **Formula:** `Availability (%) = ((Planned Operating Minutes - Downtime During Planned Operating Minutes) / Planned Operating Minutes) * 100`, rounded to two decimal places. The denominator is the time the equipment was actually scheduled to operate (resolver intervals), **not** the total elapsed calendar time. Example: 8 scheduled hours with 1 hour of downtime inside them is 87.5%.
+- **Planned time** comes solely from `EquipmentOperatingScheduleResolver` (UTC half-open `[start, end)` intervals, 400-day maximum). **Downtime** comes solely from `equipment_downtime_periods.started_at`/`restored_at` (maintenance connection) - never ticket timestamps, `created_at`/`updated_at`, or event `recorded_at`.
+- Downtime intervals are clipped to the requested range and merged (historical periods may overlap, and overlapping/adjacent periods are counted once), then intersected with the planned intervals. Only the intersection deducts: downtime outside scheduled operation (for example on a non-operating day) does not reduce availability, and a configured non-operating day contributes zero planned minutes, which is not the same as an unconfigured day.
+- **Active downtime** (`restored_at` is null) is capped at the earliest of the requested range end and the current time: it is never counted into future time, and a period starting after the requested range is excluded.
+- **Calculation statuses** (`availability_status`, with `availability_percentage` null unless `calculated`):
+  - `not_configured` - no assignment covers the range; planned and available minutes are 0.
+  - `partially_configured` - part of the range is uncovered; known planned/downtime minutes and `unconfigured_intervals` are preserved, but no percentage is manufactured from incomplete coverage.
+  - `no_planned_time` - the range is fully configured but contains zero planned minutes; the percentage is null, never 100%.
+  - `calculated` - the range is fully configured with positive planned minutes.
+- **Endpoint:** `GET /equipments/{equipment}/availability?from=YYYY-MM-DD&to=YYYY-MM-DD` (name `equipments.availability.preview`), inside the authenticated web group and re-authorized with `EquipmentPolicy::view` on every request (administrators and technicians only; operators get 403, guests are unauthenticated). It accepts no client-supplied intervals or downtime values; all figures come from trusted database records, and the calculation is read-only.
+- Availability is not reliability, MTTR, MTBF, resolution lead time, or platform uptime, and it is not OEE (at most one possible OEE component); no OEE is implemented.
 

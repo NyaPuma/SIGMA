@@ -7,6 +7,7 @@ use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\AuditController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\EquipmentAvailabilityController;
 use App\Http\Controllers\EquipmentMeterReadingController;
 use App\Http\Controllers\EquipmentOperatingCalendarController;
 use App\Http\Controllers\EquipmentOperatingScheduleController;
@@ -281,6 +282,8 @@ Route::middleware(['custom.auth'])->group(function () {
         ->middleware('rate.limit:30,1');
     Route::get('/equipments/{equipment}/operating-schedule', [EquipmentOperatingScheduleController::class, 'preview'])
         ->name('equipments.operating-schedule.preview');
+    Route::get('/equipments/{equipment}/availability', [EquipmentAvailabilityController::class, 'preview'])
+        ->name('equipments.availability.preview');
 
     // --- Operating calendars (administrative pages) ---
     Route::get('/ui/admin/operating-calendars', [OperatingCalendarUiController::class, 'index'])->name('ui.operating-calendars.index');
