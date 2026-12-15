@@ -52,6 +52,10 @@ final class AnalyticsEquipmentAvailabilityUiTest extends FeatureTestCase
             ->assertSee('for="equipmentAvailabilityTo"', false)
             // The section exists outside the reliability panel it must survive.
             ->assertSee('id="reliabilityPanel"', false)
+            // The reliability table serial header resolves its translation
+            // (a missing key would leak the literal "equipment.serial").
+            ->assertSee('Serial Number')
+            ->assertDontSee('equipment.serial', false)
             // The platform availability KPI is still present and unchanged.
             ->assertSee('id="metricAvailability"', false)
             ->assertSee('99.9%', false)

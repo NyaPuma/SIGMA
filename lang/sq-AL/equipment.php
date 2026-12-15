@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Disponueshmëria nuk mund të llogaritet sepse intervali i zgjedhur përmban periudha pa kalendar pune. Vlerat e njohura tregohen më poshtë.',
     'availability_no_planned_time_explanation' => 'Intervali i zgjedhur është konfiguruar plotësisht, por nuk ka kohë pune të planifikuar, kështu që disponueshmëria nuk mund të llogaritet.',
     'availability_calculated' => 'Disponueshmëria e llogaritur',
+    'meter_type' => 'Lloji i matësit',
+    'reading' => 'Leximi',
 ];

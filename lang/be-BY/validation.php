@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Колькасць павінна быць дадатным цэлым лікам.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Значэнне павінна быць дадатным лікам не больш чым з двума знакамі пасля коскі (цэлыя лікі для цыклаў).',
     'the_date_range_cannot_exceed_400_days' => 'Дыяпазон дат не можа перавышаць 400 дзён.',
+    'the_timezone_is_not_valid' => 'Часавы пояс недапушчальны.',
+    'the_operating_interval_is_not_valid' => 'Інтэрвал працы недапушчальны.',
+    'the_weekday_is_not_valid' => 'Дзень тыдня недапушчальны.',
+    'the_operating_intervals_overlap' => 'Інтэрвалы працы перакрываюцца.',
+    'the_exception_date_is_not_valid' => 'Дата выключэння недапушчальная.',
+    'a_special_date_needs_at_least_one_interval' => 'Спецыяльнай даце патрэбны хаця б адзін інтэрвал.',
+    'the_operating_calendar_is_not_available' => 'Графік працы недаступны.',
+    'there_is_already_an_assignment_on_that_date' => 'На гэтую дату ўжо ёсць прызначэнне.',
 ];

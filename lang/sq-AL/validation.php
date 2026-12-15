@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Sasia duhet të jetë një numër i plotë pozitiv.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Vlera duhet të jetë një numër pozitiv me më së shumti dy dhjetore (numra të plotë për ciklet).',
     'the_date_range_cannot_exceed_400_days' => 'Intervali i datave nuk mund të kalojë 400 ditë.',
+    'the_timezone_is_not_valid' => 'Zona orare nuk është e vlefshme.',
+    'the_operating_interval_is_not_valid' => 'Intervali i funksionimit nuk është i vlefshëm.',
+    'the_weekday_is_not_valid' => 'Dita e javës nuk është e vlefshme.',
+    'the_operating_intervals_overlap' => 'Intervalet e funksionimit mbivendosen.',
+    'the_exception_date_is_not_valid' => 'Data e përjashtimit nuk është e vlefshme.',
+    'a_special_date_needs_at_least_one_interval' => 'Një datë e veçantë ka nevojë për të paktën një interval.',
+    'the_operating_calendar_is_not_available' => 'Kalendari i funksionimit nuk është i disponueshëm.',
+    'there_is_already_an_assignment_on_that_date' => 'Ekziston tashmë një caktim në atë datë.',
 ];

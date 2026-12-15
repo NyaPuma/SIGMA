@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Dostupnost se ne može izračunati jer odabrani raspon sadrži periode bez radnog kalendara. Poznati podaci prikazani su u nastavku.',
     'availability_no_planned_time_explanation' => 'Odabrani raspon je u potpunosti konfigurisan, ali nema planiranog radnog vremena, pa se dostupnost ne može izračunati.',
     'availability_calculated' => 'Dostupnost je izračunata',
+    'meter_type' => 'Tip mjerača',
+    'reading' => 'Očitanje',
 ];

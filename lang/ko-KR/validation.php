@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => '수량은 양의 정수여야 합니다.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => '값은 양수여야 하며 소수점 이하 최대 두 자리까지 허용됩니다(사이클은 정수).',
     'the_date_range_cannot_exceed_400_days' => '날짜 범위는 400일을 초과할 수 없습니다.',
+    'the_timezone_is_not_valid' => '시간대가 올바르지 않습니다.',
+    'the_operating_interval_is_not_valid' => '운영 구간이 올바르지 않습니다.',
+    'the_weekday_is_not_valid' => '요일이 올바르지 않습니다.',
+    'the_operating_intervals_overlap' => '운영 구간이 겹칩니다.',
+    'the_exception_date_is_not_valid' => '예외 날짜가 올바르지 않습니다.',
+    'a_special_date_needs_at_least_one_interval' => '특별한 날짜에는 최소 하나의 구간이 필요합니다.',
+    'the_operating_calendar_is_not_available' => '운영 캘린더를 사용할 수 없습니다.',
+    'there_is_already_an_assignment_on_that_date' => '해당 날짜에 이미 배정이 있습니다.',
 ];

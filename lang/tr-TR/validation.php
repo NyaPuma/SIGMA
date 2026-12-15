@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Miktar pozitif bir tam sayı olmalıdır.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Değer en fazla iki ondalık basamaklı pozitif bir sayı olmalıdır (döngüler için tam sayı).',
     'the_date_range_cannot_exceed_400_days' => 'Tarih aralığı 400 günü aşamaz.',
+    'the_timezone_is_not_valid' => 'Saat dilimi geçerli değil.',
+    'the_operating_interval_is_not_valid' => 'Çalışma aralığı geçerli değil.',
+    'the_weekday_is_not_valid' => 'Haftanın günü geçerli değil.',
+    'the_operating_intervals_overlap' => 'Çalışma aralıkları çakışıyor.',
+    'the_exception_date_is_not_valid' => 'İstisna tarihi geçerli değil.',
+    'a_special_date_needs_at_least_one_interval' => 'Özel bir tarih için en az bir aralık gerekir.',
+    'the_operating_calendar_is_not_available' => 'Çalışma takvimi kullanılamıyor.',
+    'there_is_already_an_assignment_on_that_date' => 'O tarihte zaten bir atama var.',
 ];

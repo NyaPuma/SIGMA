@@ -82,7 +82,7 @@
             <thead class="text-[10px] uppercase tracking-wider text-(--text-soft)">
                 <tr>
                     <th scope="col" class="px-3 py-2 text-left">{{ __('equipment.equipment') }}</th>
-                    <th scope="col" class="px-3 py-2 text-left">{{ __('equipment.serial') }}</th>
+                    <th scope="col" class="px-3 py-2 text-left">{{ __('equipment.serial_number') }}</th>
                     <th scope="col" class="px-3 py-2 text-right">{{ __('analytics.failures') }}</th>
                     <th scope="col" class="px-3 py-2 text-right">{{ __('analytics.intervals') }}</th>
                     <th scope="col" class="px-3 py-2 text-right">{{ __('analytics.mtbf') }}</th>

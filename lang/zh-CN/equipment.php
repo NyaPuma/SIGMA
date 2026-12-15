@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => '由于所选范围包含没有运行日历的期间，无法计算可用性。已知值如下所示。',
     'availability_no_planned_time_explanation' => '所选范围已完全配置，但没有计划运行时间，因此无法计算可用性。',
     'availability_calculated' => '可用性已计算',
+    'meter_type' => '电表类型',
+    'reading' => '读数',
 ];

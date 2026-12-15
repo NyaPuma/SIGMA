@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Seçilen aralık, çalışma takvimi olmayan dönemler içerdiği için kullanılabilirlik hesaplanamaz. Bilinen değerler aşağıda gösterilmektedir.',
     'availability_no_planned_time_explanation' => 'Seçilen aralık tamamen yapılandırılmıştır ancak planlanan çalışma süresine sahip değildir, bu nedenle kullanılabilirlik hesaplanamaz.',
     'availability_calculated' => 'Kullanılabilirlik hesaplandı',
+    'meter_type' => 'Sayaç türü',
+    'reading' => 'Okuma',
 ];

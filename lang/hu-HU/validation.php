@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'A mennyiségnek pozitív egész számnak kell lennie.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Az értéknek pozitív számnak kell lennie legfeljebb két tizedesjeggyel (ciklusoknál egész szám).',
     'the_date_range_cannot_exceed_400_days' => 'A dátumtartomány nem haladhatja meg a 400 napot.',
+    'the_timezone_is_not_valid' => 'Az időzóna érvénytelen.',
+    'the_operating_interval_is_not_valid' => 'Az üzemelési időszak érvénytelen.',
+    'the_weekday_is_not_valid' => 'A hét napja érvénytelen.',
+    'the_operating_intervals_overlap' => 'Az üzemelési időszakok átfedik egymást.',
+    'the_exception_date_is_not_valid' => 'A kivétel dátuma érvénytelen.',
+    'a_special_date_needs_at_least_one_interval' => 'Egy különleges dátumhoz legalább egy időszak szükséges.',
+    'the_operating_calendar_is_not_available' => 'Az üzemelési naptár nem érhető el.',
+    'there_is_already_an_assignment_on_that_date' => 'Erre a dátumra már van hozzárendelés.',
 ];

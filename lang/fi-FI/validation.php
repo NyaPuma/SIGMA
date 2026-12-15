@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Määrän on oltava positiivinen kokonaisluku.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Arvon on oltava positiivinen luku, jossa on enintään kaksi desimaalia (kokonaislukuja jaksoille).',
     'the_date_range_cannot_exceed_400_days' => 'Päivämääräväli ei voi ylittää 400 päivää.',
+    'the_timezone_is_not_valid' => 'Aikavyöhyke ei kelpaa.',
+    'the_operating_interval_is_not_valid' => 'Käyttöaika ei kelpaa.',
+    'the_weekday_is_not_valid' => 'Viikonpäivä ei kelpaa.',
+    'the_operating_intervals_overlap' => 'Käyttöajat ovat päällekkäisiä.',
+    'the_exception_date_is_not_valid' => 'Poikkeuspäivämäärä ei kelpaa.',
+    'a_special_date_needs_at_least_one_interval' => 'Erityispäivämäärä tarvitsee vähintään yhden aikavälin.',
+    'the_operating_calendar_is_not_available' => 'Käyttöaikalenteri ei ole käytettävissä.',
+    'there_is_already_an_assignment_on_that_date' => 'Tälle päivämäärälle on jo määräys.',
 ];

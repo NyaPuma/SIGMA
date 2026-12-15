@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'D\'Disponibilitéit kann net berechent ginn, well de gewielte Beräich Perioden ouni Betribsplang enthält. Déi bekannt Wäerter ginn ënnendrënner ugewisen.',
     'availability_no_planned_time_explanation' => 'De gewielte Beräich ass komplett konfiguréiert, awer huet keng geplangte Betribszäit, dofir kann d\'Disponibilitéit net berechent ginn.',
     'availability_calculated' => 'Disponibilitéit berechent',
+    'meter_type' => 'Meter Typ',
+    'reading' => 'Ofliesen',
 ];

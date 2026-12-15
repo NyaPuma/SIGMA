@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'No es pot calcular la disponibilitat perquè el rang seleccionat conté períodes sense calendari de funcionament. Els valors coneguts es mostren més avall.',
     'availability_no_planned_time_explanation' => 'El rang seleccionat està totalment configurat però no té temps de funcionament previst, de manera que no es pot calcular la disponibilitat.',
     'availability_calculated' => 'Disponibilitat calculada',
+    'meter_type' => 'Tipus de comptador',
+    'reading' => 'Lectura',
 ];

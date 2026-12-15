@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Количество должно быть положительным целым числом.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Значение должно быть положительным числом не более чем с двумя знаками после запятой (целые числа для циклов).',
     'the_date_range_cannot_exceed_400_days' => 'Диапазон дат не может превышать 400 дней.',
+    'the_timezone_is_not_valid' => 'Часовой пояс недействителен.',
+    'the_operating_interval_is_not_valid' => 'Рабочий интервал недействителен.',
+    'the_weekday_is_not_valid' => 'День недели недействителен.',
+    'the_operating_intervals_overlap' => 'Рабочие интервалы перекрываются.',
+    'the_exception_date_is_not_valid' => 'Дата исключения недействительна.',
+    'a_special_date_needs_at_least_one_interval' => 'Для особой даты нужен хотя бы один интервал.',
+    'the_operating_calendar_is_not_available' => 'Рабочий календарь недоступен.',
+    'there_is_already_an_assignment_on_that_date' => 'На эту дату уже есть назначение.',
 ];

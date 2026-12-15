@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'A rendelkezésre állás nem számítható ki, mert a kiválasztott tartomány üzemnaptár nélküli időszakokat tartalmaz. Az ismert értékek alább láthatók.',
     'availability_no_planned_time_explanation' => 'A kiválasztott tartomány teljesen konfigurálva van, de nincs tervezett üzemideje, ezért a rendelkezésre állás nem számítható ki.',
     'availability_calculated' => 'Rendelkezésre állás kiszámítva',
+    'meter_type' => 'Mérő típusa',
+    'reading' => 'Leolvasás',
 ];

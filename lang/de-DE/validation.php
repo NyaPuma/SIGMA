@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Die Menge muss eine positive ganze Zahl sein.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Der Wert muss eine positive Zahl mit höchstens zwei Nachkommastellen sein (ganze Zahlen für Zyklen).',
     'the_date_range_cannot_exceed_400_days' => 'Der Zeitraum darf 400 Tage nicht überschreiten.',
+    'the_timezone_is_not_valid' => 'Die Zeitzone ist ungültig.',
+    'the_operating_interval_is_not_valid' => 'Das Betriebsintervall ist ungültig.',
+    'the_weekday_is_not_valid' => 'Der Wochentag ist ungültig.',
+    'the_operating_intervals_overlap' => 'Die Betriebsintervalle überschneiden sich.',
+    'the_exception_date_is_not_valid' => 'Das Ausnahmedatum ist ungültig.',
+    'a_special_date_needs_at_least_one_interval' => 'Ein besonderes Datum benötigt mindestens ein Intervall.',
+    'the_operating_calendar_is_not_available' => 'Der Betriebskalender ist nicht verfügbar.',
+    'there_is_already_an_assignment_on_that_date' => 'Für dieses Datum gibt es bereits eine Zuweisung.',
 ];

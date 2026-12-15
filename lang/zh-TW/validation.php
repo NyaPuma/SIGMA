@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => '數量必須是正整數。',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => '數值必須為正數，最多兩位小數（循環次數為整數）。',
     'the_date_range_cannot_exceed_400_days' => '日期範圍不能超過 400 天。',
+    'the_timezone_is_not_valid' => '時區無效。',
+    'the_operating_interval_is_not_valid' => '運行區間無效。',
+    'the_weekday_is_not_valid' => '星期無效。',
+    'the_operating_intervals_overlap' => '運行區間重疊。',
+    'the_exception_date_is_not_valid' => '例外日期無效。',
+    'a_special_date_needs_at_least_one_interval' => '特殊日期至少需要一個區間。',
+    'the_operating_calendar_is_not_available' => '運行日曆無法使用。',
+    'there_is_already_an_assignment_on_that_date' => '該日期已有指派。',
 ];

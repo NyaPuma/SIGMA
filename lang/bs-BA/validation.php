@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Količina mora biti pozitivan cijeli broj.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Vrijednost mora biti pozitivan broj s najviše dvije decimale (cijeli brojevi za cikluse).',
     'the_date_range_cannot_exceed_400_days' => 'Raspon datuma ne može premašiti 400 dana.',
+    'the_timezone_is_not_valid' => 'Vremenska zona nije važeća.',
+    'the_operating_interval_is_not_valid' => 'Radni interval nije važeći.',
+    'the_weekday_is_not_valid' => 'Dan u sedmici nije važeći.',
+    'the_operating_intervals_overlap' => 'Radni intervali se preklapaju.',
+    'the_exception_date_is_not_valid' => 'Datum izuzetka nije važeći.',
+    'a_special_date_needs_at_least_one_interval' => 'Poseban datum treba najmanje jedan interval.',
+    'the_operating_calendar_is_not_available' => 'Radni kalendar nije dostupan.',
+    'there_is_already_an_assignment_on_that_date' => 'Već postoji dodjela za taj datum.',
 ];

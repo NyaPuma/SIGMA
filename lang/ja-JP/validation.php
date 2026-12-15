@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => '数量は正の整数である必要があります。',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => '値は正の数で、小数は最大2桁までです（サイクル数は整数）。',
     'the_date_range_cannot_exceed_400_days' => '日付範囲は400日を超えられません。',
+    'the_timezone_is_not_valid' => 'タイムゾーンが無効です。',
+    'the_operating_interval_is_not_valid' => '稼働区間が無効です。',
+    'the_weekday_is_not_valid' => '曜日が無効です。',
+    'the_operating_intervals_overlap' => '稼働区間が重なっています。',
+    'the_exception_date_is_not_valid' => '例外日が無効です。',
+    'a_special_date_needs_at_least_one_interval' => '特別な日には少なくとも1つの区間が必要です。',
+    'the_operating_calendar_is_not_available' => '稼働カレンダーが利用できません。',
+    'there_is_already_an_assignment_on_that_date' => 'その日には既に割り当てがあります。',
 ];

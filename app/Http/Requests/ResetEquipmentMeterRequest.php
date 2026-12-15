@@ -54,7 +54,7 @@ final class ResetEquipmentMeterRequest extends FormRequest
         return [
             'meter_type' => __('equipment.meter_type'),
             'baseline_value' => __('equipment.new_meter_baseline'),
-            'reason' => __('equipment.reason'),
+            'reason' => __('common.reason'),
             'notes' => __('common.notes'),
         ];
     }

@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Pieejamību nevar aprēķināt, jo atlasītais diapazons satur periodus bez darba kalendāra. Zināmās vērtības ir parādītas zemāk.',
     'availability_no_planned_time_explanation' => 'Atlasītais diapazons ir pilnībā konfigurēts, bet tam nav plānota darba laika, tāpēc pieejamību nevar aprēķināt.',
     'availability_calculated' => 'Pieejamība aprēķināta',
+    'meter_type' => 'Skaitītāja tips',
+    'reading' => 'Nolasījums',
 ];

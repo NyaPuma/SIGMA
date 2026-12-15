@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Cantitatea trebuie să fie un număr întreg pozitiv.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Valoarea trebuie să fie un număr pozitiv cu cel mult două zecimale (numere întregi pentru cicluri).',
     'the_date_range_cannot_exceed_400_days' => 'Intervalul de date nu poate depăși 400 de zile.',
+    'the_timezone_is_not_valid' => 'Fusul orar nu este valid.',
+    'the_operating_interval_is_not_valid' => 'Intervalul de funcționare nu este valid.',
+    'the_weekday_is_not_valid' => 'Ziua săptămânii nu este validă.',
+    'the_operating_intervals_overlap' => 'Intervalele de funcționare se suprapun.',
+    'the_exception_date_is_not_valid' => 'Data excepției nu este validă.',
+    'a_special_date_needs_at_least_one_interval' => 'O dată specială are nevoie de cel puțin un interval.',
+    'the_operating_calendar_is_not_available' => 'Calendarul de funcționare nu este disponibil.',
+    'there_is_already_an_assignment_on_that_date' => 'Există deja o atribuire la acea dată.',
 ];

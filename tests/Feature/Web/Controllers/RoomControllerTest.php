@@ -24,6 +24,41 @@ class RoomControllerTest extends FeatureTestCase
     }
 
     #[Test]
+    public function admin_can_search_rooms_by_name_code_and_location(): void
+    {
+        Room::factory()->create(['name' => 'Battery Charging Station', 'code' => 'ROOM-BAT', 'location' => 'North Pavilion']);
+        Room::factory()->create(['name' => 'Archive Room', 'code' => 'ROOM-ARC', 'location' => 'South Pavilion']);
+        $admin = $this->createAdmin();
+
+        $byName = $this->withHeader('X-Auth-Token', $admin->api_token)
+            ->getJson('/api/rooms?q=Battery');
+        $byName->assertOk()->assertJsonCount(1, 'rooms')
+            ->assertJsonPath('rooms.0.name', 'Battery Charging Station');
+
+        $byCode = $this->withHeader('X-Auth-Token', $admin->api_token)
+            ->getJson('/api/rooms?q=ROOM-ARC');
+        $byCode->assertOk()->assertJsonCount(1, 'rooms')
+            ->assertJsonPath('rooms.0.name', 'Archive Room');
+
+        $byLocation = $this->withHeader('X-Auth-Token', $admin->api_token)
+            ->getJson('/api/rooms?location=North');
+        $byLocation->assertOk()->assertJsonCount(1, 'rooms')
+            ->assertJsonPath('rooms.0.name', 'Battery Charging Station');
+    }
+
+    #[Test]
+    public function room_search_treats_like_wildcards_literally(): void
+    {
+        Room::factory()->create(['name' => 'Plain Room']);
+        $admin = $this->createAdmin();
+
+        $this->withHeader('X-Auth-Token', $admin->api_token)
+            ->getJson('/api/rooms?q=%25')
+            ->assertOk()
+            ->assertJsonCount(0, 'rooms');
+    }
+
+    #[Test]
     public function admin_creates_room_with_auto_generated_code(): void
     {
         $admin = $this->createAdmin();

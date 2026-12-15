@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Käytettävyyttä ei voida laskea, koska valittu väli sisältää jaksoja ilman käyttökalenteria. Tunnetut arvot näytetään alla.',
     'availability_no_planned_time_explanation' => 'Valittu väli on täysin määritetty, mutta sillä ei ole suunniteltua käyttöaikaa, joten käytettävyyttä ei voida laskea.',
     'availability_calculated' => 'Käytettävyys laskettu',
+    'meter_type' => 'Mittarin tyyppi',
+    'reading' => 'Lukema',
 ];

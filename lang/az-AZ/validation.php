@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Miqdar müsbət tam ədəd olmalıdır.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Dəyər ən çoxu iki onluq rəqəmli müsbət ədəd olmalıdır (dövrlər üçün tam ədəd).',
     'the_date_range_cannot_exceed_400_days' => 'Tarix aralığı 400 günü keçə bilməz.',
+    'the_timezone_is_not_valid' => 'Zaman zonası etibarlı deyil.',
+    'the_operating_interval_is_not_valid' => 'İşləmə intervalı etibarlı deyil.',
+    'the_weekday_is_not_valid' => 'Həftənin günü etibarlı deyil.',
+    'the_operating_intervals_overlap' => 'İşləmə intervalları üst-üstə düşür.',
+    'the_exception_date_is_not_valid' => 'İstisna tarixi etibarlı deyil.',
+    'a_special_date_needs_at_least_one_interval' => 'Xüsusi tarix üçün ən azı bir interval lazımdır.',
+    'the_operating_calendar_is_not_available' => 'İşləmə təqvimi mövcud deyil.',
+    'there_is_already_an_assignment_on_that_date' => 'O tarixdə artıq təyinat var.',
 ];

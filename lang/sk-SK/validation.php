@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Množstvo musí byť kladné celé číslo.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Hodnota musí byť kladné číslo s najviac dvoma desatinnými miestami (celé čísla pre cykly).',
     'the_date_range_cannot_exceed_400_days' => 'Rozsah dátumov nesmie presiahnuť 400 dní.',
+    'the_timezone_is_not_valid' => 'Časové pásmo nie je platné.',
+    'the_operating_interval_is_not_valid' => 'Prevádzkový interval nie je platný.',
+    'the_weekday_is_not_valid' => 'Deň v týždni nie je platný.',
+    'the_operating_intervals_overlap' => 'Prevádzkové intervaly sa prekrývajú.',
+    'the_exception_date_is_not_valid' => 'Dátum výnimky nie je platný.',
+    'a_special_date_needs_at_least_one_interval' => 'Špeciálny dátum potrebuje aspoň jeden interval.',
+    'the_operating_calendar_is_not_available' => 'Prevádzkový kalendár nie je k dispozícii.',
+    'there_is_already_an_assignment_on_that_date' => 'Na tento dátum už existuje pridelenie.',
 ];

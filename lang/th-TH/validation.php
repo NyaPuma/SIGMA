@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'จำนวนต้องเป็นจำนวนเต็มบวก',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'ค่าต้องเป็นจำนวนบวกที่มีทศนิยมไม่เกินสองตำแหน่ง (จำนวนเต็มสำหรับรอบ)',
     'the_date_range_cannot_exceed_400_days' => 'ช่วงวันที่ต้องไม่เกิน 400 วัน',
+    'the_timezone_is_not_valid' => 'เขตเวลาไม่ถูกต้อง',
+    'the_operating_interval_is_not_valid' => 'ช่วงเวลาการทำงานไม่ถูกต้อง',
+    'the_weekday_is_not_valid' => 'วันในสัปดาห์ไม่ถูกต้อง',
+    'the_operating_intervals_overlap' => 'ช่วงเวลาการทำงานทับซ้อนกัน',
+    'the_exception_date_is_not_valid' => 'วันที่เป็นข้อยกเว้นไม่ถูกต้อง',
+    'a_special_date_needs_at_least_one_interval' => 'วันที่พิเศษต้องการอย่างน้อยหนึ่งช่วงเวลา',
+    'the_operating_calendar_is_not_available' => 'ปฏิทินการทำงานไม่พร้อมใช้งาน',
+    'there_is_already_an_assignment_on_that_date' => 'มีการกำหนดงานในวันนั้นอยู่แล้ว',
 ];

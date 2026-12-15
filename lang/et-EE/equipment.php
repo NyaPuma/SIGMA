@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Kättesaadavust ei saa arvutada, kuna valitud vahemik sisaldab perioode ilma töökalendrita. Teadaolevad väärtused on kuvatud allpool.',
     'availability_no_planned_time_explanation' => 'Valitud vahemik on täielikult konfigureeritud, kuid sellel pole planeeritud tööaega, seega kättesaadavust ei saa arvutada.',
     'availability_calculated' => 'Kättesaadavus arvutatud',
+    'meter_type' => 'Arvesti tüüp',
+    'reading' => 'Näit',
 ];

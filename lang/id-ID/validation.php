@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Jumlah harus berupa bilangan bulat positif.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Nilai harus berupa angka positif dengan maksimal dua desimal (bilangan bulat untuk siklus).',
     'the_date_range_cannot_exceed_400_days' => 'Rentang tanggal tidak boleh melebihi 400 hari.',
+    'the_timezone_is_not_valid' => 'Zona waktu tidak valid.',
+    'the_operating_interval_is_not_valid' => 'Interval pengoperasian tidak valid.',
+    'the_weekday_is_not_valid' => 'Hari dalam seminggu tidak valid.',
+    'the_operating_intervals_overlap' => 'Interval pengoperasian tumpang tindih.',
+    'the_exception_date_is_not_valid' => 'Tanggal pengecualian tidak valid.',
+    'a_special_date_needs_at_least_one_interval' => 'Tanggal khusus memerlukan setidaknya satu interval.',
+    'the_operating_calendar_is_not_available' => 'Kalender operasional tidak tersedia.',
+    'there_is_already_an_assignment_on_that_date' => 'Sudah ada penugasan pada tanggal tersebut.',
 ];

@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Số lượng phải là số nguyên dương.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Giá trị phải là số dương với tối đa hai chữ số thập phân (số nguyên cho chu kỳ).',
     'the_date_range_cannot_exceed_400_days' => 'Phạm vi ngày không được vượt quá 400 ngày.',
+    'the_timezone_is_not_valid' => 'Múi giờ không hợp lệ.',
+    'the_operating_interval_is_not_valid' => 'Khoảng vận hành không hợp lệ.',
+    'the_weekday_is_not_valid' => 'Ngày trong tuần không hợp lệ.',
+    'the_operating_intervals_overlap' => 'Các khoảng vận hành chồng chéo nhau.',
+    'the_exception_date_is_not_valid' => 'Ngày ngoại lệ không hợp lệ.',
+    'a_special_date_needs_at_least_one_interval' => 'Ngày đặc biệt cần ít nhất một khoảng.',
+    'the_operating_calendar_is_not_available' => 'Lịch vận hành không khả dụng.',
+    'there_is_already_an_assignment_on_that_date' => 'Đã có phân công vào ngày đó.',
 ];

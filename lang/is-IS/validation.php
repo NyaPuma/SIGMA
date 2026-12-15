@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Magnið verður að vera jákvæð heiltala.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Gildið verður að vera jákvæð tala með að hámarki tveimur aukastöfum (heiltölur fyrir lotur).',
     'the_date_range_cannot_exceed_400_days' => 'Dagabil verður ekki lengra en 400 dagar.',
+    'the_timezone_is_not_valid' => 'Tímabeltið er ógilt.',
+    'the_operating_interval_is_not_valid' => 'Rekstrarbilið er ógilt.',
+    'the_weekday_is_not_valid' => 'Vikudagurinn er ógildur.',
+    'the_operating_intervals_overlap' => 'Rekstrarbilin skarast.',
+    'the_exception_date_is_not_valid' => 'Undantekningardagsetningin er ógild.',
+    'a_special_date_needs_at_least_one_interval' => 'Sérstakur dagur þarf að minnsta kosti eitt bil.',
+    'the_operating_calendar_is_not_available' => 'Rekstrardagatal er ekki í boði.',
+    'there_is_already_an_assignment_on_that_date' => 'Þegar er úthlutað á þann dag.',
 ];

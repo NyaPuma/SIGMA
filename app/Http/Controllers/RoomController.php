@@ -42,7 +42,13 @@ final class RoomController extends Controller
         $this->authorize('viewAny', Room::class);
 
         // 2. Search for rooms via the repository
-        $rooms = $this->roomRepository->getAll(withCounts: ['equipments']);
+        $search = $request->query('q');
+        $location = $request->query('location');
+        $rooms = $this->roomRepository->getAll(
+            withCounts: ['equipments'],
+            search: is_string($search) && trim($search) !== '' ? trim($search) : null,
+            location: is_string($location) && trim($location) !== '' ? trim($location) : null,
+        );
 
         return response()->json([
             'rooms' => RoomResource::collection($rooms),

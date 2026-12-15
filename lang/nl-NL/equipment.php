@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'De beschikbaarheid kan niet worden berekend omdat het geselecteerde bereik perioden zonder bedrijfskalender bevat. Bekende waarden worden hieronder weergegeven.',
     'availability_no_planned_time_explanation' => 'Het geselecteerde bereik is volledig geconfigureerd maar heeft geen geplande bedrijfstijd, dus de beschikbaarheid kan niet worden berekend.',
     'availability_calculated' => 'Beschikbaarheid berekend',
+    'meter_type' => 'Metertype',
+    'reading' => 'Aflezing',
 ];

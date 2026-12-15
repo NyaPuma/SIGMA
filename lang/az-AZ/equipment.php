@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Seçilmiş aralıqda iş təqvimi olmayan dövrlər olduğu üçün mövcudluğu hesablamaq mümkün deyil. Bilinən qiymətlər aşağıda göstərilir.',
     'availability_no_planned_time_explanation' => 'Seçilmiş aralıq tam konfiqurasiya edilib, lakin planlaşdırılmış iş vaxtı yoxdur, ona görə mövcudluğu hesablamaq mümkün deyil.',
     'availability_calculated' => 'Mövjudluq hesablanıb',
+    'meter_type' => 'Ölçü cihazının növü',
+    'reading' => 'Oxunuş',
 ];

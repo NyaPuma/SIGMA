@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Tilgængeligheden kan ikke beregnes, fordi det valgte interval indeholder perioder uden en driftskalender. Kendte værdier vises nedenfor.',
     'availability_no_planned_time_explanation' => 'Det valgte interval er fuldt konfigureret, men har ingen planlagt driftstid, så tilgængeligheden kan ikke beregnes.',
     'availability_calculated' => 'Tilgængelighed beregnet',
+    'meter_type' => 'Målertype',
+    'reading' => 'Aflæsning',
 ];

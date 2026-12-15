@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Antallet må være et positivt heltall.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Verdien må være et positivt tall med maksimalt to desimaler (hele tall for sykluser).',
     'the_date_range_cannot_exceed_400_days' => 'Datointervallet kan ikke overstige 400 dager.',
+    'the_timezone_is_not_valid' => 'Tidssonen er ikke gyldig.',
+    'the_operating_interval_is_not_valid' => 'Driftsintervallet er ikke gyldig.',
+    'the_weekday_is_not_valid' => 'Ukedagen er ugyldig.',
+    'the_operating_intervals_overlap' => 'Driftsintervaller overlapper.',
+    'the_exception_date_is_not_valid' => 'Unntaksdatoen er ikke gyldig.',
+    'a_special_date_needs_at_least_one_interval' => 'En spesiell dato trenger minst ett intervall.',
+    'the_operating_calendar_is_not_available' => 'Driftskalenderen er ikke tilgjengelig.',
+    'there_is_already_an_assignment_on_that_date' => 'Det finnes allerede en tildeling på den datoen.',
 ];

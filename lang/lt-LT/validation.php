@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Kiekis turi būti teigiamas sveikasis skaičius.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Reikšmė turi būti teigiamas skaičius, turintis ne daugiau kaip du dešimtainius skaitmenis (ciklams - sveikasis skaičius).',
     'the_date_range_cannot_exceed_400_days' => 'Datų intervalas negali viršyti 400 dienų.',
+    'the_timezone_is_not_valid' => 'Laiko juosta negalioja.',
+    'the_operating_interval_is_not_valid' => 'Eksploatavimo intervalas negalioja.',
+    'the_weekday_is_not_valid' => 'Savaitės diena negalioja.',
+    'the_operating_intervals_overlap' => 'Eksploatavimo intervalai persidengia.',
+    'the_exception_date_is_not_valid' => 'Išimties data negalioja.',
+    'a_special_date_needs_at_least_one_interval' => 'Specialiai datai reikia bent vieno intervalo.',
+    'the_operating_calendar_is_not_available' => 'Eksploatavimo kalendorius nepasiekiamas.',
+    'there_is_already_an_assignment_on_that_date' => 'Tai datai jau yra paskyrimas.',
 ];

@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Razpoložljivosti ni mogoče izračunati, ker izbrano obdobje vsebuje obdobja brez koledarja obratovanja. Znane vrednosti so prikazane spodaj.',
     'availability_no_planned_time_explanation' => 'Izbrano obdobje je v celoti konfigurirano, vendar nima načrtovanega delovnega časa, zato razpoložljivosti ni mogoče izračunati.',
     'availability_calculated' => 'Razpoložljivost je izračunana',
+    'meter_type' => 'Vrsta števca',
+    'reading' => 'Odčitek',
 ];

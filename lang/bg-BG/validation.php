@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Количеството трябва да е положително цяло число.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Стойността трябва да е положително число с най-много два знака след десетичната запетая (цели числа за цикли).',
     'the_date_range_cannot_exceed_400_days' => 'Диапазонът от дати не може да надвишава 400 дни.',
+    'the_timezone_is_not_valid' => 'Часовата зона е невалидна.',
+    'the_operating_interval_is_not_valid' => 'Работният интервал е невалиден.',
+    'the_weekday_is_not_valid' => 'Денят от седмицата е невалиден.',
+    'the_operating_intervals_overlap' => 'Работните интервали се припокриват.',
+    'the_exception_date_is_not_valid' => 'Датата на изключението е невалидна.',
+    'a_special_date_needs_at_least_one_interval' => 'Специалната дата се нуждае от поне един интервал.',
+    'the_operating_calendar_is_not_available' => 'Работният календар не е наличен.',
+    'there_is_already_an_assignment_on_that_date' => 'Вече има назначение за тази дата.',
 ];

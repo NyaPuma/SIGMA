@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Ketersediaan tidak dapat dihitung karena rentang yang dipilih berisi periode tanpa kalender operasional. Nilai yang diketahui ditampilkan di bawah ini.',
     'availability_no_planned_time_explanation' => 'Rentang yang dipilih sepenuhnya terkonfigurasi tetapi tidak memiliki waktu operasional yang direncanakan, sehingga ketersediaan tidak dapat dihitung.',
     'availability_calculated' => 'Ketersediaan dihitung',
+    'meter_type' => 'Jenis meter',
+    'reading' => 'Pembacaan',
 ];

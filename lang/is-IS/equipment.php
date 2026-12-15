@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Ekki er hægt að reikna út aðgengi þar sem valið bil inniheldur tímabil án vinnudagatals. Þekkt gildi eru sýnd hér að neðan.',
     'availability_no_planned_time_explanation' => 'Valdið bil er að fullu stillt en hefur engan áætlaðan vinnutíma, svo ekki er hægt að reikna út aðgengi.',
     'availability_calculated' => 'Aðgengi reiknað',
+    'meter_type' => 'Mælitegund',
+    'reading' => 'Mæling',
 ];

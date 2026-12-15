@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Prieinamumo apskaičiuoti negalima, nes pasirinktas intervalas apima laikotarpius be darbo kalendoriaus. Žinomos vertės pateiktos žemiau.',
     'availability_no_planned_time_explanation' => 'Pasirinktas intervalas yra visiškai sukonfigūruotas, bet neturi planuoto darbo laiko, todėl prieinamumo apskaičiuoti negalima.',
     'availability_calculated' => 'Prieinamumas apskaičiuotas',
+    'meter_type' => 'Skaitiklio tipas',
+    'reading' => 'Rodmuo',
 ];

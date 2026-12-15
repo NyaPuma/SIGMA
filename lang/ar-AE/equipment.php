@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'لا يمكن حساب التوفر لأن النطاق المحدد يحتوي على فترات دون تقويم تشغيل. القيم المعروفة موضحة أدناه.',
     'availability_no_planned_time_explanation' => 'النطاق المحدد مهيأ بالكامل ولكن ليس لديه وقت تشغيل مخطط، لذلك لا يمكن حساب التوفر.',
     'availability_calculated' => 'تم حساب التوفر',
+    'meter_type' => 'نوع العداد',
+    'reading' => 'القراءة',
 ];

@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Dostupnost se ne može izračunati jer izabrani opseg sadrži periode bez radnog kalendara. Poznate vrijednosti su prikazane u nastavku.',
     'availability_no_planned_time_explanation' => 'Izabrani opseg je u potpunosti konfigurisan, ali nema planiranog radnog vremena, pa se dostupnost ne može izračunati.',
     'availability_calculated' => 'Dostupnost je izračunata',
+    'meter_type' => 'Tip brojila',
+    'reading' => 'Očitavanje',
 ];

@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'A disponibilidade não pode ser calculada porque o intervalo selecionado contém períodos sem calendário de funcionamento. Os valores conhecidos são apresentados abaixo.',
     'availability_no_planned_time_explanation' => 'O intervalo selecionado está totalmente configurado, mas não tem tempo de funcionamento previsto, pelo que a disponibilidade não pode ser calculada.',
     'availability_calculated' => 'Disponibilidade calculada',
+    'meter_type' => 'Tipo de medidor',
+    'reading' => 'Leitura',
 ];

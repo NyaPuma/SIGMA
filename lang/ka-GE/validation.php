@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'რაოდენობა უნდა იყოს დადებითი მთელი რიცხვი.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'მნიშვნელობა უნდა იყოს დადებითი რიცხვი მაქსიმუმ ორი ათობითი ნიშნით (ციკლებისთვის - მთელი რიცხვი).',
     'the_date_range_cannot_exceed_400_days' => 'თარიღების დიაპაზონი არ უნდა აღემატებოდეს 400 დღეს.',
+    'the_timezone_is_not_valid' => 'სასაათო სარტყელი არასწორია.',
+    'the_operating_interval_is_not_valid' => 'სამუშაო ინტერვალი არასწორია.',
+    'the_weekday_is_not_valid' => 'კვირის დღე არასწორია.',
+    'the_operating_intervals_overlap' => 'სამუშაო ინტერვალები ერთმანეთს ემთხვევა.',
+    'the_exception_date_is_not_valid' => 'გამონაკლისის თარიღი არასწორია.',
+    'a_special_date_needs_at_least_one_interval' => 'სპეციალურ თარიღს სჭირდება მინიმუმ ერთი ინტერვალი.',
+    'the_operating_calendar_is_not_available' => 'სამუშაო კალენდარი მიუწვდომელია.',
+    'there_is_already_an_assignment_on_that_date' => 'იმ თარიღზე უკვე არის დანიშვნა.',
 ];
