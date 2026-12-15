@@ -1,7 +1,8 @@
 /**
- * Operating calendar detail actions: activation toggle and equipment assignment.
+ * Operating calendar detail actions: activation toggle, metadata editing and
+ * equipment assignment.
  *
- * Both call the existing authorized JSON endpoints; the backend owns every
+ * All call the existing authorized JSON endpoints; the backend owns every
  * rule (activation, effective dates, overlap, inactive calendars).
  */
 
@@ -151,6 +152,8 @@ export function initOperatingCalendarDetail() {
         }
 
         if (metadataSubmit) metadataSubmit.disabled = true;
+        if (metadataEdit) metadataEdit.disabled = true;
+        if (metadataCancel) metadataCancel.disabled = true;
         if (metadataFeedback) metadataFeedback.textContent = metadataForm.dataset.msgSaving || '';
 
         try {
@@ -172,6 +175,8 @@ export function initOperatingCalendarDetail() {
             (fieldErrors.name ? metadataName : fieldErrors.description ? metadataDescription : metadataEdit)?.focus();
         } finally {
             if (metadataSubmit) metadataSubmit.disabled = false;
+            if (metadataEdit) metadataEdit.disabled = false;
+            if (metadataCancel) metadataCancel.disabled = false;
         }
     });
 

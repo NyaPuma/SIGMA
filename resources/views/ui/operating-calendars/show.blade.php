@@ -85,9 +85,9 @@
                                 class="rounded-xl border border-(--border) px-4 py-2 text-xs font-bold text-(--text) transition hover:bg-(--surface-2)">
                             {{ __('ui.cancel_edit') }}
                         </button>
-                        <p id="calendarMetadataFeedback" class="text-xs font-medium" role="status" aria-live="polite"></p>
                     </div>
                 </form>
+                <p id="calendarMetadataFeedback" class="mt-2 text-xs font-medium" role="status" aria-live="polite"></p>
             </div>
         @endif
 
