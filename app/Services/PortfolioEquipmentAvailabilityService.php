@@ -24,10 +24,16 @@ use InvalidArgumentException;
  * in bounded id chunks through the batch calculator, so the query count
  * grows with the number of chunks, not with the number of equipment items,
  * and the assets and maintenance connections are queried independently.
+ *
+ * In the same pass, the ten lowest-availability `calculated` equipment
+ * items are retained in a bounded list sorted by percentage ascending and
+ * equipment id ascending; no second calculation pass is made.
  */
 final readonly class PortfolioEquipmentAvailabilityService
 {
     private const CHUNK_SIZE = 100;
+
+    private const RANKING_LIMIT = 10;
 
     /** @var list<string> */
     private const STATUSES = [
@@ -40,7 +46,7 @@ final readonly class PortfolioEquipmentAvailabilityService
     public function __construct(private EquipmentAvailabilityCalculator $calculator) {}
 
     /**
-     * @return array{from: string, to: string, scope: string, total_active_equipment: int, status_counts: array<string, int>, calculated_coverage_count: int, calculated_coverage_percentage: float|null, total_planned_minutes: int, total_downtime_within_planned_minutes: int, total_available_minutes: int, availability_percentage: float|null}
+     * @return array{from: string, to: string, scope: string, total_active_equipment: int, status_counts: array<string, int>, calculated_coverage_count: int, calculated_coverage_percentage: float|null, total_planned_minutes: int, total_downtime_within_planned_minutes: int, total_available_minutes: int, availability_percentage: float|null, lowest_availability_equipment: list<array{rank: int, equipment_id: int, name: string, serial: string|null, availability_percentage: float, planned_minutes: int, downtime_within_planned_minutes: int, available_minutes: int}>}
      */
     public function aggregate(CarbonInterface $from, CarbonInterface $to): array
     {
@@ -55,11 +61,21 @@ final readonly class PortfolioEquipmentAvailabilityService
         $totalDowntime = 0;
         $totalAvailable = 0;
 
+        /** @var list<array{equipment_id: int, name: string, serial: string|null, availability_percentage: float, planned_minutes: int, downtime_within_planned_minutes: int, available_minutes: int}> $lowest */
+        $lowest = [];
+
         Equipment::query()
             ->active()
-            ->select(['id'])
-            ->chunkById(self::CHUNK_SIZE, function (Collection $chunk) use ($from, $to, &$statusCounts, &$totalActive, &$totalPlanned, &$totalDowntime, &$totalAvailable): void {
-                foreach ($this->calculator->calculateMany($chunk, $from, $to) as $result) {
+            ->select(['id', 'name', 'serial'])
+            ->chunkById(self::CHUNK_SIZE, function (Collection $chunk) use ($from, $to, &$statusCounts, &$totalActive, &$totalPlanned, &$totalDowntime, &$totalAvailable, &$lowest): void {
+                /** @var array<int, Equipment> $equipmentById */
+                $equipmentById = [];
+
+                foreach ($chunk as $item) {
+                    $equipmentById[(int) $item->id] = $item;
+                }
+
+                foreach ($this->calculator->calculateMany($chunk, $from, $to) as $equipmentId => $result) {
                     $status = $result['availability_status'];
                     $statusCounts[$status] = ($statusCounts[$status] ?? 0) + 1;
                     $totalActive++;
@@ -68,6 +84,30 @@ final readonly class PortfolioEquipmentAvailabilityService
                         $totalPlanned += $result['planned_minutes'];
                         $totalDowntime += $result['downtime_within_planned_minutes'];
                         $totalAvailable += $result['available_minutes'];
+
+                        $percentage = $result['availability_percentage'];
+
+                        // shortcut: the calculator guarantees a percentage for
+                        // `calculated`; this only narrows the type, never coerces.
+                        if ($percentage === null) {
+                            continue;
+                        }
+
+                        $equipment = $equipmentById[(int) $equipmentId];
+
+                        $serial = $equipment->getAttribute('serial');
+
+                        $this->considerForRanking($lowest, [
+                            'equipment_id' => (int) $equipmentId,
+                            'name' => (string) $equipment->name,
+                            // Raw attribute read: preserves a stored null should
+                            // the NOT NULL serial column ever become nullable.
+                            'serial' => is_string($serial) ? $serial : null,
+                            'availability_percentage' => $percentage,
+                            'planned_minutes' => $result['planned_minutes'],
+                            'downtime_within_planned_minutes' => $result['downtime_within_planned_minutes'],
+                            'available_minutes' => $result['available_minutes'],
+                        ]);
                     }
                 }
             });
@@ -90,6 +130,42 @@ final readonly class PortfolioEquipmentAvailabilityService
             'availability_percentage' => $totalPlanned > 0
                 ? round($totalAvailable / $totalPlanned * 100, 2)
                 : null,
+            'lowest_availability_equipment' => array_map(
+                static fn (int $index, array $entry): array => ['rank' => $index + 1] + $entry,
+                array_keys($lowest),
+                $lowest,
+            ),
         ];
+    }
+
+    /**
+     * Keeps at most ten candidates, always the lowest by percentage
+     * ascending then equipment id ascending, so memory stays bounded
+     * however large the portfolio is.
+     *
+     * @param  list<array{equipment_id: int, name: string, serial: string|null, availability_percentage: float, planned_minutes: int, downtime_within_planned_minutes: int, available_minutes: int}>  $lowest
+     * @param  array{equipment_id: int, name: string, serial: string|null, availability_percentage: float, planned_minutes: int, downtime_within_planned_minutes: int, available_minutes: int}  $candidate
+     */
+    private function considerForRanking(array &$lowest, array $candidate): void
+    {
+        if (count($lowest) >= self::RANKING_LIMIT) {
+            $worst = $lowest[array_key_last($lowest)];
+            $comparison = ($candidate['availability_percentage'] <=> $worst['availability_percentage'])
+                ?: ($candidate['equipment_id'] <=> $worst['equipment_id']);
+
+            if ($comparison >= 0) {
+                return;
+            }
+
+            $lowest[array_key_last($lowest)] = $candidate;
+        } else {
+            $lowest[] = $candidate;
+        }
+
+        usort(
+            $lowest,
+            static fn (array $a, array $b): int => ($a['availability_percentage'] <=> $b['availability_percentage'])
+                ?: ($a['equipment_id'] <=> $b['equipment_id']),
+        );
     }
 }

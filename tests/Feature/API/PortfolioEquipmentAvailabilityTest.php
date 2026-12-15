@@ -108,7 +108,7 @@ final class PortfolioEquipmentAvailabilityTest extends FeatureTestCase
     }
 
     /**
-     * @return array{from: string, to: string, scope: string, total_active_equipment: int, status_counts: array<string, int>, calculated_coverage_count: int, calculated_coverage_percentage: float|null, total_planned_minutes: int, total_downtime_within_planned_minutes: int, total_available_minutes: int, availability_percentage: float|null}
+     * @return array{from: string, to: string, scope: string, total_active_equipment: int, status_counts: array<string, int>, calculated_coverage_count: int, calculated_coverage_percentage: float|null, total_planned_minutes: int, total_downtime_within_planned_minutes: int, total_available_minutes: int, availability_percentage: float|null, lowest_availability_equipment: list<array{rank: int, equipment_id: int, name: string, serial: string|null, availability_percentage: float, planned_minutes: int, downtime_within_planned_minutes: int, available_minutes: int}>}
      */
     private function portfolio(string $from, string $to): array
     {
@@ -261,6 +261,175 @@ final class PortfolioEquipmentAvailabilityTest extends FeatureTestCase
         $this->assertSame(1, $result['total_active_equipment']);
         $this->assertSame(480, $result['total_planned_minutes']);
         $this->assertSame(100.0, $result['availability_percentage']);
+    }
+
+    // --- lowest-availability ranking ----------------------------------------------
+
+    public function test_lowest_availability_ranking_orders_by_percentage_with_ranks_and_values(): void
+    {
+        // Created in reverse ranking order: 100% first, 0% last.
+        $hundred = $this->mondayEquipment(['name' => 'Hundred', 'serial' => 'SN-HUNDRED']);
+        $fifty = $this->mondayEquipment(['name' => 'Fifty', 'serial' => 'SN-FIFTY']);
+        $this->downtime($fifty, '2026-01-05 08:00:00', '2026-01-05 12:00:00');
+        $zero = $this->mondayEquipment(['name' => 'Zero', 'serial' => 'SN-ZERO']);
+        $this->downtime($zero, '2026-01-05 08:00:00', '2026-01-05 16:00:00');
+
+        $result = $this->portfolio('2026-01-05 00:00', '2026-01-06 00:00');
+
+        $this->assertSame([
+            ['rank' => 1, 'equipment_id' => $zero->id, 'name' => 'Zero', 'serial' => 'SN-ZERO', 'availability_percentage' => 0.0, 'planned_minutes' => 480, 'downtime_within_planned_minutes' => 480, 'available_minutes' => 0],
+            ['rank' => 2, 'equipment_id' => $fifty->id, 'name' => 'Fifty', 'serial' => 'SN-FIFTY', 'availability_percentage' => 50.0, 'planned_minutes' => 480, 'downtime_within_planned_minutes' => 240, 'available_minutes' => 240],
+            ['rank' => 3, 'equipment_id' => $hundred->id, 'name' => 'Hundred', 'serial' => 'SN-HUNDRED', 'availability_percentage' => 100.0, 'planned_minutes' => 480, 'downtime_within_planned_minutes' => 0, 'available_minutes' => 480],
+        ], $result['lowest_availability_equipment']);
+    }
+
+    public function test_ranking_excludes_every_non_calculated_status(): void
+    {
+        // Tuesday: configured but no planned time, plus never configured.
+        $monday = $this->mondayEquipment();
+        Equipment::factory()->create();
+
+        $result = $this->portfolio('2026-01-06 00:00', '2026-01-07 00:00');
+
+        $this->assertSame([], $result['lowest_availability_equipment']);
+        $this->assertNull($result['availability_percentage']);
+
+        $this->as($this->admin)
+            ->getJson('/api/analytics/equipment-availability?from=2026-01-06&to=2026-01-07')
+            ->assertOk()
+            ->assertJsonPath('lowest_availability_equipment', []);
+
+        // Monday-Tuesday: partially configured (assigned from Tuesday) only.
+        $partial = $this->equipmentWithCalendar(
+            [['weekday' => 1, 'start_time' => '08:00', 'end_time' => '16:00'], ['weekday' => 2, 'start_time' => '08:00', 'end_time' => '16:00']],
+            effectiveFrom: '2026-01-06',
+        );
+        $this->downtime($partial, '2026-01-06 08:00:00', '2026-01-06 16:00:00');
+
+        $result = $this->portfolio('2026-01-05 00:00', '2026-01-07 00:00');
+
+        $this->assertSame(1, $result['status_counts']['partially_configured']);
+        // The Monday equipment is calculated over this range; the partially
+        // configured one (its Tuesday is 0% if wrongly calculated) is excluded.
+        $this->assertSame([(int) $monday->id], array_column($result['lowest_availability_equipment'], 'equipment_id'));
+    }
+
+    public function test_ranking_tie_breaks_by_equipment_id_and_caps_at_ten(): void
+    {
+        $equipment = [];
+
+        for ($i = 0; $i < 12; $i++) {
+            $equipment[] = $this->mondayEquipment();
+        }
+
+        $result = $this->portfolio('2026-01-05 00:00', '2026-01-06 00:00');
+
+        $this->assertCount(10, $result['lowest_availability_equipment']);
+        $this->assertSame(
+            array_map(fn (Equipment $item): int => (int) $item->id, array_slice($equipment, 0, 10)),
+            array_column($result['lowest_availability_equipment'], 'equipment_id'),
+        );
+        $this->assertSame(range(1, 10), array_column($result['lowest_availability_equipment'], 'rank'));
+
+        // Repeated aggregation with unchanged fixtures is identical.
+        $this->assertSame(
+            $result['lowest_availability_equipment'],
+            $this->portfolio('2026-01-05 00:00', '2026-01-06 00:00')['lowest_availability_equipment'],
+        );
+    }
+
+    public function test_ranking_accumulates_the_lowest_across_chunk_boundaries(): void
+    {
+        $calendar = $this->calendar([['weekday' => 1, 'start_time' => '08:00', 'end_time' => '16:00']]);
+        $assign = app(AssignOperatingCalendarAction::class);
+        $room = Room::factory()->create();
+        $category = EquipmentCategory::factory()->create();
+        $created = [];
+
+        for ($i = 0; $i < 101; $i++) {
+            $item = Equipment::factory()->create([
+                'serial' => "SN-RANK-{$i}",
+                'room_id' => $room->id,
+                'category_id' => $category->id,
+            ]);
+            $assign->execute($item, $calendar, '2026-01-01', $this->admin);
+            $created[] = $item;
+        }
+
+        $this->downtime($created[0], '2026-01-05 08:00:00', '2026-01-05 12:00:00'); // 50%, first chunk
+        $this->downtime($created[100], '2026-01-05 08:00:00', '2026-01-05 16:00:00'); // 0%, second chunk
+
+        $result = $this->portfolio('2026-01-05 00:00', '2026-01-06 00:00');
+        $ranking = $result['lowest_availability_equipment'];
+
+        $this->assertCount(10, $ranking);
+        $this->assertSame((int) $created[100]->id, $ranking[0]['equipment_id']);
+        $this->assertSame(0.0, $ranking[0]['availability_percentage']);
+        $this->assertSame((int) $created[0]->id, $ranking[1]['equipment_id']);
+        $this->assertSame(50.0, $ranking[1]['availability_percentage']);
+        $this->assertSame(
+            array_map(fn (Equipment $item): int => (int) $item->id, array_slice($created, 1, 8)),
+            array_column(array_slice($ranking, 2), 'equipment_id'),
+        );
+        $this->assertSame(101, $result['status_counts']['calculated']);
+    }
+
+    public function test_ranking_values_match_the_individual_calculator_and_leave_totals_unchanged(): void
+    {
+        $a = $this->equipmentWithCalendar([['weekday' => 1, 'start_time' => '08:00', 'end_time' => '18:00']]);
+        $this->downtime($a, '2026-01-05 09:00:00', '2026-01-05 10:00:00'); // 600 planned, 90%
+        $b = $this->equipmentWithCalendar([['weekday' => 1, 'start_time' => '08:00', 'end_time' => '09:00']]);
+        $this->downtime($b, '2026-01-05 08:00:00', '2026-01-05 08:30:00'); // 60 planned, 50%
+
+        $from = CarbonImmutable::parse('2026-01-05 00:00', 'UTC');
+        $to = CarbonImmutable::parse('2026-01-06 00:00', 'UTC');
+        $calculator = app(EquipmentAvailabilityCalculator::class);
+        $result = $this->portfolio('2026-01-05 00:00', '2026-01-06 00:00');
+
+        $this->assertSame(86.36, $result['availability_percentage']);
+        $this->assertSame(660, $result['total_planned_minutes']);
+        $this->assertSame(90, $result['total_downtime_within_planned_minutes']);
+        $this->assertSame(570, $result['total_available_minutes']);
+        $this->assertSame([(int) $b->id, (int) $a->id], array_column($result['lowest_availability_equipment'], 'equipment_id'));
+
+        foreach ([$a, $b] as $item) {
+            $individual = $calculator->calculate($item, $from, $to);
+            $entry = collect($result['lowest_availability_equipment'])
+                ->firstWhere('equipment_id', (int) $item->id);
+            $this->assertNotNull($entry);
+            $this->assertSame($individual['availability_percentage'], $entry['availability_percentage']);
+            $this->assertSame($individual['planned_minutes'], $entry['planned_minutes']);
+            $this->assertSame($individual['downtime_within_planned_minutes'], $entry['downtime_within_planned_minutes']);
+            $this->assertSame($individual['available_minutes'], $entry['available_minutes']);
+            $this->assertSame($item->serial, $entry['serial']);
+        }
+    }
+
+    public function test_ranking_sorts_by_percentage_not_by_available_minutes(): void
+    {
+        // 600 planned, 300 down -> 50% with 300 available minutes.
+        $big = $this->equipmentWithCalendar([['weekday' => 1, 'start_time' => '08:00', 'end_time' => '18:00']]);
+        $this->downtime($big, '2026-01-05 08:00:00', '2026-01-05 13:00:00');
+        // 60 planned, no downtime -> 100% with only 60 available minutes.
+        $small = $this->equipmentWithCalendar([['weekday' => 1, 'start_time' => '08:00', 'end_time' => '09:00']]);
+
+        $result = $this->portfolio('2026-01-05 00:00', '2026-01-06 00:00');
+
+        $this->assertSame([(int) $big->id, (int) $small->id], array_column($result['lowest_availability_equipment'], 'equipment_id'));
+    }
+
+    public function test_ranking_excludes_inactive_and_soft_deleted_equipment(): void
+    {
+        $active = $this->mondayEquipment();
+        $inactive = $this->mondayEquipment(['active' => false]);
+        $this->downtime($inactive, '2026-01-05 08:00:00', '2026-01-05 16:00:00');
+        $deleted = $this->mondayEquipment();
+        $this->downtime($deleted, '2026-01-05 08:00:00', '2026-01-05 16:00:00');
+        $deleted->delete();
+
+        $result = $this->portfolio('2026-01-05 00:00', '2026-01-06 00:00');
+
+        $this->assertSame([(int) $active->id], array_column($result['lowest_availability_equipment'], 'equipment_id'));
     }
 
     // --- calculation correctness -------------------------------------------------
@@ -504,7 +673,15 @@ final class PortfolioEquipmentAvailabilityTest extends FeatureTestCase
             ->assertJsonPath('total_planned_minutes', 480)
             ->assertJsonPath('total_downtime_within_planned_minutes', 60)
             ->assertJsonPath('total_available_minutes', 420)
-            ->assertJsonPath('availability_percentage', 87.5);
+            ->assertJsonPath('availability_percentage', 87.5)
+            ->assertJsonPath('lowest_availability_equipment.0.rank', 1)
+            ->assertJsonPath('lowest_availability_equipment.0.equipment_id', $equipment->id)
+            ->assertJsonPath('lowest_availability_equipment.0.name', $equipment->name)
+            ->assertJsonPath('lowest_availability_equipment.0.serial', $equipment->serial)
+            ->assertJsonPath('lowest_availability_equipment.0.availability_percentage', 87.5)
+            ->assertJsonPath('lowest_availability_equipment.0.planned_minutes', 480)
+            ->assertJsonPath('lowest_availability_equipment.0.downtime_within_planned_minutes', 60)
+            ->assertJsonPath('lowest_availability_equipment.0.available_minutes', 420);
     }
 
     public function test_technician_and_operator_cannot_read_portfolio_availability(): void
