@@ -112,4 +112,12 @@ return [
     'preview' => 'Preview',
     'intervals' => 'Operating intervals',
     'unconfigured_intervals' => 'Unconfigured intervals',
+    'equipment_availability' => 'Equipment availability',
+    'availability_percentage' => 'Availability',
+    'downtime_during_planned_time' => 'Downtime during planned operating time',
+    'available_operating_minutes' => 'Available operating minutes',
+    'availability_not_configured_explanation' => 'No operating calendar covers the selected date range, so availability cannot be calculated.',
+    'availability_partially_configured_explanation' => 'Availability cannot be calculated because the selected range contains periods without an operating calendar. Known values are shown below.',
+    'availability_no_planned_time_explanation' => 'The selected range is fully configured but has no planned operating time, so availability cannot be calculated.',
+    'availability_calculated' => 'Availability calculated',
 ];

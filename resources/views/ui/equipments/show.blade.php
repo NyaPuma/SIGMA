@@ -434,6 +434,7 @@
     <div id="operatingSchedule"
          class="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
          data-url-preview="{{ route('equipments.operating-schedule.preview', $equipment) }}"
+         data-url-availability="{{ route('equipments.availability.preview', $equipment) }}"
          @if($canManageOperatingCalendar)
          data-url-assign="{{ route('equipments.operating-calendar.assign', $equipment) }}"
          @endif
@@ -560,6 +561,7 @@
         </form>
 
         <div id="operatingPreviewResult" class="mt-3 space-y-2 text-xs text-[var(--text)]"></div>
+        <div id="operatingAvailabilityResult" class="mt-3 space-y-2 text-xs text-[var(--text)]"></div>
     </div>
 </x-ui.partials.page-header>
 @endsection
