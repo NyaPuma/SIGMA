@@ -11,6 +11,7 @@ return [
     'clear' => 'Pastro',
     'calendar' => 'Kalendari',
     'edit_details' => 'Ndrysho detajet',
+    'deactivate_confirm' => 'Çaktivizoni këtë kalendar operacional? Ai nuk do të jetë më i disponueshëm për caktime të reja pajisjesh. Caktimet ekzistuese, duke përfshirë caktimet e ardhshme që janë regjistruar tashmë, mbeten në fuqi dhe vazhdojnë të përcaktojnë kohën e planifikuar të funksionimit.',
     'select_calendar' => 'Zgjidhni një kalendar',
     'select_calendar_required' => 'Zgjidhni një kalendar dhe një datë efektive.',
     'effective_from' => 'Në fuqi nga',

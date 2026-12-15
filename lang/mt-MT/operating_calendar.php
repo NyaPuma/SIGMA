@@ -11,6 +11,7 @@ return [
     'clear' => 'Ħassar',
     'calendar' => 'Kalendarju',
     'edit_details' => 'Editja d-dettalji',
+    'deactivate_confirm' => 'Tattfu dan il-kalendarju operattiv? Mhux se jkun aktar disponibbli għal assenjazzjonijiet ġodda ta\' tagħmir. L-assenjazzjonijiet eżistenti, inklużi dawk futuri diġà rreġistrati, jibqgħu fis-seħħ u jkomplu jiddeterminaw il-ħin operattiv ippjanat.',
     'select_calendar' => 'Agħżel kalendarju',
     'select_calendar_required' => 'Agħżel kalendarju u data effettiva.',
     'effective_from' => 'Effettiv minn',

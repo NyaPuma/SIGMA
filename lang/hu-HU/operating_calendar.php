@@ -11,6 +11,7 @@ return [
     'clear' => 'Törlés',
     'calendar' => 'Naptár',
     'edit_details' => 'Részletek szerkesztése',
+    'deactivate_confirm' => 'Deaktiválja ezt az üzemeltetési naptárat? Ezután nem lesz elérhető új berendezésekhez rendeléshez. A meglévő hozzárendelések, beleértve a már rögzített jövőbeni hatályú hozzárendeléseket is, érvényben maradnak, és továbbra is meghatározzák a tervezett üzemidőt.',
     'select_calendar' => 'Válasszon naptárat',
     'select_calendar_required' => 'Válasszon naptárat és hatályba lépési dátumot.',
     'effective_from' => 'Hatályos ettől',

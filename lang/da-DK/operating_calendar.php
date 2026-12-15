@@ -11,6 +11,7 @@ return [
     'clear' => 'Ryd',
     'calendar' => 'Kalender',
     'edit_details' => 'Rediger detaljer',
+    'deactivate_confirm' => 'Deaktiver denne driftskalender? Den vil ikke længere være tilgængelig for nye udstyrstildelinger. Eksisterende tildelinger, herunder allerede registrerede fremtidige tildelinger, forbliver i kraft og fortsætter med at bestemme den planlagte driftstid.',
     'select_calendar' => 'Vælg en kalender',
     'select_calendar_required' => 'Vælg en kalender og en ikrafttrædelsesdato.',
     'effective_from' => 'Gældende fra',

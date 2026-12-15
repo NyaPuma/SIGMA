@@ -11,6 +11,7 @@ return [
     'clear' => 'Tühjenda',
     'calendar' => 'Kalender',
     'edit_details' => 'Muuda üksikasju',
+    'deactivate_confirm' => 'Kas deaktiveerida see töökalender? See ei ole enam saadaval uute seadmete määramiste jaoks. Olemasolevad määramised, sealhulgas juba salvestatud tulevikus jõustuvad määramised, jäävad jõusse ja määravad jätkuvalt planeeritud tööaega.',
     'select_calendar' => 'Valige kalender',
     'select_calendar_required' => 'Valige kalender ja jõustumiskuupäev.',
     'effective_from' => 'Kehtib alates',

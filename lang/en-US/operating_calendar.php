@@ -11,6 +11,7 @@ return [
     'clear' => 'Clear',
     'calendar' => 'Calendar',
     'edit_details' => 'Edit details',
+    'deactivate_confirm' => 'Deactivate this operating calendar? It will no longer be available for new equipment assignments. Existing assignments, including future-effective assignments already recorded, will remain in effect and continue to determine planned operating time.',
     'select_calendar' => 'Select a calendar',
     'select_calendar_required' => 'Select a calendar and an effective date.',
     'effective_from' => 'Effective from',

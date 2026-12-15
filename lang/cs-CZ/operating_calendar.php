@@ -11,6 +11,7 @@ return [
     'clear' => 'Vymazat',
     'calendar' => 'Kalendář',
     'edit_details' => 'Upravit podrobnosti',
+    'deactivate_confirm' => 'Deaktivovat tento provozní kalendář? Už nebude k dispozici pro nová přiřazení zařízení. Stávající přiřazení, včetně již zaznamenaných přiřazení s budoucí účinností, zůstanou v platnosti a budou i nadále určovat plánovanou provozní dobu.',
     'select_calendar' => 'Vyberte kalendář',
     'select_calendar_required' => 'Vyberte kalendář a datum účinnosti.',
     'effective_from' => 'Platné od',

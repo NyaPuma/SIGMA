@@ -11,6 +11,7 @@ return [
     'clear' => 'Išvalyti',
     'calendar' => 'Kalendorius',
     'edit_details' => 'Redaguoti informaciją',
+    'deactivate_confirm' => 'Deaktyvuoti šį darbo kalendorių? Jis nebegalės būti skiriamas naujai įrangai. Esami priskyrimai, įskaitant jau įregistruotus ateityje įsigaliosiančius priskyrimus, lieka galioti ir toliau lemia planuojamą darbo laiką.',
     'select_calendar' => 'Pasirinkite kalendorių',
     'select_calendar_required' => 'Pasirinkite kalendorių ir įsigaliojimo datą.',
     'effective_from' => 'Įsigalioja nuo',

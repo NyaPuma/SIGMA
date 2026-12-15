@@ -203,6 +203,31 @@ final class OperatingCalendarUiTest extends FeatureTestCase
             ->assertDontSee('id="calendarMetadataForm"', false);
     }
 
+    public function test_an_administrator_sees_the_activation_control_with_its_deactivation_confirmation(): void
+    {
+        $calendar = $this->calendar();
+
+        $this->as($this->admin)->get("/ui/admin/operating-calendars/{$calendar->id}")
+            ->assertOk()
+            ->assertSee('id="btnToggleCalendarActive"', false)
+            ->assertSee('<p id="calendarActiveFeedback" class="w-full text-xs font-medium text-danger" role="status" aria-live="polite"></p>', false)
+            ->assertSee(__('operating_calendar.deactivate_confirm'))
+            ->assertSee('data-msg-deactivate-confirm="'.__('operating_calendar.deactivate_confirm').'"', false);
+    }
+
+    public function test_technicians_cannot_see_the_activation_control_or_its_confirmation(): void
+    {
+        $technician = $this->createTechnician();
+        $calendar = $this->calendar();
+
+        $this->as($technician)->get("/ui/admin/operating-calendars/{$calendar->id}")
+            ->assertOk()
+            ->assertDontSee('id="btnToggleCalendarActive"', false)
+            ->assertDontSee('id="calendarActiveFeedback"', false)
+            ->assertDontSee('data-msg-deactivate-confirm', false)
+            ->assertDontSee(__('operating_calendar.deactivate_confirm'));
+    }
+
     public function test_operators_and_guests_cannot_open_the_detail_page(): void
     {
         $operator = $this->createRegularUser();

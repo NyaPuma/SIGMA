@@ -11,6 +11,7 @@ return [
     'clear' => '清除',
     'calendar' => '日历',
     'edit_details' => '编辑详情',
+    'deactivate_confirm' => '停用此运行日历？它将不再可用于新的设备分配。现有分配（包括已记录的未来生效分配）将继续有效，并继续决定计划运行时间。',
     'select_calendar' => '选择日历',
     'select_calendar_required' => '请选择日历和生效日期。',
     'effective_from' => '生效日期',

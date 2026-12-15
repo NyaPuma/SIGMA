@@ -36,9 +36,11 @@
             </div>
             @if($canManage)
                 <button type="button" id="btnToggleCalendarActive"
+                        data-msg-deactivate-confirm="{{ __('operating_calendar.deactivate_confirm') }}"
                         class="rounded-xl border border-(--border) px-3 py-2 text-xs font-bold text-(--text) transition hover:bg-(--surface-2)">
                     {{ $calendar->active ? __('common.inactive') : __('common.active') }}
                 </button>
+                <p id="calendarActiveFeedback" class="w-full text-xs font-medium text-danger" role="status" aria-live="polite"></p>
             @endif
         </div>
 

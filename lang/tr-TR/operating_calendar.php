@@ -11,6 +11,7 @@ return [
     'clear' => 'Temizle',
     'calendar' => 'Takvim',
     'edit_details' => 'Ayrıntıları düzenle',
+    'deactivate_confirm' => 'Bu çalışma takvimi devre dışı bırakılsın mı? Yeni ekipman atamaları için artık kullanılamayacak. Halihazırda kayıtlı ileride yürürlüğe girecek atamalar dâhil mevcut atamalar yürürlükte kalmaya ve planlanan çalışma süresini belirlemeye devam edecek.',
     'select_calendar' => 'Bir takvim seçin',
     'select_calendar_required' => 'Bir takvim ve geçerlilik tarihi seçin.',
     'effective_from' => 'Geçerlilik başlangıcı',
