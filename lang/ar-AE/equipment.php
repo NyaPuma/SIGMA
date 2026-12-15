@@ -112,4 +112,12 @@ return [
     'preview' => 'معاينة',
     'intervals' => 'فترات التشغيل',
     'unconfigured_intervals' => 'فترات غير مهيأة',
+    'equipment_availability' => 'توفر المعدات',
+    'availability_percentage' => 'التوفر',
+    'downtime_during_planned_time' => 'وقت التوقف أثناء وقت التشغيل المخطط',
+    'available_operating_minutes' => 'دقائق التشغيل المتاحة',
+    'availability_not_configured_explanation' => 'لا يغطي أي تقويم تشغيل النطاق الزمني المحدد، لذلك لا يمكن حساب التوفر.',
+    'availability_partially_configured_explanation' => 'لا يمكن حساب التوفر لأن النطاق المحدد يحتوي على فترات دون تقويم تشغيل. القيم المعروفة موضحة أدناه.',
+    'availability_no_planned_time_explanation' => 'النطاق المحدد مهيأ بالكامل ولكن ليس لديه وقت تشغيل مخطط، لذلك لا يمكن حساب التوفر.',
+    'availability_calculated' => 'تم حساب التوفر',
 ];

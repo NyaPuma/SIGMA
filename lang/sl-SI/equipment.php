@@ -112,4 +112,12 @@ return [
     'preview' => 'Predogled',
     'intervals' => 'Obratovalni intervali',
     'unconfigured_intervals' => 'Ne-nastavljeni intervali',
+    'equipment_availability' => 'Razpoložljivost opreme',
+    'availability_percentage' => 'Razpoložljivost',
+    'downtime_during_planned_time' => 'Izpad v načrtovanem obratovalnem času',
+    'available_operating_minutes' => 'Razpoložljive obratovalne minute',
+    'availability_not_configured_explanation' => 'Noben koledar obratovanja ne pokriva izbranega obdobja datumov, zato razpoložljivosti ni mogoče izračunati.',
+    'availability_partially_configured_explanation' => 'Razpoložljivosti ni mogoče izračunati, ker izbrano obdobje vsebuje obdobja brez koledarja obratovanja. Znane vrednosti so prikazane spodaj.',
+    'availability_no_planned_time_explanation' => 'Izbrano obdobje je v celoti konfigurirano, vendar nima načrtovanega delovnega časa, zato razpoložljivosti ni mogoče izračunati.',
+    'availability_calculated' => 'Razpoložljivost je izračunana',
 ];

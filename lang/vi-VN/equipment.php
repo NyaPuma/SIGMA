@@ -112,4 +112,12 @@ return [
     'preview' => 'Xem trước',
     'intervals' => 'Khoảng vận hành',
     'unconfigured_intervals' => 'Khoảng chưa cấu hình',
+    'equipment_availability' => 'Độ khả dụng của thiết bị',
+    'availability_percentage' => 'Độ khả dụng',
+    'downtime_during_planned_time' => 'Thời gian ngừng hoạt động trong thời gian vận hành đã lên kế hoạch',
+    'available_operating_minutes' => 'Số phút vận hành khả dụng',
+    'availability_not_configured_explanation' => 'Không có lịch vận hành nào bao phủ khoảng ngày đã chọn, vì vậy không thể tính độ khả dụng.',
+    'availability_partially_configured_explanation' => 'Không thể tính độ khả dụng vì khoảng đã chọn chứa các khoảng thời gian không có lịch vận hành. Các giá trị đã biết được hiển thị bên dưới.',
+    'availability_no_planned_time_explanation' => 'Khoảng đã chọn được cấu hình đầy đủ nhưng không có thời gian vận hành đã lên kế hoạch, nên không thể tính độ khả dụng.',
+    'availability_calculated' => 'Đã tính độ khả dụng',
 ];

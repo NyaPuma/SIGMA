@@ -112,4 +112,12 @@ return [
     'preview' => 'Pregled',
     'intervals' => 'Intervali rada',
     'unconfigured_intervals' => 'Nekonfigurirani intervali',
+    'equipment_availability' => 'Dostupnost opreme',
+    'availability_percentage' => 'Dostupnost',
+    'downtime_during_planned_time' => 'Zastoj tijekom planiranog radnog vremena',
+    'available_operating_minutes' => 'Dostupne radne minute',
+    'availability_not_configured_explanation' => 'Nijedan radni kalendar ne pokriva odabrani raspon datuma, pa se dostupnost ne može izračunati.',
+    'availability_partially_configured_explanation' => 'Dostupnost se ne može izračunati jer odabrani raspon sadrži razdoblja bez radnog kalendara. Poznati podaci prikazani su u nastavku.',
+    'availability_no_planned_time_explanation' => 'Odabrani raspon je u potpunosti konfiguriran, ali nema planiranog radnog vremena, pa se dostupnost ne može izračunati.',
+    'availability_calculated' => 'Dostupnost je izračunata',
 ];

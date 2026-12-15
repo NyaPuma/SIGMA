@@ -112,4 +112,12 @@ return [
     'preview' => 'Forhåndsvisning',
     'intervals' => 'Driftsintervaller',
     'unconfigured_intervals' => 'Ikke-konfigurerede intervaller',
+    'equipment_availability' => 'Udstyrets tilgængelighed',
+    'availability_percentage' => 'Tilgængelighed',
+    'downtime_during_planned_time' => 'Nedetid i planlagt driftstid',
+    'available_operating_minutes' => 'Tilgængelige driftsminutter',
+    'availability_not_configured_explanation' => 'Ingen driftskalender dækker det valgte datointerval, så tilgængeligheden kan ikke beregnes.',
+    'availability_partially_configured_explanation' => 'Tilgængeligheden kan ikke beregnes, fordi det valgte interval indeholder perioder uden en driftskalender. Kendte værdier vises nedenfor.',
+    'availability_no_planned_time_explanation' => 'Det valgte interval er fuldt konfigureret, men har ingen planlagt driftstid, så tilgængeligheden kan ikke beregnes.',
+    'availability_calculated' => 'Tilgængelighed beregnet',
 ];

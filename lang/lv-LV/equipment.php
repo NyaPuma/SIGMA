@@ -112,4 +112,12 @@ return [
     'preview' => 'Priekšskatījums',
     'intervals' => 'Darba intervāli',
     'unconfigured_intervals' => 'Nekonfigurētie intervāli',
+    'equipment_availability' => 'Aprīkojuma pieejamība',
+    'availability_percentage' => 'Pieejamība',
+    'downtime_during_planned_time' => 'Dīkstāve plānotajā darba laikā',
+    'available_operating_minutes' => 'Pieejamās darba minūtes',
+    'availability_not_configured_explanation' => 'Neviens darba kalendārs neaptver atlasīto datumu diapazonu, tāpēc pieejamību nevar aprēķināt.',
+    'availability_partially_configured_explanation' => 'Pieejamību nevar aprēķināt, jo atlasītais diapazons satur periodus bez darba kalendāra. Zināmās vērtības ir parādītas zemāk.',
+    'availability_no_planned_time_explanation' => 'Atlasītais diapazons ir pilnībā konfigurēts, bet tam nav plānota darba laika, tāpēc pieejamību nevar aprēķināt.',
+    'availability_calculated' => 'Pieejamība aprēķināta',
 ];

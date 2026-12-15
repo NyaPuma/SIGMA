@@ -112,4 +112,12 @@ return [
     'preview' => 'Önizleme',
     'intervals' => 'Çalışma aralıkları',
     'unconfigured_intervals' => 'Yapılandırılmamış aralıklar',
+    'equipment_availability' => 'Ekipman kullanılabilirliği',
+    'availability_percentage' => 'Kullanılabilirlik',
+    'downtime_during_planned_time' => 'Planlanan çalışma süresi boyunca kesinti süresi',
+    'available_operating_minutes' => 'Kullanılabilir çalışma dakikaları',
+    'availability_not_configured_explanation' => 'Seçilen tarih aralığını kapsayan bir çalışma takvimi yok, bu nedenle kullanılabilirlik hesaplanamaz.',
+    'availability_partially_configured_explanation' => 'Seçilen aralık, çalışma takvimi olmayan dönemler içerdiği için kullanılabilirlik hesaplanamaz. Bilinen değerler aşağıda gösterilmektedir.',
+    'availability_no_planned_time_explanation' => 'Seçilen aralık tamamen yapılandırılmıştır ancak planlanan çalışma süresine sahip değildir, bu nedenle kullanılabilirlik hesaplanamaz.',
+    'availability_calculated' => 'Kullanılabilirlik hesaplandı',
 ];

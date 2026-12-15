@@ -112,4 +112,12 @@ return [
     'preview' => 'Peržiūra',
     'intervals' => 'Darbo intervalai',
     'unconfigured_intervals' => 'Nesukonfigūruoti intervalai',
+    'equipment_availability' => 'Įrangos prieinamumas',
+    'availability_percentage' => 'Prieinamumas',
+    'downtime_during_planned_time' => 'Prastova planuoto darbo metu',
+    'available_operating_minutes' => 'Galimos darbo minutės',
+    'availability_not_configured_explanation' => 'Joks darbo kalendorius neapima pasirinkto datų intervalo, todėl prieinamumo apskaičiuoti negalima.',
+    'availability_partially_configured_explanation' => 'Prieinamumo apskaičiuoti negalima, nes pasirinktas intervalas apima laikotarpius be darbo kalendoriaus. Žinomos vertės pateiktos žemiau.',
+    'availability_no_planned_time_explanation' => 'Pasirinktas intervalas yra visiškai sukonfigūruotas, bet neturi planuoto darbo laiko, todėl prieinamumo apskaičiuoti negalima.',
+    'availability_calculated' => 'Prieinamumas apskaičiuotas',
 ];

@@ -112,4 +112,12 @@ return [
     'preview' => '预览',
     'intervals' => '运行区间',
     'unconfigured_intervals' => '未配置区间',
+    'equipment_availability' => '设备可用性',
+    'availability_percentage' => '可用性',
+    'downtime_during_planned_time' => '计划运行时间内的停机时间',
+    'available_operating_minutes' => '可用运行分钟数',
+    'availability_not_configured_explanation' => '没有运行日历覆盖所选日期范围，因此无法计算可用性。',
+    'availability_partially_configured_explanation' => '由于所选范围包含没有运行日历的期间，无法计算可用性。已知值如下所示。',
+    'availability_no_planned_time_explanation' => '所选范围已完全配置，但没有计划运行时间，因此无法计算可用性。',
+    'availability_calculated' => '可用性已计算',
 ];

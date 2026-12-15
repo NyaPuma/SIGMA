@@ -112,4 +112,12 @@ return [
     'preview' => 'Eelvaade',
     'intervals' => 'Tööintervallid',
     'unconfigured_intervals' => 'Seadistamata intervallid',
+    'equipment_availability' => 'Seadmete kättesaadavus',
+    'availability_percentage' => 'Kättesaadavus',
+    'downtime_during_planned_time' => 'Seisakuaeg planeeritud tööaja jooksul',
+    'available_operating_minutes' => 'Saadaolevad tööminutid',
+    'availability_not_configured_explanation' => 'Ükski töökalender ei kata valitud kuupäevavahemikku, seega kättesaadavust ei saa arvutada.',
+    'availability_partially_configured_explanation' => 'Kättesaadavust ei saa arvutada, kuna valitud vahemik sisaldab perioode ilma töökalendrita. Teadaolevad väärtused on kuvatud allpool.',
+    'availability_no_planned_time_explanation' => 'Valitud vahemik on täielikult konfigureeritud, kuid sellel pole planeeritud tööaega, seega kättesaadavust ei saa arvutada.',
+    'availability_calculated' => 'Kättesaadavus arvutatud',
 ];

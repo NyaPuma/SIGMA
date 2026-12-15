@@ -112,4 +112,12 @@ return [
     'preview' => 'پیش‌نمایش',
     'intervals' => 'بازه‌های کار',
     'unconfigured_intervals' => 'بازه‌های پیکربندی‌نشده',
+    'equipment_availability' => 'دسترس‌پذیری تجهیزات',
+    'availability_percentage' => 'دسترس‌پذیری',
+    'downtime_during_planned_time' => 'زمان توقف در مدت عملیات برنامه‌ریزی‌شده',
+    'available_operating_minutes' => 'دقیقه‌های عملیاتی در دسترس',
+    'availability_not_configured_explanation' => 'هیچ تقویم عملیاتی‌ای بازه تاریخ انتخاب‌شده را پوشش نمی‌دهد، بنابراین دسترس‌پذیری قابل محاسبه نیست.',
+    'availability_partially_configured_explanation' => 'دسترس‌پذیری قابل محاسبه نیست زیرا بازه انتخاب‌شده شامل دوره‌هایی بدون تقویم عملیاتی است. مقادیر شناخته‌شده در زیر نمایش داده شده‌اند.',
+    'availability_no_planned_time_explanation' => 'بازه انتخاب‌شده کاملاً پیکربندی شده است اما زمان عملیات برنامه‌ریزی‌شده ندارد، بنابراین دسترس‌پذیری قابل محاسبه نیست.',
+    'availability_calculated' => 'دسترس‌پذیری محاسبه شد',
 ];

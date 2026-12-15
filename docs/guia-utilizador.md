@@ -80,7 +80,7 @@ The focus of this profile is repair efficiency, stock control and workflow updat
 * **Metadata editing:** an administrator can rename a calendar or change its description from the calendar detail page. This never creates a revision and never changes shifts, exceptions, the timezone or equipment assignments; schedule changes always go through a new revision.
 * **Assignment:** an administrator assigns a calendar to equipment from a calendar page or the equipment page, with an effective date. A future-effective assignment closes the previous one the day before it starts; historical assignments are kept.
 * **Planned time:** the equipment page previews a date range and shows planned operating minutes, intervals and unconfigured intervals. "Not configured" is different from a configured schedule with zero planned minutes.
-* **Availability percentages are not calculated yet** - planned time here plus actual downtime from the ticket downtime is future work.
+* **Availability:** the **Preview** in the **Operating schedule** section of the equipment page also shows availability for the selected range - planned operating minutes minus the recorded downtime periods that fall inside planned operating time, as a percentage of planned operating minutes. The result has four states: **calculated** (a percentage plus the planned, downtime and available minutes), **not configured** (no calendar assignment covers the range), **partially configured** (no percentage is calculated; the known planned/downtime minutes and the unconfigured periods are shown instead), and **no planned time** (the range is fully configured but has zero planned minutes, so there is no percentage).
 
 ---
 

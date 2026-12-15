@@ -112,4 +112,12 @@ return [
     'preview' => 'Előnézet',
     'intervals' => 'Üzemelési intervallumok',
     'unconfigured_intervals' => 'Beállítatlan intervallumok',
+    'equipment_availability' => 'Berendezés rendelkezésre állása',
+    'availability_percentage' => 'Rendelkezésre állás',
+    'downtime_during_planned_time' => 'Tervezett üzemidő alatti leállás',
+    'available_operating_minutes' => 'Rendelkezésre álló üzempercek',
+    'availability_not_configured_explanation' => 'Egy üzemnaptár sem fedi le a kiválasztott dátumtartományt, ezért a rendelkezésre állás nem számítható ki.',
+    'availability_partially_configured_explanation' => 'A rendelkezésre állás nem számítható ki, mert a kiválasztott tartomány üzemnaptár nélküli időszakokat tartalmaz. Az ismert értékek alább láthatók.',
+    'availability_no_planned_time_explanation' => 'A kiválasztott tartomány teljesen konfigurálva van, de nincs tervezett üzemideje, ezért a rendelkezésre állás nem számítható ki.',
+    'availability_calculated' => 'Rendelkezésre állás kiszámítva',
 ];

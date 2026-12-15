@@ -112,4 +112,12 @@ return [
     'preview' => 'Podgląd',
     'intervals' => 'Przedziały pracy',
     'unconfigured_intervals' => 'Nieskonfigurowane przedziały',
+    'equipment_availability' => 'Dostępność sprzętu',
+    'availability_percentage' => 'Dostępność',
+    'downtime_during_planned_time' => 'Przestój podczas planowanego czasu pracy',
+    'available_operating_minutes' => 'Dostępne minuty pracy',
+    'availability_not_configured_explanation' => 'Żaden kalendarz pracy nie obejmuje wybranego zakresu dat, więc dostępności nie można obliczyć.',
+    'availability_partially_configured_explanation' => 'Dostępności nie można obliczyć, ponieważ wybrany zakres zawiera okresy bez kalendarza pracy. Znane wartości są pokazane poniżej.',
+    'availability_no_planned_time_explanation' => 'Wybrany zakres jest w pełni skonfigurowany, ale nie ma planowanego czasu pracy, więc dostępności nie można obliczyć.',
+    'availability_calculated' => 'Dostępność obliczona',
 ];

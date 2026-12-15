@@ -112,4 +112,12 @@ return [
     'preview' => 'Previzualizare',
     'intervals' => 'Intervale de funcționare',
     'unconfigured_intervals' => 'Intervale neconfigurate',
+    'equipment_availability' => 'Disponibilitatea echipamentului',
+    'availability_percentage' => 'Disponibilitate',
+    'downtime_during_planned_time' => 'Timp de nefuncționare în timpul programat de funcționare',
+    'available_operating_minutes' => 'Minute de funcționare disponibile',
+    'availability_not_configured_explanation' => 'Niciun calendar de funcționare nu acoperă intervalul de date selectat, așa că disponibilitatea nu poate fi calculată.',
+    'availability_partially_configured_explanation' => 'Disponibilitatea nu poate fi calculată deoarece intervalul selectat conține perioade fără calendar de funcționare. Valorile cunoscute sunt afișate mai jos.',
+    'availability_no_planned_time_explanation' => 'Intervalul selectat este complet configurat, dar nu are timp de funcționare programat, așa că disponibilitatea nu poate fi calculată.',
+    'availability_calculated' => 'Disponibilitate calculată',
 ];

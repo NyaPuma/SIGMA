@@ -112,4 +112,12 @@ return [
     'preview' => '預覽',
     'intervals' => '運行區間',
     'unconfigured_intervals' => '未配置區間',
+    'equipment_availability' => '設備可用性',
+    'availability_percentage' => '可用性',
+    'downtime_during_planned_time' => '計劃運行期間內的停機時間',
+    'available_operating_minutes' => '可用運行分鐘數',
+    'availability_not_configured_explanation' => '沒有運行行事曆涵蓋所選日期範圍，因此無法計算可用性。',
+    'availability_partially_configured_explanation' => '由於所選範圍包含沒有運行行事曆的期間，無法計算可用性。已知值如下所示。',
+    'availability_no_planned_time_explanation' => '所選範圍已完整設定，但沒有計劃運行時間，因此無法計算可用性。',
+    'availability_calculated' => '可用性已計算',
 ];

@@ -112,4 +112,12 @@ return [
     'preview' => 'Dehha',
     'intervals' => 'Intervalli operattivi',
     'unconfigured_intervals' => 'Intervalli mhux ikkonfigurati',
+    'equipment_availability' => 'Disponibbiltà tat-tagħmir',
+    'availability_percentage' => 'Disponibbiltà',
+    'downtime_during_planned_time' => 'Ħin ta\' waqfien waqt il-ħin operattiv ippjanat',
+    'available_operating_minutes' => 'Minuti operattivi disponibbli',
+    'availability_not_configured_explanation' => 'L-ebda kalendarju operattiv ma jkopri l-firxa tad-dati magħżula, għalhekk id-disponibbiltà ma tistax tiġi kkalkulata.',
+    'availability_partially_configured_explanation' => 'Id-disponibbiltà ma tistax tiġi kkalkulata għax il-firxa magħżula fiha perjodi mingħajr kalendarju operattiv. Il-valuri magħrufa jintwerew hawn isfel.',
+    'availability_no_planned_time_explanation' => 'Il-firxa magħżula hija kkonfigurata għalkollox iżda m\'għandhiex ħin operattiv ippjanat, għalhekk id-disponibbiltà ma tistax tiġi kkalkulata.',
+    'availability_calculated' => 'Id-disponibbiltà kkalkulata',
 ];
