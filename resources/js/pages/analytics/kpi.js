@@ -76,7 +76,7 @@ export function renderKPIs(element, data) {
                     </div>
                 </div>
                 <div class="mt-8">
-                    <span class="rounded-full px-3 py-1.5 text-xs font-bold ${colorClasses}">
+                    <span class="rounded-full px-3 py-1.5 text-xs font-bold ${colorClasses.replace(/text-(primary|info|warning|success)/, 'text-(--text)')}">
                         ${card.subtitle}
                     </span>
                 </div>

@@ -352,7 +352,7 @@ function rankingSection(viewModel, text, locale, durations, equipmentUrlTemplate
         const href = equipmentHref(equipmentUrlTemplate, entry.equipmentId);
         const serialLabel = entry.serial ? entry.serial : text.unavailable;
         const name = href
-            ? `<a href="${escapeHtml(href)}" class="font-bold text-primary underline underline-offset-2" aria-label="${escapeHtml(text.rankingView.replace(/\{(name|serial)\}/g, (match, key) => (key === 'name' ? entry.name : serialLabel)))}">${escapeHtml(entry.name)}</a>`
+            ? `<a href="${escapeHtml(href)}" class="font-bold text-(--text) underline underline-offset-2" aria-label="${escapeHtml(text.rankingView.replace(/\{(name|serial)\}/g, (match, key) => (key === 'name' ? entry.name : serialLabel)))}">${escapeHtml(entry.name)}</a>`
             : `<span class="font-semibold text-(--text)">${escapeHtml(entry.name)}</span>`;
 
         return `

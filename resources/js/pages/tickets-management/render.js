@@ -3,10 +3,10 @@ import { getPaginationTranslations } from '../../components/listing/feedback.js'
 import { escapeHtml } from '../../utils/escape.js';
 
 const priorityColors = {
-    low: 'border border-success/20 bg-success/10 text-success',
-    medium: 'border border-warning/20 bg-warning/10 text-warning',
-    high: 'border border-danger/20 bg-danger/10 text-danger',
-    critical: 'border border-purple-500/25 bg-purple-500/10 text-purple-800 dark:text-purple-400',
+    low: 'border border-success/20 bg-success/10 text-[color-mix(in_srgb,var(--color-success)_55%,var(--text))]',
+    medium: 'border border-warning/20 bg-warning/10 text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))]',
+    high: 'border border-danger/20 bg-danger/10 text-[color-mix(in_srgb,var(--color-danger)_55%,var(--text))]',
+    critical: 'border border-purple-500/25 bg-purple-500/10 text-[color-mix(in_srgb,#9333ea_55%,var(--text))]',
 };
 
 const translations = () => window.SGM_TICKETS_I18N || {};
@@ -29,11 +29,11 @@ function renderStatusBadge(statusName, statusLabel = null) {
     const label = escapeHtml(statusLabel);
 
     if (statusKey === 'open') {
-        return `<span class="inline-flex items-center gap-1 rounded-lg bg-info/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-info">${label || translations().status?.open || ''}</span>`;
+        return `<span class="inline-flex items-center gap-1 rounded-lg bg-info/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-[color-mix(in_srgb,var(--color-info)_55%,var(--text))]">${label || translations().status?.open || ''}</span>`;
     }
 
     if (statusKey === 'in_progress') {
-        return `<span class="inline-flex items-center gap-1 rounded-lg bg-warning/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-warning">${label || translations().status?.in_progress || ''}</span>`;
+        return `<span class="inline-flex items-center gap-1 rounded-lg bg-warning/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))]">${label || translations().status?.in_progress || ''}</span>`;
     }
 
         return `<span class="inline-flex items-center gap-1 rounded-lg bg-[var(--text-soft)]/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-[var(--text-soft)]">${label || translations().status?.closed || ''}</span>`;

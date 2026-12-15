@@ -270,7 +270,7 @@
             <div class="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
                 <div class="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
                     <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('tickets.recent_tickets') }}</h2>
-                    <a href="/ui/tickets" class="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-xs font-bold text-primary transition hover:bg-[var(--border)]">
+                    <a href="/ui/tickets" class="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-xs font-bold text-[color-mix(in_srgb,var(--color-primary)_60%,var(--text))] transition hover:bg-[var(--border)]">
                         {{ __('common.see_all_2') }}
                     </a>
                 </div>
@@ -352,7 +352,7 @@
          data-url-store="{{ route('equipments.meter-readings.store', $equipment) }}">
         <div class="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-3">
             <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('equipment.usage_meters') }}</h2>
-            <span class="rounded-lg bg-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">{{ __('common.history_2') }}</span>
+            <span class="rounded-lg bg-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[color-mix(in_srgb,var(--color-primary)_60%,var(--text))]">{{ __('common.history_2') }}</span>
         </div>
 
         <div class="grid gap-4 md:grid-cols-2">
@@ -391,7 +391,7 @@
 
         @can('resetMeter', $equipment)
             <details id="meterResetSection" class="mt-4 rounded-xl border border-warning/30 bg-warning/5 p-3">
-                <summary class="cursor-pointer text-[10px] font-bold uppercase tracking-wider text-warning">{{ __('equipment.reset_or_replace_meter') }}</summary>
+                <summary class="cursor-pointer text-[10px] font-bold uppercase tracking-wider text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))]">{{ __('equipment.reset_or_replace_meter') }}</summary>
                 <form id="meterResetForm" class="mt-2 grid gap-2 md:grid-cols-4" novalidate>
                     <div>
                         <label for="meterResetType" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('common.type') }}</label>
@@ -417,7 +417,7 @@
                         <input id="meterResetNotes" name="notes" type="text" maxlength="500" autocomplete="off" class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs text-[var(--text)] outline-none">
                     </div>
                     <div class="flex items-center gap-3 md:col-span-4">
-                        <button type="submit" id="meterResetSubmit" class="rounded-xl border border-warning/40 bg-warning/10 px-4 py-2 text-xs font-black uppercase tracking-wider text-warning transition hover:bg-warning/20 disabled:opacity-50">{{ __('equipment.confirm_reset') }}</button>
+                        <button type="submit" id="meterResetSubmit" class="rounded-xl border border-warning/40 bg-warning/10 px-4 py-2 text-xs font-black uppercase tracking-wider text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))] transition hover:bg-warning/20 disabled:opacity-50">{{ __('equipment.confirm_reset') }}</button>
                         <p id="meterResetFeedback" class="text-xs font-medium" role="status" aria-live="polite"></p>
                     </div>
                 </form>
@@ -444,7 +444,7 @@
         <div class="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-3">
             <h2 class="text-xs font-black uppercase tracking-wider text-[var(--text)]">{{ __('equipment.operating_schedule') }}</h2>
             @if($operatingAssignment)
-                <span class="rounded-lg bg-success/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-success">{{ $operatingAssignment->calendar?->name }}</span>
+                <span class="rounded-lg bg-success/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[color-mix(in_srgb,var(--color-success)_55%,var(--text))]">{{ $operatingAssignment->calendar?->name }}</span>
             @else
                 <span class="rounded-lg bg-[var(--surface-2)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--text-soft)]">{{ __('equipment.not_configured') }}</span>
             @endif
@@ -456,7 +456,7 @@
                 @if($operatingCalendars->isEmpty())
                     <p class="text-xs text-[var(--text-soft)]">
                         {{ __('operating_calendar.no_active_calendars') }}
-                        <a href="{{ route('ui.operating-calendars.index') }}" class="font-bold text-primary underline">{{ __('operating_calendar.manage_calendars') }}</a>
+                        <a href="{{ route('ui.operating-calendars.index') }}" class="font-bold text-[color-mix(in_srgb,var(--color-primary)_60%,var(--text))] underline">{{ __('operating_calendar.manage_calendars') }}</a>
                     </p>
                 @else
                     <form id="operatingCalendarAssignForm" class="grid gap-3 md:grid-cols-4" novalidate>
@@ -555,7 +555,7 @@
                 <input id="operatingPreviewTo" name="to" type="date" value="{{ today()->addDays(7)->toDateString() }}" class="w-full rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 py-2 text-xs text-[var(--text)] outline-none">
             </div>
             <div class="flex items-end">
-                <button type="submit" id="operatingPreviewSubmit" class="w-full rounded-xl border border-primary/40 bg-primary/10 px-3 py-2 text-xs font-bold text-primary transition hover:bg-primary/20 disabled:opacity-50">{{ __('equipment.preview') }}</button>
+                <button type="submit" id="operatingPreviewSubmit" class="w-full rounded-xl border border-primary/40 bg-primary/10 px-3 py-2 text-xs font-bold text-[color-mix(in_srgb,var(--color-primary)_60%,var(--text))] transition hover:bg-primary/20 disabled:opacity-50">{{ __('equipment.preview') }}</button>
             </div>
             <p id="operatingPreviewFeedback" class="self-end text-xs font-medium" role="status" aria-live="polite"></p>
         </form>

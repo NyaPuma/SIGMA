@@ -44,7 +44,7 @@ export function renderList(element, items) {
                 <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-(--surface-2) text-xs font-bold text-(--text-soft)">${idx + 1}</span>
                 <span class="text-xs font-semibold text-(--text)">${escapeHtml(item.name)}</span>
             </div>
-            <span class="text-xs font-bold text-primary">${item.total} <span class="font-medium text-(--text-soft)">${escapeHtml(item.subtitle)}</span></span>
+            <span class="text-xs font-bold text-(--text)">${item.total} <span class="font-medium text-(--text-soft)">${escapeHtml(item.subtitle)}</span></span>
         </div>
     `).join("");
 }

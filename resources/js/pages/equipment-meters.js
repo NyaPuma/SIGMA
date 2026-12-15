@@ -68,7 +68,7 @@ function renderResets(resets) {
     return (Array.isArray(resets) ? resets : []).map((reset) => `
         <div class="rounded-xl border border-warning/40 bg-warning/5 px-3 py-2">
             <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-warning">${escapeHtml(reset.reason_label || reset.reason)}</span>
+                <span class="text-xs font-bold text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))]">${escapeHtml(reset.reason_label || reset.reason)}</span>
                 <span class="font-mono text-xs text-[var(--text)]">gen ${escapeHtml(String(reset.previous_generation))} &rarr; ${escapeHtml(String(reset.new_generation))}</span>
             </div>
             <div class="mt-0.5 text-[10px] text-[var(--text-soft)]">

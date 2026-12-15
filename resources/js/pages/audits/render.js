@@ -8,15 +8,15 @@ function getEventBadge(event) {
     const translations = getAuditTranslations();
 
     if (value.includes('create') || value.includes('criar') || value.includes('insert')) {
-        return `<span class="inline-flex items-center gap-1 rounded-lg border border-success/20 bg-success/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-success">${translations.create || 'Created'}</span>`;
+        return `<span class="inline-flex items-center gap-1 rounded-lg border border-success/20 bg-success/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-[color-mix(in_srgb,var(--color-success)_55%,var(--text))]">${translations.create || 'Created'}</span>`;
     }
 
     if (value.includes('update') || value.includes('editar') || value.includes('atualizar')) {
-        return `<span class="inline-flex items-center gap-1 rounded-lg border border-warning/20 bg-warning/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-warning">${translations.update || 'Updated'}</span>`;
+        return `<span class="inline-flex items-center gap-1 rounded-lg border border-warning/20 bg-warning/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))]">${translations.update || 'Updated'}</span>`;
     }
 
     if (value.includes('delete') || value.includes('eliminar') || value.includes('remover')) {
-        return `<span class="inline-flex items-center gap-1 rounded-lg border border-danger/20 bg-danger/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-danger">${translations.delete || 'Deleted'}</span>`;
+        return `<span class="inline-flex items-center gap-1 rounded-lg border border-danger/20 bg-danger/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-[color-mix(in_srgb,var(--color-danger)_55%,var(--text))]">${translations.delete || 'Deleted'}</span>`;
     }
 
     const eventLabels = {

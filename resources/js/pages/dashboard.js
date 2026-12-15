@@ -118,12 +118,12 @@ async function loadRecentTickets() {
                         <td class="py-2.5 font-semibold truncate max-w-[180px]" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</td>
                         <td class="py-2.5">
                             <span class="px-2 py-0.5 rounded text-xs font-bold uppercase ${
-                                t.priority === 'high' ? 'bg-danger/10 text-danger' :
-                                t.priority === 'medium' ? 'bg-warning/10 text-warning' : 'bg-success/10 text-success'
+                                t.priority === 'high' ? 'bg-danger/10 text-[color-mix(in_srgb,var(--color-danger)_55%,var(--text))]' :
+                                t.priority === 'medium' ? 'bg-warning/10 text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))]' : 'bg-success/10 text-[color-mix(in_srgb,var(--color-success)_55%,var(--text))]'
                             }">${escapeHtml(t.priority_label || t.priority || 'medium')}</span>
                         </td>
                         <td class="py-2.5 text-right">
-                            <a href="/ui/tickets/${t.id}" class="text-primary hover:underline font-bold">${i18n().view || 'View'}</a>
+                            <a href="/ui/tickets/${t.id}" class="text-[color-mix(in_srgb,var(--color-primary)_60%,var(--text))] hover:underline font-bold">${i18n().view || 'View'}</a>
                         </td>
                     </tr>
                 `).join('')}
@@ -176,7 +176,7 @@ async function loadTechnicalPicket() {
                         <span class="font-semibold ${active ? 'text-(--text)' : 'text-(--text-soft)'}">${escapeHtml(t.name)}</span>
                     </div>
                     ${active
-                        ? `<span class="text-xs font-bold ${count >= 2 ? 'text-warning bg-warning/10' : 'text-success bg-success/10'} px-2 py-0.5 rounded-full">${count} ${label}</span>`
+                        ? `<span class="text-xs font-bold ${count >= 2 ? 'text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))] bg-warning/10' : 'text-[color-mix(in_srgb,var(--color-success)_55%,var(--text))] bg-success/10'} px-2 py-0.5 rounded-full">${count} ${label}</span>`
                         : `<span class="text-xs font-semibold text-(--text-soft)">${i18n().idle || 'Off-line'}</span>`}
                 </div>
             `;

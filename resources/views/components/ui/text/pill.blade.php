@@ -12,11 +12,13 @@ Pill / Badge Component (Optimized)
 ])
 
 @php
+    // Text stays neutral for contrast: the tone carries bg/border only
+    // (colored text on a 10% tint fails WCAG AA at pill text sizes).
     $toneClasses = match ($tone) {
-        'primary' => 'border-primary/20 bg-primary/10 text-primary',
-        'success' => 'border-success/20 bg-success/10 text-success',
-        'warning' => 'border-warning/20 bg-warning/10 text-warning',
-        'danger' => 'border-danger/20 bg-danger/10 text-danger',
+        'primary' => 'border-primary/20 bg-primary/10 text-[var(--text)]',
+        'success' => 'border-success/20 bg-success/10 text-[var(--text)]',
+        'warning' => 'border-warning/20 bg-warning/10 text-[var(--text)]',
+        'danger' => 'border-danger/20 bg-danger/10 text-[var(--text)]',
         default => 'border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)]',
     };
 

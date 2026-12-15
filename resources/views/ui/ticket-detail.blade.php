@@ -74,8 +74,8 @@
             @if(isset($user) && $user && $user->isAdmin())
             <div id="budgetApprovalCard" class="hidden rounded-2xl border border-warning/40 bg-(--surface) p-4 shadow-sm space-y-3">
                 <div class="flex items-center justify-between border-b border-(--border) pb-2">
-                    <span class="px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-warning bg-warning/10 border border-warning/20 rounded-lg">{{ __('common.budget_approval') }}</span>
-                    <span id="budgetEstimatedCost" class="text-xs font-black text-warning">(0)</span>
+                    <span class="px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))] bg-warning/10 border border-warning/20 rounded-lg">{{ __('common.budget_approval') }}</span>
+                    <span id="budgetEstimatedCost" class="text-xs font-black text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))]">(0)</span>
                 </div>
                 <div>
                     <p class="text-xs text-(--text-soft) leading-tight">{{ __('common.approval_threshold') }} <span id="budgetThresholdDisplay">(0)</span></p>
@@ -100,7 +100,7 @@
 
             <div class="rounded-2xl border border-(--border) bg-(--surface) p-4 shadow-sm space-y-3">
                 <div class="flex items-center justify-between border-b border-(--border) pb-2">
-                    <span class="px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20 rounded-lg">{{ __('dashboard.admin_panel') }}</span>
+                    <span class="px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-[color-mix(in_srgb,var(--color-primary)_60%,var(--text))] bg-primary/10 border border-primary/20 rounded-lg">{{ __('dashboard.admin_panel') }}</span>
                     <span id="adminTicketId" class="text-xs font-mono font-bold text-(--text-soft)">#{{ $ticketId ?? $ticket->id ?? '' }}</span>
                 </div>
                 <div>
@@ -124,8 +124,8 @@
 
             <div id="techStartCard" class="hidden rounded-2xl border border-primary/30 bg-(--surface) p-4 shadow-sm space-y-3">
                 <div class="flex items-center justify-between border-b border-(--border) pb-2">
-                    <span class="text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-2 py-0.5 rounded-lg">{{ __('common.operational') }}</span>
-                    <span class="text-xs font-bold text-warning">{{ __('common.free_2') }}</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-[color-mix(in_srgb,var(--color-primary)_60%,var(--text))] bg-primary/10 px-2 py-0.5 rounded-lg">{{ __('common.operational') }}</span>
+                    <span class="text-xs font-bold text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))]">{{ __('common.free_2') }}</span>
                 </div>
                 <div>
                     <h2 class="text-xs font-bold text-(--text)">{{ __('tickets.assume_occurrence') }}</h2>
@@ -136,7 +136,7 @@
                         <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"></path></svg>
                         {{ __('common.start_intervention') }}
                     </button>
-                    <button type="button" id="btnStartRepairForce" class="hidden w-full py-2 bg-warning/10 text-warning border border-warning/30 hover:bg-warning/20 text-xs font-bold rounded-xl shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5">
+                    <button type="button" id="btnStartRepairForce" class="hidden w-full py-2 bg-warning/10 text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))] border border-warning/30 hover:bg-warning/20 text-xs font-bold rounded-xl shadow-sm transition cursor-pointer flex items-center justify-center gap-1.5">
                         <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg> {{ __('common.force_start_ignore_priorities') }}
                     </button>
                 </div>
@@ -151,7 +151,7 @@
                     <div>
                         <span class="block text-xs font-bold uppercase tracking-wider text-(--text-soft) mb-1.5">{{ __('common.budget_items') }}</span>
                         <div id="budgetItemsContainer" class="space-y-1.5 mb-2"></div>
-                        <button type="button" id="btnAddBudgetItem" class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-primary bg-primary/10 border border-primary/30 rounded-lg hover:bg-primary/20 transition cursor-pointer">
+                        <button type="button" id="btnAddBudgetItem" class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-[color-mix(in_srgb,var(--color-primary)_60%,var(--text))] bg-primary/10 border border-primary/30 rounded-lg hover:bg-primary/20 transition cursor-pointer">
                             + {{ __('ui.add_item') }}
                         </button>
                     </div>
@@ -167,7 +167,7 @@
             </div>
 
             <div id="techBlockedCard" class="hidden rounded-2xl border border-warning/30 bg-warning/5 p-4 shadow-sm space-y-2 text-center">
-                <div class="text-xs font-bold text-warning">{{ __('ui.wait_for_budget_validation') }}</div>
+                <div class="text-xs font-bold text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))]">{{ __('ui.wait_for_budget_validation') }}</div>
                 <p class="text-xs text-(--text-soft) leading-tight">{{ __('tickets.the_budget_exceeds_the_threshold_the_ticket_awaits_administr') }}</p>
             </div>
 
@@ -220,7 +220,7 @@
                 </div>
                 <div class="flex flex-wrap gap-2">
                     @can('reopen', $ticket)
-                    <button type="button" id="btnReopenTicket" class="hidden py-2 px-3 bg-primary/10 text-primary border border-primary/30 hover:bg-primary/20 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer">
+                    <button type="button" id="btnReopenTicket" class="hidden py-2 px-3 bg-primary/10 text-[color-mix(in_srgb,var(--color-primary)_60%,var(--text))] border border-primary/30 hover:bg-primary/20 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer">
                         {{ __('tickets.reopen') }}
                     </button>
                     @endcan
@@ -235,7 +235,7 @@
 
             <div id="downtimeCard" class="rounded-2xl border border-(--border) bg-(--surface) p-4 shadow-sm space-y-3">
                 <div class="flex items-center justify-between border-b border-(--border) pb-2">
-                    <span class="text-xs font-bold uppercase tracking-widest text-warning bg-warning/10 px-2 py-0.5 rounded-lg">{{ __('downtime.title') }}</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))] bg-warning/10 px-2 py-0.5 rounded-lg">{{ __('downtime.title') }}</span>
                     <span id="downtimeState" class="text-xs font-bold text-(--text-soft)">--</span>
                 </div>
 
@@ -246,7 +246,7 @@
                     <form id="downtimeStartForm" class="hidden grid gap-2 md:grid-cols-3" novalidate>
                         <input id="downtimeStartAt" type="datetime-local" aria-label="{{ __('downtime.started_at') }}" class="rounded-xl border border-(--border) bg-(--surface-2) px-3 py-2 text-xs text-(--text) outline-none">
                         <input id="downtimeStartNotes" type="text" maxlength="1000" placeholder="{{ __('common.notes') }}" class="rounded-xl border border-(--border) bg-(--surface-2) px-3 py-2 text-xs text-(--text) outline-none">
-                        <button type="submit" class="rounded-xl border border-warning/40 bg-warning/10 px-3 py-2 text-xs font-bold text-warning transition hover:bg-warning/20">{{ __('downtime.start_downtime') }}</button>
+                        <button type="submit" class="rounded-xl border border-warning/40 bg-warning/10 px-3 py-2 text-xs font-bold text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))] transition hover:bg-warning/20">{{ __('downtime.start_downtime') }}</button>
                     </form>
 
                     <form id="downtimeRestoreForm" class="hidden grid gap-2 md:grid-cols-3" novalidate>
@@ -267,7 +267,7 @@
 
             <div id="partsCard" class="hidden rounded-2xl border border-(--border) bg-(--surface) p-4 shadow-sm space-y-3">
                 <div class="flex items-center justify-between border-b border-(--border) pb-2">
-                    <span class="text-xs font-bold uppercase tracking-widest text-primary bg-primary/10 px-2 py-0.5 rounded-lg">{{ __('stock.parts') }}</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-[color-mix(in_srgb,var(--color-primary)_60%,var(--text))] bg-primary/10 px-2 py-0.5 rounded-lg">{{ __('stock.parts') }}</span>
                     <span id="partsTotal" class="text-xs font-mono font-bold text-(--text-soft)">0</span>
                 </div>
 
@@ -282,7 +282,7 @@
                             <label for="partQuantity" class="block text-xs font-bold uppercase tracking-wider text-(--text-soft) mb-1">{{ __('common.quantity') }}</label>
                             <input id="partQuantity" type="number" min="1" step="1" value="1" class="w-full rounded-xl border border-(--border) bg-(--surface-2) px-3 py-1.5 text-xs text-(--text) font-mono">
                         </div>
-                        <button type="button" id="btnAddPart" disabled class="rounded-xl border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary transition hover:bg-primary/20 disabled:cursor-not-allowed disabled:opacity-50">{{ __('stock.add_part') }}</button>
+                        <button type="button" id="btnAddPart" disabled class="rounded-xl border border-primary/30 bg-primary/10 px-3 py-1.5 text-xs font-bold text-[color-mix(in_srgb,var(--color-primary)_60%,var(--text))] transition hover:bg-primary/20 disabled:cursor-not-allowed disabled:opacity-50">{{ __('stock.add_part') }}</button>
                     </div>
                 </div>
 
@@ -304,8 +304,8 @@
     <div id="priorityWarningModal" role="dialog" aria-modal="true" aria-labelledby="priorityWarningTitle" class="hidden fixed inset-0 z-[9999] items-center justify-center bg-black/60 backdrop-blur-sm p-4">
         <div class="relative w-full max-w-md rounded-2xl border border-(--border) bg-(--surface) p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-warning bg-warning/10 px-2 py-0.5 rounded-lg">{{ __('common.priorities') }}</span>
-                <span class="flex h-6 w-6 items-center justify-center rounded-xl bg-warning/10 text-warning">
+                <span class="text-xs font-bold uppercase tracking-wider text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))] bg-warning/10 px-2 py-0.5 rounded-lg">{{ __('common.priorities') }}</span>
+                <span class="flex h-6 w-6 items-center justify-center rounded-xl bg-warning/10 text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))]">
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
                 </span>
             </div>
@@ -317,7 +317,7 @@
             </div>
             <div class="grid grid-cols-2 gap-2 pt-2">
                 <button type="button" id="btnViewUrgentTickets" class="py-2 px-3 bg-primary text-[var(--on-primary)] text-xs font-bold rounded-xl hover:opacity-90 transition cursor-pointer">{{ __('tickets.view_urgent_tickets') }}</button>
-                <button type="button" id="btnForceStartTicket" class="py-2 px-3 bg-warning/10 text-warning border border-warning/30 hover:bg-warning/20 text-xs font-bold rounded-xl transition cursor-pointer">{{ __('common.proceed_anyway') }}</button>
+                <button type="button" id="btnForceStartTicket" class="py-2 px-3 bg-warning/10 text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))] border border-warning/30 hover:bg-warning/20 text-xs font-bold rounded-xl transition cursor-pointer">{{ __('common.proceed_anyway') }}</button>
             </div>
         </div>
     </div>

@@ -9,9 +9,9 @@ function renderStatusBadge(equipment) {
     // Literal class strings, not `bg-${color}/10`: the Tailwind scanner only sees
     // classes it can read whole, and the palette lives in components/ui/text/badge.
     const statusTones = {
-        'operational': 'border-success/25 bg-success/10 text-success',
-        'maintenance': 'border-warning/25 bg-warning/10 text-warning',
-        'faulty': 'border-danger/25 bg-danger/10 text-danger',
+        'operational': 'border-success/25 bg-success/10 text-[color-mix(in_srgb,var(--color-success)_55%,var(--text))]',
+        'maintenance': 'border-warning/25 bg-warning/10 text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))]',
+        'faulty': 'border-danger/25 bg-danger/10 text-[color-mix(in_srgb,var(--color-danger)_55%,var(--text))]',
         'retired': 'border-[var(--border)] bg-[var(--surface-2)] text-(--text-muted)',
     };
 
