@@ -52,6 +52,7 @@
                         <p id="calendarMetadataDescription" class="mt-1 text-xs text-(--text-soft)">{{ $calendar->description ?: '—' }}</p>
                     </div>
                     <button type="button" id="btnEditCalendarMetadata"
+                            aria-expanded="false" aria-controls="calendarMetadataForm"
                             class="rounded-xl border border-(--border) px-3 py-2 text-xs font-bold text-(--text) transition hover:bg-(--surface-2)">
                         {{ __('operating_calendar.edit_details') }}
                     </button>

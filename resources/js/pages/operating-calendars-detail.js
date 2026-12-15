@@ -108,24 +108,31 @@ export function initOperatingCalendarDetail() {
         const title = heading?.querySelector('h1');
         if (title) title.textContent = calendar?.name || '';
 
+        const description = calendar?.description || '';
         let subtitle = heading?.querySelector('h1 + p');
-        if (heading && !subtitle) {
-            subtitle = document.createElement('p');
-            subtitle.className = 'max-w-3xl text-sm leading-6 text-[var(--text-soft)]';
-            heading.querySelector('h1')?.after(subtitle);
+        if (!description) {
+            subtitle?.remove();
+        } else {
+            if (heading && !subtitle) {
+                subtitle = document.createElement('p');
+                subtitle.className = 'max-w-3xl text-sm leading-6 text-[var(--text-soft)]';
+                heading.querySelector('h1')?.after(subtitle);
+            }
+            if (subtitle) subtitle.textContent = description;
         }
-        if (subtitle) subtitle.textContent = calendar?.description || '';
     }
 
     metadataEdit?.addEventListener('click', () => {
         clearMetadataErrors();
         metadataForm?.classList.remove('hidden');
+        metadataEdit.setAttribute('aria-expanded', 'true');
         metadataName?.focus();
     });
 
     metadataCancel?.addEventListener('click', () => {
         resetMetadataForm();
         metadataForm?.classList.add('hidden');
+        metadataEdit?.setAttribute('aria-expanded', 'false');
         metadataEdit?.focus();
     });
 
@@ -164,6 +171,7 @@ export function initOperatingCalendarDetail() {
 
             renderMetadata(data.calendar);
             metadataForm.classList.add('hidden');
+            metadataEdit?.setAttribute('aria-expanded', 'false');
             if (metadataFeedback) metadataFeedback.textContent = metadataForm.dataset.msgSaved || '';
         } catch (error) {
             const fieldErrors = metadataFieldErrors(error.errors);
