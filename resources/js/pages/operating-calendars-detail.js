@@ -165,18 +165,18 @@ export function initOperatingCalendarDetail() {
             renderMetadata(data.calendar);
             metadataForm.classList.add('hidden');
             if (metadataFeedback) metadataFeedback.textContent = metadataForm.dataset.msgSaved || '';
-            metadataEdit?.focus();
         } catch (error) {
             const fieldErrors = metadataFieldErrors(error.errors);
             setFieldError(metadataName, metadataNameError, fieldErrors.name);
             setFieldError(metadataDescription, metadataDescriptionError, fieldErrors.description);
 
             if (metadataFeedback) metadataFeedback.textContent = error.message;
-            (fieldErrors.name ? metadataName : fieldErrors.description ? metadataDescription : metadataEdit)?.focus();
+            (fieldErrors.name ? metadataName : fieldErrors.description ? metadataDescription : null)?.focus();
         } finally {
             if (metadataSubmit) metadataSubmit.disabled = false;
             if (metadataEdit) metadataEdit.disabled = false;
             if (metadataCancel) metadataCancel.disabled = false;
+            if (metadataForm?.classList.contains('hidden')) metadataEdit?.focus();
         }
     });
 
