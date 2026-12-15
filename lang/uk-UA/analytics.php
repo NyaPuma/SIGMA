@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Не вдалося завантажити доступність обладнання. Спробуйте ще раз.',
     'equipment_availability_invalid_range' => 'Виберіть допустимий діапазон дат: обидві дати обов’язкові, кінцева дата має бути пізнішою за початкову, а діапазон не може перевищувати 400 днів.',
     'equipment_availability_range' => 'З {from} до {to} (кінець виключено)',
+    'equipment_availability_ranking_title' => 'Обладнання з найнижчою доступністю',
+    'equipment_availability_ranking_description' => 'Обладнання з найнижчою повністю розрахованою доступністю за вибраний період.',
+    'equipment_availability_ranking_rank' => 'Місце',
+    'equipment_availability_ranking_planned' => 'Заплановано',
+    'equipment_availability_ranking_downtime' => 'Простій',
+    'equipment_availability_ranking_available' => 'Доступно',
+    'equipment_availability_ranking_empty' => 'Не вдалося ранжувати обладнання за вибраний період.',
+    'equipment_availability_ranking_view_equipment' => 'Переглянути {name} ({serial})',
 ];

@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Avadanlığın mövcudluğunu yükləmək mümkün olmadı. Yenidən cəhd edin.',
     'equipment_availability_invalid_range' => 'Etibarlı tarix aralığı seçin: hər iki tarix tələb olunur, bitmə tarixi başlanğıc tarixindən sonra olmalıdır və aralıq 400 günü keçə bilməz.',
     'equipment_availability_range' => '{from} tarixindən {to} tarixinə (bitmə tarixi xaricdir)',
+    'equipment_availability_ranking_title' => 'Ən aşağı mövcudluğa malik avadanlıq',
+    'equipment_availability_ranking_description' => 'Seçilmiş tarix aralığında tam hesablanmış ən aşağı mövcudluğa malik avadanlıq.',
+    'equipment_availability_ranking_rank' => 'Sıra',
+    'equipment_availability_ranking_planned' => 'Planlaşdırılan',
+    'equipment_availability_ranking_downtime' => 'Dayanma vaxtı',
+    'equipment_availability_ranking_available' => 'Mövcud',
+    'equipment_availability_ranking_empty' => 'Seçilmiş dövr üçün heç bir avadanlıq sıralana bilmədi.',
+    'equipment_availability_ranking_view_equipment' => '{name} ({serial}) avadanlığına bax',
 ];

@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => '設備の可用性を読み込めませんでした。再試行してください。',
     'equipment_availability_invalid_range' => '有効な日付範囲を選択してください: 両方の日付が必須で、終了日は開始日より後でなければならず、範囲は400日を超えることはできません。',
     'equipment_availability_range' => '{from} から {to} まで（終了日は含まない）',
+    'equipment_availability_ranking_title' => '可用性が最も低い設備',
+    'equipment_availability_ranking_description' => '選択した期間において、完全に計算された可用性が最も低い設備。',
+    'equipment_availability_ranking_rank' => '順位',
+    'equipment_availability_ranking_planned' => '計画',
+    'equipment_availability_ranking_downtime' => 'ダウンタイム',
+    'equipment_availability_ranking_available' => '利用可能',
+    'equipment_availability_ranking_empty' => '選択した期間では設備を順位付けできませんでした。',
+    'equipment_availability_ranking_view_equipment' => '{name} ({serial}) を表示',
 ];

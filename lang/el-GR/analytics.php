@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Δεν ήταν δυνατή η φόρτωση της διαθεσιμότητας εξοπλισμού. Δοκιμάστε ξανά.',
     'equipment_availability_invalid_range' => 'Επιλέξτε έγκυρο εύρος ημερομηνιών: απαιτούνται και οι δύο ημερομηνίες, η ημερομηνία λήξης πρέπει να είναι μετά την ημερομηνία έναρξης και το εύρος δεν μπορεί να υπερβαίνει τις 400 ημέρες.',
     'equipment_availability_range' => 'Από {from} έως {to} (η ημερομηνία λήξης αποκλείεται)',
+    'equipment_availability_ranking_title' => 'Εξοπλισμός με χαμηλότερη διαθεσιμότητα',
+    'equipment_availability_ranking_description' => 'Εξοπλισμός με τη χαμηλότερη πλήρως υπολογιζόμενη διαθεσιμότητα κατά την επιλεγμένη περίοδο.',
+    'equipment_availability_ranking_rank' => 'Κατάταξη',
+    'equipment_availability_ranking_planned' => 'Προγραμματισμένο',
+    'equipment_availability_ranking_downtime' => 'Χρόνος διακοπής',
+    'equipment_availability_ranking_available' => 'Διαθέσιμο',
+    'equipment_availability_ranking_empty' => 'Δεν ήταν δυνατή η κατάταξη εξοπλισμού για την επιλεγμένη περίοδο.',
+    'equipment_availability_ranking_view_equipment' => 'Προβολή {name} ({serial})',
 ];

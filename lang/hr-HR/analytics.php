@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Raspoloživost opreme nije se mogla učitati. Pokušajte ponovno.',
     'equipment_availability_invalid_range' => 'Odaberite valjani raspon datuma: oba datuma su obavezna, završni datum mora biti nakon početnog, a raspon ne smije premašiti 400 dana.',
     'equipment_availability_range' => 'Od {from} do {to} (završni datum isključen)',
+    'equipment_availability_ranking_title' => 'Oprema s najnižom raspoloživošću',
+    'equipment_availability_ranking_description' => 'Oprema s najnižom u potpunosti izračunatom raspoloživošću u odabranom razdoblju.',
+    'equipment_availability_ranking_rank' => 'Rang',
+    'equipment_availability_ranking_planned' => 'Planirano',
+    'equipment_availability_ranking_downtime' => 'Zastoj',
+    'equipment_availability_ranking_available' => 'Dostupno',
+    'equipment_availability_ranking_empty' => 'Za odabrano razdoblje nije se mogla rangirati nijedna oprema.',
+    'equipment_availability_ranking_view_equipment' => 'Prikaži {name} ({serial})',
 ];

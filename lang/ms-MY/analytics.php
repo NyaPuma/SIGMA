@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Ketersediaan peralatan tidak dapat dimuatkan. Cuba lagi.',
     'equipment_availability_invalid_range' => 'Pilih julat tarikh yang sah: kedua-dua tarikh diperlukan, tarikh akhir mesti selepas tarikh mula, dan julat tidak boleh melebihi 400 hari.',
     'equipment_availability_range' => 'Dari {from} hingga {to} (tarikh akhir eksklusif)',
+    'equipment_availability_ranking_title' => 'Peralatan dengan ketersediaan terendah',
+    'equipment_availability_ranking_description' => 'Peralatan dengan ketersediaan terkira penuh terendah dalam julat tarikh yang dipilih.',
+    'equipment_availability_ranking_rank' => 'Pangkat',
+    'equipment_availability_ranking_planned' => 'Dirancang',
+    'equipment_availability_ranking_downtime' => 'Masa henti',
+    'equipment_availability_ranking_available' => 'Tersedia',
+    'equipment_availability_ranking_empty' => 'Tiada peralatan yang boleh disenaraikan untuk tempoh yang dipilih.',
+    'equipment_availability_ranking_view_equipment' => 'Lihat {name} ({serial})',
 ];

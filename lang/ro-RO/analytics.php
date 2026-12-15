@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Nu s-a putut încărca disponibilitatea echipamentelor. Încearcă din nou.',
     'equipment_availability_invalid_range' => 'Selectează un interval de date valid: ambele date sunt obligatorii, data de sfârșit trebuie să fie după data de început, iar intervalul nu poate depăși 400 de zile.',
     'equipment_availability_range' => 'De la {from} până la {to} (sfârșitul exclus)',
+    'equipment_availability_ranking_title' => 'Echipamente cu cea mai scăzută disponibilitate',
+    'equipment_availability_ranking_description' => 'Echipamente cu cea mai scăzută disponibilitate calculată integral în perioada selectată.',
+    'equipment_availability_ranking_rank' => 'Loc',
+    'equipment_availability_ranking_planned' => 'Planificat',
+    'equipment_availability_ranking_downtime' => 'Timp de nefuncționare',
+    'equipment_availability_ranking_available' => 'Disponibil',
+    'equipment_availability_ranking_empty' => 'Niciun echipament nu a putut fi clasat pentru perioada selectată.',
+    'equipment_availability_ranking_view_equipment' => 'Vizualizați {name} ({serial})',
 ];

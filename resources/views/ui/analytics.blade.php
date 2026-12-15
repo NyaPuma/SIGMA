@@ -44,7 +44,7 @@
 
         <div id="reliabilityPanel" class="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4"></div>
 
-        <section id="equipmentAvailability" class="mt-8 rounded-3xl border border-(--border) bg-(--surface) p-6" aria-labelledby="equipmentAvailabilityTitle">
+        <section id="equipmentAvailability" class="mt-8 rounded-3xl border border-(--border) bg-(--surface) p-6" aria-labelledby="equipmentAvailabilityTitle" data-equipment-url-template="{{ route('ui.equipments.show', '__EQUIPMENT_ID__') }}">
             <h2 id="equipmentAvailabilityTitle" class="text-xs font-black uppercase tracking-wider text-(--text)">{{ __('analytics.equipment_availability_title') }}</h2>
             <p class="mt-1 text-xs text-(--text-soft)">{{ __('analytics.equipment_availability_description') }}</p>
 

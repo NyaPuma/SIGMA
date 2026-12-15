@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Impossibile caricare la disponibilità delle apparecchiature. Riprova.',
     'equipment_availability_invalid_range' => 'Seleziona un intervallo di date valido: entrambe le date sono obbligatorie, la data finale deve essere successiva a quella iniziale e l’intervallo non può superare i 400 giorni.',
     'equipment_availability_range' => 'Dal {from} al {to} (fine esclusa)',
+    'equipment_availability_ranking_title' => 'Apparecchiature con disponibilità più bassa',
+    'equipment_availability_ranking_description' => 'Apparecchiature con la disponibilità più bassa completamente calcolata nel periodo selezionato.',
+    'equipment_availability_ranking_rank' => 'Posizione',
+    'equipment_availability_ranking_planned' => 'Pianificato',
+    'equipment_availability_ranking_downtime' => 'Tempo di fermo',
+    'equipment_availability_ranking_available' => 'Disponibile',
+    'equipment_availability_ranking_empty' => 'Nessuna apparecchiatura ha potuto essere classificata per il periodo selezionato.',
+    'equipment_availability_ranking_view_equipment' => 'Visualizza {name} ({serial})',
 ];

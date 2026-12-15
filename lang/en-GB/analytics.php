@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Could not load equipment availability. Please try again.',
     'equipment_availability_invalid_range' => 'Select a valid date range: both dates are required, the end date must be after the start date, and the range cannot exceed 400 days.',
     'equipment_availability_range' => 'From {from} to {to} (end exclusive)',
+    'equipment_availability_ranking_title' => 'Lowest Availability Equipment',
+    'equipment_availability_ranking_description' => 'Equipment with the lowest fully calculated availability during the selected date range.',
+    'equipment_availability_ranking_rank' => 'Rank',
+    'equipment_availability_ranking_planned' => 'Planned',
+    'equipment_availability_ranking_downtime' => 'Downtime',
+    'equipment_availability_ranking_available' => 'Available',
+    'equipment_availability_ranking_empty' => 'No equipment could be ranked for the selected period.',
+    'equipment_availability_ranking_view_equipment' => 'View {name} ({serial})',
 ];

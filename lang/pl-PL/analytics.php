@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Nie udało się wczytać dostępności sprzętu. Spróbuj ponownie.',
     'equipment_availability_invalid_range' => 'Wybierz prawidłowy zakres dat: obie daty są wymagane, data końcowa musi być późniejsza od początkowej, a zakres nie może przekraczać 400 dni.',
     'equipment_availability_range' => 'Od {from} do {to} (koniec wyłączny)',
+    'equipment_availability_ranking_title' => 'Urządzenia o najniższej dostępności',
+    'equipment_availability_ranking_description' => 'Urządzenia o najniższej w pełni obliczonej dostępności w wybranym okresie.',
+    'equipment_availability_ranking_rank' => 'Pozycja',
+    'equipment_availability_ranking_planned' => 'Zaplanowano',
+    'equipment_availability_ranking_downtime' => 'Przestój',
+    'equipment_availability_ranking_available' => 'Dostępny',
+    'equipment_availability_ranking_empty' => 'Nie można było uszeregować żadnych urządzeń dla wybranego okresu.',
+    'equipment_availability_ranking_view_equipment' => 'Zobacz {name} ({serial})',
 ];

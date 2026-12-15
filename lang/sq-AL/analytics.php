@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Disponueshmëria e pajisjeve nuk mund të ngarkohej. Provo përsëri.',
     'equipment_availability_invalid_range' => 'Zgjidh një interval datash të vlefshëm: të dyja datat janë të detyrueshme, data e përfundimit duhet të jetë pas datës së fillimit dhe intervali nuk mund të kalojë 400 ditë.',
     'equipment_availability_range' => 'Nga {from} deri në {to} (data e përfundimit e përjashtuar)',
+    'equipment_availability_ranking_title' => 'Pajisjet me disponueshmërinë më të ulët',
+    'equipment_availability_ranking_description' => 'Pajisjet me disponueshmërinë më të ulët të llogaritur plotësisht gjatë periudhës së zgjedhur.',
+    'equipment_availability_ranking_rank' => 'Renditja',
+    'equipment_availability_ranking_planned' => 'E planifikuar',
+    'equipment_availability_ranking_downtime' => 'Koha e ndërprerjes',
+    'equipment_availability_ranking_available' => 'E disponueshme',
+    'equipment_availability_ranking_empty' => 'Asnjë pajisje nuk mund të renditej për periudhën e zgjedhur.',
+    'equipment_availability_ranking_view_equipment' => 'Shiko {name} ({serial})',
 ];

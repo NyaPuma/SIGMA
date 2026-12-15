@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Impossible de charger la disponibilité des équipements. Veuillez réessayer.',
     'equipment_availability_invalid_range' => 'Sélectionnez un intervalle de dates valide : les deux dates sont requises, la date de fin doit être postérieure à la date de début et l’intervalle ne peut pas dépasser 400 jours.',
     'equipment_availability_range' => 'Du {from} au {to} (fin exclusive)',
+    'equipment_availability_ranking_title' => 'Équipements à la disponibilité la plus basse',
+    'equipment_availability_ranking_description' => 'Équipements dont la disponibilité entièrement calculée est la plus basse sur la période sélectionnée.',
+    'equipment_availability_ranking_rank' => 'Rang',
+    'equipment_availability_ranking_planned' => 'Planifié',
+    'equipment_availability_ranking_downtime' => 'Temps d\'arrêt',
+    'equipment_availability_ranking_available' => 'Disponible',
+    'equipment_availability_ranking_empty' => 'Aucun équipement n\'a pu être classé pour la période sélectionnée.',
+    'equipment_availability_ranking_view_equipment' => 'Voir {name} ({serial})',
 ];

@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Utrustningens tillgänglighet kunde inte läsas in. Försök igen.',
     'equipment_availability_invalid_range' => 'Välj ett giltigt datumintervall: båda datumen krävs, slutdatumet måste vara efter startdatumet och intervallet får inte överstiga 400 dagar.',
     'equipment_availability_range' => 'Från {from} till {to} (slutdatum exklusivt)',
+    'equipment_availability_ranking_title' => 'Utrustning med lägst tillgänglighet',
+    'equipment_availability_ranking_description' => 'Utrustning med lägst fullt beräknade tillgänglighet under det valda datumintervallet.',
+    'equipment_availability_ranking_rank' => 'Rankning',
+    'equipment_availability_ranking_planned' => 'Planerad',
+    'equipment_availability_ranking_downtime' => 'Driftstopp',
+    'equipment_availability_ranking_available' => 'Tillgänglig',
+    'equipment_availability_ranking_empty' => 'Ingen utrustning kunde rankas för den valda perioden.',
+    'equipment_availability_ranking_view_equipment' => 'Visa {name} ({serial})',
 ];

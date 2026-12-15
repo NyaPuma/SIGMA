@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Не удалось загрузить доступность оборудования. Попробуйте ещё раз.',
     'equipment_availability_invalid_range' => 'Выберите допустимый диапазон дат: обе даты обязательны, конечная дата должна быть позже начальной, а диапазон не может превышать 400 дней.',
     'equipment_availability_range' => 'С {from} по {to} (конец не включён)',
+    'equipment_availability_ranking_title' => 'Оборудование с наименьшей доступностью',
+    'equipment_availability_ranking_description' => 'Оборудование с наименьшей полностью рассчитанной доступностью за выбранный период.',
+    'equipment_availability_ranking_rank' => 'Место',
+    'equipment_availability_ranking_planned' => 'Запланировано',
+    'equipment_availability_ranking_downtime' => 'Простой',
+    'equipment_availability_ranking_available' => 'Доступно',
+    'equipment_availability_ranking_empty' => 'Невозможно ранжировать оборудование за выбранный период.',
+    'equipment_availability_ranking_view_equipment' => 'Просмотреть {name} ({serial})',
 ];

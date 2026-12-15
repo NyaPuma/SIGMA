@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'ไม่สามารถโหลดความพร้อมใช้งานของอุปกรณ์ได้ โปรดลองอีกครั้ง',
     'equipment_availability_invalid_range' => 'เลือกช่วงวันที่ที่ถูกต้อง: ต้องระบุทั้งสองวันที่ วันที่สิ้นสุดต้องอยู่หลังวันที่เริ่มต้น และช่วงวันที่ต้องไม่เกิน 400 วัน',
     'equipment_availability_range' => 'จาก {from} ถึง {to} (ไม่รวมวันที่สิ้นสุด)',
+    'equipment_availability_ranking_title' => 'อุปกรณ์ที่มีความพร้อมใช้งานต่ำที่สุด',
+    'equipment_availability_ranking_description' => 'อุปกรณ์ที่มีความพร้อมใช้งานแบบคำนวณเต็มรูปแบบต่ำที่สุดในช่วงวันที่ที่เลือก',
+    'equipment_availability_ranking_rank' => 'อันดับ',
+    'equipment_availability_ranking_planned' => 'ตามแผน',
+    'equipment_availability_ranking_downtime' => 'เวลาหยุดทำงาน',
+    'equipment_availability_ranking_available' => 'พร้อมใช้งาน',
+    'equipment_availability_ranking_empty' => 'ไม่สามารถจัดอันดับอุปกรณ์ใดๆ ได้สำหรับช่วงเวลาที่เลือก',
+    'equipment_availability_ranking_view_equipment' => 'ดู {name} ({serial})',
 ];

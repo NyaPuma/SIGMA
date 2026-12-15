@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Հնարավոր չեղավ բեռնել սարքավորումների հասանելիությունը։ Փորձեք կրկին։',
     'equipment_availability_invalid_range' => 'Ընտրեք վավեր ամսաթվերի տիրույթ. երկու ամսաթվերն էլ պարտադիր են, ավարտի ամսաթիվը պետք է լինի մեկնարկից հետո, և տիրույթը չի կարող գերազանցել 400 օր։',
     'equipment_availability_range' => '{from}-ից մինչև {to} (ավարտի ամսաթիվը չի ներառվում)',
+    'equipment_availability_ranking_title' => 'Ամենացած հասանելիությամբ սարքավորումներ',
+    'equipment_availability_ranking_description' => 'Ընտրված ժամանակահատվածում ամենացած լիովին հաշվարկված հասանելիությամբ սարքավորումներ։',
+    'equipment_availability_ranking_rank' => 'Վարկանիշ',
+    'equipment_availability_ranking_planned' => 'Պլանավորված',
+    'equipment_availability_ranking_downtime' => 'Անջատման ժամանակ',
+    'equipment_availability_ranking_available' => 'Հասանելի',
+    'equipment_availability_ranking_empty' => 'Ընտրված ժամանակահատվածի համար ոչ մի սարքավորում չէր կարող դասակարգվել։',
+    'equipment_availability_ranking_view_equipment' => 'Դիտել {name} ({serial})',
 ];

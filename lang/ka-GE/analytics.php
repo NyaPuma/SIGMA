@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'აღჭურვილობის ხელმისაწვდომობის ჩატვირთვა ვერ მოხდა. სცადეთ ხელახლა.',
     'equipment_availability_invalid_range' => 'აირჩიეთ მოქმედი თარიღების დიაპაზონი: ორივე თარიღი სავალდებულოა, დასასრულის თარიღი უნდა იყოს საწყისზე გვიან, ხოლო დიაპაზონი ვერ გადააჭარბებს 400 დღეს.',
     'equipment_availability_range' => '{from}-დან {to}-მდე (დასრულების თარიღი არ შედის)',
+    'equipment_availability_ranking_title' => 'ყველაზე დაბალი ხელმისაწვდომობის აღჭურვილობა',
+    'equipment_availability_ranking_description' => 'არჩეული პერიოდის განმავლობაში ყველაზე დაბალი სრულად გამოთვლილი ხელმისაწვდომობის მქონე აღჭურვილობა.',
+    'equipment_availability_ranking_rank' => 'რანგი',
+    'equipment_availability_ranking_planned' => 'დაგეგმილი',
+    'equipment_availability_ranking_downtime' => 'შეფერხების დრო',
+    'equipment_availability_ranking_available' => 'ხელმისაწვდომი',
+    'equipment_availability_ranking_empty' => 'არჩეული პერიოდისთვის ვერც ერთი აღჭურვილობა ვერ დარანგდა.',
+    'equipment_availability_ranking_view_equipment' => '{name} ({serial})-ის ნახვა',
 ];

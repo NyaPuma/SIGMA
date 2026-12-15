@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Nem sikerült betölteni a berendezések rendelkezésre állását. Próbálja újra.',
     'equipment_availability_invalid_range' => 'Válasszon érvényes dátumtartományt: mindkét dátum kötelező, a záródátumnak a kezdődátum után kell lennie, és a tartomány nem haladhatja meg a 400 napot.',
     'equipment_availability_range' => 'Ettől: {from} eddig: {to} (a záró dátum kizárva)',
+    'equipment_availability_ranking_title' => 'Legalacsonyabb rendelkezésre állású berendezések',
+    'equipment_availability_ranking_description' => 'A kiválasztott időszakban a legalacsonyabb, teljesen kiszámított rendelkezésre állású berendezések.',
+    'equipment_availability_ranking_rank' => 'Helyezés',
+    'equipment_availability_ranking_planned' => 'Tervezett',
+    'equipment_availability_ranking_downtime' => 'Leállás',
+    'equipment_availability_ranking_available' => 'Rendelkezésre álló',
+    'equipment_availability_ranking_empty' => 'A kiválasztott időszakban egyetlen berendezés sem volt rangsorolható.',
+    'equipment_availability_ranking_view_equipment' => '{name} ({serial}) megtekintése',
 ];

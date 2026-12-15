@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => '無法載入設備可用性。請重試。',
     'equipment_availability_invalid_range' => '請選擇有效的日期範圍：兩個日期均為必填，結束日期必須晚於開始日期，且範圍不得超過 400 天。',
     'equipment_availability_range' => '從 {from} 至 {to}（結束日期不包含）',
+    'equipment_availability_ranking_title' => '可用性最低的設備',
+    'equipment_availability_ranking_description' => '在所選日期範圍內完全計算可用性最低的設備。',
+    'equipment_availability_ranking_rank' => '排名',
+    'equipment_availability_ranking_planned' => '計劃',
+    'equipment_availability_ranking_downtime' => '停機時間',
+    'equipment_availability_ranking_available' => '可用',
+    'equipment_availability_ranking_empty' => '所選期間無法為任何設備排名。',
+    'equipment_availability_ranking_view_equipment' => '查看 {name} ({serial})',
 ];

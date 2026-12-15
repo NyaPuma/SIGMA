@@ -55,8 +55,21 @@ final class AnalyticsEquipmentAvailabilityUiTest extends FeatureTestCase
             // The platform availability KPI is still present and unchanged.
             ->assertSee('id="metricAvailability"', false)
             ->assertSee('99.9%', false)
+            // The ranking subsection reuses the same section and response: its
+            // detail URL template comes from the named equipment route, and
+            // its labels travel through the analytics locale bridge.
+            ->assertSee('data-equipment-url-template="http://localhost/ui/equipments/__EQUIPMENT_ID__"', false)
+            ->assertSee('equipmentAvailabilityRankingTitle', false)
+            ->assertSee('equipmentAvailabilityRankingDescription', false)
+            ->assertSee('equipmentAvailabilityRankingEmpty', false)
+            ->assertSee('equipmentAvailabilityRankingView', false)
+            ->assertSee('equipmentAvailabilityRankingEquipment', false)
+            ->assertSee('equipmentAvailabilityRankingSerial', false)
+            ->assertSee('equipmentAvailabilityRankingAvailability', false)
             // Translations resolve instead of leaking raw keys.
-            ->assertDontSee('analytics.equipment_availability_title', false);
+            ->assertDontSee('analytics.equipment_availability_title', false)
+            ->assertDontSee('analytics.equipment_availability_ranking_title', false)
+            ->assertDontSee('analytics.equipment_availability_ranking_description', false);
     }
 
     public function test_guest_is_redirected_and_non_admin_cannot_open_the_page(): void

@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Die Geräteverfügbarkeit konnte nicht geladen werden. Bitte versuchen Sie es erneut.',
     'equipment_availability_invalid_range' => 'Wählen Sie einen gültigen Datumsbereich: Beide Daten sind erforderlich, das Enddatum muss nach dem Startdatum liegen und der Bereich darf 400 Tage nicht überschreiten.',
     'equipment_availability_range' => 'Von {from} bis {to} (Ende exklusiv)',
+    'equipment_availability_ranking_title' => 'Geräte mit geringster Verfügbarkeit',
+    'equipment_availability_ranking_description' => 'Geräte mit der niedrigsten vollständig berechneten Verfügbarkeit im ausgewählten Zeitraum.',
+    'equipment_availability_ranking_rank' => 'Rang',
+    'equipment_availability_ranking_planned' => 'Geplant',
+    'equipment_availability_ranking_downtime' => 'Ausfallzeit',
+    'equipment_availability_ranking_available' => 'Verfügbar',
+    'equipment_availability_ranking_empty' => 'Für den ausgewählten Zeitraum konnte kein Gerät eingereiht werden.',
+    'equipment_availability_ranking_view_equipment' => '{name} ({serial}) anzeigen',
 ];

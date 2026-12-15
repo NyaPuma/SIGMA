@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Tidak dapat memuat ketersediaan peralatan. Coba lagi.',
     'equipment_availability_invalid_range' => 'Pilih rentang tanggal yang valid: kedua tanggal wajib diisi, tanggal akhir harus setelah tanggal mulai, dan rentang tidak boleh melebihi 400 hari.',
     'equipment_availability_range' => 'Dari {from} hingga {to} (tanggal akhir eksklusif)',
+    'equipment_availability_ranking_title' => 'Peralatan dengan ketersediaan terendah',
+    'equipment_availability_ranking_description' => 'Peralatan dengan ketersediaan terhitung penuh terendah selama rentang tanggal yang dipilih.',
+    'equipment_availability_ranking_rank' => 'Peringkat',
+    'equipment_availability_ranking_planned' => 'Terencana',
+    'equipment_availability_ranking_downtime' => 'Waktu henti',
+    'equipment_availability_ranking_available' => 'Tersedia',
+    'equipment_availability_ranking_empty' => 'Tidak ada peralatan yang dapat diperingkat untuk periode yang dipilih.',
+    'equipment_availability_ranking_view_equipment' => 'Lihat {name} ({serial})',
 ];

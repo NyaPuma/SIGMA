@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Ekipman kullanılabilirliği yüklenemedi. Lütfen tekrar deneyin.',
     'equipment_availability_invalid_range' => 'Geçerli bir tarih aralığı seçin: iki tarih de zorunludur, bitiş tarihi başlangıç tarihinden sonra olmalıdır ve aralık 400 günü aşamaz.',
     'equipment_availability_range' => '{from} tarihinden {to} tarihine (bitiş tarihi hariç)',
+    'equipment_availability_ranking_title' => 'En düşük kullanılabilirliğe sahip ekipman',
+    'equipment_availability_ranking_description' => 'Seçilen tarih aralığında tam hesaplanan kullanılabilirliği en düşük ekipman.',
+    'equipment_availability_ranking_rank' => 'Sıra',
+    'equipment_availability_ranking_planned' => 'Planlanan',
+    'equipment_availability_ranking_downtime' => 'Duruş süresi',
+    'equipment_availability_ranking_available' => 'Kullanılabilir',
+    'equipment_availability_ranking_empty' => 'Seçilen dönem için hiçbir ekipman sıralanamadı.',
+    'equipment_availability_ranking_view_equipment' => '{name} ({serial}) görüntüle',
 ];
