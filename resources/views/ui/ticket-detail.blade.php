@@ -172,7 +172,7 @@
             </div>
 
             <div id="techApprovedCard" class="hidden rounded-2xl border border-success/30 bg-(--surface) p-4 shadow-sm space-y-2">
-                <div class="flex items-center justify-between border-b border-(--border) pb-2">
+                <div id="techApprovedChips" class="flex items-center justify-between border-b border-(--border) pb-2">
                     <span class="text-xs font-bold uppercase tracking-widest text-success bg-success/10 px-2 py-0.5 rounded-lg">{{ __('common.authorized') }}</span>
                     <span class="text-xs font-bold text-success">{{ __('common.approved') }}</span>
                 </div>

@@ -55,12 +55,14 @@ async function fetchTicket() {
             const completionCard = document.getElementById('techCompletionCard');
             approvedCard.classList.remove('hidden');
             completionCard.classList.add('hidden');
+            document.getElementById('techApprovedChips')?.classList.add('hidden');
             const heading = approvedCard.querySelector('h2, h3');
             if (heading) heading.textContent = (window.SGM_TICKET_DETAIL_I18N?.repairCompleted) || 'Repair Completed';
             const message = approvedCard.querySelector('p');
             if (message) message.textContent = (window.SGM_TICKET_DETAIL_I18N?.closedSuccessfully) || 'The ticket was closed successfully.';
         } else if (budgetIsApproved || budgetWasAutoApproved) {
             document.getElementById('techApprovedCard').classList.remove('hidden');
+            document.getElementById('techApprovedChips')?.classList.remove('hidden');
             document.getElementById('techCompletionCard').classList.remove('hidden');
         } else if (isInProgress && !budgetWasSubmitted) {
             document.getElementById('techBudgetSubmitCard').classList.remove('hidden');
