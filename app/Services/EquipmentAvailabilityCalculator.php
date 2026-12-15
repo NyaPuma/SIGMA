@@ -9,6 +9,7 @@ use App\Models\EquipmentDowntimePeriod;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 
 /**
  * Equipment availability over a bounded range:
@@ -52,6 +53,70 @@ final readonly class EquipmentAvailabilityCalculator
 
         $planned = $this->resolver->resolve($equipment, $from, $to);
 
+        return $this->compose($planned, $this->downtimeRanges($equipment, $fromUtc, $toUtc));
+    }
+
+    /**
+     * Batch variant of {@see calculate()} for many equipment items: planned
+     * intervals come from {@see EquipmentOperatingScheduleResolver::resolveMany()}
+     * and downtime is loaded with a single `whereIn` query on the maintenance
+     * connection (grouped in PHP), so the query count is bounded by the batch,
+     * not by the number of equipment items. Results are keyed by equipment id
+     * and have exactly the shape of {@see calculate()}.
+     *
+     * @param  Collection<int, Equipment>  $equipment
+     * @return array<int, array{configured: bool, fully_configured: bool, planned_minutes: int, downtime_within_planned_minutes: int, available_minutes: int, availability_percentage: float|null, availability_status: string, planned_intervals: list<array{start: string, end: string}>, downtime_intervals: list<array{start: string, end: string}>, unconfigured_intervals: list<array{start: string, end: string}>}>
+     */
+    public function calculateMany(Collection $equipment, CarbonInterface $from, CarbonInterface $to): array
+    {
+        if ($equipment->isEmpty()) {
+            return [];
+        }
+
+        $fromUtc = CarbonImmutable::instance($from)->utc();
+        $toUtc = CarbonImmutable::instance($to)->utc();
+
+        $plannedById = $this->resolver->resolveMany($equipment, $from, $to);
+
+        /** @var array<int, list<EquipmentDowntimePeriod>> $periodsByEquipment */
+        $periodsByEquipment = [];
+
+        if ($toUtc->greaterThan($fromUtc)) {
+            $periods = EquipmentDowntimePeriod::query()
+                ->whereIn('equipment_id', $equipment->map(fn (Equipment $item): int => (int) $item->id)->values())
+                ->where('started_at', '<', $toUtc)
+                ->where(static function ($query) use ($fromUtc): void {
+                    $query->whereNull('restored_at')->orWhere('restored_at', '>', $fromUtc);
+                })
+                ->orderBy('started_at')
+                ->get(['equipment_id', 'started_at', 'restored_at']);
+
+            foreach ($periods as $period) {
+                $periodsByEquipment[(int) $period->equipment_id][] = $period;
+            }
+        }
+
+        $results = [];
+
+        foreach ($equipment as $item) {
+            $id = (int) $item->id;
+
+            $results[$id] = $this->compose(
+                $plannedById[$id],
+                $this->downtimeRangesForPeriods(collect($periodsByEquipment[$id] ?? []), $fromUtc, $toUtc),
+            );
+        }
+
+        return $results;
+    }
+
+    /**
+     * @param  array{configured: bool, fully_configured: bool, minutes: int, intervals: list<array{start: string, end: string}>, unconfigured_intervals: list<array{start: string, end: string}>}  $planned
+     * @param  list<array{0: CarbonImmutable, 1: CarbonImmutable}>  $downtimeRanges
+     * @return array{configured: bool, fully_configured: bool, planned_minutes: int, downtime_within_planned_minutes: int, available_minutes: int, availability_percentage: float|null, availability_status: string, planned_intervals: list<array{start: string, end: string}>, downtime_intervals: list<array{start: string, end: string}>, unconfigured_intervals: list<array{start: string, end: string}>}
+     */
+    private function compose(array $planned, array $downtimeRanges): array
+    {
         $plannedRanges = array_map(
             static fn (array $interval): array => [
                 CarbonImmutable::parse($interval['start'])->utc(),
@@ -60,7 +125,6 @@ final readonly class EquipmentAvailabilityCalculator
             $planned['intervals'],
         );
 
-        $downtimeRanges = $this->downtimeRanges($equipment, $fromUtc, $toUtc);
         $withinPlanned = $this->intersect($plannedRanges, $downtimeRanges);
 
         $plannedMinutes = $planned['minutes'];
@@ -99,8 +163,6 @@ final readonly class EquipmentAvailabilityCalculator
             return [];
         }
 
-        $nowUtc = CarbonImmutable::instance(Carbon::now())->utc();
-
         $periods = EquipmentDowntimePeriod::query()
             ->where('equipment_id', $equipment->id)
             ->where('started_at', '<', $toUtc)
@@ -109,6 +171,24 @@ final readonly class EquipmentAvailabilityCalculator
             })
             ->orderBy('started_at')
             ->get(['started_at', 'restored_at']);
+
+        return $this->downtimeRangesForPeriods($periods, $fromUtc, $toUtc);
+    }
+
+    /**
+     * Clips and merges preloaded downtime periods overlapping [from, to);
+     * active periods end at the earliest of now and the range end.
+     *
+     * @param  Collection<int, EquipmentDowntimePeriod>  $periods
+     * @return list<array{0: CarbonImmutable, 1: CarbonImmutable}>
+     */
+    private function downtimeRangesForPeriods(Collection $periods, CarbonImmutable $fromUtc, CarbonImmutable $toUtc): array
+    {
+        if ($toUtc->lessThanOrEqualTo($fromUtc)) {
+            return [];
+        }
+
+        $nowUtc = CarbonImmutable::instance(Carbon::now())->utc();
 
         $ranges = [];
 

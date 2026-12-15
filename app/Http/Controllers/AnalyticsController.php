@@ -2,13 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\PreviewOperatingScheduleRequest;
 use App\Jobs\ExportCsvJob;
 use App\Jobs\ExportExcelJob;
 use App\Jobs\ExportPdfJob;
 use App\Models\Ticket;
 use App\Services\AnalyticsService;
+use App\Services\PortfolioEquipmentAvailabilityService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
 use OpenApi\Attributes as OA;
 
 final class AnalyticsController extends Controller
@@ -38,6 +43,54 @@ final class AnalyticsController extends Controller
         return response()->json(
             $this->analyticsService->getDashboardPayload()
         );
+    }
+
+    /**
+     * Returns the portfolio equipment availability aggregation for a date range.
+     *
+     * The percentage is weighted by planned operating minutes
+     * ((sum of available) / (sum of planned) * 100) over the equipment whose
+     * individual status is `calculated` only; the response reports how many
+     * active equipment items were calculated and how many were
+     * not_configured, partially_configured or without planned time, so the
+     * measured subset is never confused with the full active portfolio. The
+     * percentage is null when no equipment could be calculated.
+     */
+    #[OA\Get(
+        path: '/analytics/equipment-availability',
+        tags: ['Analytics'],
+        summary: 'Portfolio equipment availability aggregation',
+        description: 'Weighted portfolio availability over active equipment. Only fully calculated equipment contributes to the percentage; coverage and per-status counts report the full active scope. Null percentage means no valid denominator.',
+        security: [['X-Auth-Token' => []], ['BearerAuth' => []]],
+        parameters: [
+            new OA\Parameter(name: 'from', in: 'query', required: true, schema: new OA\Schema(type: 'string', format: 'date')),
+            new OA\Parameter(name: 'to', in: 'query', required: true, schema: new OA\Schema(type: 'string', format: 'date')),
+        ],
+        responses: [
+            new OA\Response(response: 200, description: 'Status counts, coverage, total planned/downtime/available minutes and weighted availability percentage (null unless calculated equipment exists)'),
+            new OA\Response(response: 401, description: 'Unauthenticated'),
+            new OA\Response(response: 403, description: 'Forbidden'),
+            new OA\Response(response: 422, description: 'Invalid or too large range'),
+        ]
+    )]
+    public function equipmentAvailability(PreviewOperatingScheduleRequest $request, PortfolioEquipmentAvailabilityService $service): JsonResponse
+    {
+        $this->authorize('viewAnalytics', Ticket::class);
+
+        $fromInput = $request->validated('from');
+        $toInput = $request->validated('to');
+        $from = Carbon::parse(is_string($fromInput) ? $fromInput : 'now');
+        $to = Carbon::parse(is_string($toInput) ? $toInput : 'now');
+
+        try {
+            $result = $service->aggregate($from, $to);
+        } catch (InvalidArgumentException) {
+            throw ValidationException::withMessages([
+                'to' => __('validation.the_date_range_cannot_exceed_400_days'),
+            ]);
+        }
+
+        return response()->json($result);
     }
 
     /**
