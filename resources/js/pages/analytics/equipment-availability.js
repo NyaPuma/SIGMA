@@ -357,7 +357,7 @@ function rankingSection(viewModel, text, locale, durations, equipmentUrlTemplate
 
         return `
             <tr class="border-t border-(--border)/60">
-                <th scope="row" class="px-3 py-2 text-left font-black text-(--text)">${escapeHtml(formatCount(entry.rank, locale))}</th>
+                <th scope="row" class="px-3 py-2 text-start font-black text-(--text)">${escapeHtml(formatCount(entry.rank, locale))}</th>
                 <td class="break-words px-3 py-2">${name}</td>
                 <td class="break-words px-3 py-2 font-mono text-(--text-soft)">${escapeHtml(serialLabel)}</td>
                 <td class="whitespace-nowrap px-3 py-2 text-right font-black tabular-nums text-(--text)">${escapeHtml(formatAvailabilityPercentage(entry.availabilityPercentage, locale) ?? text.unavailable)}</td>
@@ -372,9 +372,9 @@ function rankingSection(viewModel, text, locale, durations, equipmentUrlTemplate
             <table class="min-w-full text-xs" aria-describedby="equipment-availability-ranking-description">
                 <thead class="border-b border-(--border) bg-(--surface-2) text-[10px] uppercase tracking-wider text-(--text-soft)">
                     <tr>
-                        ${headerCell(text.rankingRank, 'text-left')}
-                        ${headerCell(text.rankingEquipment, 'text-left')}
-                        ${headerCell(text.rankingSerial, 'text-left')}
+                        ${headerCell(text.rankingRank, 'text-start')}
+                        ${headerCell(text.rankingEquipment, 'text-start')}
+                        ${headerCell(text.rankingSerial, 'text-start')}
                         ${headerCell(text.rankingAvailability, 'text-right')}
                         ${headerCell(text.rankingPlanned, 'text-right')}
                         ${headerCell(text.rankingDowntime, 'text-right')}

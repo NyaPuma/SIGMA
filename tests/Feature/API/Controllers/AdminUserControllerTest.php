@@ -89,6 +89,26 @@ class AdminUserControllerTest extends TestCase
     }
 
     #[Test]
+    public function admin_delete_user_via_web_form_redirects_to_user_list(): void
+    {
+        $admin = $this->admin();
+        $target = User::factory()->create([
+            'profile_id' => UserProfile::where('name', UserRoleEnum::User->value)->first()->id,
+            'api_token' => Str::random(60),
+            'active' => true,
+        ]);
+
+        // The user-detail danger-zone form posts without a JSON Accept header;
+        // it must land back on the UI list, not on a raw JSON page.
+        $this->actingAs($admin)
+            ->withHeader('X-Auth-Token', $admin->api_token)
+            ->delete("/api/admin/users/{$target->id}")
+            ->assertRedirect(route('ui.users'));
+
+        $this->assertSoftDeleted('users', ['id' => $target->id]);
+    }
+
+    #[Test]
     public function admin_cannot_delete_self(): void
     {
         $admin = $this->admin();

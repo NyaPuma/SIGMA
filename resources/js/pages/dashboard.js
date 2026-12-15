@@ -102,7 +102,7 @@ async function loadRecentTickets() {
     }
 
     tableContainer.innerHTML = `
-        <table class="w-full text-left text-xs">
+        <table class="w-full text-start text-xs">
             <thead>
                 <tr class="text-(--text-soft) border-b border-(--border) text-xs uppercase tracking-wider">
                     <th class="pb-2">ID</th>
@@ -115,7 +115,7 @@ async function loadRecentTickets() {
                 ${tickets.map(t => `
                     <tr>
                         <td class="py-2.5 font-mono text-(--text-soft)">#${t.id}</td>
-                        <td class="py-2.5 font-semibold truncate max-w-[180px]">${escapeHtml(t.title)}</td>
+                        <td class="py-2.5 font-semibold truncate max-w-[180px]" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</td>
                         <td class="py-2.5">
                             <span class="px-2 py-0.5 rounded text-xs font-bold uppercase ${
                                 t.priority === 'high' ? 'bg-danger/10 text-danger' :

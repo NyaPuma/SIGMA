@@ -14,6 +14,7 @@ use App\Models\User;
 use App\Models\UserProfile;
 use App\Repositories\Contracts\UserRepositoryInterface;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use OpenApi\Attributes as OA;
 
@@ -211,13 +212,19 @@ final class AdminUserController extends Controller
             new OA\Response(response: 422, description: 'Cannot delete your own account'),
         ]
     )]
-    public function destroy(Request $request, User $targetUser): JsonResponse
+    public function destroy(Request $request, User $targetUser): JsonResponse|RedirectResponse
     {
         // 1. Authorization via Policy
         $this->authorize('delete', $targetUser);
 
         // 2. Business rule: prevents the administrator from deleting themselves
         if ($this->authenticatedUser($request)->id === $targetUser->id) {
+            if (! $request->expectsJson()) {
+                return redirect()->back()->withErrors([
+                    'message' => __('common.it_is_not_possible_to_delete_your_own_account'),
+                ]);
+            }
+
             return response()->json([
                 'message' => __('common.it_is_not_possible_to_delete_your_own_account'),
             ], 422);
@@ -225,6 +232,12 @@ final class AdminUserController extends Controller
 
         // 3. Soft delete of user via Repository
         $this->userRepository->delete($targetUser);
+
+        // The user-detail danger-zone form posts here without expecting JSON;
+        // send browsers back to the list instead of a raw JSON page.
+        if (! $request->expectsJson()) {
+            return redirect()->route('ui.users')->with('success', __('messages.user_deleted_successfully'));
+        }
 
         return response()->json([
             'message' => __('messages.user_deleted_successfully'),
