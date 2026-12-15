@@ -11,6 +11,7 @@ return [
     'clear' => '清除',
     'calendar' => '行事曆',
     'edit_details' => '編輯詳細資料',
+    'deactivate_confirm' => '停用此營運日曆？它將不再可用於新的設備指派。現有指派（包括已記錄的未來生效指派）將持續有效，並繼續決定計畫運作時間。',
     'select_calendar' => '選擇行事曆',
     'select_calendar_required' => '請選擇行事曆和生效日期。',
     'effective_from' => '生效日期',

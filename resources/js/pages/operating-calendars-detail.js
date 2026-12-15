@@ -7,6 +7,7 @@
  */
 
 import { openItemSelectorModal } from '../components/item-selector-modal.js';
+import { createActivationToggle } from './operating-calendars/activation.js';
 import { assignmentError, assignmentUrl, mergeEquipmentSelection, selectionState } from './operating-calendars/assignment.js';
 import { metadataFieldErrors, metadataPayload, metadataValidationError } from './operating-calendars/metadata.js';
 
@@ -48,18 +49,26 @@ export function initOperatingCalendarDetail() {
     element.dataset.calendarDetailInitialized = '1';
 
     const toggle = document.getElementById('btnToggleCalendarActive');
+    const activationFeedback = document.getElementById('calendarActiveFeedback');
+
+    const runActivationToggle = createActivationToggle({
+        confirmMessage: toggle?.dataset.msgDeactivateConfirm || '',
+        confirm: (message) => window.confirm(message),
+        send: (payload) => request(element.dataset.urlActive, 'PATCH', payload),
+        onPendingChange: (pending) => {
+            if (toggle) toggle.disabled = pending;
+            if (pending && activationFeedback) activationFeedback.textContent = '';
+        },
+    });
 
     toggle?.addEventListener('click', async () => {
-        const active = element.dataset.active === '1';
-        toggle.disabled = true;
 
         try {
-            await request(element.dataset.urlActive, 'PATCH', { active: !active });
-            window.location.reload();
+            if (await runActivationToggle(element.dataset.active === '1')) {
+                window.location.reload();
+            }
         } catch (error) {
-            toggle.disabled = false;
-            const feedback = document.getElementById('assignCalendarFeedback');
-            if (feedback) feedback.textContent = error.message;
+            if (activationFeedback) activationFeedback.textContent = error.message;
         }
     });
 

@@ -11,6 +11,7 @@ return [
     'clear' => 'Očisti',
     'calendar' => 'Kalendar',
     'edit_details' => 'Uredi detalje',
+    'deactivate_confirm' => 'Deaktivirati ovaj operativni kalendar? Više neće biti dostupan za nova dodjeljivanja opreme. Postojeća dodjeljivanja, uključujući već evidentirana buduća dodjeljivanja, ostaju na snazi i i dalje određuju planirano radno vrijeme.',
     'select_calendar' => 'Izaberite kalendar',
     'select_calendar_required' => 'Izaberite kalendar i datum stupanja na snagu.',
     'effective_from' => 'Važi od',

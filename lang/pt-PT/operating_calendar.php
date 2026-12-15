@@ -11,6 +11,7 @@ return [
     'clear' => 'Limpar',
     'calendar' => 'Calendário',
     'edit_details' => 'Editar detalhes',
+    'deactivate_confirm' => 'Desativar este calendário de funcionamento? Já não estará disponível para novas atribuições a equipamentos. As atribuições existentes, incluindo as atribuições futuras já registadas, mantêm-se em vigor e continuam a determinar o tempo de funcionamento planeado.',
     'select_calendar' => 'Selecionar um calendário',
     'select_calendar_required' => 'Selecione um calendário e uma data de início.',
     'effective_from' => 'Efetivo a partir de',

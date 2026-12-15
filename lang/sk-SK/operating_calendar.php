@@ -11,6 +11,7 @@ return [
     'clear' => 'Vymazať',
     'calendar' => 'Kalendár',
     'edit_details' => 'Upraviť podrobnosti',
+    'deactivate_confirm' => 'Deaktivovať tento prevádzkový kalendár? Nebude už k dispozícii na nové priradenia zariadení. Existujúce priradenia vrátane už zaznamenaných priradení s budúcou účinnosťou zostávajú v platnosti a naďalej určujú plánovaný prevádzkový čas.',
     'select_calendar' => 'Vyberte kalendár',
     'select_calendar_required' => 'Vyberte kalendár a dátum účinnosti.',
     'effective_from' => 'Platné od',

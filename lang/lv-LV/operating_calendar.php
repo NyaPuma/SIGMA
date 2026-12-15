@@ -11,6 +11,7 @@ return [
     'clear' => 'Notīrīt',
     'calendar' => 'Kalendārs',
     'edit_details' => 'Rediģēt informāciju',
+    'deactivate_confirm' => 'Deaktivēt šo darbības kalendāru? Tas vairs nebūs pieejams jauniem iekārtu piešķīrumiem. Esošie piešķīrumi, tostarp jau reģistrētie nākotnē stājas spēkā piešķīrumi, paliek spēkā un turpina noteikt plānoto darbības laiku.',
     'select_calendar' => 'Atlasiet kalendāru',
     'select_calendar_required' => 'Atlasiet kalendāru un spēkā stāšanās datumu.',
     'effective_from' => 'Spēkā no',

@@ -11,6 +11,7 @@ return [
     'clear' => 'クリア',
     'calendar' => 'カレンダー',
     'edit_details' => '詳細を編集',
+    'deactivate_confirm' => 'この稼働カレンダーを無効化しますか?新しい設備への割り当てには利用できなくなります。既に登録済みの将来適用分を含む既存の割り当ては有効なままで、予定稼働時間を決定し続けます。',
     'select_calendar' => 'カレンダーを選択',
     'select_calendar_required' => 'カレンダーと適用開始日を選択してください。',
     'effective_from' => '適用開始日',

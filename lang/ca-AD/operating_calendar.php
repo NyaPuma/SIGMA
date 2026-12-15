@@ -11,6 +11,7 @@ return [
     'clear' => 'Neteja',
     'calendar' => 'Calendari',
     'edit_details' => 'Edita els detalls',
+    'deactivate_confirm' => 'Desactivar aquest calendari operatiu? Ja no estarà disponible per a noves assignacions d\'equips. Les assignacions existents, incloses les assignacions futures ja registrades, continuaran en vigor i seguiran determinant el temps d\'operació previst.',
     'select_calendar' => 'Seleccioneu un calendari',
     'select_calendar_required' => 'Seleccioneu un calendari i una data d\'entrada en vigor.',
     'effective_from' => 'En vigor des de',

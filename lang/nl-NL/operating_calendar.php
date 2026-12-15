@@ -11,6 +11,7 @@ return [
     'clear' => 'Wissen',
     'calendar' => 'Kalender',
     'edit_details' => 'Details bewerken',
+    'deactivate_confirm' => 'Deze operationele kalender deactiveren? Deze is niet langer beschikbaar voor nieuwe toewijzingen van apparatuur. Bestaande toewijzingen, inclusief reeds vastgelegde toekomstige toewijzingen, blijven van kracht en blijven de geplande bedrijfstijd bepalen.',
     'select_calendar' => 'Selecteer een kalender',
     'select_calendar_required' => 'Selecteer een kalender en een ingangsdatum.',
     'effective_from' => 'Geldig vanaf',

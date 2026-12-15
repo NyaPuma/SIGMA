@@ -11,6 +11,7 @@ return [
     'clear' => 'Zurücksetzen',
     'calendar' => 'Kalender',
     'edit_details' => 'Details bearbeiten',
+    'deactivate_confirm' => 'Diesen Betriebskalender deaktivieren? Er steht dann nicht mehr für neue Zuweisungen zu Geräten zur Verfügung. Bestehende Zuweisungen, einschließlich bereits erfasster künftiger Zuweisungen, bleiben wirksam und bestimmen weiterhin die geplante Betriebszeit.',
     'select_calendar' => 'Kalender auswählen',
     'select_calendar_required' => 'Wählen Sie einen Kalender und ein Gültigkeitsdatum aus.',
     'effective_from' => 'Gültig ab',

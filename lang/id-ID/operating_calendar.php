@@ -11,6 +11,7 @@ return [
     'clear' => 'Bersihkan',
     'calendar' => 'Kalender',
     'edit_details' => 'Edit detail',
+    'deactivate_confirm' => 'Menonaktifkan kalender operasional ini? Kalender ini tidak lagi tersedia untuk penugasan peralatan baru. Penugasan yang ada, termasuk penugasan berlaku di masa depan yang sudah tercatat, tetap berlaku dan terus menentukan waktu operasional yang direncanakan.',
     'select_calendar' => 'Pilih kalender',
     'select_calendar_required' => 'Pilih kalender dan tanggal mulai berlaku.',
     'effective_from' => 'Berlaku mulai',

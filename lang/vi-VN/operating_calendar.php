@@ -11,6 +11,7 @@ return [
     'clear' => 'Xóa',
     'calendar' => 'Lịch',
     'edit_details' => 'Chỉnh sửa chi tiết',
+    'deactivate_confirm' => 'Vô hiệu hóa lịch vận hành này? Lịch này sẽ không còn khả dụng cho việc gán thiết bị mới. Các phân công hiện có, bao gồm cả các phân công có hiệu lực trong tương lai đã được ghi nhận, vẫn có hiệu lực và tiếp tục xác định thời gian vận hành đã lên kế hoạch.',
     'select_calendar' => 'Chọn lịch',
     'select_calendar_required' => 'Chọn lịch và ngày có hiệu lực.',
     'effective_from' => 'Có hiệu lực từ',
