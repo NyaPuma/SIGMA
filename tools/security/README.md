@@ -21,11 +21,11 @@ deduplicated findings file and `summary.md`.
 
 ## Triage register
 
-Latest export (2026-12-13, after the container-hardening work): 998 open
-code-scanning alerts, all produced by the `Trivy Security Scan` workflow
-(`.github/workflows/trivy.yml`) on the Docker image; the CodeQL findings are
-fixed. The register below records every manual decision so it is never
-re-done blindly.
+Latest export (2026-12-15): 8 open code-scanning alerts, all Trivy findings
+for CVE-2026-151128/151129 in the base image's Perl 5.40.1 packages; CodeQL
+reports 0. (The 998 alerts open on 2026-12-13 were dismissed that day as
+findings with no applicable fix; see below.) The register below records
+every manual decision so it is never re-done blindly.
 
 | Item | Evidence | Decision |
 |---|---|---|
@@ -33,6 +33,7 @@ re-done blindly.
 | Build-only packages (`gcc`, `binutils`, `libc6-dev`, autotools) | Not needed at runtime; PHP and FrankenPHP keep running without them | Purged from the runtime image (measured 4488 -> 388 findings on the base image) |
 | 9 alerts in the `.github/workflows/docker.yml:scan` category | That scan job no longer exists in `docker.yml`; the current scan runs in `trivy.yml` | Dismissed as `won't fix` (obsolete analysis category), documented per alert |
 | CVE-2026-78661 (high), CVE-2026-97045 (medium) - `golang.org/x/net` in the FrankenPHP/Caddy binary | The newest upstream image available (`1.14.1-php8.6`) still ships `x/net` 0.63.0 while the fix is 0.64.0 | Fix unavailable upstream; keep open and reassess on the next FrankenPHP release |
+| CVE-2026-151128 / CVE-2026-151129 (`Module::Load`) in `perl`, `perl-base`, `perl-modules-5.40`, `libperl5.40` 5.40.1-6+deb13u1 (8 alerts) | Debian has published no fixed perl version yet (`apt-cache policy` candidate == installed) and 1.14.1 is the newest FrankenPHP, so there is no package to upgrade to; nothing at runtime executes Perl (entrypoint is sh + php; PHP/FrankenPHP do not link libperl) | Fixed by removing Perl from the production image: purge `mailcap` + autoremove, then `dpkg --purge --force-remove-essential --force-depends` (a plain apt purge is blocked by the Essential/debconf chain). A build guard fails if a `perl` binary reappears. Verified on the base image: PHP and FrankenPHP still run, Trivy rescan reports 0 for both CVEs |
 | Remaining OS-package CVEs | Inherited from the upstream base image; most without a Debian fix | Risk accepted and dismissed on 2026-12-13, see below |
 
 ### Risk-accepted dismissals (2026-12-13)
