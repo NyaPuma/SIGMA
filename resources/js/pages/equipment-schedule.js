@@ -16,6 +16,48 @@ export function buildAssignmentPayload(calendarId, effectiveFrom) {
     };
 }
 
+const AVAILABILITY_STATUSES = new Set(['calculated', 'not_configured', 'partially_configured', 'no_planned_time']);
+
+function nonNegativeMinutes(value) {
+    const minutes = Number(value);
+
+    return Number.isFinite(minutes) ? Math.max(0, minutes) : 0;
+}
+
+export function availabilityViewModel(data) {
+    const source = data && typeof data === 'object' ? data : {};
+    const status = AVAILABILITY_STATUSES.has(source.availability_status) ? source.availability_status : 'unknown';
+    const rawPercentage = source.availability_percentage;
+    const percentage = status === 'calculated' && typeof rawPercentage === 'number' && Number.isFinite(rawPercentage)
+        ? rawPercentage
+        : null;
+
+    return {
+        status,
+        showPercentage: status === 'calculated' && percentage !== null,
+        percentage,
+        plannedMinutes: nonNegativeMinutes(source.planned_minutes),
+        downtimeMinutes: nonNegativeMinutes(source.downtime_within_planned_minutes),
+        availableMinutes: nonNegativeMinutes(source.available_minutes),
+        plannedIntervals: Array.isArray(source.planned_intervals) ? source.planned_intervals : [],
+        unconfiguredIntervals: Array.isArray(source.unconfigured_intervals) ? source.unconfigured_intervals : [],
+    };
+}
+
+export function formatAvailabilityPercentage(value, locale) {
+    if (typeof value !== 'number' || !Number.isFinite(value)) {
+        return null;
+    }
+
+    return `${new Intl.NumberFormat(locale || 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value)}%`;
+}
+
+export function formatMinutes(value, locale) {
+    const minutes = Number(value);
+
+    return new Intl.NumberFormat(locale || 'en-US', { maximumFractionDigits: 0 }).format(Number.isFinite(minutes) ? minutes : 0);
+}
+
 /**
  * Formats an interval timestamp for display.
  *
