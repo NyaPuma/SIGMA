@@ -96,6 +96,7 @@ They support the same login and role protection, but the "visitor" proves who th
 - `POST /api/stock/movements` → Records a stock movement (in/out).
 - `GET /api/admin/users` → Returns the user list for admin management (admin).
 - `GET /api/analytics/stats` → Returns analytics numbers as JSON (admin).
+- `GET /api/analytics/equipment-availability` → Returns the weighted portfolio equipment availability aggregation for a date range (admin).
 - `GET /api/notifications` → Returns the list of notifications for the current user.
 
 ---

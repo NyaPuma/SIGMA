@@ -63,6 +63,89 @@ final readonly class EquipmentOperatingScheduleResolver
 
         $revisions = $this->loadRevisions($assignments);
 
+        return $this->resolveWith($assignments, $revisions, $fromUtc, $toUtc);
+    }
+
+    /**
+     * Batch variant of {@see resolve()} for many equipment items: the same
+     * semantics, but assignments and revisions are loaded with a constant
+     * number of queries for the whole batch (grouped in PHP by equipment and
+     * calendar), so there is no per-equipment query. Results are keyed by
+     * equipment id.
+     *
+     * @param  Collection<int, Equipment>  $equipment
+     * @return array<int, array{configured: bool, fully_configured: bool, minutes: int, intervals: list<array{start: string, end: string}>, unconfigured_intervals: list<array{start: string, end: string}>}>
+     */
+    public function resolveMany(Collection $equipment, CarbonInterface $from, CarbonInterface $to): array
+    {
+        $fromUtc = CarbonImmutable::instance($from)->utc();
+        $toUtc = CarbonImmutable::instance($to)->utc();
+
+        $ids = $equipment->map(fn (Equipment $item): int => (int) $item->id)->values();
+
+        if ($toUtc->lessThanOrEqualTo($fromUtc)) {
+            return $ids->mapWithKeys(fn (int $id): array => [$id => $this->result(false, [], [], $fromUtc, $toUtc)])->all();
+        }
+
+        if ($fromUtc->diffInDays($toUtc) > self::MAX_DAYS) {
+            throw new InvalidArgumentException('The requested range is too large to resolve.');
+        }
+
+        if ($ids->isEmpty()) {
+            return [];
+        }
+
+        $assignments = EquipmentOperatingCalendarAssignment::query()
+            ->whereIn('equipment_id', $ids)
+            ->whereDate('effective_from', '<=', $toUtc->addDay()->toDateString())
+            ->where(function ($query) use ($fromUtc): void {
+                $query->whereNull('effective_to')->orWhereDate('effective_to', '>=', $fromUtc->subDay()->toDateString());
+            })
+            ->orderBy('effective_from')
+            ->get();
+
+        if ($assignments->isEmpty()) {
+            return $ids->mapWithKeys(fn (int $id): array => [$id => $this->result(false, [], [], $fromUtc, $toUtc)])->all();
+        }
+
+        $revisions = $this->loadRevisions($assignments);
+
+        $results = [];
+
+        foreach ($ids as $id) {
+            $forEquipment = $assignments
+                ->filter(fn (EquipmentOperatingCalendarAssignment $assignment): bool => (int) $assignment->equipment_id === $id)
+                ->values();
+
+            if ($forEquipment->isEmpty()) {
+                $results[$id] = $this->result(false, [], [], $fromUtc, $toUtc);
+
+                continue;
+            }
+
+            $calendarIds = $forEquipment->pluck('operating_calendar_id')->unique()->values();
+
+            $results[$id] = $this->resolveWith(
+                $forEquipment,
+                $revisions->whereIn('operating_calendar_id', $calendarIds)->values(),
+                $fromUtc,
+                $toUtc,
+            );
+        }
+
+        return $results;
+    }
+
+    /**
+     * The shared date walk behind {@see resolve()} and {@see resolveMany()},
+     * over preloaded assignments and revisions of one equipment item.
+     *
+     * @param  Collection<int, EquipmentOperatingCalendarAssignment>  $assignments
+     * @param  Collection<int, OperatingCalendarRevision>  $revisions
+     * @return array{configured: bool, fully_configured: bool, minutes: int, intervals: list<array{start: string, end: string}>, unconfigured_intervals: list<array{start: string, end: string}>}
+     */
+    private function resolveWith(Collection $assignments, Collection $revisions, CarbonImmutable $fromUtc, CarbonImmutable $toUtc): array
+    {
         if ($revisions->isEmpty()) {
             return $this->result(false, [], [], $fromUtc, $toUtc);
         }
