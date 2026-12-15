@@ -325,12 +325,32 @@ final class OperatingCalendarApiTest extends FeatureTestCase
     {
         $technician = $this->createTechnician();
 
-        $this->as($technician)
+        foreach ([$this->admin, $technician] as $user) {
+            $this->as($user)
+                ->get("/ui/equipments/{$this->equipment->id}")
+                ->assertOk()
+                ->assertSee('id="operatingSchedule"', false)
+                ->assertSee('id="operatingSchedulePreviewForm"', false)
+                ->assertSee('id="operatingAvailabilityResult"', false)
+                ->assertSee('data-url-availability="'.route('equipments.availability.preview', $this->equipment).'"', false)
+                ->assertSee(__('equipment.not_configured'));
+        }
+    }
+
+    public function test_operators_and_guests_cannot_view_the_equipment_operating_schedule_page(): void
+    {
+        $operator = $this->createRegularUser();
+
+        $this->as($operator)
             ->get("/ui/equipments/{$this->equipment->id}")
-            ->assertOk()
-            ->assertSee('id="operatingSchedule"', false)
-            ->assertSee('id="operatingSchedulePreviewForm"', false)
-            ->assertSee(__('equipment.not_configured'));
+            ->assertForbidden()
+            ->assertDontSee('id="operatingAvailabilityResult"', false)
+            ->assertDontSee('data-url-availability', false);
+
+        $this->flushHeaders();
+        $this->get("/ui/equipments/{$this->equipment->id}")
+            ->assertRedirect('/ui/login')
+            ->assertDontSee('id="operatingAvailabilityResult"', false);
     }
 
     // --- planned operating time preview -----------------------------------
