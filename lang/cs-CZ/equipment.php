@@ -112,4 +112,12 @@ return [
     'preview' => 'Náhled',
     'intervals' => 'Provozní intervaly',
     'unconfigured_intervals' => 'Nenastavené intervaly',
+    'equipment_availability' => 'Dostupnost zařízení',
+    'availability_percentage' => 'Dostupnost',
+    'downtime_during_planned_time' => 'Prostoje během plánované provozní doby',
+    'available_operating_minutes' => 'Dostupné provozní minuty',
+    'availability_not_configured_explanation' => 'Žádný provozní kalendář nepokrývá vybrané datumové rozmezí, takže dostupnost nelze vypočítat.',
+    'availability_partially_configured_explanation' => 'Dostupnost nelze vypočítat, protože vybrané rozmezí obsahuje období bez provozního kalendáře. Známé hodnoty jsou uvedeny níže.',
+    'availability_no_planned_time_explanation' => 'Vybrané rozmezí je plně nakonfigurované, ale nemá žádnou plánovanou provozní dobu, takže dostupnost nelze vypočítat.',
+    'availability_calculated' => 'Dostupnost vypočítána',
 ];

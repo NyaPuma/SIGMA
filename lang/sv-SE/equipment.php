@@ -112,4 +112,12 @@ return [
     'preview' => 'Förhandsgranska',
     'intervals' => 'Driftsintervall',
     'unconfigured_intervals' => 'Okonfigurerade intervall',
+    'equipment_availability' => 'Utrustningens tillgänglighet',
+    'availability_percentage' => 'Tillgänglighet',
+    'downtime_during_planned_time' => 'Driftstopp under planerad drifttid',
+    'available_operating_minutes' => 'Tillgängliga driftsminuter',
+    'availability_not_configured_explanation' => 'Ingen driftkalender täcker det valda datumintervallet, så tillgängligheten kan inte beräknas.',
+    'availability_partially_configured_explanation' => 'Tillgängligheten kan inte beräknas eftersom det valda intervallet innehåller perioder utan driftkalender. Kända värden visas nedan.',
+    'availability_no_planned_time_explanation' => 'Det valda intervallet är fullständigt konfigurerat men har ingen planerad drifttid, så tillgängligheten kan inte beräknas.',
+    'availability_calculated' => 'Tillgänglighet beräknad',
 ];

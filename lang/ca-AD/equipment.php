@@ -112,4 +112,12 @@ return [
     'preview' => 'Previsualitza',
     'intervals' => 'Intervals de funcionament',
     'unconfigured_intervals' => 'Intervals no configurats',
+    'equipment_availability' => 'Disponibilitat de l\'equip',
+    'availability_percentage' => 'Disponibilitat',
+    'downtime_during_planned_time' => 'Temps d\'inactivitat durant el temps de funcionament previst',
+    'available_operating_minutes' => 'Minuts de funcionament disponibles',
+    'availability_not_configured_explanation' => 'Cap calendari de funcionament cobreix el rang de dates seleccionat, de manera que no es pot calcular la disponibilitat.',
+    'availability_partially_configured_explanation' => 'No es pot calcular la disponibilitat perquè el rang seleccionat conté períodes sense calendari de funcionament. Els valors coneguts es mostren més avall.',
+    'availability_no_planned_time_explanation' => 'El rang seleccionat està totalment configurat però no té temps de funcionament previst, de manera que no es pot calcular la disponibilitat.',
+    'availability_calculated' => 'Disponibilitat calculada',
 ];

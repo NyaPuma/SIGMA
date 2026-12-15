@@ -112,4 +112,12 @@ return [
     'preview' => 'Esikatsele',
     'intervals' => 'Käyntijaksot',
     'unconfigured_intervals' => 'Määrittämättömät jaksot',
+    'equipment_availability' => 'Laitteiden käytettävyys',
+    'availability_percentage' => 'Käytettävyys',
+    'downtime_during_planned_time' => 'Seisokkiaika suunnitellun käyttöajan aikana',
+    'available_operating_minutes' => 'Käytettävissä olevat käyttöminuutit',
+    'availability_not_configured_explanation' => 'Mikään käyttökalenteri ei kata valittua päivämääräväliä, joten käytettävyyttä ei voida laskea.',
+    'availability_partially_configured_explanation' => 'Käytettävyyttä ei voida laskea, koska valittu väli sisältää jaksoja ilman käyttökalenteria. Tunnetut arvot näytetään alla.',
+    'availability_no_planned_time_explanation' => 'Valittu väli on täysin määritetty, mutta sillä ei ole suunniteltua käyttöaikaa, joten käytettävyyttä ei voida laskea.',
+    'availability_calculated' => 'Käytettävyys laskettu',
 ];

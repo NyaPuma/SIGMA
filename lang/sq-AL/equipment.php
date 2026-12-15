@@ -112,4 +112,12 @@ return [
     'preview' => 'Pamje paraprake',
     'intervals' => 'Intervalet e punës',
     'unconfigured_intervals' => 'Intervale të pakonfiguruara',
+    'equipment_availability' => 'Disponueshmëria e pajisjeve',
+    'availability_percentage' => 'Disponueshmëria',
+    'downtime_during_planned_time' => 'Koha e ndërprerjes gjatë kohës së planifikuar të punës',
+    'available_operating_minutes' => 'Minutat e disponueshme të punës',
+    'availability_not_configured_explanation' => 'Asnjë kalendar pune nuk mbulon intervalin e zgjedhur të datave, kështu që disponueshmëria nuk mund të llogaritet.',
+    'availability_partially_configured_explanation' => 'Disponueshmëria nuk mund të llogaritet sepse intervali i zgjedhur përmban periudha pa kalendar pune. Vlerat e njohura tregohen më poshtë.',
+    'availability_no_planned_time_explanation' => 'Intervali i zgjedhur është konfiguruar plotësisht, por nuk ka kohë pune të planifikuar, kështu që disponueshmëria nuk mund të llogaritet.',
+    'availability_calculated' => 'Disponueshmëria e llogaritur',
 ];

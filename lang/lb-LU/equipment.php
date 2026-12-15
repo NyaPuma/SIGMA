@@ -112,4 +112,12 @@ return [
     'preview' => 'Virschau',
     'intervals' => 'Betribsintervaller',
     'unconfigured_intervals' => 'Net konfiguréiert Intervaller',
+    'equipment_availability' => 'D\'Disponibilitéit vun den Apparater',
+    'availability_percentage' => 'Disponibilitéit',
+    'downtime_during_planned_time' => 'Ausfallzäit während geplangter Betribszäit',
+    'available_operating_minutes' => 'Verfügbar Betribsminutten',
+    'availability_not_configured_explanation' => 'Kee Betribsplang deckt de gewielte Datumsberäich of, dofir kann d\'Disponibilitéit net berechent ginn.',
+    'availability_partially_configured_explanation' => 'D\'Disponibilitéit kann net berechent ginn, well de gewielte Beräich Perioden ouni Betribsplang enthält. Déi bekannt Wäerter ginn ënnendrënner ugewisen.',
+    'availability_no_planned_time_explanation' => 'De gewielte Beräich ass komplett konfiguréiert, awer huet keng geplangte Betribszäit, dofir kann d\'Disponibilitéit net berechent ginn.',
+    'availability_calculated' => 'Disponibilitéit berechent',
 ];

@@ -112,4 +112,12 @@ return [
     'preview' => 'Voorbeeld',
     'intervals' => 'Bedrijfsintervallen',
     'unconfigured_intervals' => 'Niet-geconfigureerde intervallen',
+    'equipment_availability' => 'Beschikbaarheid van apparatuur',
+    'availability_percentage' => 'Beschikbaarheid',
+    'downtime_during_planned_time' => 'Uitvaltijd tijdens geplande bedrijfstijd',
+    'available_operating_minutes' => 'Beschikbare bedrijfsminuten',
+    'availability_not_configured_explanation' => 'Geen bedrijfskalender dekt het geselecteerde datumbereik, dus de beschikbaarheid kan niet worden berekend.',
+    'availability_partially_configured_explanation' => 'De beschikbaarheid kan niet worden berekend omdat het geselecteerde bereik perioden zonder bedrijfskalender bevat. Bekende waarden worden hieronder weergegeven.',
+    'availability_no_planned_time_explanation' => 'Het geselecteerde bereik is volledig geconfigureerd maar heeft geen geplande bedrijfstijd, dus de beschikbaarheid kan niet worden berekend.',
+    'availability_calculated' => 'Beschikbaarheid berekend',
 ];

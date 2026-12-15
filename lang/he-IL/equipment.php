@@ -112,4 +112,12 @@ return [
     'preview' => 'תצוגה מקדימה',
     'intervals' => 'מרווחי פעילות',
     'unconfigured_intervals' => 'מרווחים לא מוגדרים',
+    'equipment_availability' => 'זמינות הציוד',
+    'availability_percentage' => 'זמינות',
+    'downtime_during_planned_time' => 'זמן השבתה במהלך זמן פעילות מתוכנן',
+    'available_operating_minutes' => 'דקות פעילות זמינות',
+    'availability_not_configured_explanation' => 'אין לוח פעילות המכסה את טווח התאריכים הנבחר, ולכן לא ניתן לחשב את הזמינות.',
+    'availability_partially_configured_explanation' => 'לא ניתן לחשב את הזמינות מכיוון שהטווח הנבחר מכיל תקופות ללא לוח פעילות. הערכים הידועים מוצגים למטה.',
+    'availability_no_planned_time_explanation' => 'הטווח הנבחר מוגדר במלואו אך אין לו זמן פעילות מתוכנן, ולכן לא ניתן לחשב את הזמינות.',
+    'availability_calculated' => 'הזמינות חושבה',
 ];

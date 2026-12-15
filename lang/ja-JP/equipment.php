@@ -112,4 +112,12 @@ return [
     'preview' => 'プレビュー',
     'intervals' => '稼働時間帯',
     'unconfigured_intervals' => '未設定の時間帯',
+    'equipment_availability' => '設備の可用性',
+    'availability_percentage' => '可用性',
+    'downtime_during_planned_time' => '計画稼働時間中のダウンタイム',
+    'available_operating_minutes' => '利用可能な稼働時間（分）',
+    'availability_not_configured_explanation' => '選択した期間をカバーする稼働カレンダーがないため、可用性を計算できません。',
+    'availability_partially_configured_explanation' => '選択した期間に稼働カレンダーのない期間が含まれているため、可用性を計算できません。判明している値は以下に表示されます。',
+    'availability_no_planned_time_explanation' => '選択した期間は完全に設定されていますが、計画稼働時間がありません。そのため、可用性を計算できません。',
+    'availability_calculated' => '可用性を計算しました',
 ];

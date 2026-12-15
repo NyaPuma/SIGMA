@@ -112,4 +112,12 @@ return [
     'preview' => 'Náhľad',
     'intervals' => 'Prevádzkové intervaly',
     'unconfigured_intervals' => 'Nenastavené intervaly',
+    'equipment_availability' => 'Dostupnosť zariadenia',
+    'availability_percentage' => 'Dostupnosť',
+    'downtime_during_planned_time' => 'Prestoje počas plánovaného prevádzkového času',
+    'available_operating_minutes' => 'Dostupné prevádzkové minúty',
+    'availability_not_configured_explanation' => 'Žiadny prevádzkový kalendár nepokrýva vybraný rozsah dát, takže dostupnosť nemožno vypočítať.',
+    'availability_partially_configured_explanation' => 'Dostupnosť nemožno vypočítať, pretože vybraný rozsah obsahuje obdobia bez prevádzkového kalendára. Známe hodnoty sú uvedené nižšie.',
+    'availability_no_planned_time_explanation' => 'Vybraný rozsah je úplne nakonfigurovaný, ale nemá žiadny plánovaný prevádzkový čas, takže dostupnosť nemožno vypočítať.',
+    'availability_calculated' => 'Dostupnosť vypočítaná',
 ];

@@ -112,4 +112,12 @@ return [
     'preview' => 'Pratonton',
     'intervals' => 'Selang operasi',
     'unconfigured_intervals' => 'Selang tidak dikonfigurasikan',
+    'equipment_availability' => 'Ketersediaan peralatan',
+    'availability_percentage' => 'Ketersediaan',
+    'downtime_during_planned_time' => 'Masa henti semasa masa operasi yang dirancang',
+    'available_operating_minutes' => 'Minit operasi yang tersedia',
+    'availability_not_configured_explanation' => 'Tiada kalendar operasi yang meliputi julat tarikh yang dipilih, jadi ketersediaan tidak dapat dikira.',
+    'availability_partially_configured_explanation' => 'Ketersediaan tidak dapat dikira kerana julat yang dipilih mengandungi tempoh tanpa kalendar operasi. Nilai yang diketahui ditunjukkan di bawah.',
+    'availability_no_planned_time_explanation' => 'Julat yang dipilih dikonfigurasikan sepenuhnya tetapi tiada masa operasi yang dirancang, jadi ketersediaan tidak dapat dikira.',
+    'availability_calculated' => 'Ketersediaan dikira',
 ];

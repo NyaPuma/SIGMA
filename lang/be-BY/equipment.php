@@ -112,4 +112,12 @@ return [
     'preview' => 'Прадпрагляд',
     'intervals' => 'Інтэрвалы працы',
     'unconfigured_intervals' => 'Неканфігураваныя інтэрвалы',
+    'equipment_availability' => 'Даступнасць абсталявання',
+    'availability_percentage' => 'Даступнасць',
+    'downtime_during_planned_time' => 'Прасстой падчас планавага працоўнага часу',
+    'available_operating_minutes' => 'Даступныя хвіліны працы',
+    'availability_not_configured_explanation' => 'Жодны працоўны каляндар не ахоплівае выбраны дыяпазон дат, таму даступнасць нельга разлічыць.',
+    'availability_partially_configured_explanation' => 'Даступнасць нельга разлічыць, бо выбраны дыяпазон змяшчае перыяды без працоўнага календара. Вядомыя значэнні паказаны ніжэй.',
+    'availability_no_planned_time_explanation' => 'Выбраны дыяпазон цалкам наладжаны, але не мае планавага працоўнага часу, таму даступнасць нельга разлічыць.',
+    'availability_calculated' => 'Даступнасць разлічана',
 ];

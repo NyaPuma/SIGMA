@@ -112,4 +112,12 @@ return [
     'preview' => 'Pré-visualizar',
     'intervals' => 'Intervalos de operação',
     'unconfigured_intervals' => 'Intervalos não configurados',
+    'equipment_availability' => 'Disponibilidade do equipamento',
+    'availability_percentage' => 'Disponibilidade',
+    'downtime_during_planned_time' => 'Tempo de inatividade durante o tempo de operação planejado',
+    'available_operating_minutes' => 'Minutos de operação disponíveis',
+    'availability_not_configured_explanation' => 'Nenhum calendário operacional cobre o intervalo de datas selecionado, portanto a disponibilidade não pode ser calculada.',
+    'availability_partially_configured_explanation' => 'A disponibilidade não pode ser calculada porque o intervalo selecionado contém períodos sem calendário operacional. Os valores conhecidos são mostrados abaixo.',
+    'availability_no_planned_time_explanation' => 'O intervalo selecionado está totalmente configurado, mas não tem tempo de operação planejado, portanto a disponibilidade não pode ser calculada.',
+    'availability_calculated' => 'Disponibilidade calculada',
 ];

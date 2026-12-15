@@ -112,4 +112,12 @@ return [
     'preview' => 'Преглед',
     'intervals' => 'Работни интервали',
     'unconfigured_intervals' => 'Неконигурирани интервали',
+    'equipment_availability' => 'Наличност на оборудването',
+    'availability_percentage' => 'Наличност',
+    'downtime_during_planned_time' => 'Престой по време на планираното работно време',
+    'available_operating_minutes' => 'Налични работни минути',
+    'availability_not_configured_explanation' => 'Няма работен календар, който да обхваща избрания период, затова наличността не може да бъде изчислена.',
+    'availability_partially_configured_explanation' => 'Наличността не може да бъде изчислена, защото избраният период съдържа периоди без работен календар. Известните стойности са показани по-долу.',
+    'availability_no_planned_time_explanation' => 'Избраният период е напълно конфигуриран, но няма планирано работно време, затова наличността не може да бъде изчислена.',
+    'availability_calculated' => 'Наличността е изчислена',
 ];

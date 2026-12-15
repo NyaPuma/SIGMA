@@ -112,4 +112,12 @@ return [
     'preview' => 'Предпросмотр',
     'intervals' => 'Интервалы работы',
     'unconfigured_intervals' => 'Ненастроенные интервалы',
+    'equipment_availability' => 'Доступность оборудования',
+    'availability_percentage' => 'Доступность',
+    'downtime_during_planned_time' => 'Простой во время запланированного рабочего времени',
+    'available_operating_minutes' => 'Доступные минуты работы',
+    'availability_not_configured_explanation' => 'Ни один рабочий календарь не охватывает выбранный диапазон дат, поэтому доступность нельзя рассчитать.',
+    'availability_partially_configured_explanation' => 'Доступность нельзя рассчитать, поскольку выбранный диапазон содержит периоды без рабочего календаря. Известные значения показаны ниже.',
+    'availability_no_planned_time_explanation' => 'Выбранный диапазон полностью настроен, но не имеет запланированного рабочего времени, поэтому доступность нельзя рассчитать.',
+    'availability_calculated' => 'Доступность рассчитана',
 ];

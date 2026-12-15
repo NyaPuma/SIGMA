@@ -112,4 +112,12 @@ return [
     'preview' => 'ตัวอย่าง',
     'intervals' => 'ช่วงเวลาทำงาน',
     'unconfigured_intervals' => 'ช่วงที่ยังไม่ได้กำหนดค่า',
+    'equipment_availability' => 'ความพร้อมใช้งานของอุปกรณ์',
+    'availability_percentage' => 'ความพร้อมใช้งาน',
+    'downtime_during_planned_time' => 'เวลาหยุดทำงานในช่วงเวลาการทำงานที่วางแผนไว้',
+    'available_operating_minutes' => 'นาทีการทำงานที่พร้อมใช้งาน',
+    'availability_not_configured_explanation' => 'ไม่มีปฏิทินการทำงานใดครอบคลุมช่วงวันที่ที่เลือก จึงไม่สามารถคำนวณความพร้อมใช้งานได้',
+    'availability_partially_configured_explanation' => 'ไม่สามารถคำนวณความพร้อมใช้งานได้ เนื่องจากช่วงที่เลือกมีช่วงที่ไม่มีปฏิทินการทำงาน ค่าที่ทราบจะแสดงด้านล่าง',
+    'availability_no_planned_time_explanation' => 'ช่วงที่เลือกได้รับการกำหนดค่าครบถ้วนแล้ว แต่ไม่มีเวลาการทำงานที่วางแผนไว้ จึงไม่สามารถคำนวณความพร้อมใช้งานได้',
+    'availability_calculated' => 'คำนวณความพร้อมใช้งานแล้ว',
 ];

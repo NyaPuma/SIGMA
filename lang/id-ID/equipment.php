@@ -112,4 +112,12 @@ return [
     'preview' => 'Pratinjau',
     'intervals' => 'Interval operasi',
     'unconfigured_intervals' => 'Interval yang belum dikonfigurasi',
+    'equipment_availability' => 'Ketersediaan peralatan',
+    'availability_percentage' => 'Ketersediaan',
+    'downtime_during_planned_time' => 'Waktu henti selama waktu operasional yang direncanakan',
+    'available_operating_minutes' => 'Menit operasional yang tersedia',
+    'availability_not_configured_explanation' => 'Tidak ada kalender operasional yang mencakup rentang tanggal yang dipilih, sehingga ketersediaan tidak dapat dihitung.',
+    'availability_partially_configured_explanation' => 'Ketersediaan tidak dapat dihitung karena rentang yang dipilih berisi periode tanpa kalender operasional. Nilai yang diketahui ditampilkan di bawah ini.',
+    'availability_no_planned_time_explanation' => 'Rentang yang dipilih sepenuhnya terkonfigurasi tetapi tidak memiliki waktu operasional yang direncanakan, sehingga ketersediaan tidak dapat dihitung.',
+    'availability_calculated' => 'Ketersediaan dihitung',
 ];

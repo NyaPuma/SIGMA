@@ -112,4 +112,12 @@ return [
     'preview' => 'Önizləmə',
     'intervals' => 'İş intervalları',
     'unconfigured_intervals' => 'Konfiqurasiya edilməmiş intervallar',
+    'equipment_availability' => 'Avadanlığın mövcudluğu',
+    'availability_percentage' => 'Mövjudluq',
+    'downtime_during_planned_time' => 'Planlaşdırılmış iş vaxtı ərzində boşdayanma',
+    'available_operating_minutes' => 'Mövcud iş dəqiqələri',
+    'availability_not_configured_explanation' => 'Seçilmiş tarix aralığını heç bir iş təqvimi əhatə etmir, ona görə mövcudluğu hesablamaq mümkün deyil.',
+    'availability_partially_configured_explanation' => 'Seçilmiş aralıqda iş təqvimi olmayan dövrlər olduğu üçün mövcudluğu hesablamaq mümkün deyil. Bilinən qiymətlər aşağıda göstərilir.',
+    'availability_no_planned_time_explanation' => 'Seçilmiş aralıq tam konfiqurasiya edilib, lakin planlaşdırılmış iş vaxtı yoxdur, ona görə mövcudluğu hesablamaq mümkün deyil.',
+    'availability_calculated' => 'Mövjudluq hesablanıb',
 ];

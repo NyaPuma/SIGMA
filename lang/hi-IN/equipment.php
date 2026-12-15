@@ -112,4 +112,12 @@ return [
     'preview' => 'पूर्वावलोकन',
     'intervals' => 'परिचालन अंतराल',
     'unconfigured_intervals' => 'अनकॉन्फ़िगर किए गए अंतराल',
+    'equipment_availability' => 'उपकरण उपलब्धता',
+    'availability_percentage' => 'उपलब्धता',
+    'downtime_during_planned_time' => 'नियोजित संचालन समय के दौरान डाउनटाइम',
+    'available_operating_minutes' => 'उपलब्ध संचालन मिनट',
+    'availability_not_configured_explanation' => 'कोई भी संचालन कैलेंडर चयनित तिथि सीमा को कवर नहीं करता है, इसलिए उपलब्धता की गणना नहीं की जा सकती।',
+    'availability_partially_configured_explanation' => 'उपलब्धता की गणना नहीं की जा सकती क्योंकि चयनित सीमा में संचालन कैलेंडर के बिना अवधियाँ शामिल हैं। ज्ञात मान नीचे दिखाए गए हैं।',
+    'availability_no_planned_time_explanation' => 'चयनित सीमा पूरी तरह से कॉन्फ़िगर की गई है लेकिन इसका कोई नियोजित संचालन समय नहीं है, इसलिए उपलब्धता की गणना नहीं की जा सकती।',
+    'availability_calculated' => 'उपलब्धता की गणना की गई',
 ];

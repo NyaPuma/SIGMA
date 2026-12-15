@@ -112,4 +112,12 @@ return [
     'preview' => '미리보기',
     'intervals' => '운영 구간',
     'unconfigured_intervals' => '구성되지 않은 구간',
+    'equipment_availability' => '장비 가용성',
+    'availability_percentage' => '가용성',
+    'downtime_during_planned_time' => '계획된 운영 시간 동안의 다운타임',
+    'available_operating_minutes' => '사용 가능한 운영 분',
+    'availability_not_configured_explanation' => '선택한 날짜 범위를 포함하는 운영 캘린더가 없으므로 가용성을 계산할 수 없습니다.',
+    'availability_partially_configured_explanation' => '선택한 범위에 운영 캘린더가 없는 기간이 포함되어 있어 가용성을 계산할 수 없습니다. 알려진 값은 아래에 표시됩니다.',
+    'availability_no_planned_time_explanation' => '선택한 범위는 완전히 구성되었지만 계획된 운영 시간이 없으므로 가용성을 계산할 수 없습니다.',
+    'availability_calculated' => '가용성 계산됨',
 ];

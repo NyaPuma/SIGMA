@@ -112,4 +112,12 @@ return [
     'preview' => 'Попередній перегляд',
     'intervals' => 'Інтервали роботи',
     'unconfigured_intervals' => 'Неналаштовані інтервали',
+    'equipment_availability' => 'Доступність обладнання',
+    'availability_percentage' => 'Доступність',
+    'downtime_during_planned_time' => 'Простій під час запланованого робочого часу',
+    'available_operating_minutes' => 'Доступні хвилини роботи',
+    'availability_not_configured_explanation' => 'Жоден робочий календар не охоплює вибраний діапазон дат, тому доступність не можна розрахувати.',
+    'availability_partially_configured_explanation' => 'Доступність не можна розрахувати, оскільки вибраний діапазон містить періоди без робочого календаря. Відомі значення наведено нижче.',
+    'availability_no_planned_time_explanation' => 'Вибраний діапазон повністю налаштовано, але він не має запланованого робочого часу, тому доступність не можна розрахувати.',
+    'availability_calculated' => 'Доступність розраховано',
 ];
