@@ -90,12 +90,25 @@ FROM runtime-extensions AS production
 # Keep this package-refresh step in its own stage: CI disables the cache for
 # `production` so `apt-get update/upgrade` runs against current security
 # repositories on every published/scanned image, without rebuilding extensions.
+#
+# Perl is dropped too: nothing at runtime executes it (the entrypoint is sh +
+# php, and neither PHP nor FrankenPHP links libperl), but perl-base is
+# Essential and debconf - required by libpam-runtime via util-linux - depends
+# on it, so apt cannot purge it cleanly. Purging mailcap (the last
+# non-essential dependent) and autoremoving leaves perl-base for dpkg to
+# force-purge. This clears CVE-2026-151128/151129 (Module::Load) in perl
+# 5.40.1-6+deb13u1, for which Debian has published no fixed version yet.
 RUN apt-get update \
     && apt-get upgrade -y \
-    && apt-get purge -y gcc g++ cpp binutils libc6-dev linux-libc-dev make autoconf automake \
+    && apt-get purge -y gcc g++ cpp binutils libc6-dev linux-libc-dev make autoconf automake mailcap \
     && apt-get autoremove -y \
+    && dpkg --purge --force-remove-essential --force-depends perl-base perl perl-modules-5.40 libperl5.40 \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
+
+# Fail the image build if a Perl interpreter ever returns to the production
+# runtime (see the package purge above).
+RUN ! command -v perl >/dev/null 2>&1
 
 LABEL org.opencontainers.image.title="Sistema Integrado de Gestão de Manutenção"
 LABEL org.opencontainers.image.description="Laravel 13 maintenance management platform"
