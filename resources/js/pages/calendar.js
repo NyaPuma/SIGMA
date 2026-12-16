@@ -334,6 +334,20 @@ function saveEventMove(info) {
         });
 }
 
+/**
+ * FullCalendar's generated names do not always contain the visible text:
+ * day cells are labelled only by their day-number link, and event anchors
+ * carry a differently formatted label. Cell names fall back to their
+ * contents, and event labels mirror the visible text.
+ */
+function patchAccessibleNames(root) {
+    root.querySelectorAll('td[role="gridcell"][aria-labelledby]').forEach(td => td.removeAttribute('aria-labelledby'));
+    root.querySelectorAll('a.fc-event[aria-label]').forEach(event => {
+        const text = event.textContent.replace(/\s+/g, ' ').trim();
+        if (text) event.setAttribute('aria-label', text);
+    });
+}
+
 function initCalendar() {
     const calendarElLocal = document.getElementById('calendar');
     if (!calendarElLocal) {
@@ -540,6 +554,7 @@ function initCalendar() {
         el.removeAttribute('title');
         el.setAttribute('role', 'button');
     });
+    patchAccessibleNames(calendarEl);
     calendarEl.querySelectorAll('.fc-button').forEach(el => el.removeAttribute('title'));
     const prevBtn = calendarEl.querySelector('.fc-prev-button');
     const nextBtn = calendarEl.querySelector('.fc-next-button');
@@ -552,6 +567,7 @@ function initCalendar() {
             if (t.querySelector('[role="rowgroup"]')) return;
             t.setAttribute('role', 'presentation');
         });
+        patchAccessibleNames(calendarEl);
         document.querySelectorAll('.fc-more-link[title]').forEach(el => el.removeAttribute('title'));
         document.querySelectorAll('.fc-more-link:not([role])').forEach(el => el.setAttribute('role', 'button'));
         document.querySelectorAll('.fc-button[title]').forEach(el => el.removeAttribute('title'));
