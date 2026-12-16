@@ -6,8 +6,10 @@ namespace App\Http\Requests;
 
 use App\Models\User;
 use App\Models\UserProfile;
+use App\Support\PhotoUploadPolicy;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\File;
 use Illuminate\Validation\Rules\Password;
 
 final class UpdateUserRequest extends FormRequest
@@ -70,6 +72,17 @@ final class UpdateUserRequest extends FormRequest
             ],
             'profile_id' => ['sometimes', 'integer', Rule::exists(UserProfile::class, 'id')],
             'active' => ['sometimes', 'boolean'],
+            'avatar' => [
+                'nullable',
+                File::image()
+                    ->types(PhotoUploadPolicy::allowedTypes())
+                    ->max(PhotoUploadPolicy::maxSizeKb())
+                    ->dimensions(
+                        Rule::dimensions()
+                            ->maxWidth(PhotoUploadPolicy::maxWidth())
+                            ->maxHeight(PhotoUploadPolicy::maxHeight())
+                    ),
+            ],
         ];
     }
 

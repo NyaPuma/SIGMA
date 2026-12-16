@@ -6,6 +6,8 @@ use App\Enums\UserRoleEnum;
 use App\Models\User;
 use App\Models\UserProfile;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -176,6 +178,73 @@ class AdminUserControllerTest extends TestCase
         $response->assertOk()
             ->assertJsonPath('users.meta.current_page', 2)
             ->assertJsonPath('users.meta.total', 21);
+    }
+
+    #[Test]
+    public function admin_can_create_user_with_avatar(): void
+    {
+        Storage::fake('public');
+        $admin = $this->admin();
+
+        $response = $this->withHeader('X-Auth-Token', $admin->api_token)
+            ->withHeader('Accept', 'application/json')
+            ->post('/api/admin/users', [
+                'name' => 'Avatar User',
+                'email' => 'avatar-user@example.com',
+                'password' => 'Password123!',
+                'profile_id' => UserProfile::where('name', UserRoleEnum::User->value)->first()->id,
+                'active' => true,
+                'avatar' => UploadedFile::fake()->image('avatar.jpg', 200, 200),
+            ]);
+
+        $response->assertStatus(201);
+
+        $user = User::where('email', 'avatar-user@example.com')->firstOrFail();
+        $this->assertNotEmpty($user->avatar_path);
+        Storage::disk('public')->assertExists($user->avatar_path);
+    }
+
+    #[Test]
+    public function admin_can_update_user_avatar(): void
+    {
+        Storage::fake('public');
+        $admin = $this->admin();
+        $target = User::factory()->create([
+            'profile_id' => UserProfile::where('name', UserRoleEnum::User->value)->first()->id,
+            'api_token' => Str::random(60),
+            'active' => true,
+        ]);
+
+        $response = $this->withHeader('X-Auth-Token', $admin->api_token)
+            ->withHeader('Accept', 'application/json')
+            ->post("/api/admin/users/{$target->id}", [
+                '_method' => 'PATCH',
+                'avatar' => UploadedFile::fake()->image('new-avatar.png', 200, 200),
+            ]);
+
+        $response->assertOk();
+
+        $target->refresh();
+        $this->assertNotEmpty($target->avatar_path);
+        Storage::disk('public')->assertExists($target->avatar_path);
+    }
+
+    #[Test]
+    public function admin_cannot_create_user_with_non_image_avatar(): void
+    {
+        $admin = $this->admin();
+
+        $this->withHeader('X-Auth-Token', $admin->api_token)
+            ->withHeader('Accept', 'application/json')
+            ->post('/api/admin/users', [
+                'name' => 'Bad Avatar',
+                'email' => 'bad-avatar@example.com',
+                'password' => 'Password123!',
+                'profile_id' => UserProfile::where('name', UserRoleEnum::User->value)->first()->id,
+                'avatar' => UploadedFile::fake()->create('shell.php', 10, 'application/x-php'),
+            ])
+            ->assertStatus(422)
+            ->assertJsonValidationErrors(['avatar']);
     }
 
     #[Test]

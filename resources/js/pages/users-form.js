@@ -3,7 +3,21 @@
  * Handles user creation and edit forms
  */
 
-import { authHeader, authPatch, authPost } from '../utils/api.js';
+import { authHeader, authHeaderFormData, authPatch, authPost } from '../utils/api.js';
+
+function avatarFile() {
+    return document.getElementById('avatarInput')?.files?.[0] || null;
+}
+
+function userFormData(fields, file, methodSpoof = null) {
+    const formData = new FormData();
+    if (methodSpoof) formData.append('_method', methodSpoof);
+    Object.entries(fields).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) formData.append(key, String(value));
+    });
+    formData.append('avatar', file);
+    return formData;
+}
 
 let targetUserId = null;
 let targetProfileId = null;
@@ -70,7 +84,12 @@ function handleCreateSubmit(e) {
     message.className = 'min-h-6 text-sm font-medium text-[var(--text-soft)]';
     submitBtn.disabled = true;
 
-    authPost('/admin/users', { name, email, password, profile_id, active })
+    const file = avatarFile();
+    const createRequest = file
+        ? fetch('/admin/users', { method: 'POST', headers: authHeaderFormData(), body: userFormData({ name, email, password, profile_id, active: active ? 1 : 0 }, file) })
+        : authPost('/admin/users', { name, email, password, profile_id, active });
+
+    createRequest
     .then(res => res.json().catch(() => ({})))
     .then(data => {
         if (!data.ok && data.status !== undefined) {
@@ -126,7 +145,12 @@ function handleEditSubmit(e) {
     message.className = 'min-h-6 text-sm font-medium text-[var(--text-soft)]';
     submitBtn.disabled = true;
 
-    authPatch(`/admin/users/${targetUserId}`, payload)
+    const file = avatarFile();
+    const updateRequest = file
+        ? fetch(`/admin/users/${targetUserId}`, { method: 'POST', headers: authHeaderFormData(), body: userFormData({ ...payload, active: active ? 1 : 0 }, file, 'PATCH') })
+        : authPatch(`/admin/users/${targetUserId}`, payload);
+
+    updateRequest
     .then(res => res.json().catch(() => ({})))
     .then(data => {
         if (!data.ok && data.status !== undefined) {
