@@ -6,6 +6,11 @@
 import Chart from 'chart.js/auto';
 import { getThemeColors } from './helpers.js';
 
+// Charts draw instantly: default grow animations kept the main thread busy
+// for ~1s per render batch and delayed first paint of the server-rendered
+// hero (LCP render delay), for no analytical benefit on a data dashboard.
+Chart.defaults.animation = false;
+
 /**
  * Determines if a dataset has no presentable values.
  */
