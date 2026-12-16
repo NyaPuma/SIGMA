@@ -229,6 +229,16 @@
     color: var(--primary) !important;
 }
 
+/* FullCalendar dims out-of-month day numbers to 30% opacity, which fails
+   contrast; de-emphasize with a muted color instead. */
+.fc .fc-day-other .fc-daygrid-day-top {
+    opacity: 1 !important;
+}
+
+.fc .fc-day-other .fc-daygrid-day-number {
+    color: var(--text-soft) !important;
+}
+
 /* --- Hoje: badge circular primário --- */
 .fc .fc-day-today {
     background: transparent !important;
@@ -255,7 +265,9 @@
 }
 
 .fc .fc-day-has-scheduled .fc-daygrid-day-number {
-    color: var(--primary) !important;
+    /* The tinted cell + inset bar already signal a scheduled day; keeping the
+       number in primary text failed contrast on the tinted background. */
+    color: var(--text) !important;
     font-weight: 800;
 }
 

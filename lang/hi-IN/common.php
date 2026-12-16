@@ -710,4 +710,5 @@ return [
     'part' => 'भाग',
     'request_key' => 'अनुरोध कुंजी',
     'returned' => 'वापस किया गया',
+    'password_strength' => 'पासवर्ड की मजबूती',
 ];

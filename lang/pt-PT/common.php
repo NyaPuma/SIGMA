@@ -710,4 +710,5 @@ return [
     'part' => 'Peça',
     'request_key' => 'Chave do pedido',
     'returned' => 'Devolvido',
+    'password_strength' => 'Força da palavra-passe',
 ];

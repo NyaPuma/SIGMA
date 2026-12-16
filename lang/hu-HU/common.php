@@ -710,4 +710,5 @@ return [
     'part' => 'Alkatrész',
     'request_key' => 'Kéréskulcs',
     'returned' => 'Visszaküldve',
+    'password_strength' => 'Jelszó erőssége',
 ];

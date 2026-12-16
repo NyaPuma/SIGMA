@@ -710,4 +710,5 @@ return [
     'part' => 'Peça',
     'request_key' => 'Clau de la sol·licitud',
     'returned' => 'Retornat',
+    'password_strength' => 'Fortalesa de la contrasenya',
 ];

@@ -710,4 +710,5 @@ return [
     'part' => 'Del',
     'request_key' => 'Forespørselsnøkkel',
     'returned' => 'Returnert',
+    'password_strength' => 'Passordstyrke',
 ];

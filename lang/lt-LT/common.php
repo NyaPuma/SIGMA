@@ -710,4 +710,5 @@ return [
     'part' => 'Dalis',
     'request_key' => 'Užklausos raktas',
     'returned' => 'Grąžinta',
+    'password_strength' => 'Slaptažodžio stiprumas',
 ];

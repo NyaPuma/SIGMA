@@ -710,4 +710,5 @@ return [
     'part' => 'ชิ้นส่วน',
     'request_key' => 'คีย์คำขอ',
     'returned' => 'คืนแล้ว',
+    'password_strength' => 'ความแข็งแรงของรหัสผ่าน',
 ];

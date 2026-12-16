@@ -81,6 +81,7 @@ Profile Security Form Card Component
                     <div
                         class="flex flex-1 gap-1.5"
                         role="progressbar"
+                        aria-label="{{ __('common.password_strength') }}"
                         aria-valuemin="0"
                         aria-valuemax="3"
                         :aria-valuenow="score"

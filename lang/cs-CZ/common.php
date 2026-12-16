@@ -710,4 +710,5 @@ return [
     'part' => 'Díl',
     'request_key' => 'Klíč požadavku',
     'returned' => 'Vráceno',
+    'password_strength' => 'Síla hesla',
 ];

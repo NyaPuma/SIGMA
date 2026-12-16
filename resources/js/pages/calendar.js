@@ -529,9 +529,17 @@ function initCalendar() {
 
     calendarEl.querySelectorAll('table').forEach(t => {
         if (t.closest('.fc-timegrid')) return;
+        // Tables wrapping explicit rowgroups keep their native table role:
+        // role=presentation would orphan the rowgroups (aria-required-parent).
+        if (t.querySelector('[role="rowgroup"]')) return;
         t.setAttribute('role', 'presentation');
     });
-    calendarEl.querySelectorAll('.fc-more-link').forEach(el => el.removeAttribute('title'));
+    // FullCalendar renders the "+N more" control as an <a> with aria-expanded
+    // but no href and no role; as a button the ARIA attribute is valid.
+    calendarEl.querySelectorAll('.fc-more-link').forEach(el => {
+        el.removeAttribute('title');
+        el.setAttribute('role', 'button');
+    });
     calendarEl.querySelectorAll('.fc-button').forEach(el => el.removeAttribute('title'));
     const prevBtn = calendarEl.querySelector('.fc-prev-button');
     const nextBtn = calendarEl.querySelector('.fc-next-button');
@@ -541,9 +549,11 @@ function initCalendar() {
     const popoverObserver = new MutationObserver(() => {
         calendarEl.querySelectorAll('table:not([role])').forEach(t => {
             if (t.closest('.fc-timegrid')) return;
+            if (t.querySelector('[role="rowgroup"]')) return;
             t.setAttribute('role', 'presentation');
         });
         document.querySelectorAll('.fc-more-link[title]').forEach(el => el.removeAttribute('title'));
+        document.querySelectorAll('.fc-more-link:not([role])').forEach(el => el.setAttribute('role', 'button'));
         document.querySelectorAll('.fc-button[title]').forEach(el => el.removeAttribute('title'));
         const popover = document.querySelector('.fc-popover');
         if (!popover) return;

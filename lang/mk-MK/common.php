@@ -710,4 +710,5 @@ return [
     'part' => 'Дел',
     'request_key' => 'Клуч на барањето',
     'returned' => 'Вратено',
+    'password_strength' => 'Јачина на лозинката',
 ];

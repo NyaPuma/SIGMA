@@ -710,4 +710,5 @@ return [
     'part' => 'Phụ tùng',
     'request_key' => 'Khóa yêu cầu',
     'returned' => 'Đã hoàn trả',
+    'password_strength' => 'Độ mạnh mật khẩu',
 ];

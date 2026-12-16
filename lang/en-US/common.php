@@ -348,6 +348,7 @@ return [
     'show' => 'Show',
     'show_hide' => 'Show/Hide',
     'reason' => 'Reason',
+    'password_strength' => 'Password strength',
     'movements' => 'Movements',
     'recent_movements' => 'Recent Movements',
     'maximum' => 'Maximum',

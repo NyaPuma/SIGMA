@@ -182,7 +182,7 @@
 
                         <div class="mt-3">
                             <div class="flex items-center gap-3">
-                                <div class="flex flex-1 gap-1.5" role="progressbar" aria-valuemin="0" aria-valuemax="3" :aria-valuenow="score">
+                                <div class="flex flex-1 gap-1.5" role="progressbar" aria-label="{{ __('common.password_strength') }}" aria-valuemin="0" aria-valuemax="3" :aria-valuenow="score">
                                     <span :class="[score >= 1 ? barColor : 'bg-[var(--border)]', 'h-1.5 flex-1 rounded-full transition-colors']" aria-hidden="true"></span>
                                     <span :class="[score >= 2 ? barColor : 'bg-[var(--border)]', 'h-1.5 flex-1 rounded-full transition-colors']" aria-hidden="true"></span>
                                     <span :class="[score >= 3 ? barColor : 'bg-[var(--border)]', 'h-1.5 flex-1 rounded-full transition-colors']" aria-hidden="true"></span>

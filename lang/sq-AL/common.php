@@ -710,4 +710,5 @@ return [
     'part' => 'Pjesë',
     'request_key' => 'Çelësi i kërkesës',
     'returned' => 'Kthyer',
+    'password_strength' => 'Forca e fjalëkalimit',
 ];

@@ -710,4 +710,5 @@ return [
     'part' => 'Մաս',
     'request_key' => 'Հարցման բանալին',
     'returned' => 'Վերադարձված',
+    'password_strength' => 'Գաղտնաբառի ուժեղությունը',
 ];

@@ -710,4 +710,5 @@ return [
     'part' => 'ნაწილი',
     'request_key' => 'მოთხოვნის გასაღები',
     'returned' => 'დაბრუნებული',
+    'password_strength' => 'პაროლის სიძლიერე',
 ];
