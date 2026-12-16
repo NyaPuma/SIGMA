@@ -24,15 +24,18 @@ final class ThemeController extends Controller
         $css = $this->buildCss($values);
         $etag = '"'.sha1($css).'"';
 
+        // The layout always loads this URL with a content-hash ?v= query, so
+        // the response is immutable per URL: long browser caching is safe and
+        // avoids a revalidation round-trip on every navigation.
         if ($request->headers->get('if-none-match') === $etag) {
             return response('', 304)
                 ->header('ETag', $etag)
-                ->header('Cache-Control', 'no-cache, must-revalidate');
+                ->header('Cache-Control', 'public, max-age=31536000, immutable');
         }
 
         return response($css, 200, [
             'Content-Type' => 'text/css; charset=utf-8',
-            'Cache-Control' => 'no-cache, must-revalidate',
+            'Cache-Control' => 'public, max-age=31536000, immutable',
             'ETag' => $etag,
         ]);
     }
