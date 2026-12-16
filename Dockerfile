@@ -26,6 +26,7 @@ RUN install-php-extensions \
         gd \
         intl \
         mbstring \
+        pcntl \
         opcache \
         pdo_mysql \
         pdo_sqlite \
@@ -68,6 +69,7 @@ RUN install-php-extensions \
         gd \
         intl \
         mbstring \
+        pcntl \
         opcache \
         pdo_mysql \
         pdo_sqlite \
@@ -173,4 +175,4 @@ CMD wget --spider http://127.0.0.1/ || exit 1
 # --admin-port=2019 is required: with --port=80 Octane's default would compute a negative admin port.
 # The entrypoint first generates Laravel caches (config/route/view/event) for the running env.
 ENTRYPOINT ["/usr/local/bin/octane-entrypoint"]
-CMD ["php", "artisan", "octane:frankenphp", "--host=0.0.0.0", "--port=80", "--admin-port=2019"]
+CMD ["php", "artisan", "octane:frankenphp", "--host=0.0.0.0", "--port=80", "--admin-port=2019", "--caddyfile=/etc/caddy/Caddyfile"]
