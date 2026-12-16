@@ -11,6 +11,13 @@
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800" rel="stylesheet">
+    {{-- Preload the latin Inter faces so text paints in the real font on
+         first render instead of swapping (CLS) hundreds of ms later. --}}
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.bunny.net/inter/files/inter-latin-400-normal.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.bunny.net/inter/files/inter-latin-500-normal.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.bunny.net/inter/files/inter-latin-600-normal.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.bunny.net/inter/files/inter-latin-700-normal.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.bunny.net/inter/files/inter-latin-800-normal.woff2">
 
     @vite('resources/js/early-theme.js')
     @vite(['resources/css/app.css', 'resources/js/app.js'])

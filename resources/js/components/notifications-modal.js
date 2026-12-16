@@ -104,6 +104,7 @@ async function fetchNotifications() {
                 badge.innerText = unreadCount > 99 ? '99+' : unreadCount;
                 badge.classList.remove('hidden');
             } else {
+                badge.innerText = '';
                 badge.classList.add('hidden');
             }
         }
@@ -165,6 +166,7 @@ function renderEmpty(list, badge, countLabel, unreadCount = 0) {
             badge.innerText = unreadCount > 99 ? '99+' : String(unreadCount);
             badge.classList.remove('hidden');
         } else {
+            badge.innerText = '';
             badge.classList.add('hidden');
         }
     }
