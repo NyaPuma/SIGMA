@@ -17,7 +17,7 @@ use Tests\TestCase;
  */
 final class SessionConfigTest extends TestCase
 {
-    /** @var array<string, string|null> */
+    /** @var array<string, array{server: string|null, env: string|null, putenv: string|false}> */
     private array $original = [];
 
     protected function setUp(): void
@@ -25,18 +25,33 @@ final class SessionConfigTest extends TestCase
         parent::setUp();
 
         foreach (['SESSION_DRIVER', 'SESSION_CONNECTION'] as $key) {
-            $this->original[$key] = $_SERVER[$key] ?? null;
+            $this->original[$key] = [
+                'server' => $_SERVER[$key] ?? null,
+                'env' => $_ENV[$key] ?? null,
+                'putenv' => getenv($key),
+            ];
         }
     }
 
     protected function tearDown(): void
     {
-        foreach ($this->original as $key => $value) {
-            if ($value === null) {
-                unset($_SERVER[$key], $_ENV[$key]);
+        foreach ($this->original as $key => $values) {
+            if ($values['server'] === null) {
+                unset($_SERVER[$key]);
             } else {
-                $_SERVER[$key] = $value;
-                $_ENV[$key] = $value;
+                $_SERVER[$key] = $values['server'];
+            }
+
+            if ($values['env'] === null) {
+                unset($_ENV[$key]);
+            } else {
+                $_ENV[$key] = $values['env'];
+            }
+
+            if ($values['putenv'] === false) {
+                putenv($key);
+            } else {
+                putenv($key.'='.$values['putenv']);
             }
         }
 
@@ -48,6 +63,7 @@ final class SessionConfigTest extends TestCase
     {
         $_SERVER['SESSION_DRIVER'] = 'redis';
         unset($_SERVER['SESSION_CONNECTION'], $_ENV['SESSION_CONNECTION']);
+        putenv('SESSION_CONNECTION');
 
         /** @var array<string, mixed> $config */
         $config = require base_path('config/session.php');
@@ -60,6 +76,7 @@ final class SessionConfigTest extends TestCase
     {
         $_SERVER['SESSION_DRIVER'] = 'database';
         unset($_SERVER['SESSION_CONNECTION'], $_ENV['SESSION_CONNECTION']);
+        putenv('SESSION_CONNECTION');
 
         /** @var array<string, mixed> $config */
         $config = require base_path('config/session.php');
