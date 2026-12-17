@@ -5,6 +5,7 @@ namespace App\Actions;
 use App\DTOs\StoreUserData;
 use App\Models\User;
 use App\Services\UserService;
+use App\Support\PhotoUploadPolicy;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
@@ -24,6 +25,14 @@ final readonly class CreateUserAction
                 'profile_id' => $data->profileId,
                 'active' => $data->active,
             ]);
+
+            if ($data->avatar !== null) {
+                $stored = PhotoUploadPolicy::store($data->avatar, 'avatars');
+                $user->update([
+                    'avatar_path' => $stored['path'],
+                    'avatar_disk' => 'public',
+                ]);
+            }
 
             $this->userService->ensureDefaultProfile($user);
 

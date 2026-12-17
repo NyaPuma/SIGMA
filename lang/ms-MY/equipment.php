@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Ketersediaan tidak dapat dikira kerana julat yang dipilih mengandungi tempoh tanpa kalendar operasi. Nilai yang diketahui ditunjukkan di bawah.',
     'availability_no_planned_time_explanation' => 'Julat yang dipilih dikonfigurasikan sepenuhnya tetapi tiada masa operasi yang dirancang, jadi ketersediaan tidak dapat dikira.',
     'availability_calculated' => 'Ketersediaan dikira',
+    'meter_type' => 'Jenis meter',
+    'reading' => 'Bacaan',
 ];

@@ -31,7 +31,7 @@ final class UserRepository implements UserRepositoryInterface
     /**
      * {@inheritDoc}
      */
-    public function getAll(array $relations = [], ?string $search = null, ?string $role = null, ?string $status = null): LengthAwarePaginator
+    public function getAll(array $relations = [], ?string $search = null, ?string $role = null, ?string $status = null, int $perPage = 15): LengthAwarePaginator
     {
         $query = User::with($relations)->latest();
 
@@ -52,7 +52,7 @@ final class UserRepository implements UserRepositoryInterface
             $query->where('active', false);
         }
 
-        return $query->paginate(15);
+        return $query->paginate($perPage);
     }
 
     /**

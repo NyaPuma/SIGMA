@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Dibuat secara otomatis',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Analisis status operasional, waktu penyelesaian, dan biaya.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Tidak ada catatan tiket untuk parameter yang dipilih.',
+    'reopen' => 'Buka kembali',
 ];

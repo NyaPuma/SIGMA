@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'به‌طور خودکار تولید شده',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'تحلیل وضعیت‌های عملیاتی، زمان‌های رفع مشکل و هزینه‌ها.',
     'no_ticket_records_found_for_the_selected_parameters' => 'برای پارامترهای انتخاب‌شده هیچ رکورد بلیطی وجود ندارد.',
+    'reopen' => 'باز کردن مجدد',
 ];

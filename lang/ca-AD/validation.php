@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'La quantitat ha de ser un enter positiu.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'El valor ha de ser un nombre positiu amb com a màxim dos decimals (nombres enters per als cicles).',
     'the_date_range_cannot_exceed_400_days' => 'L\'interval de dates no pot superar els 400 dies.',
+    'the_timezone_is_not_valid' => 'La zona horària no és vàlida.',
+    'the_operating_interval_is_not_valid' => 'L\'interval de funcionament no és vàlid.',
+    'the_weekday_is_not_valid' => 'El dia de la setmana no és vàlid.',
+    'the_operating_intervals_overlap' => 'Els intervals de funcionament se superposen.',
+    'the_exception_date_is_not_valid' => 'La data d\'excepció no és vàlida.',
+    'a_special_date_needs_at_least_one_interval' => 'Una data especial necessita almenys un interval.',
+    'the_operating_calendar_is_not_available' => 'El calendari de funcionament no està disponible.',
+    'there_is_already_an_assignment_on_that_date' => 'Ja hi ha una assignació en aquella data.',
 ];

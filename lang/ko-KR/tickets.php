@@ -115,4 +115,5 @@ return [
     'automatically_generated' => '자동 생성됨',
     'analysis_of_operational_statuses_resolution_times_and_costs' => '운영 상태, 해결 시간 및 비용 분석.',
     'no_ticket_records_found_for_the_selected_parameters' => '선택한 조건에 대한 티켓 기록이 없습니다.',
+    'reopen' => '재열기',
 ];

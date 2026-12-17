@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Daudzumam jābūt pozitīvam veselam skaitlim.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Vērtībai jābūt pozitīvam skaitlim ar ne vairāk kā divām decimāldaļām (cikliem - vesels skaitlis).',
     'the_date_range_cannot_exceed_400_days' => 'Datumu diapazons nedrīkst pārsniegt 400 dienas.',
+    'the_timezone_is_not_valid' => 'Laika josla nav derīga.',
+    'the_operating_interval_is_not_valid' => 'Darbības intervāls nav derīgs.',
+    'the_weekday_is_not_valid' => 'Nedēļas diena nav derīga.',
+    'the_operating_intervals_overlap' => 'Darbības intervāli pārklājas.',
+    'the_exception_date_is_not_valid' => 'Izņēmuma datums nav derīgs.',
+    'a_special_date_needs_at_least_one_interval' => 'Īpašam datumam nepieciešams vismaz viens intervāls.',
+    'the_operating_calendar_is_not_available' => 'Darbības kalendārs nav pieejams.',
+    'there_is_already_an_assignment_on_that_date' => 'Šajā datumā jau ir piešķīrumu.',
 ];

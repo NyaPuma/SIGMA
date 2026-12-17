@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => '장비 가용성을 불러올 수 없습니다. 다시 시도하세요.',
     'equipment_availability_invalid_range' => '유효한 날짜 범위를 선택하세요: 두 날짜 모두 필수이며, 종료일은 시작일보다 늦어야 하고, 범위는 400일을 초과할 수 없습니다.',
     'equipment_availability_range' => '{from}부터 {to}까지 (종료일 제외)',
+    'equipment_availability_ranking_title' => '가용성이 가장 낮은 장비',
+    'equipment_availability_ranking_description' => '선택한 기간 동안 완전히 계산된 가용성이 가장 낮은 장비입니다.',
+    'equipment_availability_ranking_rank' => '순위',
+    'equipment_availability_ranking_planned' => '계획됨',
+    'equipment_availability_ranking_downtime' => '다운타임',
+    'equipment_availability_ranking_available' => '사용 가능',
+    'equipment_availability_ranking_empty' => '선택한 기간에는 어떤 장비도 순위를 매길 수 없었습니다.',
+    'equipment_availability_ranking_view_equipment' => '{name} ({serial}) 보기',
 ];

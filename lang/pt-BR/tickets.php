@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Gerado automaticamente',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Análise dos estados operacionais, dos tempos de resolução e dos custos.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Não há registros de tickets para os parâmetros selecionados.',
+    'reopen' => 'Reabrir ticket',
 ];

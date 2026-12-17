@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'स्वतः उत्पन्न',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'संचालन स्थितियों, समाधान समय और लागत का विश्लेषण।',
     'no_ticket_records_found_for_the_selected_parameters' => 'चुने गए मापदंडों के लिए कोई टिकट रिकॉर्ड नहीं।',
+    'reopen' => 'पुनः खोलें',
 ];

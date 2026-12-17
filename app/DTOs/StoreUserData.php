@@ -3,6 +3,7 @@
 namespace App\DTOs;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\UploadedFile;
 
 final readonly class StoreUserData
 {
@@ -12,6 +13,7 @@ final readonly class StoreUserData
         public string $password,
         public ?int $profileId = null,
         public bool $active = true,
+        public ?UploadedFile $avatar = null,
     ) {
         if (trim($this->name) === '') {
             throw new \InvalidArgumentException('User name cannot be empty.');
@@ -45,6 +47,7 @@ final readonly class StoreUserData
             password: is_scalar($rawPassword) ? (string) $rawPassword : '',
             profileId: self::parseNullableInt($payload['profile_id'] ?? null),
             active: self::parseBool($payload['active'] ?? true),
+            avatar: ($payload['avatar'] ?? null) instanceof UploadedFile ? $payload['avatar'] : null,
         );
     }
 

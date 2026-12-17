@@ -115,4 +115,5 @@ return [
     'ticket_assigned' => 'Ticket atribuído',
     'ticket_updated' => 'Ticket atualizado',
     'no_ticket_records_found_for_the_selected_parameters' => 'Sem registos de tickets para os parâmetros selecionados.',
+    'reopen' => 'Reabrir',
 ];

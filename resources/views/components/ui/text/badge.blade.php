@@ -16,31 +16,33 @@
 ])
 
 @php
+    // Tone text is mixed toward --text: raw tone colors on 10% tints fail
+    // WCAG AA contrast at badge text sizes in the light presets.
     $toneMaps = [
         'equipmentStatus' => [
-            'operational' => 'border border-success/25 bg-success/10 text-success',
-            'maintenance' => 'border border-warning/25 bg-warning/10 text-warning',
-            'faulty' => 'border border-danger/25 bg-danger/10 text-danger',
+            'operational' => 'border border-success/25 bg-success/10 text-[color-mix(in_srgb,var(--color-success)_55%,var(--text))]',
+            'maintenance' => 'border border-warning/25 bg-warning/10 text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))]',
+            'faulty' => 'border border-danger/25 bg-danger/10 text-[color-mix(in_srgb,var(--color-danger)_55%,var(--text))]',
             'retired' => 'border border-[var(--border)] bg-[var(--surface-2)] text-(--text-muted)',
         ],
         'ticketStatus' => [
-            'open' => 'border border-info/25 bg-info/10 text-info',
-            'in_progress' => 'border border-warning/25 bg-warning/10 text-warning',
-            'pending_budget' => 'border border-warning/25 bg-warning/10 text-warning',
-            'closed' => 'border border-success/25 bg-success/10 text-success',
-            'cancelled' => 'border border-danger/25 bg-danger/10 text-danger',
-            'rejected' => 'border border-danger/25 bg-danger/10 text-danger',
+            'open' => 'border border-info/25 bg-info/10 text-[color-mix(in_srgb,var(--color-info)_55%,var(--text))]',
+            'in_progress' => 'border border-warning/25 bg-warning/10 text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))]',
+            'pending_budget' => 'border border-warning/25 bg-warning/10 text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))]',
+            'closed' => 'border border-success/25 bg-success/10 text-[color-mix(in_srgb,var(--color-success)_55%,var(--text))]',
+            'cancelled' => 'border border-danger/25 bg-danger/10 text-[color-mix(in_srgb,var(--color-danger)_55%,var(--text))]',
+            'rejected' => 'border border-danger/25 bg-danger/10 text-[color-mix(in_srgb,var(--color-danger)_55%,var(--text))]',
         ],
         'priority' => [
-            'low' => 'border border-success/25 bg-success/10 text-success',
-            'medium' => 'border border-warning/25 bg-warning/10 text-warning',
-            'high' => 'border border-warning/25 bg-warning/10 text-warning',
-            'critical' => 'border border-purple-500/30 bg-purple-500/10 text-purple-500',
+            'low' => 'border border-success/25 bg-success/10 text-[color-mix(in_srgb,var(--color-success)_55%,var(--text))]',
+            'medium' => 'border border-warning/25 bg-warning/10 text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))]',
+            'high' => 'border border-warning/25 bg-warning/10 text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))]',
+            'critical' => 'border border-purple-500/30 bg-purple-500/10 text-[color-mix(in_srgb,#9333ea_55%,var(--text))]',
         ],
         'audit' => [
-            'created' => 'border border-success/25 bg-success/10 text-success',
-            'updated' => 'border border-warning/25 bg-warning/10 text-warning',
-            'deleted' => 'border border-danger/25 bg-danger/10 text-danger',
+            'created' => 'border border-success/25 bg-success/10 text-[color-mix(in_srgb,var(--color-success)_55%,var(--text))]',
+            'updated' => 'border border-warning/25 bg-warning/10 text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))]',
+            'deleted' => 'border border-danger/25 bg-danger/10 text-[color-mix(in_srgb,var(--color-danger)_55%,var(--text))]',
         ],
     ];
 

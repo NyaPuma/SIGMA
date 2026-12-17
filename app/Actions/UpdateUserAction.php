@@ -4,7 +4,9 @@ namespace App\Actions;
 
 use App\DTOs\UpdateUserData;
 use App\Models\User;
+use App\Support\PhotoUploadPolicy;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 final readonly class UpdateUserAction
 {
@@ -22,6 +24,17 @@ final readonly class UpdateUserAction
             }
 
             $user->update($attributes);
+
+            if ($data->avatar !== null) {
+                $stored = PhotoUploadPolicy::store($data->avatar, 'avatars');
+                if (! empty($user->avatar_path) && Storage::disk($user->avatar_disk ?: 'public')->exists($user->avatar_path)) {
+                    Storage::disk($user->avatar_disk ?: 'public')->delete($user->avatar_path);
+                }
+                $user->update([
+                    'avatar_path' => $stored['path'],
+                    'avatar_disk' => 'public',
+                ]);
+            }
 
             return $user->load('profile');
         });

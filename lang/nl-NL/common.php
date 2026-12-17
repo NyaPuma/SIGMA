@@ -710,4 +710,5 @@ return [
     'part' => 'Onderdeel',
     'request_key' => 'Aanvraagsleutel',
     'returned' => 'Teruggegeven',
+    'password_strength' => 'Wachtwoordsterkte',
 ];

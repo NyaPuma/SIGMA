@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Не ўдалося загрузіць даступнасць абсталявання. Паспрабуйце яшчэ раз.',
     'equipment_availability_invalid_range' => 'Выберыце дапушчальны дыяпазон дат: абедзве даты абавязковыя, канчатковая дата павінна быць пазней за пачатковую, а дыяпазон не можа перавышаць 400 дзён.',
     'equipment_availability_range' => 'З {from} па {to} (канчатковая дата выключана)',
+    'equipment_availability_ranking_title' => 'Абсталяванне з найменшай даступнасцю',
+    'equipment_availability_ranking_description' => 'Абсталяванне з найменшай цалкам разлічанай даступнасцю за абраны дыяпазон дат.',
+    'equipment_availability_ranking_rank' => 'Месца',
+    'equipment_availability_ranking_planned' => 'Запланавана',
+    'equipment_availability_ranking_downtime' => 'Простой',
+    'equipment_availability_ranking_available' => 'Даступна',
+    'equipment_availability_ranking_empty' => 'Нельга было ацаніць ніводнае абсталяванне за абраны перыяд.',
+    'equipment_availability_ranking_view_equipment' => 'Паглядзець {name} ({serial})',
 ];

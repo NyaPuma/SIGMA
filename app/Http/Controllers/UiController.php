@@ -15,6 +15,7 @@ use App\Models\Room;
 use App\Models\Ticket;
 use App\Models\User;
 use App\Services\EquipmentService;
+use App\Services\LocaleService;
 use App\Services\ThemePresetService;
 use App\Services\TicketStatusService;
 use Carbon\CarbonInterface;
@@ -158,7 +159,7 @@ final class UiController extends Controller
         $operatingWeek = [];
         if ($operatingRevision !== null) {
             $formatter = new \IntlDateFormatter(
-                app()->getLocale(),
+                LocaleService::intlLocale(),
                 \IntlDateFormatter::NONE,
                 \IntlDateFormatter::NONE,
                 'UTC',

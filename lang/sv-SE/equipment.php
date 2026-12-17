@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Tillgängligheten kan inte beräknas eftersom det valda intervallet innehåller perioder utan driftkalender. Kända värden visas nedan.',
     'availability_no_planned_time_explanation' => 'Det valda intervallet är fullständigt konfigurerat men har ingen planerad drifttid, så tillgängligheten kan inte beräknas.',
     'availability_calculated' => 'Tillgänglighet beräknad',
+    'meter_type' => 'Mätartyp',
+    'reading' => 'Avläsning',
 ];

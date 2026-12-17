@@ -33,7 +33,7 @@
 
                 {{-- Movement Type --}}
                 <div>
-                    <label class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">
+                    <label for="mvType" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[var(--text-soft)]">
                         {{ __('common.type') }} <span class="text-danger">*</span>
                     </label>
                     <select id="mvType" name="movement_type" required
@@ -68,7 +68,7 @@
 
             {{-- Submit Button --}}
             <div class="flex flex-wrap items-center gap-3 pt-2">
-                <button type="submit" id="mvSubmit" class="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3 text-xs font-black uppercase tracking-wider transition hover:opacity-90 disabled:opacity-50 shadow-lg shadow-primary/20">
+                <button type="submit" id="mvSubmit" class="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-3 text-xs font-black uppercase tracking-wider text-[var(--on-primary)] transition hover:opacity-90 disabled:opacity-50 shadow-lg shadow-primary/20">
                     {{ __('common.register') }}
                 </button>
                 <p id="mvMessage" class="text-xs font-medium text-[var(--text-soft)]"></p>

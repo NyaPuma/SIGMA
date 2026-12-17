@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Сформовано автоматично',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Аналіз операційних станів, часу розв’язання та витрат.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Немає записів заявок за вибраними параметрами.',
+    'reopen' => 'Відкрити знову',
 ];

@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Automatikusan generálva',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Az üzemi állapotok, a megoldási idők és a költségek elemzése.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Nincs jegyrekord a kiválasztott paraméterekkel.',
+    'reopen' => 'Újranyitás',
 ];

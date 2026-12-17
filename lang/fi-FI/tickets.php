@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Automaattisesti luotu',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Analyysi toimintatiloista, käsittelyajoista ja kustannuksista.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Ei tiketitietoja valituilla parametreilla.',
+    'reopen' => 'Avaa uudelleen',
 ];

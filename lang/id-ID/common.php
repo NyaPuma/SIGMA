@@ -710,4 +710,5 @@ return [
     'part' => 'Suku cadang',
     'request_key' => 'Kunci permintaan',
     'returned' => 'Dikembalikan',
+    'password_strength' => 'Kekuatan kata sandi',
 ];

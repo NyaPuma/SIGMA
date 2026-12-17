@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Ģenerēts automātiski',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Ekspluatācijas stāvokļu, atrisināšanas laiku un izmaksu analīze.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Nav pedījumu ierakstu ar izvēlētajiem parametriem.',
+    'reopen' => 'Atvērt no jauna',
 ];

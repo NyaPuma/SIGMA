@@ -710,4 +710,5 @@ return [
     'part' => 'Osa',
     'request_key' => 'Pyynnön avain',
     'returned' => 'Palautettu',
+    'password_strength' => 'Salasanan vahvuus',
 ];

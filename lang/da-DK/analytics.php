@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Udstyrets tilgængelighed kunne ikke indlæses. Prøv igen.',
     'equipment_availability_invalid_range' => 'Vælg et gyldigt datointerval: begge datoer er påkrævede, slutdatoen skal være efter startdatoen, og intervallet må ikke overstige 400 dage.',
     'equipment_availability_range' => 'Fra {from} til {to} (slutdato eksklusiv)',
+    'equipment_availability_ranking_title' => 'Udstyr med laveste tilgængelighed',
+    'equipment_availability_ranking_description' => 'Udstyr med den laveste fuldt beregnede tilgængelighed i den valgte periode.',
+    'equipment_availability_ranking_rank' => 'Rang',
+    'equipment_availability_ranking_planned' => 'Planlagt',
+    'equipment_availability_ranking_downtime' => 'Nedetid',
+    'equipment_availability_ranking_available' => 'Tilgængeligt',
+    'equipment_availability_ranking_empty' => 'Intet udstyr kunne rangeres for den valgte periode.',
+    'equipment_availability_ranking_view_equipment' => 'Se {name} ({serial})',
 ];

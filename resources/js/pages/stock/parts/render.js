@@ -28,14 +28,14 @@ function renderStockBadge(part) {
     const min = Number(part.min_stock) || 0;
 
     if (stock <= 0) {
-        return `<span class="inline-flex items-center gap-1 rounded-lg bg-danger/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-danger">${translations().out}</span>`;
+        return `<span class="inline-flex items-center gap-1 rounded-lg bg-danger/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-[color-mix(in_srgb,var(--color-danger)_55%,var(--text))]">${translations().out}</span>`;
     }
 
     if (stock <= min) {
-        return `<span class="inline-flex items-center gap-1 rounded-lg bg-warning/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-warning">${translations().low}</span>`;
+        return `<span class="inline-flex items-center gap-1 rounded-lg bg-warning/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-[color-mix(in_srgb,var(--color-warning)_55%,var(--text))]">${translations().low}</span>`;
     }
 
-    return `<span class="inline-flex items-center gap-1 rounded-lg bg-success/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-success">${translations().ok}</span>`;
+    return `<span class="inline-flex items-center gap-1 rounded-lg bg-success/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-[color-mix(in_srgb,var(--color-success)_55%,var(--text))]">${translations().ok}</span>`;
 }
 
 function renderPartRow(part) {

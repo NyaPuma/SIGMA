@@ -710,4 +710,5 @@ return [
     'part' => 'Parça',
     'request_key' => 'İstek anahtarı',
     'returned' => 'İade edildi',
+    'password_strength' => 'Parola gücü',
 ];

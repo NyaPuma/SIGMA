@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Nepavyko įkelti įrangos prieinamumo. Bandykite dar kartą.',
     'equipment_availability_invalid_range' => 'Pasirinkite galiojantį datų intervalą: abi datos būtinos, pabaigos data turi būti po pradžios datos, o intervalas negali viršyti 400 dienų.',
     'equipment_availability_range' => 'Nuo {from} iki {to} (pabaigos data neįskaičiuota)',
+    'equipment_availability_ranking_title' => 'Mažiausio prieinamumo įranga',
+    'equipment_availability_ranking_description' => 'Pasirinktame laikotarpyje mažiausio visiškai apskaičiuoto prieinamumo įranga.',
+    'equipment_availability_ranking_rank' => 'Vieta',
+    'equipment_availability_ranking_planned' => 'Planuota',
+    'equipment_availability_ranking_downtime' => 'Prastovos laikas',
+    'equipment_availability_ranking_available' => 'Pasiekiama',
+    'equipment_availability_ranking_empty' => 'Pasirinktam laikotarpiui nebuvo galima suranguoti jokios įrangos.',
+    'equipment_availability_ranking_view_equipment' => 'Žiūrėti {name} ({serial})',
 ];

@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Không thể tính độ khả dụng vì khoảng đã chọn chứa các khoảng thời gian không có lịch vận hành. Các giá trị đã biết được hiển thị bên dưới.',
     'availability_no_planned_time_explanation' => 'Khoảng đã chọn được cấu hình đầy đủ nhưng không có thời gian vận hành đã lên kế hoạch, nên không thể tính độ khả dụng.',
     'availability_calculated' => 'Đã tính độ khả dụng',
+    'meter_type' => 'Loại đồng hồ',
+    'reading' => 'Chỉ số',
 ];

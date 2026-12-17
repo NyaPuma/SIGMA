@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'De beschikbaarheid van apparatuur kon niet worden geladen. Probeer het opnieuw.',
     'equipment_availability_invalid_range' => 'Selecteer een geldig datumbereik: beide datums zijn vereist, de einddatum moet na de begindatum liggen en het bereik mag 400 dagen niet overschrijden.',
     'equipment_availability_range' => 'Van {from} tot {to} (einde exclusief)',
+    'equipment_availability_ranking_title' => 'Apparatuur met laagste beschikbaarheid',
+    'equipment_availability_ranking_description' => 'Apparatuur met de laagste volledig berekende beschikbaarheid in de geselecteerde periode.',
+    'equipment_availability_ranking_rank' => 'Rang',
+    'equipment_availability_ranking_planned' => 'Gepland',
+    'equipment_availability_ranking_downtime' => 'Uitvaltijd',
+    'equipment_availability_ranking_available' => 'Beschikbaar',
+    'equipment_availability_ranking_empty' => 'Er kon geen apparatuur worden gerangschikt voor de geselecteerde periode.',
+    'equipment_availability_ranking_view_equipment' => 'Bekijk {name} ({serial})',
 ];

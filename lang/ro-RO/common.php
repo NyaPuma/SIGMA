@@ -710,4 +710,5 @@ return [
     'part' => 'Piesă',
     'request_key' => 'Cheia cererii',
     'returned' => 'Returnat',
+    'password_strength' => 'Puterea parolei',
 ];

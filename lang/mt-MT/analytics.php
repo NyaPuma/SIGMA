@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Id-disponibbiltà tat-tagħmir ma setgħetx titgħabba. Ipprova mill-ġdid.',
     'equipment_availability_invalid_range' => 'Agħżel firxa ta’ dati valida: iż-żewġ dati huma meħtieġa, id-data tat-tmiem trid tkun wara d-data tal-bidu, u l-firxa ma tistax taqbeż il-400 jum.',
     'equipment_availability_range' => 'Minn {from} sa {to} (id-data tat-tmiem eskluża)',
+    'equipment_availability_ranking_title' => 'Tagħmir bl-inqas disponibbiltà',
+    'equipment_availability_ranking_description' => 'Tagħmir bl-inqas disponibbiltà kkalkulata bis-sħiħ matul il-medda ta\' dati magħżula.',
+    'equipment_availability_ranking_rank' => 'Pożizzjoni',
+    'equipment_availability_ranking_planned' => 'Ippjanat',
+    'equipment_availability_ranking_downtime' => 'Ħin ta\' waqfien',
+    'equipment_availability_ranking_available' => 'Disponibbli',
+    'equipment_availability_ranking_empty' => 'Ma seta\' jiġi kklassifikat l-ebda tagħmir għall-perjodu magħżul.',
+    'equipment_availability_ranking_view_equipment' => 'Ara {name} ({serial})',
 ];

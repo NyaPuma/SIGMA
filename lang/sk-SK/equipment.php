@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Dostupnosť nemožno vypočítať, pretože vybraný rozsah obsahuje obdobia bez prevádzkového kalendára. Známe hodnoty sú uvedené nižšie.',
     'availability_no_planned_time_explanation' => 'Vybraný rozsah je úplne nakonfigurovaný, ale nemá žiadny plánovaný prevádzkový čas, takže dostupnosť nemožno vypočítať.',
     'availability_calculated' => 'Dostupnosť vypočítaná',
+    'meter_type' => 'Typ merača',
+    'reading' => 'Odpočet',
 ];

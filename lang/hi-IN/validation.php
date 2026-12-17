@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'मात्रा एक धनात्मक पूर्णांक होनी चाहिए।',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'मान एक धनात्मक संख्या होनी चाहिए जिसमें अधिकतम दो दशमलव हों (चक्रों के लिए पूर्णांक)।',
     'the_date_range_cannot_exceed_400_days' => 'दिनांक सीमा 400 दिनों से अधिक नहीं हो सकती।',
+    'the_timezone_is_not_valid' => 'समय क्षेत्र मान्य नहीं है।',
+    'the_operating_interval_is_not_valid' => 'संचालन अंतराल मान्य नहीं है।',
+    'the_weekday_is_not_valid' => 'सप्ताह का दिन मान्य नहीं है।',
+    'the_operating_intervals_overlap' => 'संचालन अंतराल एक-दूसरे पर चढ़ते हैं।',
+    'the_exception_date_is_not_valid' => 'अपवाद तिथि मान्य नहीं है।',
+    'a_special_date_needs_at_least_one_interval' => 'विशेष तिथि को कम से कम एक अंतराल की आवश्यकता है।',
+    'the_operating_calendar_is_not_available' => 'संचालन कैलेंडर उपलब्ध नहीं है।',
+    'there_is_already_an_assignment_on_that_date' => 'उस तिथि पर पहले से ही एक असाइनमेंट है।',
 ];

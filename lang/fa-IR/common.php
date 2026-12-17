@@ -710,4 +710,5 @@ return [
     'part' => 'قطعه',
     'request_key' => 'کلید درخواست',
     'returned' => 'برگشت داده شد',
+    'password_strength' => 'قدرت گذرواژه',
 ];

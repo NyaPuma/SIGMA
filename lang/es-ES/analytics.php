@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'No se pudo cargar la disponibilidad de los equipos. Inténtelo de nuevo.',
     'equipment_availability_invalid_range' => 'Seleccione un intervalo de fechas válido: ambas fechas son obligatorias, la fecha final debe ser posterior a la inicial y el intervalo no puede superar los 400 días.',
     'equipment_availability_range' => 'Desde {from} hasta {to} (fin exclusivo)',
+    'equipment_availability_ranking_title' => 'Equipos con menor disponibilidad',
+    'equipment_availability_ranking_description' => 'Equipos con la disponibilidad calculada más baja durante el período seleccionado.',
+    'equipment_availability_ranking_rank' => 'Puesto',
+    'equipment_availability_ranking_planned' => 'Planificado',
+    'equipment_availability_ranking_downtime' => 'Tiempo de inactividad',
+    'equipment_availability_ranking_available' => 'Disponible',
+    'equipment_availability_ranking_empty' => 'No se pudo clasificar ningún equipo para el período seleccionado.',
+    'equipment_availability_ranking_view_equipment' => 'Mostrar {name} ({serial})',
 ];

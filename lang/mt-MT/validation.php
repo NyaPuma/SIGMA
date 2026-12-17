@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Il-kwantità trid tkun numru sħiħ pożittiv.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Il-valur irid ikun numru pożittiv b\'mhux aktar minn żewġ deċimali (numri sħaħ għaċ-ċikli).',
     'the_date_range_cannot_exceed_400_days' => 'Il-firxa tad-dati ma tistax taqbeż 400 jum.',
+    'the_timezone_is_not_valid' => 'Iż-żona tal-ħin mhix valida.',
+    'the_operating_interval_is_not_valid' => 'L-intervall ta\' tħaddim mhuwiex validu.',
+    'the_weekday_is_not_valid' => 'Il-jum tal-ġimgħa mhuwiex validu.',
+    'the_operating_intervals_overlap' => 'L-intervalli tat-tħaddim jikkoinċidu.',
+    'the_exception_date_is_not_valid' => 'Id-data tal-eċċezzjoni mhix valida.',
+    'a_special_date_needs_at_least_one_interval' => 'Data speċjali teħtieġ mill-inqas intervall wieħed.',
+    'the_operating_calendar_is_not_available' => 'Il-kalendarju operattiv mhuwiex disponibbli.',
+    'there_is_already_an_assignment_on_that_date' => 'Diġà hemm assenjazzjoni f\'dak id-data.',
 ];

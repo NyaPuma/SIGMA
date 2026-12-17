@@ -710,4 +710,5 @@ return [
     'part' => 'Parti',
     'request_key' => 'Ċavetta tat-talba',
     'returned' => 'Miġjub lura',
+    'password_strength' => 'Saħħa tal-password',
 ];

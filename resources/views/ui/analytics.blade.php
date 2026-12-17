@@ -44,7 +44,7 @@
 
         <div id="reliabilityPanel" class="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-4"></div>
 
-        <section id="equipmentAvailability" class="mt-8 rounded-3xl border border-(--border) bg-(--surface) p-6" aria-labelledby="equipmentAvailabilityTitle">
+        <section id="equipmentAvailability" class="mt-8 rounded-3xl border border-(--border) bg-(--surface) p-6" aria-labelledby="equipmentAvailabilityTitle" data-equipment-url-template="{{ route('ui.equipments.show', '__EQUIPMENT_ID__') }}">
             <h2 id="equipmentAvailabilityTitle" class="text-xs font-black uppercase tracking-wider text-(--text)">{{ __('analytics.equipment_availability_title') }}</h2>
             <p class="mt-1 text-xs text-(--text-soft)">{{ __('analytics.equipment_availability_description') }}</p>
 
@@ -57,7 +57,7 @@
                     <label for="equipmentAvailabilityTo" class="mb-1 block text-[10px] font-bold uppercase tracking-wider text-(--text-soft)">{{ __('analytics.equipment_availability_to') }}</label>
                     <input id="equipmentAvailabilityTo" name="to" type="date" required value="{{ today()->toDateString() }}" aria-describedby="equipmentAvailabilityError" class="rounded-xl border border-(--border) bg-(--surface-2) px-3 py-2 text-xs text-(--text) outline-none focus-visible:ring-2 focus-visible:ring-primary/50 aria-[invalid=true]:border-danger">
                 </div>
-                <button type="submit" id="equipmentAvailabilitySubmit" class="rounded-xl border border-primary/40 bg-primary/10 px-3 py-2 text-xs font-bold text-primary transition hover:bg-primary/20 disabled:opacity-50">{{ __('analytics.equipment_availability_apply') }}</button>
+                <button type="submit" id="equipmentAvailabilitySubmit" class="rounded-xl border border-primary/40 bg-primary/10 px-3 py-2 text-xs font-bold text-(--text) transition hover:bg-primary/20 disabled:opacity-50">{{ __('analytics.equipment_availability_apply') }}</button>
             </form>
 
             <p id="equipmentAvailabilityFeedback" role="status" class="mt-3 min-h-5 text-sm font-medium text-(--text-soft)"></p>
@@ -81,8 +81,8 @@
         <table class="min-w-full text-xs">
             <thead class="text-[10px] uppercase tracking-wider text-(--text-soft)">
                 <tr>
-                    <th scope="col" class="px-3 py-2 text-left">{{ __('equipment.equipment') }}</th>
-                    <th scope="col" class="px-3 py-2 text-left">{{ __('equipment.serial') }}</th>
+                    <th scope="col" class="px-3 py-2 text-start">{{ __('equipment.equipment') }}</th>
+                    <th scope="col" class="px-3 py-2 text-start">{{ __('equipment.serial_number') }}</th>
                     <th scope="col" class="px-3 py-2 text-right">{{ __('analytics.failures') }}</th>
                     <th scope="col" class="px-3 py-2 text-right">{{ __('analytics.intervals') }}</th>
                     <th scope="col" class="px-3 py-2 text-right">{{ __('analytics.mtbf') }}</th>

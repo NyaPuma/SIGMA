@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'مقدار باید یک عدد صحیح مثبت باشد.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'مقدار باید عددی مثبت با حداکثر دو رقم اعشار باشد (برای چرخه‌ها عدد صحیح).',
     'the_date_range_cannot_exceed_400_days' => 'بازه تاریخ نمی‌تواند از ۴۰۰ روز بیشتر باشد.',
+    'the_timezone_is_not_valid' => 'منطقهٔ زمانی معتبر نیست.',
+    'the_operating_interval_is_not_valid' => 'بازهٔ عملکرد معتبر نیست.',
+    'the_weekday_is_not_valid' => 'روز هفته معتبر نیست.',
+    'the_operating_intervals_overlap' => 'بازه‌های عملکرد هم‌پوشانی دارند.',
+    'the_exception_date_is_not_valid' => 'تاریخ استثنا معتبر نیست.',
+    'a_special_date_needs_at_least_one_interval' => 'تاریخ ویژه به دست‌کم یک بازه نیاز دارد.',
+    'the_operating_calendar_is_not_available' => 'تقویم عملیاتی در دسترس نیست.',
+    'there_is_already_an_assignment_on_that_date' => 'برای آن تاریخ از پیش یک تخصیص وجود دارد.',
 ];

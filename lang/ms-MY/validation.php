@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Kuantiti mesti integer positif.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Nilai mesti nombor positif dengan paling banyak dua perpuluhan (integer untuk kitaran).',
     'the_date_range_cannot_exceed_400_days' => 'Julat tarikh tidak boleh melebihi 400 hari.',
+    'the_timezone_is_not_valid' => 'Zon masa tidak sah.',
+    'the_operating_interval_is_not_valid' => 'Selang operasi tidak sah.',
+    'the_weekday_is_not_valid' => 'Hari dalam seminggu tidak sah.',
+    'the_operating_intervals_overlap' => 'Selang operasi bertindih.',
+    'the_exception_date_is_not_valid' => 'Tarikh pengecualian tidak sah.',
+    'a_special_date_needs_at_least_one_interval' => 'Tarikh khas memerlukan sekurang-kurangnya satu selang.',
+    'the_operating_calendar_is_not_available' => 'Kalendar operasi tidak tersedia.',
+    'there_is_already_an_assignment_on_that_date' => 'Sudah ada tugasan pada tarikh itu.',
 ];

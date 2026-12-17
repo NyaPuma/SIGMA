@@ -337,16 +337,32 @@ final class LocaleService
         $targetLocale = $locale ?? app()->getLocale();
 
         if (str_contains($targetLocale, '-')) {
-            return ['code' => $targetLocale, 'locale' => $targetLocale];
+            return ['code' => $targetLocale, 'locale' => self::intlLocale($targetLocale)];
         }
 
         $meta = self::meta($targetLocale);
 
         if ($meta !== null) {
-            return ['code' => $targetLocale, 'locale' => $meta['default_locale']];
+            return ['code' => $targetLocale, 'locale' => self::intlLocale($meta['default_locale'])];
         }
 
-        return ['code' => $targetLocale, 'locale' => $targetLocale];
+        return ['code' => $targetLocale, 'locale' => self::intlLocale($targetLocale)];
+    }
+
+    /**
+     * Locale string safe for PHP intl formatters. ICU does not recognize
+     * every BCP47 subtag this app ships (e.g. `cnr` for Montenegrin throws
+     * a ValueError in NumberFormatter), so those map to the closest ICU
+     * locale; the app locale code itself stays untouched for lang files.
+     */
+    public static function intlLocale(?string $locale = null): string
+    {
+        $targetLocale = $locale ?? app()->getLocale();
+
+        return match ($targetLocale) {
+            'cnr-ME' => 'sr-Latn-ME',
+            default => $targetLocale,
+        };
     }
 
     /**

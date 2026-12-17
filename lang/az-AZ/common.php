@@ -710,4 +710,5 @@ return [
     'part' => 'Hissə',
     'request_key' => 'Sorğu açarı',
     'returned' => 'Qaytarıldı',
+    'password_strength' => 'Parol gücü',
 ];

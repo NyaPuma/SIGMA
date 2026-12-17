@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'La disponibilité ne peut pas être calculée car la période sélectionnée contient des périodes sans calendrier de fonctionnement. Les valeurs connues sont indiquées ci-dessous.',
     'availability_no_planned_time_explanation' => 'La période sélectionnée est entièrement configurée mais ne comporte aucun temps de fonctionnement prévu, la disponibilité ne peut donc pas être calculée.',
     'availability_calculated' => 'Disponibilité calculée',
+    'meter_type' => 'Type de compteur',
+    'reading' => 'Relevé',
 ];

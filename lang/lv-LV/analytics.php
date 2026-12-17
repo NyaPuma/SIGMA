@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Neizdevās ielādēt iekārtu pieejamību. Mēģiniet vēlreiz.',
     'equipment_availability_invalid_range' => 'Izvēlieties derīgu datumu diapazonu: abi datumi ir obligāti, beigu datumam jābūt pēc sākuma datuma, un diapazons nedrīkst pārsniegt 400 dienas.',
     'equipment_availability_range' => 'No {from} līdz {to} (beigu datums izslēgts)',
+    'equipment_availability_ranking_title' => 'Iekārtas ar zemāko pieejamību',
+    'equipment_availability_ranking_description' => 'Iekārtas ar zemāko pilnībā aprēķināto pieejamību atlasītajā periodā.',
+    'equipment_availability_ranking_rank' => 'Vieta',
+    'equipment_availability_ranking_planned' => 'Plānots',
+    'equipment_availability_ranking_downtime' => 'Dīkstāves laiks',
+    'equipment_availability_ranking_available' => 'Pieejams',
+    'equipment_availability_ranking_empty' => 'Atlasītajam periodam nevienu iekārtu nevarēja sarindot.',
+    'equipment_availability_ranking_view_equipment' => 'Skatīt {name} ({serial})',
 ];

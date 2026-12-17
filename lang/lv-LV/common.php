@@ -710,4 +710,5 @@ return [
     'part' => 'Daļa',
     'request_key' => 'Pieprasījuma atslēga',
     'returned' => 'Atgriezts',
+    'password_strength' => 'Paroles stiprums',
 ];

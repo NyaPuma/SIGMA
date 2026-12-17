@@ -115,4 +115,5 @@ return [
     'automatically_generated' => '自動生成',
     'analysis_of_operational_statuses_resolution_times_and_costs' => '運用ステータス、解決時間、コストの分析。',
     'no_ticket_records_found_for_the_selected_parameters' => '選択した条件のチケット記録はありません。',
+    'reopen' => '再開',
 ];

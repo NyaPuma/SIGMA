@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Ilość musi być dodatnią liczbą całkowitą.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Wartość musi być liczbą dodatnią z maksymalnie dwoma miejscami po przecinku (liczby całkowite dla cykli).',
     'the_date_range_cannot_exceed_400_days' => 'Zakres dat nie może przekraczać 400 dni.',
+    'the_timezone_is_not_valid' => 'Strefa czasowa jest nieprawidłowa.',
+    'the_operating_interval_is_not_valid' => 'Przedział pracy jest nieprawidłowy.',
+    'the_weekday_is_not_valid' => 'Dzień tygodnia jest nieprawidłowy.',
+    'the_operating_intervals_overlap' => 'Przedziały pracy nakładają się na siebie.',
+    'the_exception_date_is_not_valid' => 'Data wyjątku jest nieprawidłowa.',
+    'a_special_date_needs_at_least_one_interval' => 'Specjalna data wymaga co najmniej jednego przedziału.',
+    'the_operating_calendar_is_not_available' => 'Kalendarz pracy jest niedostępny.',
+    'there_is_already_an_assignment_on_that_date' => 'Na tę datę istnieje już przypisanie.',
 ];

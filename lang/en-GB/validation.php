@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'The quantity must be a positive integer.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'The value must be a positive number with at most two decimals (whole numbers for cycles).',
     'the_date_range_cannot_exceed_400_days' => 'The date range cannot exceed 400 days.',
+    'the_timezone_is_not_valid' => 'The timezone is not valid.',
+    'the_operating_interval_is_not_valid' => 'The operating interval is not valid.',
+    'the_weekday_is_not_valid' => 'The weekday is not valid.',
+    'the_operating_intervals_overlap' => 'The operating intervals overlap.',
+    'the_exception_date_is_not_valid' => 'The exception date is not valid.',
+    'a_special_date_needs_at_least_one_interval' => 'A special date needs at least one interval.',
+    'the_operating_calendar_is_not_available' => 'The operating calendar is not available.',
+    'there_is_already_an_assignment_on_that_date' => 'There is already an assignment on that date.',
 ];

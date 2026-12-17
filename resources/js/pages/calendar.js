@@ -82,13 +82,13 @@ async function loadScheduleFormData() {
     const techSelect = document.getElementById('sched_technician_id');
 
     try {
-        const eqRes = await fetch('/equipments', { headers: authHeader() });
+        const eqRes = await fetch('/equipments?per_page=100', { headers: authHeader() });
         if (eqRes.ok) {
             const eqData = await eqRes.json();
             equipmentList = eqData.equipments?.data ?? eqData.equipments ?? [];
         }
 
-        const techRes = await fetch('/admin/users', { headers: authHeader() });
+        const techRes = await fetch('/admin/users?per_page=100', { headers: authHeader() });
         if (techRes.ok) {
             const techData = await techRes.json();
             const allUsers = techData.users?.data ?? techData.users ?? [];
@@ -334,6 +334,20 @@ function saveEventMove(info) {
         });
 }
 
+/**
+ * FullCalendar's generated names do not always contain the visible text:
+ * day cells are labelled only by their day-number link, and event anchors
+ * carry a differently formatted label. Cell names fall back to their
+ * contents, and event labels mirror the visible text.
+ */
+function patchAccessibleNames(root) {
+    root.querySelectorAll('td[role="gridcell"][aria-labelledby]').forEach(td => td.removeAttribute('aria-labelledby'));
+    root.querySelectorAll('a.fc-event[aria-label]').forEach(event => {
+        const text = event.textContent.replace(/\s+/g, ' ').trim();
+        if (text) event.setAttribute('aria-label', text);
+    });
+}
+
 function initCalendar() {
     const calendarElLocal = document.getElementById('calendar');
     if (!calendarElLocal) {
@@ -529,9 +543,18 @@ function initCalendar() {
 
     calendarEl.querySelectorAll('table').forEach(t => {
         if (t.closest('.fc-timegrid')) return;
+        // Tables wrapping explicit rowgroups keep their native table role:
+        // role=presentation would orphan the rowgroups (aria-required-parent).
+        if (t.querySelector('[role="rowgroup"]')) return;
         t.setAttribute('role', 'presentation');
     });
-    calendarEl.querySelectorAll('.fc-more-link').forEach(el => el.removeAttribute('title'));
+    // FullCalendar renders the "+N more" control as an <a> with aria-expanded
+    // but no href and no role; as a button the ARIA attribute is valid.
+    calendarEl.querySelectorAll('.fc-more-link').forEach(el => {
+        el.removeAttribute('title');
+        el.setAttribute('role', 'button');
+    });
+    patchAccessibleNames(calendarEl);
     calendarEl.querySelectorAll('.fc-button').forEach(el => el.removeAttribute('title'));
     const prevBtn = calendarEl.querySelector('.fc-prev-button');
     const nextBtn = calendarEl.querySelector('.fc-next-button');
@@ -541,9 +564,12 @@ function initCalendar() {
     const popoverObserver = new MutationObserver(() => {
         calendarEl.querySelectorAll('table:not([role])').forEach(t => {
             if (t.closest('.fc-timegrid')) return;
+            if (t.querySelector('[role="rowgroup"]')) return;
             t.setAttribute('role', 'presentation');
         });
+        patchAccessibleNames(calendarEl);
         document.querySelectorAll('.fc-more-link[title]').forEach(el => el.removeAttribute('title'));
+        document.querySelectorAll('.fc-more-link:not([role])').forEach(el => el.setAttribute('role', 'button'));
         document.querySelectorAll('.fc-button[title]').forEach(el => el.removeAttribute('title'));
         const popover = document.querySelector('.fc-popover');
         if (!popover) return;

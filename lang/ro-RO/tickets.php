@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Generat automat',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Analiza stărilor operaționale, a timpilor de rezolvare și a costurilor.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Fără înregistrări de tichete pentru parametrii selectați.',
+    'reopen' => 'Redeschide',
 ];

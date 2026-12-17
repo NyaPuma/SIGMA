@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Availability cannot be calculated because the selected range contains periods without an operating calendar. Known values are shown below.',
     'availability_no_planned_time_explanation' => 'The selected range is fully configured but has no planned operating time, so availability cannot be calculated.',
     'availability_calculated' => 'Availability calculated',
+    'meter_type' => 'Meter type',
+    'reading' => 'Reading',
 ];

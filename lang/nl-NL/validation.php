@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'De hoeveelheid moet een positief geheel getal zijn.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'De waarde moet een positief getal zijn met maximaal twee decimalen (hele getallen voor cycli).',
     'the_date_range_cannot_exceed_400_days' => 'De periode mag niet langer zijn dan 400 dagen.',
+    'the_timezone_is_not_valid' => 'De tijdzone is ongeldig.',
+    'the_operating_interval_is_not_valid' => 'Het bedrijfsinterval is ongeldig.',
+    'the_weekday_is_not_valid' => 'De weekdag is ongeldig.',
+    'the_operating_intervals_overlap' => 'De bedrijfsintervallen overlappen elkaar.',
+    'the_exception_date_is_not_valid' => 'De uitzonderingsdatum is ongeldig.',
+    'a_special_date_needs_at_least_one_interval' => 'Een speciale datum heeft minstens één interval nodig.',
+    'the_operating_calendar_is_not_available' => 'De bedrijfskalender is niet beschikbaar.',
+    'there_is_already_an_assignment_on_that_date' => 'Er is al een toewijzing op die datum.',
 ];

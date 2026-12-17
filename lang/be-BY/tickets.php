@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Сфармавана аўтаматычна',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Аналіз аперацыйных станаў, часу вырашэння і коштаў.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Няма запісаў заявак па выбраных параметрах.',
+    'reopen' => 'Адкрыць нанова',
 ];

@@ -3,6 +3,7 @@
 namespace App\DTOs;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\UploadedFile;
 
 final readonly class UpdateUserData
 {
@@ -12,6 +13,7 @@ final readonly class UpdateUserData
         public ?string $password = null,
         public ?int $profileId = null,
         public ?bool $active = null,
+        public ?UploadedFile $avatar = null,
     ) {
         if ($this->name !== null && trim($this->name) === '') {
             throw new \InvalidArgumentException('User name cannot be an empty string.');
@@ -37,6 +39,7 @@ final readonly class UpdateUserData
             password: self::parsePassword($payload['password'] ?? null),
             profileId: self::parseNullableInt($payload['profile_id'] ?? null),
             active: self::parseNullableBool($payload['active'] ?? null),
+            avatar: ($payload['avatar'] ?? null) instanceof UploadedFile ? $payload['avatar'] : null,
         );
     }
 
@@ -121,6 +124,6 @@ final readonly class UpdateUserData
 
     public function hasUpdates(): bool
     {
-        return $this->hasPassword() || ! empty($this->toArray());
+        return $this->hasPassword() || $this->avatar !== null || ! empty($this->toArray());
     }
 }

@@ -6,7 +6,7 @@ import { recalcBudgetTotal, renderBudgetDetailsForAdmin, openBudgetItemModal } f
 import { fetchComments, bindCommentForm } from './ticket-detail/comments.js';
 import { fetchPhotos, bindPhotoForm, deletePhoto } from './ticket-detail/photos.js';
 import { bindAssignmentActions } from './ticket-detail/assignment.js';
-import { finishTicket, handleBudgetAction, submitBudget } from './ticket-detail/workflow.js';
+import { finishTicket, handleBudgetAction, lifecycleAction, submitBudget } from './ticket-detail/workflow.js';
 import { bindRepairStartActions } from './ticket-detail/start-actions.js';
 import { bindPriorityModalActions } from './ticket-detail/priority-modal.js';
 import { fetchParts, initParts } from './ticket-detail/parts.js';
@@ -55,10 +55,14 @@ async function fetchTicket() {
             const completionCard = document.getElementById('techCompletionCard');
             approvedCard.classList.remove('hidden');
             completionCard.classList.add('hidden');
-            approvedCard.querySelector('h3').textContent = (window.SGM_TICKET_DETAIL_I18N?.repairCompleted) || 'Repair Completed';
-            approvedCard.querySelector('p').textContent = (window.SGM_TICKET_DETAIL_I18N?.closedSuccessfully) || 'The ticket was closed successfully.';
+            document.getElementById('techApprovedChips')?.classList.add('hidden');
+            const heading = approvedCard.querySelector('h2, h3');
+            if (heading) heading.textContent = (window.SGM_TICKET_DETAIL_I18N?.repairCompleted) || 'Repair Completed';
+            const message = approvedCard.querySelector('p');
+            if (message) message.textContent = (window.SGM_TICKET_DETAIL_I18N?.closedSuccessfully) || 'The ticket was closed successfully.';
         } else if (budgetIsApproved || budgetWasAutoApproved) {
             document.getElementById('techApprovedCard').classList.remove('hidden');
+            document.getElementById('techApprovedChips')?.classList.remove('hidden');
             document.getElementById('techCompletionCard').classList.remove('hidden');
         } else if (isInProgress && !budgetWasSubmitted) {
             document.getElementById('techBudgetSubmitCard').classList.remove('hidden');
@@ -67,6 +71,17 @@ async function fetchTicket() {
         } else {
             document.getElementById('techBudgetSubmitCard').classList.remove('hidden');
         }
+    }
+
+    const lifecycleCard = document.getElementById('ticketLifecycleCard');
+    if (lifecycleCard) {
+        const reopenBtn = document.getElementById('btnReopenTicket');
+        const cancelBtn = document.getElementById('btnCancelTicket');
+        if (reopenBtn) reopenBtn.classList.toggle('hidden', !(isClosed || statusClean === 'cancelled'));
+        if (cancelBtn) cancelBtn.classList.toggle('hidden', !isOpen);
+        const nothingVisible = (!reopenBtn || reopenBtn.classList.contains('hidden'))
+            && (!cancelBtn || cancelBtn.classList.contains('hidden'));
+        lifecycleCard.classList.toggle('hidden', nothingVisible);
     }
 
     const budgetCard = document.getElementById('budgetApprovalCard');
@@ -91,6 +106,8 @@ function bindTicketActions() {
     document.getElementById('btnApproveBudget')?.addEventListener('click', () => handleBudgetAction('approve', fetchTicket));
     document.getElementById('btnRejectBudget')?.addEventListener('click', () => handleBudgetAction('reject', fetchTicket));
     bindRepairStartActions(fetchTicket);
+    document.getElementById('btnReopenTicket')?.addEventListener('click', () => lifecycleAction('reopen', fetchTicket));
+    document.getElementById('btnCancelTicket')?.addEventListener('click', () => lifecycleAction('cancel', fetchTicket));
 }
 
 function setupEventDelegation() {

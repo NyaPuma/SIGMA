@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Kogus peab olema positiivne täisarv.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Väärtus peab olema positiivne arv, millel on kuni kaks komakohta (tsüklite puhul täisarv).',
     'the_date_range_cannot_exceed_400_days' => 'Kuupäevavahemik ei tohi ületada 400 päeva.',
+    'the_timezone_is_not_valid' => 'Ajavöönd ei ole kehtiv.',
+    'the_operating_interval_is_not_valid' => 'Tööintervall ei ole kehtiv.',
+    'the_weekday_is_not_valid' => 'Nädalapäev ei ole kehtiv.',
+    'the_operating_intervals_overlap' => 'Tööintervallid kattuvad.',
+    'the_exception_date_is_not_valid' => 'Erandi kuupäev ei ole kehtiv.',
+    'a_special_date_needs_at_least_one_interval' => 'Erikuupäev vajab vähemalt ühte intervalli.',
+    'the_operating_calendar_is_not_available' => 'Tööaegade kalender ei ole saadaval.',
+    'there_is_already_an_assignment_on_that_date' => 'Sellel kuupäeval on juba määramine.',
 ];

@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Seadmete kättesaadavust ei õnnestunud laadida. Proovi uuesti.',
     'equipment_availability_invalid_range' => 'Vali kehtiv kuupäevavahemik: mõlemad kuupäevad on kohustuslikud, lõppkuupäev peab olema alguskuupäevast hilisem ja vahemik ei tohi ületada 400 päeva.',
     'equipment_availability_range' => '{from} kuni {to} (lõppkuupäev välistatud)',
+    'equipment_availability_ranking_title' => 'Kõige madalama kättesaadavusega seadmed',
+    'equipment_availability_ranking_description' => 'Valitud ajavahemikus madalaima täielikult arvutatud kättesaadavusega seadmed.',
+    'equipment_availability_ranking_rank' => 'Koht',
+    'equipment_availability_ranking_planned' => 'Planeeritud',
+    'equipment_availability_ranking_downtime' => 'Seisakuaeg',
+    'equipment_availability_ranking_available' => 'Saadaval',
+    'equipment_availability_ranking_empty' => 'Valitud perioodi jaoks ei saanud ühtegi seadet järjestada.',
+    'equipment_availability_ranking_view_equipment' => 'Vaata {name} ({serial})',
 ];

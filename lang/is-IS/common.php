@@ -710,4 +710,5 @@ return [
     'part' => 'Hluti',
     'request_key' => 'Beiðnilykill',
     'returned' => 'Skilað',
+    'password_strength' => 'Styrkur lykilorðs',
 ];

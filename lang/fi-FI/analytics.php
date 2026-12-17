@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Laitteiden käytettävyyttä ei voitu ladata. Yritä uudelleen.',
     'equipment_availability_invalid_range' => 'Valitse kelvollinen päiväväli: molemmat päivämäärät vaaditaan, loppupäivämäärän on oltava alkupäivämäärän jälkeen, eikä väli saa ylittää 400 päivää.',
     'equipment_availability_range' => 'Alkaen {from} päättäen {to} (loppupäivä ei sisälly)',
+    'equipment_availability_ranking_title' => 'Laitteet, joilla on alhaisin käytettävyys',
+    'equipment_availability_ranking_description' => 'Laitteet, joilla on alhaisin täysin laskettu käytettävyys valittuna ajanjaksona.',
+    'equipment_availability_ranking_rank' => 'Sija',
+    'equipment_availability_ranking_planned' => 'Suunniteltu',
+    'equipment_availability_ranking_downtime' => 'Käyttökatko',
+    'equipment_availability_ranking_available' => 'Käytettävissä',
+    'equipment_availability_ranking_empty' => 'Yhtään laitetta ei voitu järjestää valitulle ajanjaksolle.',
+    'equipment_availability_ranking_view_equipment' => 'Näytä {name} ({serial})',
 ];

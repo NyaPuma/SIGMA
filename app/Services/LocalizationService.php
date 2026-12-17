@@ -270,7 +270,7 @@ final class LocalizationService
 
     private function formatDateFallback(Carbon $date, string $format, ?string $locale): string
     {
-        $targetLocale = $locale ?? app()->getLocale();
+        $targetLocale = LocaleService::intlLocale($locale);
 
         if (class_exists(\IntlDateFormatter::class)) {
             $dateType = match ($format) {
@@ -313,7 +313,7 @@ final class LocalizationService
 
     private function formatDateTimeFallback(Carbon $date, ?string $locale): string
     {
-        $targetLocale = $locale ?? app()->getLocale();
+        $targetLocale = LocaleService::intlLocale($locale);
 
         if (class_exists(\IntlDateFormatter::class)) {
             $formatter = \IntlDateFormatter::create(

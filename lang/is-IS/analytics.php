@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Ekki var hægt að hlaða framboði búnaðar. Reyndu aftur.',
     'equipment_availability_invalid_range' => 'Veldu gilt dagsetningarbil: báðar dagsetningar eru krafist, lokadagsetning verður að vera á eftir upphafsdagsetningu og bilið má ekki fara yfir 400 daga.',
     'equipment_availability_range' => 'Frá {from} til {to} (lokadagsetning undanskilin)',
+    'equipment_availability_ranking_title' => 'Búnaður með lægsta aðgengið',
+    'equipment_availability_ranking_description' => 'Búnaður með lægsta aðgengið sem er að fullu reiknað á valda tímabilinu.',
+    'equipment_availability_ranking_rank' => 'Sæti',
+    'equipment_availability_ranking_planned' => 'Áætlað',
+    'equipment_availability_ranking_downtime' => 'Niðurtími',
+    'equipment_availability_ranking_available' => 'Í boði',
+    'equipment_availability_ranking_empty' => 'Engan búnað var hægt að raða fyrir valið tímabil.',
+    'equipment_availability_ranking_view_equipment' => 'Sjá {name} ({serial})',
 ];

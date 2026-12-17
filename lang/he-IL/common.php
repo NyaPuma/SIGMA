@@ -710,4 +710,5 @@ return [
     'part' => 'חלק',
     'request_key' => 'מפתח הבקשה',
     'returned' => 'הוחזר',
+    'password_strength' => 'חוזק הסיסמה',
 ];

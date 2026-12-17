@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'بارگذاری دسترسی‌پذیری تجهیزات ممکن نشد. دوباره تلاش کنید.',
     'equipment_availability_invalid_range' => 'یک بازه تاریخ معتبر انتخاب کنید: هر دو تاریخ الزامی‌اند، تاریخ پایان باید پس از تاریخ آغاز باشد و بازه نمی‌تواند از ۴۰۰ روز بیشتر باشد.',
     'equipment_availability_range' => 'از {from} تا {to} (تاریخ پایان شامل نیست)',
+    'equipment_availability_ranking_title' => 'تجهیزاتی با کمترین دسترسی‌پذیری',
+    'equipment_availability_ranking_description' => 'تجهیزاتی با کمترین دسترسی‌پذیری کاملاً محاسبه‌شده در بازهٔ زمانی انتخاب‌شده.',
+    'equipment_availability_ranking_rank' => 'رتبه',
+    'equipment_availability_ranking_planned' => 'برنامه‌ریزی‌شده',
+    'equipment_availability_ranking_downtime' => 'زمان توقف',
+    'equipment_availability_ranking_available' => 'موجود',
+    'equipment_availability_ranking_empty' => 'برای دورهٔ انتخاب‌شده هیچ تجهیزی قابل رتبه‌بندی نبود.',
+    'equipment_availability_ranking_view_equipment' => 'مشاهدهٔ {name} ({serial})',
 ];

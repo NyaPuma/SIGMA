@@ -37,7 +37,7 @@
                         <x-ui.text.eyebrow as="p" size="xs" tracking="widest" class="font-bold">{{ __('dashboard.recent_activity') }}</x-ui.text.eyebrow>
                         <h2 class="text-base font-bold text-(--text)">{{ __('tickets.latest_recorded_occurrences') }}</h2>
                     </div>
-                    <a href="/ui/tickets" class="text-xs font-bold text-primary hover:underline flex items-center gap-1">
+                    <a href="/ui/tickets" class="text-xs font-bold text-[color-mix(in_srgb,var(--color-primary)_60%,var(--text))] hover:underline flex items-center gap-1">
                         {{ __('common.see_all_2') }} &rarr;
                     </a>
                 </div>

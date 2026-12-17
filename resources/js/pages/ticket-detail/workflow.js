@@ -118,6 +118,24 @@ export async function finishTicket(onSuccess) {
     await onSuccess();
 }
 
+export async function lifecycleAction(action, onSuccess) {
+    const response = await fetch(`/tickets/${state.ticketId}/${action}`, {
+        method: 'POST',
+        headers: { ...authHeader(), 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({}),
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        showMessage(data.message || translations().closeError || 'Error updating the ticket.', true);
+        return;
+    }
+
+    showMessage(data.message || translations().interventionClosed || 'Ticket updated!');
+    await onSuccess();
+}
+
 export async function handleBudgetAction(action, onSuccess) {
     const feedback = document.getElementById('budgetFeedback')?.value.trim();
 

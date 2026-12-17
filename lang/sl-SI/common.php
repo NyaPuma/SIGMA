@@ -710,4 +710,5 @@ return [
     'part' => 'Del',
     'request_key' => 'Ključ zahteve',
     'returned' => 'Vrnjeno',
+    'password_strength' => 'Moč gesla',
 ];

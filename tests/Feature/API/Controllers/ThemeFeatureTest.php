@@ -16,6 +16,7 @@ final class ThemeFeatureTest extends FeatureTestCase
         // Assert
         $response->assertStatus(200);
         $response->assertHeader('content-type', 'text/css; charset=utf-8');
+        $response->assertHeader('Cache-Control', 'immutable, max-age=31536000, public');
         $this->assertStringContainsString(':root', $response->getContent());
         $this->assertStringContainsString('--color-primary', $response->getContent());
     }

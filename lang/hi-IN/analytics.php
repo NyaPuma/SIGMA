@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'उपकरण उपलब्धता लोड नहीं हो सकी। पुनः प्रयास करें।',
     'equipment_availability_invalid_range' => 'मान्य दिनांक सीमा चुनें: दोनों दिनांक आवश्यक हैं, अंतिम दिनांक आरंभ दिनांक के बाद होनी चाहिए, और सीमा 400 दिनों से अधिक नहीं हो सकती।',
     'equipment_availability_range' => '{from} से {to} तक (अंतिम दिनांक शामिल नहीं)',
+    'equipment_availability_ranking_title' => 'सबसे कम उपलब्धता वाले उपकरण',
+    'equipment_availability_ranking_description' => 'चयनित तिथि सीमा के दौरान पूर्णतः गणना की गई सबसे कम उपलब्धता वाले उपकरण।',
+    'equipment_availability_ranking_rank' => 'रैंक',
+    'equipment_availability_ranking_planned' => 'योजनाबद्ध',
+    'equipment_availability_ranking_downtime' => 'डाउनटाइम',
+    'equipment_availability_ranking_available' => 'उपलब्ध',
+    'equipment_availability_ranking_empty' => 'चयनित अवधि के लिए किसी उपकरण को रैंक नहीं किया जा सका।',
+    'equipment_availability_ranking_view_equipment' => '{name} ({serial}) देखें',
 ];

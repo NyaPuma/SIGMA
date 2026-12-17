@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => '선택한 범위에 운영 캘린더가 없는 기간이 포함되어 있어 가용성을 계산할 수 없습니다. 알려진 값은 아래에 표시됩니다.',
     'availability_no_planned_time_explanation' => '선택한 범위는 완전히 구성되었지만 계획된 운영 시간이 없으므로 가용성을 계산할 수 없습니다.',
     'availability_calculated' => '가용성 계산됨',
+    'meter_type' => '미터 유형',
+    'reading' => '판독값',
 ];

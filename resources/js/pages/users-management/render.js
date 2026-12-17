@@ -19,7 +19,7 @@ function renderStatusBadge(user) {
     const translations = window.SGM_USER_MANAGEMENT_I18N || {};
 
     if (isUserActive(user)) {
-        return `<span class="inline-flex items-center gap-1.5 rounded-lg bg-success/10 px-2 py-0.5 text-xs font-bold uppercase tracking-tight text-success"><span class="h-1.5 w-1.5 rounded-full bg-success"></span>${translations.active || 'Active'}</span>`;
+        return `<span class="inline-flex items-center gap-1.5 rounded-lg bg-success/10 px-2 py-0.5 text-xs font-bold uppercase tracking-tight text-[color-mix(in_srgb,var(--color-success)_55%,var(--text))]"><span class="h-1.5 w-1.5 rounded-full bg-success"></span>${translations.active || 'Active'}</span>`;
     }
 
     return `<span class="inline-flex items-center gap-1.5 rounded-lg bg-[var(--text-soft)]/10 px-2 py-0.5 text-xs font-bold uppercase tracking-tight text-[var(--text-soft)]"><span class="h-1.5 w-1.5 rounded-full bg-[var(--text-soft)]"></span>${translations.inactive || 'Inactive'}</span>`;

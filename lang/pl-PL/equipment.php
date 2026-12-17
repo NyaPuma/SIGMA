@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Dostępności nie można obliczyć, ponieważ wybrany zakres zawiera okresy bez kalendarza pracy. Znane wartości są pokazane poniżej.',
     'availability_no_planned_time_explanation' => 'Wybrany zakres jest w pełni skonfigurowany, ale nie ma planowanego czasu pracy, więc dostępności nie można obliczyć.',
     'availability_calculated' => 'Dostępność obliczona',
+    'meter_type' => 'Typ licznika',
+    'reading' => 'Odczyt',
 ];

@@ -1,11 +1,21 @@
 {
     auto_https off
 
-    admin off
+    # Octane passes --admin-port; the admin API is how it reloads workers.
+    admin {$CADDY_SERVER_ADMIN_HOST}:{$CADDY_SERVER_ADMIN_PORT}
 
     log {
         output stdout
         format console
+    }
+
+    # Octane runs FrankenPHP in worker mode: requests are handled by the
+    # pre-booted worker instead of re-bootstrapping the framework per request.
+    frankenphp {
+        worker {
+            file "{$APP_PUBLIC_PATH}/frankenphp-worker.php"
+            {$CADDY_SERVER_WORKER_DIRECTIVE}
+        }
     }
 }
 
@@ -14,10 +24,6 @@
     root * /app/public
 
     encode gzip zstd
-
-    php_server
-
-    file_server
 
     # Long-lived cache for hashed build assets
     @assets path /build/*
@@ -34,6 +40,13 @@
         X-Content-Type-Options "nosniff"
         X-Frame-Options "SAMEORIGIN"
         Referrer-Policy "strict-origin-when-cross-origin"
+    }
+
+    # Octane's worker front controller, with static files served directly.
+    php_server {
+        index frankenphp-worker.php
+        try_files {path} frankenphp-worker.php
+        resolve_root_symlink
     }
 
 }

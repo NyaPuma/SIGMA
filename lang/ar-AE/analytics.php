@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'تعذّر تحميل توفر المعدات. حاول مرة أخرى.',
     'equipment_availability_invalid_range' => 'اختر نطاق تاريخ صالحًا: كلا التاريخين مطلوبان، ويجب أن يكون تاريخ الانتهاء بعد تاريخ البدء، ولا يمكن أن يتجاوز النطاق ٤٠٠ يوم.',
     'equipment_availability_range' => 'من {from} إلى {to} (تاريخ الانتهاء غير شامل)',
+    'equipment_availability_ranking_title' => 'المعدات ذات التوفر الأدنى',
+    'equipment_availability_ranking_description' => 'المعدات ذات التوفر المحسوب بالكامل الأدنى خلال النطاق الزمني المحدد.',
+    'equipment_availability_ranking_rank' => 'الترتيب',
+    'equipment_availability_ranking_planned' => 'المخطط',
+    'equipment_availability_ranking_downtime' => 'وقت التوقف',
+    'equipment_availability_ranking_available' => 'المتاح',
+    'equipment_availability_ranking_empty' => 'لم يُمكن ترتيب أي معدات للفترة المحددة.',
+    'equipment_availability_ranking_view_equipment' => 'عرض {name} ({serial})',
 ];

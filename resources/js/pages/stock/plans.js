@@ -287,7 +287,9 @@ function bindTableActions() {
 
     document.addEventListener('click', async (event) => {
         const historyButton = event.target.closest('[data-plan-history]');
-        if (historyButton) {
+        // <body> carries i18n data-plan-* label attributes: an unscoped
+        // closest() climbs to <body> and treats the label as a plan id.
+        if (historyButton && tbody.contains(historyButton)) {
             const data = await fetchPlan(historyButton.dataset.planHistory);
             if (data) renderPlanHistory(data.plan ?? data);
             return;
@@ -300,13 +302,13 @@ function bindTableActions() {
 
     tbody.addEventListener('click', (event) => {
         const editButton = event.target.closest('[data-plan-edit]');
-        if (editButton) {
+        if (editButton && tbody.contains(editButton)) {
             handleEdit(editButton.dataset.planEdit);
             return;
         }
 
         const deleteButton = event.target.closest('[data-plan-delete]');
-        if (deleteButton && window.confirm((window.SGM_UI_I18N?.confirmDeletePlan || 'Are you sure you want to delete this maintenance plan?'))) {
+        if (deleteButton && tbody.contains(deleteButton) && window.confirm((window.SGM_UI_I18N?.confirmDeletePlan || 'Are you sure you want to delete this maintenance plan?'))) {
             handleDelete(deleteButton.dataset.planDelete);
         }
     });

@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'לא ניתן לחשב את הזמינות מכיוון שהטווח הנבחר מכיל תקופות ללא לוח פעילות. הערכים הידועים מוצגים למטה.',
     'availability_no_planned_time_explanation' => 'הטווח הנבחר מוגדר במלואו אך אין לו זמן פעילות מתוכנן, ולכן לא ניתן לחשב את הזמינות.',
     'availability_calculated' => 'הזמינות חושבה',
+    'meter_type' => 'סוג מד',
+    'reading' => 'קריאה',
 ];

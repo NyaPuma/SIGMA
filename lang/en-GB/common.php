@@ -710,4 +710,5 @@ return [
     'part' => 'Part',
     'request_key' => 'Request key',
     'returned' => 'Returned',
+    'password_strength' => 'Password strength',
 ];

@@ -115,4 +115,5 @@ return [
     'automatically_generated' => '自動產生',
     'analysis_of_operational_statuses_resolution_times_and_costs' => '針對運作狀態、解決時間與成本的分析。',
     'no_ticket_records_found_for_the_selected_parameters' => '所選參數下沒有工單記錄。',
+    'reopen' => '重新開啟',
 ];

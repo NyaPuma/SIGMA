@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Наличността на оборудването не можа да се зареди. Опитайте отново.',
     'equipment_availability_invalid_range' => 'Изберете валиден диапазон от дати: и двете дати са задължителни, крайната дата трябва да е след началната, а диапазонът не може да надвишава 400 дни.',
     'equipment_availability_range' => 'От {from} до {to} (краят е изключен)',
+    'equipment_availability_ranking_title' => 'Оборудване с най-ниска наличност',
+    'equipment_availability_ranking_description' => 'Оборудване с най-ниска напълно изчислена наличност за избрания период от време.',
+    'equipment_availability_ranking_rank' => 'Ранг',
+    'equipment_availability_ranking_planned' => 'Планирано',
+    'equipment_availability_ranking_downtime' => 'Престой',
+    'equipment_availability_ranking_available' => 'Налично',
+    'equipment_availability_ranking_empty' => 'Не можа да се класира оборудване за избрания период.',
+    'equipment_availability_ranking_view_equipment' => 'Вижте {name} ({serial})',
 ];

@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Antalet måste vara ett positivt heltal.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Värdet måste vara ett positivt tal med högst två decimaler (heltal för cykler).',
     'the_date_range_cannot_exceed_400_days' => 'Datumintervallet får inte överstiga 400 dagar.',
+    'the_timezone_is_not_valid' => 'Tidszonen är ogiltig.',
+    'the_operating_interval_is_not_valid' => 'Driftintervallet är ogiltigt.',
+    'the_weekday_is_not_valid' => 'Veckodagen är ogiltig.',
+    'the_operating_intervals_overlap' => 'Driftintervallen överlappar varandra.',
+    'the_exception_date_is_not_valid' => 'Undantagsdatumet är ogiltigt.',
+    'a_special_date_needs_at_least_one_interval' => 'Ett speciellt datum behöver minst ett intervall.',
+    'the_operating_calendar_is_not_available' => 'Driftkalendern är inte tillgänglig.',
+    'there_is_already_an_assignment_on_that_date' => 'Det finns redan en tilldelning för det datumet.',
 ];

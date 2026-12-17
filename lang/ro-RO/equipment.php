@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Disponibilitatea nu poate fi calculată deoarece intervalul selectat conține perioade fără calendar de funcționare. Valorile cunoscute sunt afișate mai jos.',
     'availability_no_planned_time_explanation' => 'Intervalul selectat este complet configurat, dar nu are timp de funcționare programat, așa că disponibilitatea nu poate fi calculată.',
     'availability_calculated' => 'Disponibilitate calculată',
+    'meter_type' => 'Tip de contor',
+    'reading' => 'Citire',
 ];

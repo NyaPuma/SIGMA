@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'הכמות חייבת להיות מספר שלם חיובי.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'הערך חייב להיות מספר חיובי עם עד שתי ספרות אחרי הנקודה (מספרים שלמים עבור מחזורים).',
     'the_date_range_cannot_exceed_400_days' => 'טווח התאריכים לא יכול לעלות על 400 ימים.',
+    'the_timezone_is_not_valid' => 'אזור הזמן אינו תקף.',
+    'the_operating_interval_is_not_valid' => 'מרווח ההפעלה אינו תקף.',
+    'the_weekday_is_not_valid' => 'יום השבוע אינו תקף.',
+    'the_operating_intervals_overlap' => 'מרווחי ההפעלה חופפים.',
+    'the_exception_date_is_not_valid' => 'תאריך החריג אינו תקף.',
+    'a_special_date_needs_at_least_one_interval' => 'תאריך מיוחד זקוק למרווח אחד לפחות.',
+    'the_operating_calendar_is_not_available' => 'לוח ההפעלה אינו זמין.',
+    'there_is_already_an_assignment_on_that_date' => 'כבר קיימת הקצאה בתאריך זה.',
 ];

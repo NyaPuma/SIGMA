@@ -710,4 +710,5 @@ return [
     'part' => 'Deel',
     'request_key' => 'Ufro-Schlëssel',
     'returned' => 'Zréckginn',
+    'password_strength' => 'Passwuertstäerkt',
 ];

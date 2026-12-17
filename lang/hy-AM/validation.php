@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Քանակը պետք է լինի դրական ամբողջ թիվ։',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Արժեքը պետք է լինի դրական թիվ՝ առավելագույնը երկու տասնորդականով (ցիկլերի համար՝ ամբողջ թիվ)։',
     'the_date_range_cannot_exceed_400_days' => 'Ամսաթվերի միջակայքը չի կարող գերազանցել 400 օրը։',
+    'the_timezone_is_not_valid' => 'Ժամային գոտին անվավեր է։',
+    'the_operating_interval_is_not_valid' => 'Գործառնական միջակայքը անվավեր է։',
+    'the_weekday_is_not_valid' => 'Շաբաթվա օրը անվավեր է։',
+    'the_operating_intervals_overlap' => 'Գործառնական միջակայքերը համընկնում են։',
+    'the_exception_date_is_not_valid' => 'Բացառության ամսաթիվը անվավեր է։',
+    'a_special_date_needs_at_least_one_interval' => 'Հատուկ ամսաթիվը պահանջում է առնվազն մեկ միջակայք։',
+    'the_operating_calendar_is_not_available' => 'Գործառնական օրացույցը հասանելի չէ։',
+    'there_is_already_an_assignment_on_that_date' => 'Այդ ամսաթվին արդեն կա նշանակում։',
 ];

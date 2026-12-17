@@ -710,4 +710,5 @@ return [
     'part' => 'Део',
     'request_key' => 'Кључ захтева',
     'returned' => 'Враћено',
+    'password_strength' => 'Јачина лозинке',
 ];

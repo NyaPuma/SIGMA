@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Die Verfügbarkeit kann nicht berechnet werden, da der gewählte Bereich Zeiträume ohne Betriebskalender enthält. Die bekannten Werte werden unten angezeigt.',
     'availability_no_planned_time_explanation' => 'Der gewählte Bereich ist vollständig konfiguriert, hat aber keine geplante Betriebszeit, sodass die Verfügbarkeit nicht berechnet werden kann.',
     'availability_calculated' => 'Verfügbarkeit berechnet',
+    'meter_type' => 'Zählertyp',
+    'reading' => 'Ablesung',
 ];

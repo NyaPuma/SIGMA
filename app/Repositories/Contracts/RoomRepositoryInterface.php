@@ -21,7 +21,7 @@ interface RoomRepositoryInterface
      * @param  array<int, string>  $withCounts
      * @return LengthAwarePaginator<int, Room>
      */
-    public function getAll(array $relations = [], array $withCounts = []): LengthAwarePaginator;
+    public function getAll(array $relations = [], array $withCounts = [], ?string $search = null, ?string $location = null): LengthAwarePaginator;
 
     /**
      * Return all active rooms.

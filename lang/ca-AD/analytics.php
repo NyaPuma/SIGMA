@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'No s’ha pogut carregar la disponibilitat dels equips. Torna-ho a provar.',
     'equipment_availability_invalid_range' => 'Selecciona un interval de dates vàlid: calen totes dues dates, la data final ha de ser posterior a la inicial i l’interval no pot superar els 400 dies.',
     'equipment_availability_range' => 'Des del {from} fins al {to} (fi exclosa)',
+    'equipment_availability_ranking_title' => 'Equipament amb menor disponibilitat',
+    'equipment_availability_ranking_description' => 'Equipament amb la disponibilitat totalment calculada més baixa durant el període seleccionat.',
+    'equipment_availability_ranking_rank' => 'Posició',
+    'equipment_availability_ranking_planned' => 'Planificat',
+    'equipment_availability_ranking_downtime' => 'Temps d\'aturada',
+    'equipment_availability_ranking_available' => 'Disponible',
+    'equipment_availability_ranking_empty' => 'No s\'ha pogut classificar cap equipament per al període seleccionat.',
+    'equipment_availability_ranking_view_equipment' => 'Veure {name} ({serial})',
 ];

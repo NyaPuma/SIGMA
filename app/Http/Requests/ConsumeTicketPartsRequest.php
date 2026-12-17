@@ -36,7 +36,7 @@ final class ConsumeTicketPartsRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'items' => __('common.parts'),
+            'items' => __('common.part'),
             'items.*.part_id' => __('common.part'),
             'items.*.quantity' => __('common.quantity'),
             'idempotency_key' => __('common.request_key'),

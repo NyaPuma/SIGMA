@@ -6,6 +6,7 @@ namespace App\Repositories;
 
 use App\Models\Room;
 use App\Repositories\Contracts\RoomRepositoryInterface;
+use App\Support\SqlPattern;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 final class RoomRepository implements RoomRepositoryInterface
@@ -21,9 +22,21 @@ final class RoomRepository implements RoomRepositoryInterface
     /**
      * {@inheritDoc}
      */
-    public function getAll(array $relations = [], array $withCounts = []): LengthAwarePaginator
+    public function getAll(array $relations = [], array $withCounts = [], ?string $search = null, ?string $location = null): LengthAwarePaginator
     {
-        return Room::with($relations)->withCount($withCounts)->latest()->paginate(15);
+        $query = Room::with($relations)->withCount($withCounts)->latest();
+
+        // Search filter (name, code) — mirrors the rooms management UI.
+        if ($search) {
+            SqlPattern::whereContains($query, ['name', 'code'], $search);
+        }
+
+        // Location filter
+        if ($location) {
+            SqlPattern::whereContains($query, ['location'], $location);
+        }
+
+        return $query->paginate(15);
     }
 
     /**

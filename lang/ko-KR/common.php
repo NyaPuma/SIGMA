@@ -710,4 +710,5 @@ return [
     'part' => '부품',
     'request_key' => '요청 키',
     'returned' => '반납됨',
+    'password_strength' => '비밀번호 강도',
 ];

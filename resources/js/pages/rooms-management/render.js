@@ -30,7 +30,7 @@ function renderRoomRow(room) {
         </td>
         <td class="px-5 py-4 font-semibold text-(--text-soft)" data-label="${escapeHtml(text.location)}">${location}</td>
         <td class="px-5 py-4" data-label="${escapeHtml(text.equipment)}">
-            <span class="inline-flex items-center gap-1 rounded-lg bg-info/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-info">${equipmentCount} ${text.equipmentCount || ''}</span>
+            <span class="inline-flex items-center gap-1 rounded-lg bg-info/10 px-2.5 py-1 text-xs font-bold uppercase tracking-tight text-[color-mix(in_srgb,var(--color-info)_55%,var(--text))]">${equipmentCount} ${text.equipmentCount || ''}</span>
         </td>
         <td class="ui-listing-actions px-5 py-4 text-right">
             <div class="inline-flex items-center justify-end gap-1.5">

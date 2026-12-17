@@ -710,4 +710,5 @@ return [
     'part' => 'Osa',
     'request_key' => 'Päringu võti',
     'returned' => 'Tagastatud',
+    'password_strength' => 'Parooli tugevus',
 ];

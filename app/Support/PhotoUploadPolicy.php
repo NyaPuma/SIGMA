@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Support;
 
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Str;
+
 /**
  * Single source of truth for ticket photo uploads.
  *
@@ -106,6 +109,34 @@ final class PhotoUploadPolicy
         $sanitized = preg_replace('/[^a-z0-9]/', '', substr($mimeType, strlen('image/'))) ?? '';
 
         return strtolower($sanitized) === '' ? 'img' : strtolower($sanitized);
+    }
+
+    /**
+     * Stores an already-validated upload under a uuid name whose extension
+     * comes from the detected MIME (never the client-submitted name).
+     *
+     * @return array{path: string, filename: string, extension: string, mime_type: string, size: int}
+     */
+    public static function store(UploadedFile $file, string $directory, string $disk = 'public'): array
+    {
+        $realMime = $file->getMimeType();
+        $extension = self::extensionFor($realMime);
+        $filename = Str::uuid().'.'.$extension;
+        $path = $file->storeAs($directory, $filename, $disk);
+
+        if ($path === false) {
+            throw new \RuntimeException('Failed to store the uploaded file.');
+        }
+
+        $size = $file->getSize();
+
+        return [
+            'path' => $path,
+            'filename' => $filename,
+            'extension' => $extension,
+            'mime_type' => $realMime ?? 'application/octet-stream',
+            'size' => $size === false ? 0 : $size,
+        ];
     }
 
     /**

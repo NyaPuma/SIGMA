@@ -104,12 +104,14 @@ async function fetchNotifications() {
                 badge.innerText = unreadCount > 99 ? '99+' : unreadCount;
                 badge.classList.remove('hidden');
             } else {
+                badge.innerText = '';
                 badge.classList.add('hidden');
             }
         }
         if (countLabel) {
             countLabel.innerText = unreadCount + ' ' + (translations().unreadLabel || 'unread');
         }
+        updateBellLabel(unreadCount);
 
         const items = notifications.slice(0, 30);
         list.innerHTML = items.map(renderItem).join('') + (notifications.length > 30 ? `
@@ -146,6 +148,13 @@ function toArray(value) {
     return [];
 }
 
+function updateBellLabel(unreadCount) {
+    const bell = document.getElementById('notificationBellBtn');
+    if (!bell) return;
+    const label = bell.dataset.label || bell.getAttribute('aria-label') || 'Notifications';
+    bell.setAttribute('aria-label', unreadCount > 0 ? `${label} ${unreadCount > 99 ? '99+' : unreadCount}` : label);
+}
+
 function renderEmpty(list, badge, countLabel, unreadCount = 0) {
     list.innerHTML = `
         <p class="text-xs text-center py-6 italic text-(--text-muted)">
@@ -157,10 +166,12 @@ function renderEmpty(list, badge, countLabel, unreadCount = 0) {
             badge.innerText = unreadCount > 99 ? '99+' : String(unreadCount);
             badge.classList.remove('hidden');
         } else {
+            badge.innerText = '';
             badge.classList.add('hidden');
         }
     }
     if (countLabel) countLabel.innerText = unreadCount + ' ' + (translations().unreadLabel || 'unread');
+    updateBellLabel(unreadCount);
 }
 
 /**

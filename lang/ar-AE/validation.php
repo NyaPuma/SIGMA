@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'يجب أن تكون الكمية عددًا صحيحًا موجبًا.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'يجب أن تكون القيمة رقمًا موجبًا بحد أقصى منزلتين عشريتين (أعداد صحيحة للدورات).',
     'the_date_range_cannot_exceed_400_days' => 'لا يمكن أن يتجاوز نطاق التاريخ 400 يوم.',
+    'the_timezone_is_not_valid' => 'المنطقة الزمنية غير صالحة.',
+    'the_operating_interval_is_not_valid' => 'فاصل التشغيل غير صالح.',
+    'the_weekday_is_not_valid' => 'يوم الأسبوع غير صالح.',
+    'the_operating_intervals_overlap' => 'تتداخل فواصل التشغيل.',
+    'the_exception_date_is_not_valid' => 'تاريخ الاستثناء غير صالح.',
+    'a_special_date_needs_at_least_one_interval' => 'يحتاج التاريخ الخاص إلى فاصل واحد على الأقل.',
+    'the_operating_calendar_is_not_available' => 'تقويم التشغيل غير متاح.',
+    'there_is_already_an_assignment_on_that_date' => 'يوجد تعيين بالفعل في ذلك التاريخ.',
 ];

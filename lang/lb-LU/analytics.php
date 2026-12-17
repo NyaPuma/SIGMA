@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'D’Disponibilitéit vun den Equipmenter konnt net gelueden ginn. Probéiert et nach eng Kéier.',
     'equipment_availability_invalid_range' => 'Wielt e gëltege Datumsberäich: béid Datume si Pflicht, d’Enddatum muss no dem Startdatum sinn, an de Beräich däarf 400 Deeg net iwwerschreiden.',
     'equipment_availability_range' => 'Vum {from} bis {to} (Enndatum exklusiv)',
+    'equipment_availability_ranking_title' => 'Equipementer mat der niddregster Disponibilitéit',
+    'equipment_availability_ranking_description' => 'Equipementer mat der niddregster voll berechenter Disponibilitéit am gewielte Zäitraum.',
+    'equipment_availability_ranking_rank' => 'Rang',
+    'equipment_availability_ranking_planned' => 'Geplangt',
+    'equipment_availability_ranking_downtime' => 'Ausfallzäit',
+    'equipment_availability_ranking_available' => 'Verfügbar',
+    'equipment_availability_ranking_empty' => 'Et konnt keen Equipement fir déi gewielte Period klasséiert ginn.',
+    'equipment_availability_ranking_view_equipment' => '{name} ({serial}) uweisen',
 ];

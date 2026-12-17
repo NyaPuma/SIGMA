@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'Кількість має бути додатним цілим числом.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'Значення має бути додатним числом щонайбільше з двома знаками після коми (цілі числа для циклів).',
     'the_date_range_cannot_exceed_400_days' => 'Діапазон дат не може перевищувати 400 днів.',
+    'the_timezone_is_not_valid' => 'Часовий пояс недійсний.',
+    'the_operating_interval_is_not_valid' => 'Робочий інтервал недійсний.',
+    'the_weekday_is_not_valid' => 'День тижня недійсний.',
+    'the_operating_intervals_overlap' => 'Робочі інтервали перекриваються.',
+    'the_exception_date_is_not_valid' => 'Дата винятку недійсна.',
+    'a_special_date_needs_at_least_one_interval' => 'Особливій даті потрібен принаймні один інтервал.',
+    'the_operating_calendar_is_not_available' => 'Робочий календар недоступний.',
+    'there_is_already_an_assignment_on_that_date' => 'На цю дату вже є призначення.',
 ];

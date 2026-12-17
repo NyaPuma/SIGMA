@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Không thể tải mức khả dụng của thiết bị. Vui lòng thử lại.',
     'equipment_availability_invalid_range' => 'Chọn khoảng ngày hợp lệ: bắt buộc nhập cả hai ngày, ngày kết thúc phải sau ngày bắt đầu và khoảng không được vượt quá 400 ngày.',
     'equipment_availability_range' => 'Từ {from} đến {to} (ngày kết thúc không bao gồm)',
+    'equipment_availability_ranking_title' => 'Thiết bị có độ khả dụng thấp nhất',
+    'equipment_availability_ranking_description' => 'Thiết bị có độ khả dụng được tính đầy đủ thấp nhất trong khoảng ngày đã chọn.',
+    'equipment_availability_ranking_rank' => 'Hạng',
+    'equipment_availability_ranking_planned' => 'Đã lên kế hoạch',
+    'equipment_availability_ranking_downtime' => 'Thời gian ngừng hoạt động',
+    'equipment_availability_ranking_available' => 'Khả dụng',
+    'equipment_availability_ranking_empty' => 'Không thể xếp hạng thiết bị nào cho khoảng thời gian đã chọn.',
+    'equipment_availability_ranking_view_equipment' => 'Xem {name} ({serial})',
 ];

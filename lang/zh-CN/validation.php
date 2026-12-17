@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => '数量必须是正整数。',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => '数值必须为正数，最多两位小数（循环次数为整数）。',
     'the_date_range_cannot_exceed_400_days' => '日期范围不能超过 400 天。',
+    'the_timezone_is_not_valid' => '时区无效。',
+    'the_operating_interval_is_not_valid' => '运行区间无效。',
+    'the_weekday_is_not_valid' => '星期无效。',
+    'the_operating_intervals_overlap' => '运行区间重叠。',
+    'the_exception_date_is_not_valid' => '例外日期无效。',
+    'a_special_date_needs_at_least_one_interval' => '特殊日期至少需要一个区间。',
+    'the_operating_calendar_is_not_available' => '运行日历不可用。',
+    'there_is_already_an_assignment_on_that_date' => '该日期已有分配。',
 ];

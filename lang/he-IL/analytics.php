@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'לא ניתן לטעון את זמינות הציוד. נסה שוב.',
     'equipment_availability_invalid_range' => 'בחר טווח תאריכים תקף: שני התאריכים נדרשים, תאריך הסיום חייב להיות אחרי תאריך ההתחלה, והטווח אינו יכול לעלות על 400 ימים.',
     'equipment_availability_range' => 'מ־{from} עד {to} (תאריך הסיום אינו נכלל)',
+    'equipment_availability_ranking_title' => 'הציוד עם הזמינות הנמוכה ביותר',
+    'equipment_availability_ranking_description' => 'ציוד עם הזמינות המחושבת במלואה הנמוכה ביותר במהלך טווח התאריכים הנבחר.',
+    'equipment_availability_ranking_rank' => 'דירוג',
+    'equipment_availability_ranking_planned' => 'מתוכנן',
+    'equipment_availability_ranking_downtime' => 'זמן השבתה',
+    'equipment_availability_ranking_available' => 'זמין',
+    'equipment_availability_ranking_empty' => 'לא ניתן היה לדרג ציוד לתקופה הנבחרת.',
+    'equipment_availability_ranking_view_equipment' => 'צפייה ב-{name} ({serial})',
 ];

@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'สร้างโดยอัตโนมัติ',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'วิเคราะห์สถานะการทำงาน เวลาในการแก้ไข และค่าใช้จ่าย',
     'no_ticket_records_found_for_the_selected_parameters' => 'ไม่มีบันทึกตั๋วที่ตรงกับพารามิเตอร์ที่เลือก',
+    'reopen' => 'เปิดอีกครั้ง',
 ];

@@ -52,4 +52,12 @@ return [
     'equipment_availability_load_error' => 'Dostupnosť zariadení sa nepodarilo načítať. Skúste to znova.',
     'equipment_availability_invalid_range' => 'Vyberte platný rozsah dátumov: oba dátumy sú povinné, koncový dátum musí byť po počiatočnom a rozsah nesmie presiahnuť 400 dní.',
     'equipment_availability_range' => 'Od {from} do {to} (koniec výhradne)',
+    'equipment_availability_ranking_title' => 'Zariadenia s najnižšou dostupnosťou',
+    'equipment_availability_ranking_description' => 'Zariadenia s najnižšou úplne vypočítanou dostupnosťou vo zvolenom období.',
+    'equipment_availability_ranking_rank' => 'Poradie',
+    'equipment_availability_ranking_planned' => 'Naplánované',
+    'equipment_availability_ranking_downtime' => 'Prestoje',
+    'equipment_availability_ranking_available' => 'Dostupné',
+    'equipment_availability_ranking_empty' => 'Pre zvolené obdobie nebolo možné zaradiť žiadne zariadenie.',
+    'equipment_availability_ranking_view_equipment' => 'Zobraziť {name} ({serial})',
 ];

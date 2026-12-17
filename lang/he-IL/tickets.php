@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'נוצר אוטומטית',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'ניתוח של מצבים תפעוליים, זמני פתרון ועלויות.',
     'no_ticket_records_found_for_the_selected_parameters' => 'אין רשומות של כרטיסים עבור הפרמטרים שנבחרו.',
+    'reopen' => 'פתיחה מחדש',
 ];

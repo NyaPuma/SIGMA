@@ -38,4 +38,12 @@ return [
     'the_quantity_must_be_a_positive_integer' => 'D\'Quantitéit muss eng positiv ganz Zuel sinn.',
     'the_value_must_be_a_positive_number_with_the_correct_precision' => 'De Wäert muss eng positiv Zuel mat héchstens zwou Dezimalstelle sinn (ganz Zuelen fir Zyklen).',
     'the_date_range_cannot_exceed_400_days' => 'Den Datumsberäich däerf 400 Deeg net iwwerschreiden.',
+    'the_timezone_is_not_valid' => 'Den Zäitzon ass ongülteg.',
+    'the_operating_interval_is_not_valid' => 'De Betribsintervall ass ongülteg.',
+    'the_weekday_is_not_valid' => 'De Wochendag ass ongülteg.',
+    'the_operating_intervals_overlap' => 'Betribsintervalle iwwerlappen sech.',
+    'the_exception_date_is_not_valid' => 'Den Ausnammesdatum ass ongülteg.',
+    'a_special_date_needs_at_least_one_interval' => 'E besonneschen Datum brauch op d\'mannst een Intervall.',
+    'the_operating_calendar_is_not_available' => 'De Betribskalenner ass net verfügbar.',
+    'there_is_already_an_assignment_on_that_date' => 'Et gi ass fir dësen Datum eng Zuweisung.',
 ];

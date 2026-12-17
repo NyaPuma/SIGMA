@@ -710,4 +710,5 @@ return [
     'part' => 'القطعة',
     'request_key' => 'مفتاح الطلب',
     'returned' => 'تم الإرجاع',
+    'password_strength' => 'قوة كلمة المرور',
 ];

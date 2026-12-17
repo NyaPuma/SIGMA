@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => 'Id-disponibbiltà ma tistax tiġi kkalkulata għax il-firxa magħżula fiha perjodi mingħajr kalendarju operattiv. Il-valuri magħrufa jintwerew hawn isfel.',
     'availability_no_planned_time_explanation' => 'Il-firxa magħżula hija kkonfigurata għalkollox iżda m\'għandhiex ħin operattiv ippjanat, għalhekk id-disponibbiltà ma tistax tiġi kkalkulata.',
     'availability_calculated' => 'Id-disponibbiltà kkalkulata',
+    'meter_type' => 'Tip ta\' miter',
+    'reading' => 'Qari',
 ];

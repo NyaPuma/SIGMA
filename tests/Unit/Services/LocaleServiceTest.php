@@ -16,6 +16,19 @@ class LocaleServiceTest extends TestCase
     }
 
     #[Test]
+    public function montenegrin_locale_formats_without_intl_errors(): void
+    {
+        // ICU does not know the `cnr` language subtag: NumberFormatter throws
+        // a ValueError for cnr-ME unless it is aliased to an ICU locale.
+        app()->setLocale('cnr-ME');
+
+        $this->assertNotSame('', LocaleService::formatCurrency(12.5));
+        $this->assertNotSame('', LocaleService::formatNumber(1234.5, 1));
+        $this->assertNotSame('', LocaleService::formatPercent(55));
+        $this->assertSame('sr-Latn-ME', LocaleService::intlLocale('cnr-ME'));
+    }
+
+    #[Test]
     public function currency_follows_the_active_locale(): void
     {
         app()->setLocale('pt-PT');

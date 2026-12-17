@@ -42,6 +42,7 @@ class AnalyticsDashboard {
             usersByRole: null
         };
         this.refreshTimer = null;
+        this.chartsGeneration = 0;
         this.lastData = null;
         this.elements = this.getElements();
 
@@ -125,33 +126,46 @@ class AnalyticsDashboard {
 
     updateUI(data) {
         renderKPIs(this.elements.kpiPanel, data);
-        this.charts.status = renderStatusChart(this.elements.statusChart, data, this.charts.status);
-        this.charts.trend = renderTrendChart(this.elements.trendChart, data, this.charts.trend);
-        this.charts.cost = renderCostChart(this.elements.costChart, data, this.charts.cost);
-        this.charts.equipment = renderEquipmentChart(
-            this.elements.equipmentChart, 
-            data, 
-            this.charts.equipment,
-            this.elements.equipmentTotal,
-            this.elements.equipmentLegend
-        );
         renderOperationalMetrics(this.elements, data);
         renderActivity(this.elements.activityTimeline, data);
         renderSummary(this.elements, data);
-
-        this.charts.sla = renderSlaChart(this.elements.slaChart, data, this.charts.sla);
-        this.charts.mttr = renderMttrChart(this.elements.mttrChart, data, this.charts.mttr);
-        this.charts.leadTime = renderLeadTimeChart(this.elements.leadTimeChart, data, this.charts.leadTime);
         this.renderReliability(data);
-        this.charts.urgency = renderUrgencyChart(this.elements.urgencyChart, data, this.charts.urgency);
-        this.charts.room = renderRoomChart(this.elements.roomChart, data, this.charts.room);
-        this.charts.budget = renderBudgetChart(this.elements.budgetChart, data, this.charts.budget);
-        this.charts.source = renderSourceChart(this.elements.sourceChart, data, this.charts.source);
-        this.charts.costByEquipment = renderCostByEquipmentChart(this.elements.costByEquipmentChart, data, this.charts.costByEquipment);
-        this.charts.stockMonthly = renderStockMonthlyChart(this.elements.stockMonthlyChart, data, this.charts.stockMonthly);
-        this.charts.lowStock = renderLowStockChart(this.elements.lowStockChart, data, this.charts.lowStock);
-        this.charts.notifications = renderNotificationsChart(this.elements.notificationsChart, data, this.charts.notifications);
-        this.charts.usersByRole = renderUsersByRoleChart(this.elements.usersByRoleChart, data, this.charts.usersByRole);
+
+        // Charts are heavy synchronous canvas work (~15 instances); deferring
+        // them to idle time lets the server-rendered hero/text paint first
+        // (LCP render delay) without changing what's ultimately drawn.
+        const generation = ++this.chartsGeneration;
+        const renderCharts = () => {
+            if (generation !== this.chartsGeneration) return;
+            this.charts.status = renderStatusChart(this.elements.statusChart, data, this.charts.status);
+            this.charts.trend = renderTrendChart(this.elements.trendChart, data, this.charts.trend);
+            this.charts.cost = renderCostChart(this.elements.costChart, data, this.charts.cost);
+            this.charts.equipment = renderEquipmentChart(
+                this.elements.equipmentChart,
+                data,
+                this.charts.equipment,
+                this.elements.equipmentTotal,
+                this.elements.equipmentLegend
+            );
+            this.charts.sla = renderSlaChart(this.elements.slaChart, data, this.charts.sla);
+            this.charts.mttr = renderMttrChart(this.elements.mttrChart, data, this.charts.mttr);
+            this.charts.leadTime = renderLeadTimeChart(this.elements.leadTimeChart, data, this.charts.leadTime);
+            this.charts.urgency = renderUrgencyChart(this.elements.urgencyChart, data, this.charts.urgency);
+            this.charts.room = renderRoomChart(this.elements.roomChart, data, this.charts.room);
+            this.charts.budget = renderBudgetChart(this.elements.budgetChart, data, this.charts.budget);
+            this.charts.source = renderSourceChart(this.elements.sourceChart, data, this.charts.source);
+            this.charts.costByEquipment = renderCostByEquipmentChart(this.elements.costByEquipmentChart, data, this.charts.costByEquipment);
+            this.charts.stockMonthly = renderStockMonthlyChart(this.elements.stockMonthlyChart, data, this.charts.stockMonthly);
+            this.charts.lowStock = renderLowStockChart(this.elements.lowStockChart, data, this.charts.lowStock);
+            this.charts.notifications = renderNotificationsChart(this.elements.notificationsChart, data, this.charts.notifications);
+            this.charts.usersByRole = renderUsersByRoleChart(this.elements.usersByRoleChart, data, this.charts.usersByRole);
+        };
+
+        if (typeof requestIdleCallback !== 'undefined') {
+            requestIdleCallback(renderCharts, { timeout: 2000 });
+        } else {
+            setTimeout(renderCharts, 0);
+        }
     }
 
     renderReliability(data) {

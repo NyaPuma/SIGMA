@@ -120,4 +120,6 @@ return [
     'availability_partially_configured_explanation' => '選択した期間に稼働カレンダーのない期間が含まれているため、可用性を計算できません。判明している値は以下に表示されます。',
     'availability_no_planned_time_explanation' => '選択した期間は完全に設定されていますが、計画稼働時間がありません。そのため、可用性を計算できません。',
     'availability_calculated' => '可用性を計算しました',
+    'meter_type' => 'メーターの種類',
+    'reading' => '読み取り値',
 ];

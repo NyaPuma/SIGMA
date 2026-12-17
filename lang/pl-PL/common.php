@@ -710,4 +710,5 @@ return [
     'part' => 'Część',
     'request_key' => 'Klucz żądania',
     'returned' => 'Zwrócono',
+    'password_strength' => 'Siła hasła',
 ];

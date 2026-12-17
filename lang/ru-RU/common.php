@@ -710,4 +710,5 @@ return [
     'part' => 'Деталь',
     'request_key' => 'Ключ запроса',
     'returned' => 'Возвращено',
+    'password_strength' => 'Надёжность пароля',
 ];

@@ -710,4 +710,5 @@ return [
     'part' => '零件',
     'request_key' => '請求鍵',
     'returned' => '已退回',
+    'password_strength' => '密碼強度',
 ];

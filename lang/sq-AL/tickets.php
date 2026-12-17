@@ -115,4 +115,5 @@ return [
     'automatically_generated' => 'Gjenerohet automatikisht',
     'analysis_of_operational_statuses_resolution_times_and_costs' => 'Analiza e gjendjeve operative, e kohëve të zgjidhjes dhe e kostove.',
     'no_ticket_records_found_for_the_selected_parameters' => 'Asnjë regjistër biletash për parametrat e përzgjedhur.',
+    'reopen' => 'Rihap',
 ];

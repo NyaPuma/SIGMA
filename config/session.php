@@ -75,7 +75,13 @@ return [
     |
     */
 
-    'connection' => env('SESSION_CONNECTION', 'infrastructure'),
+    // `infrastructure` is the database module that owns the sessions table;
+    // the Redis driver needs a Redis connection name instead (the default one
+    // unless SESSION_CONNECTION says otherwise).
+    'connection' => env(
+        'SESSION_CONNECTION',
+        str_starts_with((string) env('SESSION_DRIVER', 'file'), 'redis') ? 'default' : 'infrastructure'
+    ),
 
     /*
     |--------------------------------------------------------------------------
