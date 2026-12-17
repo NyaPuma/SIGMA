@@ -43,9 +43,9 @@ No projeto:
 | `CACHE_STORE` | `redis` |
 | `QUEUE_CONNECTION` | `redis` |
 | `REDIS_CLIENT` | `phpredis` | >  **Pré-requisito:** a extensão `phpredis` tem de estar instalada no PHP do servidor
-> (`install-php-extensions pdo_mysql` afeta apenas DB; verificar `php -m` → `redis`).
-> O FrankenPHP já inclui `redis` no `dunglas/frankenphp`? Confirmar, senão
-> `RUN install-php-extensions redis`.
+> (verificar `php -m` → `redis`). A imagem de produção compila-a a partir do
+> código-fonte do GitHub (`6.4.0RC3`, a primeira versão compatível com PHP 8.6),
+> porque a imagem FrankenPHP PHP 8.6 não inclui `pecl`.
 
 Serviço **Redis** declarado em `compose.yaml` (porta `6379`, persistência AOF, política
 de evição `allkeys-lru` a 256 MB).
@@ -167,7 +167,7 @@ e proteger a rota `/horizon` à semelhança do Pulse (`Gate::define('viewHorizon
 | Técnica | Estado | Impacto |
 |---------|--------|---------|
 | 1. Octane/FrankenPHP | aplicado | 5x–10x latency |
-| 2. Redis + phpredis | configurado (falta ext no servidor) | cache/sessão/fila em RAM |
+| 2. Redis + phpredis | configurado (phpredis compilado na imagem) | cache/sessão/fila em RAM |
 | 3. Meilisearch/Typesense | documentado (não instalado) | só com volume grande |
 | 4. Cloudflare CDN | documentado (requer domínio) | redução de carga/edge |
 | 5. Pulse / APM | Pulse aplicado | observabilidade |
