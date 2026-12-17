@@ -16,10 +16,10 @@ RUN npm run build
 
 
 ###############################################
-# Stage 2 - Composer
+# Stage 2 - PHP runtime extensions
 ###############################################
 
-FROM dunglas/frankenphp:1.14.1-php8.6 AS vendor
+FROM dunglas/frankenphp:1.14.1-php8.6 AS php-extensions
 
 RUN install-php-extensions \
         bcmath \
@@ -30,11 +30,33 @@ RUN install-php-extensions \
         opcache \
         pdo_mysql \
         pdo_sqlite \
-        # phpredis 6.3.0 does not compile on PHP 8.6 (removed zval_dtor,
-        # ZEND_WRONG_PARAM_COUNT); 6.4.0RC3 is the first release that does.
-        # Move to 6.4.0 stable once published.
-        redis-6.4.0RC3 \
         zip
+
+# The PHP 8.6 image ships no pecl, and install-php-extensions can only bootstrap
+# PEAR/PECL from pear.php.net, so phpredis is compiled from source instead.
+# phpredis 6.3.0 does not compile on PHP 8.6 (removed zval_dtor,
+# ZEND_WRONG_PARAM_COUNT); 6.4.0RC3 is the first release that does.
+# Move to 6.4.0 stable once published.
+ARG PHPREDIS_VERSION=6.4.0RC3
+RUN set -eux \
+    && curl -fsSL "https://github.com/phpredis/phpredis/archive/refs/tags/${PHPREDIS_VERSION}.tar.gz" -o /tmp/phpredis.tar.gz \
+    && mkdir -p /tmp/phpredis \
+    && tar -xzf /tmp/phpredis.tar.gz -C /tmp/phpredis --strip-components=1 \
+    && cd /tmp/phpredis \
+    && phpize \
+    && ./configure --with-php-config="$(command -v php-config)" \
+    && make -j"$(nproc)" \
+    && make install \
+    && docker-php-ext-enable redis \
+    && rm -rf /tmp/phpredis /tmp/phpredis.tar.gz \
+    && php -m | grep -qx redis
+
+
+###############################################
+# Stage 3 - Composer
+###############################################
+
+FROM php-extensions AS vendor
 
 COPY --from=composer:2.8 /usr/bin/composer /usr/bin/composer
 
@@ -59,27 +81,10 @@ RUN composer dump-autoload \
 
 
 ###############################################
-# Stage 3 - Production (FrankenPHP)
+# Stage 4 - Production (FrankenPHP)
 ###############################################
 
-FROM dunglas/frankenphp:1.14.1-php8.6 AS runtime-extensions
-
-RUN install-php-extensions \
-        bcmath \
-        gd \
-        intl \
-        mbstring \
-        pcntl \
-        opcache \
-        pdo_mysql \
-        pdo_sqlite \
-        # phpredis 6.3.0 does not compile on PHP 8.6 (removed zval_dtor,
-        # ZEND_WRONG_PARAM_COUNT); 6.4.0RC3 is the first release that does.
-        # Move to 6.4.0 stable once published.
-        redis-6.4.0RC3 \
-        zip
-
-FROM runtime-extensions AS production
+FROM php-extensions AS production
 
 # The upstream FrankenPHP image ships Debian build tooling and Linux kernel
 # headers that a runtime container never needs, and it can lag behind Debian
@@ -168,7 +173,7 @@ HEALTHCHECK \
     --timeout=5s \
     --start-period=20s \
     --retries=3 \
-CMD wget --spider http://127.0.0.1/ || exit 1
+CMD curl -fsS -o /dev/null http://127.0.0.1/ || exit 1
 
 # Run Laravel Octane in FrankenPHP worker mode (public/frankenphp-worker.php is shipped
 # with the image so the www-data user never needs write access to the root-owned public/).
