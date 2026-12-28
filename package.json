@@ -22,7 +22,7 @@
         "@fullcalendar/timegrid": "^6.1.22",
         "alpinejs": "^3.17.6",
         "chart.js": "^4.6.2",
-        "laravel-echo": "^2.6.3",
+        "laravel-echo": "^2.6.5",
         "pusher-js": "^8.6.0"
     }
 }
